@@ -88,7 +88,7 @@ export default async function LabsPage({
                 <p className="lab-card__model">{lab.model}</p>
                 {lab.status.kind === "disponible" && lab.status.href ? (
                   <Link href={lab.status.href} className="btn btn--secondary">
-                    Abrir en {lab.status.where}
+                    {lab.status.href.startsWith("/labs/") ? "Abrir laboratorio" : `Abrir en ${lab.status.where}`}
                   </Link>
                 ) : null}
               </li>

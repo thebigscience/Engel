@@ -92,3 +92,13 @@ Esquema Supabase con RLS de denegación por defecto, verificado en PGlite (20 pr
 6. En móvil, el resultado tapaba la pista. Ahora va debajo del lienzo.
 7. Al terminar, el botón de arranque quedaba deshabilitado sin explicación. Ahora dice «Nueva vuelta» o «Nueva carrera».
 8. La e2e del laberinto fallaba de forma intermitente porque la selección ocurría antes de la hidratación. Ahora reintenta hasta que la interfaz la refleja.
+
+
+## 2026-12-04 — Laboratorios interactivos
+Cinco páginas nuevas en `/labs/[id]`: divisor, PWM, ultrasonido, engranajes y robot diferencial. Se generan de forma estática con `dynamicParams = false`, así que un id desconocido da 404.
+
+Cada página muestra la fórmula, de dónde sale, las variables con sus unidades, los supuestos y límites, y una sección «Prueba esto» con experimentos guiados. Los cálculos vienen de los modelos ya probados; la interfaz no recalcula nada por su cuenta. El catálogo enlaza los laboratorios disponibles.
+
+Hallazgo: en el laboratorio de engranajes, las etiquetas de los engranes chocaban con el engrane mayor. Se alternaron arriba y abajo, y el viewBox crece con el radio.
+
+e2e `labs.spec.ts`: 2/2 (escritorio y móvil).

@@ -46,10 +46,10 @@ export const LABS: LabResource[] = [
   {
     id: "ohm-divisor",
     area: "electronica",
-    name: "Ohm y divisor de tensión",
+    name: "Divisor de voltaje",
     model: "V, R y carga opcional; corriente y potencia.",
     validation: "Casos analíticos con tolerancia numérica",
-    status: { kind: "planificado", phase: 4 },
+    status: { kind: "disponible", where: "su laboratorio", href: "/labs/ohm-divisor" },
   },
   {
     id: "pwm",
@@ -57,7 +57,7 @@ export const LABS: LabResource[] = [
     name: "PWM",
     model: "Ciclo de trabajo 0–100 % y frecuencia; promedio ideal y gráfica.",
     validation: "0 %, 50 % y 100 %",
-    status: { kind: "planificado", phase: 4 },
+    status: { kind: "disponible", where: "su laboratorio", href: "/labs/pwm" },
   },
   {
     id: "driver-h",
@@ -73,7 +73,7 @@ export const LABS: LabResource[] = [
     name: "Ultrasonido",
     model: "Tiempo de vuelo, velocidad del sonido, distancia y ruido.",
     validation: "d = c·t / 2 con unidades correctas",
-    status: { kind: "planificado", phase: 4 },
+    status: { kind: "disponible", where: "su laboratorio", href: "/labs/ultrasonido" },
   },
   {
     id: "reflectancia",
@@ -105,7 +105,7 @@ export const LABS: LabResource[] = [
     name: "Engranajes",
     model: "Dientes, RPM de entrada, relación, torque ideal y eficiencia.",
     validation: "12:36 → 3:1, 200 → 66.67 RPM",
-    status: { kind: "planificado", phase: 5 },
+    status: { kind: "disponible", where: "su laboratorio", href: "/labs/engranajes" },
   },
   {
     id: "traccion",
@@ -121,7 +121,7 @@ export const LABS: LabResource[] = [
     name: "Robot diferencial",
     model: "vL / vR, paso temporal, radio de rueda y separación; trayectoria.",
     validation: "v = (vR + vL) / 2, ω = (vR − vL) / b; recta y giro",
-    status: { kind: "planificado", phase: 5 },
+    status: { kind: "disponible", where: "su laboratorio", href: "/labs/diferencial" },
   },
   {
     id: "seguimiento",

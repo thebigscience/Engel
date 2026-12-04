@@ -2779,3 +2779,40 @@ a.task__title:hover {
   color: var(--text-2);
   font-size: 0.875rem;
 }
+
+/* Página de laboratorio: teoría del modelo y límites. */
+.lab-theory {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  max-width: 900px;
+}
+
+.lab-theory p {
+  margin: 0;
+  max-width: 75ch;
+}
+
+.lab-theory__formula {
+  padding: var(--space-3) var(--space-4);
+  border-left: 3px solid var(--action);
+  border-radius: var(--radius-sm);
+  background: var(--accent-soft);
+  font-size: 0.9375rem;
+  overflow-x: auto;
+}
+
+.lab-limits {
+  padding: var(--space-3) var(--space-5);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+}
+
+.lab-limits summary {
+  cursor: pointer;
+  font-weight: 700;
+  min-height: 32px;
+  display: flex;
+  align-items: center;
+}

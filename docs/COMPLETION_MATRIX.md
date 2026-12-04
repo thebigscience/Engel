@@ -70,12 +70,12 @@ Una fila `VERIFIED` puede tener aún una revisión de Codex o del coach pendient
 | F4-LED | 4 | Simulador LED + resistencia | FR-05 | — | VERIFIED | simulators/led.ts | Casos analíticos | unit + e2e | — | Codex fase 1 |
 | F4-OHM | 4 | Explorador de Ohm (I–V, potencia) | FR-06 | — | VERIFIED | simulators/ohm.ts | I=V/R; aviso > 1/4 W | unit + e2e | — | — |
 | F4-KCIRC | 4 | Circuito Kids (conectividad, polaridad, corto) | FR-06 | — | VERIFIED | simulators/kids-circuit.ts | Abierto/cerrado/invertido/corto | unit + e2e | — | — |
-| F4-DIVIDER | 4 | Divisor de voltaje con carga | FR-06 | — | TESTED | simulators/divider.ts | Casos analíticos | unit (casos analíticos, carga) | Interfaz de laboratorio | — |
-| F4-PWM | 4 | PWM: ciclo de trabajo y promedio | FR-06 | — | TESTED | simulators/pwm.ts | 0/50/100 % | unit (0/50/100 %, RMS, analogWrite) | Interfaz de laboratorio | — |
+| F4-DIVIDER | 4 | Divisor de voltaje con carga | FR-06 | — | VERIFIED | simulators/divider.ts, features/labs/ElectronicsLabs.tsx, /labs/ohm-divisor | Casos analíticos | unit + e2e labs.spec (3.75 V con R2 = 30 kΩ; aviso de carga) | — | — |
+| F4-PWM | 4 | PWM: ciclo de trabajo y promedio | FR-06 | — | VERIFIED | simulators/pwm.ts, /labs/pwm | 0/50/100 % | unit + e2e (25 % → 1.25 V) | — | — |
 | F4-HBRIDGE | 4 | Puente H: tabla de verdad | FR-06 | — | NOT_STARTED | — | Contrastada con datasheet | — | Datasheet citado | — |
-| F4-SENSORS | 4 | Sensores: ultrasonido y reflectancia | FR-06 | — | TESTED | simulators/ultrasonic.ts, line-follower.ts (reflectancia) | d = c·t/2; umbral calibrable | unit (c(T), eco, mediana, cobertura) | Interfaz de laboratorio y calibración de reflectancia | — |
+| F4-SENSORS | 4 | Sensores: ultrasonido y reflectancia | FR-06 | — | TESTED | simulators/ultrasonic.ts, /labs/ultrasonido; reflectancia en line-follower.ts | d = c·t/2; umbral calibrable | unit + e2e ultrasonido (fuera de rango) | Calibración de reflectancia con umbral en interfaz | — |
 | F4-BREAD | 4 | Protoboard virtual | FR-06 | — | NOT_STARTED | — | Conexiones y validación eléctrica | — | — | — |
-| F4-SCOPE | 4 | Visualización de señales (osciloscopio didáctico) | FR-06 | F4-PWM | NOT_STARTED | — | Señal con unidades | — | — | — |
+| F4-SCOPE | 4 | Visualización de señales (osciloscopio didáctico) | FR-06 | F4-PWM | IMPLEMENTED | features/labs/ElectronicsLabs.tsx (forma de onda PWM con unidades) | Señal con unidades | Visual | Osciloscopio general para más señales | — |
 | F4-BLOCKS | 4 | Programación por bloques ejecutable | FR-11 | — | VERIFIED | simulators/blocks.ts, features/arena/KidsBlocksArena.tsx | Bloques mueven un robot virtual | unit (7) + e2e arenas.spec (desktop/móvil) | Exportar programa (F4-EXPORT) | — |
 | F4-CPP | 4 | Editor C++ con verificación | FR-11 | — | NOT_STARTED | — | Errores reales; sin compilación simulada | — | Compilación real requiere servicio aislado | — |
 | F4-ARDUINO | 4 | Compilación Arduino/ESP32 real | FR-11 | F4-CPP | BLOCKED | — | Compilación aislada con límites | — | Infraestructura externa (decisión y costo) | — |
@@ -83,11 +83,11 @@ Una fila `VERIFIED` puede tener aún una revisión de Codex o del coach pendient
 | F4-SERIAL | 4 | Monitor serial del robot virtual | FR-11 | F4-BLOCKS | NOT_STARTED | — | Mensajes del programa visibles | — | — | — |
 | F4-VISION | 4 | Visión: umbral y segmentación en imágenes de prueba | — | — | NOT_STARTED | — | Imágenes etiquetadas | — | — | — |
 | F4-EXPORT | 4 | Exportar programas | FR-11 | F4-BLOCKS | NOT_STARTED | — | Descarga de archivo real | — | — | — |
-| F5-GEARS | 5 | Engranajes y transmisión | FR-12 | — | TESTED | simulators/gears.ts | 12:36 → 3:1 | unit (12:36 → 3:1, tren, par y potencia) | Interfaz de laboratorio | — |
+| F5-GEARS | 5 | Engranajes y transmisión | FR-12 | — | VERIFIED | simulators/gears.ts, /labs/engranajes | 12:36 → 3:1 | unit + e2e (3:1 → 6:1 con 2 etapas) | — | — |
 | F5-TORQUE | 5 | Torque, tracción y fricción | FR-12 | — | NOT_STARTED | — | Modelo y supuestos explícitos | — | — | — |
 | F5-COG | 5 | Centro de gravedad y estabilidad | FR-12 | — | NOT_STARTED | — | Vuelco en rampa | — | — | — |
-| F5-DIFF | 5 | Cinemática diferencial | FR-12 | — | TESTED | simulators/diff-drive.ts | v=(vR+vL)/2, ω=(vR−vL)/b | unit (recta, giro, arco exacto); usado por la Arena Line | Página de laboratorio propia | — |
-| F5-MECH | 5 | Laboratorio de mecánica (página) | FR-12 | F5-GEARS | NOT_STARTED | — | Parámetros con unidades | — | — | — |
+| F5-DIFF | 5 | Cinemática diferencial | FR-12 | — | VERIFIED | simulators/diff-drive.ts, /labs/diferencial | v=(vR+vL)/2, ω=(vR−vL)/b | unit + e2e (vL = vR → recta) | — | — |
+| F5-MECH | 5 | Laboratorio de mecánica (página) | FR-12 | F5-GEARS | VERIFIED | app/labs/[id], content/lab-pages.ts, features/labs/MechanicsLabs.tsx | Parámetros con unidades | e2e labs.spec; fórmula, origen, variables y límites en cada página | Torque y centro de gravedad (F5-TORQUE, F5-COG) | — |
 | F5-BUILDER | 5 | Robot Builder: montaje, compatibilidad, BOM | FR-13 | F5-LIB | NOT_STARTED | — | Montaje modular y BOM | — | — | — |
 | F5-LIB | 5 | Biblioteca de componentes | FR-15 | — | NOT_STARTED | — | Fichas buscables con referencias | — | Datasheets citados; no inventar pinouts | — |
 | F5-PORTFOLIO | 5 | Portafolio técnico y proyectos | FR-16 | F2-EVIDENCE | NOT_STARTED | — | Proyectos y bitácoras | — | — | — |
