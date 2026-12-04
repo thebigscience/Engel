@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { BrandMark, Icon, type IconName } from "@/components/icons";
+import { AutoSync } from "@/features/account/AutoSync";
 import { ThemeToggle } from "@/components/shell/ThemeToggle";
 
 interface NavLink {
@@ -126,7 +127,7 @@ export function AppShell({ children }: { children: ReactNode }) {
             <BrandMark />
             <span className="brand__stack">
               <span className="brand__name">Robotics Academy</span>
-              <span className="brand__sub">{isCoach ? "Panel del coach" : "Fase 1 · demo local"}</span>
+              <span className="brand__sub">{isCoach ? "Panel del coach" : "Academia de robótica"}</span>
             </span>
           </Link>
           <button
@@ -207,10 +208,17 @@ export function AppShell({ children }: { children: ReactNode }) {
               <span>Panel del coach</span>
             </Link>
           )}
+          <Link
+            href="/cuenta"
+            className="nav-link"
+            aria-current={isActive(pathname, "/cuenta") ? "page" : undefined}
+            onClick={close}
+          >
+            <Icon name="settings" />
+            <span>Mi cuenta</span>
+          </Link>
           <ThemeToggle />
-          <p className="sidebar__note">
-            Sin cuentas en fase 1. El progreso se guarda solo en este navegador.
-          </p>
+          <AutoSync />
         </div>
       </aside>
 

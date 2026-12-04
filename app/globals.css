@@ -858,6 +858,20 @@ a.nav-link:hover {
   background: var(--accent-soft);
 }
 
+.btn--danger {
+  background: var(--danger);
+  color: var(--on-action);
+}
+
+.btn--danger:hover {
+  filter: brightness(0.92);
+}
+
+.btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
 /* ---------- Insignias y avisos ---------- */
 .badge {
   display: inline-flex;

@@ -309,6 +309,15 @@ export function updateLesson(lesson: LessonDefinition, fn: (p: EngineProgress) =
   return saved;
 }
 
+/**
+ * Guarda progreso traído del servidor conservando su `updatedAt` (no es un cambio nuevo
+ * del alumno). Debe venir validado con parseLessonProgress.
+ */
+export function importLessonProgress(lesson: LessonDefinition, progress: EngineProgress): void {
+  writeKey(lessonKey(lesson.id), JSON.stringify(progress));
+  emitStorageChange();
+}
+
 export function resetLesson(lesson: LessonDefinition): void {
   const key = lessonKey(lesson.id);
   removeKey(key);

@@ -105,6 +105,13 @@ export function logEvent(
   return event;
 }
 
+/** Quita de la bandeja los eventos ya confirmados por el servidor. */
+export function removeEvents(ids: readonly string[]): void {
+  if (ids.length === 0) return;
+  const drop = new Set(ids);
+  writeKey(EVENTS_KEY, JSON.stringify(readEvents().filter((e) => !drop.has(e.id))));
+}
+
 /** Solo para pruebas. */
 export function resetEventThrottleForTests(): void {
   lastParameterEvent.clear();
