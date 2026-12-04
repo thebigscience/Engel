@@ -21,6 +21,7 @@ import { computeOhm, ivLine, OHM_LIMITS } from "@/simulators/ohm";
 import { simulateSenseThinkAct, type Frame, type Outcome, type Rule } from "@/simulators/sense-think-act";
 import { Battery, LedGlyph } from "./illustrations";
 import { FeedbackLine } from "./feedback";
+import { DividerDesigner, KidsBlocks } from "./interactives-sim";
 import { useRuntime } from "./runtime";
 import styles from "./engine.module.css";
 
@@ -34,6 +35,10 @@ export function InteractiveHost({ block }: { block: InteractiveBlock }) {
       return <OhmExplorer block={block} />;
     case "led-resistor":
       return <LedResistor />;
+    case "kids-blocks":
+      return <KidsBlocks block={block} />;
+    case "divider-designer":
+      return <DividerDesigner block={block} />;
   }
 }
 

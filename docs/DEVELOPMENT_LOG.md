@@ -102,3 +102,17 @@ Cada página muestra la fórmula, de dónde sale, las variables con sus unidades
 Hallazgo: en el laboratorio de engranajes, las etiquetas de los engranes chocaban con el engrane mayor. Se alternaron arriba y abajo, y el viewBox crece con el radio.
 
 e2e `labs.spec.ts`: 2/2 (escritorio y móvil).
+
+
+## 2026-12-04 — Lecciones con simuladores
+Dos lecciones nuevas que usan los modelos dentro del reproductor:
+- **Kids 2 · «Dale órdenes a Chispa».** Ordenar una secuencia, programar con bloques (niveles de la Arena Kids incrustados) y descubrir la repetición. Sustituye a la estación «próximamente» de la unidad 2 en el mapa de misiones.
+- **Line 1 · «Divisor de voltaje».** Deducción, diseño con valores E12 y efecto de carga. La aplicación es medir una batería 2S con el ADC.
+
+Interactivos nuevos: `kids-blocks` y `divider-designer`. Las metas son funciones puras en `lib/lessons/interactive-goals.ts`, compartidas por la interfaz, el validador y las pruebas. El validador rechaza un nivel Kids inexistente y una meta de divisor imposible con E12.
+
+**Decisiones**
+- **La recompensa «Ruedas» pasa de la unidad 4 a la 2.** Programar el movimiento es lo que da sentido a las ruedas. La estación futura de la unidad 4 queda sin recompensa, así que ninguna pieza se promete dos veces.
+- **`KidsBlocksArena` acepta `levels` y `onSolved`.** Así la lección reutiliza la arena sin duplicar la lógica de bloques.
+
+**Hallazgo:** con `dynamicParams = false`, el servidor de desarrollo guardaba los parámetros estáticos de antes y daba 404 a las lecciones nuevas. Se resolvió reiniciándolo; el build de producción no tiene el problema.

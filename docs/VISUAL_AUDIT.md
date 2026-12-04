@@ -17,3 +17,5 @@ Pendiente: auditoría automática de accesibilidad (axe), revisión del modo osc
 | 2026-12-04 | Arena Kids, oscuro | Tablero invertido (muros claros) | Tapete fijo: muro #334155, piso #f8fafc | Captura en navegador |
 | 2026-12-04 | Arena Line, móvil | El resultado tapaba la pista | Resultado bajo el lienzo en ≤ 640 px | `mobile-chromium-arena-linea.png` |
 | 2026-12-04 | Gráficas de telemetría | Marcas del eje ilegibles y unidad encimada | Marcas de 13 px; unidad en el título | Captura en navegador |
+| 2026-12-04 | Lección divisor, móvil | Las tres lecturas en fila partían los valores en dos renglones («3.235 / V») | En ≤ 640 px, una lectura por renglón con etiqueta y valor | `mobile-chromium-divisor-diseno.png` |
+| 2026-12-04 | Mapa de misiones Kids | La unidad 2 seguía como «próximamente» aunque la lección existía | Estación del motor para `kids-programa-al-robot`; ruedas como recompensa de la unidad 2 | `*-kids-mapa.png` (4 misiones) |

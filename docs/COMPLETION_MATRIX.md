@@ -38,7 +38,7 @@ Una fila `VERIFIED` puede tener aún una revisión de Codex o del coach pendient
 | F2-RETENTION | 2 | Exportación y eliminación de datos del alumno | — | F2-AUTH | NOT_STARTED | — | Eliminación verificable | — | Política definida por responsable | — |
 | K0 | 3 | Kids 0 · Qué es un robot | — | F11-ENGINE | TESTED | content/lessons/kids-que-es-un-robot.ts | Lecciones completas y revisadas | e2e interactivo | Revisión del coach; 1 lección | Pendiente coach |
 | K1 | 3 | Kids 1 · Electricidad | — | F11-ENGINE | TESTED | content/lessons/kids-circuito-cerrado.ts, features/lesson/* | Circuito virtual seguro | e2e misión completa | Revisión del coach; botón y resistencia | Pendiente coach |
-| K2 | 3 | Kids 2 · Pensamiento computacional | — | F4-BLOCKS | NOT_STARTED | — | Programar recorrido con bloques | — | — | — |
+| K2 | 3 | Kids 2 · Pensamiento computacional | — | F4-BLOCKS | TESTED | content/lessons/kids-programa-al-robot.ts, features/lesson-engine/interactives-sim.tsx | Programar recorrido con bloques | unit lesson-content-sim; e2e sim-lessons | Revisión del coach; condicionales | Pendiente coach |
 | K3 | 3 | Kids 3 · Arduino | — | F4-BLOCKS | NOT_STARTED | — | Semáforo interactivo | — | — | — |
 | K4 | 3 | Kids 4 · Movimiento | — | F5-MECH | NOT_STARTED | — | Comparar configuraciones de ruedas | — | — | — |
 | K5 | 3 | Kids 5 · Sensores | — | F4-SENSORS | NOT_STARTED | — | Detectar línea y obstáculo | — | — | — |
@@ -46,7 +46,7 @@ Una fila `VERIFIED` puede tener aún una revisión de Codex o del coach pendient
 | K7 | 3 | Kids 7 · Construcción | — | F5-BUILDER | NOT_STARTED | — | Robot digital modular | — | — | — |
 | K8 | 3 | Kids 8 · Competencia | — | F6-KIDS | NOT_STARTED | — | Misiones de pista | — | — | — |
 | L0 | 3 | Line 0 · Fundamentos | — | F11-ENGINE | NOT_STARTED | — | Diagnóstico y unidades | — | — | — |
-| L1 | 3 | Line 1 · Circuitos | — | F11-ENGINE | TESTED | content/lessons/eng-ley-de-ohm.ts, features/lesson/* | Circuitos y mediciones virtuales | unit + e2e | Kirchhoff, divisor, diodos, regulación, multímetro | Pendiente coach |
+| L1 | 3 | Line 1 · Circuitos | — | F11-ENGINE | TESTED | content/lessons/eng-ley-de-ohm.ts, content/lessons/eng-divisor-de-voltaje.ts, features/lesson/* | Circuitos y mediciones virtuales | unit lesson-content-sim; e2e sim-lessons | Kirchhoff, diodos, regulación, multímetro | Pendiente coach |
 | L2 | 3 | Line 2 · C++ | — | F4-CPP | NOT_STARTED | — | Programa modular y tests | — | — | — |
 | L3 | 3 | Line 3 · Arduino/ESP32 | — | F4-PWM | NOT_STARTED | — | Lectura de sensor y PWM | — | — | — |
 | L4 | 3 | Line 4 · Motores | — | F4-HBRIDGE | NOT_STARTED | — | Prueba de motor y diagnóstico | — | — | — |

@@ -7,6 +7,7 @@ import { GLOSSARY, termRefs } from "@/content/glossary";
 import { isIllustrationId } from "@/content/illustrations";
 import { ROUTES } from "@/content/routes";
 import { withinRel } from "./grading";
+import { dividerSolutions, isKidsLevel, readDividerGoal } from "./interactive-goals";
 import { allBlocks, gateOf, type Block, type InteractiveId, type LessonDefinition } from "./types";
 
 export interface ContentIssue {
@@ -16,7 +17,7 @@ export interface ContentIssue {
   message: string;
 }
 
-export const INTERACTIVE_IDS: readonly InteractiveId[] = ["kids-circuit", "sense-think-act", "ohm-explorer", "led-resistor"];
+export const INTERACTIVE_IDS: readonly InteractiveId[] = ["kids-circuit", "sense-think-act", "ohm-explorer", "led-resistor", "kids-blocks", "divider-designer"];
 const KIDS_CIRCUIT_GOALS = new Set(["lit", "toggle", "short"]);
 /** Longitud máxima recomendada de un párrafo Kids (una idea por pantalla). */
 export const KIDS_MAX_PARAGRAPH = 220;
@@ -140,6 +141,12 @@ export function validateLesson(lesson: LessonDefinition, knownLessonIds: Readonl
           if (block.interactive === "kids-circuit") {
             const goal = block.config.goal;
             if (typeof goal !== "string" || !KIDS_CIRCUIT_GOALS.has(goal)) err(where, "kids-circuit sin objetivo válido");
+          }
+          if (block.interactive === "kids-blocks" && !isKidsLevel(block.config.level)) err(where, "kids-blocks con nivel inexistente");
+          if (block.interactive === "divider-designer") {
+            const g = readDividerGoal(block.config);
+            if (!(g.target > 0 && g.target < g.vin)) err(where, "divider-designer: el objetivo debe estar entre 0 y Vin");
+            else if (dividerSolutions(g).length === 0) err(where, "divider-designer: ningún par E12 alcanza el objetivo");
           }
           if (gateOf(block) === "correct" && !block.goal) err(where, "exige acierto pero no define objetivo");
           break;

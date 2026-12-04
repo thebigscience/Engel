@@ -24,4 +24,8 @@ Cada ejecución registra comando, fecha, resultado y entorno. Nunca se anota un 
 | 2026-12-04 | `npm run build` | salida 0 | 4 rutas de arena estáticas |
 | 2026-12-04 | `npx tsc --noEmit`, `npx eslint .` | salida 0 | — |
 
+| 2026-12-04 | `npx vitest run` | 198/198 (14 archivos) | Añade `lesson-content-sim.test.ts`: respuestas numéricas contra el modelo, metas de diseño resolubles con E12, validador |
+| 2026-12-04 | `PORT=3001 PLAYWRIGHT_CHANNEL=chrome npx playwright test` | 36/36 | Añade `labs.spec.ts` y `sim-lessons.spec.ts`; mapa Kids con 4 misiones |
+| 2026-12-04 | `npm run build` | salida 0 | 5 lecciones SSG |
+
 **Cobertura añadida:** integración de base de datos (RLS) en PGlite; modelos de simulación; retos con solución de referencia; historial con datos corruptos; e2e de las tres arenas.

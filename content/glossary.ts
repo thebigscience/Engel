@@ -144,6 +144,42 @@ export const GLOSSARY: Record<string, GlossaryTerm> = {
     kids: "El manual del fabricante que dice cómo usar una pieza sin dañarla.",
     technical: "Documento del fabricante con especificaciones eléctricas, límites absolutos, pinout y curvas características de un componente.",
   },
+  algoritmo: {
+    id: "algoritmo",
+    term: "Algoritmo",
+    kids: "Lista de pasos en orden para lograr algo, como una receta.",
+    technical: "Secuencia finita y bien definida de instrucciones que, a partir de unas entradas, produce un resultado en un número finito de pasos.",
+    taughtIn: "kids-programa-al-robot",
+  },
+  programa: {
+    id: "programa",
+    term: "Programa",
+    kids: "Las órdenes que le das al robot, en el orden en que debe hacerlas.",
+    technical: "Algoritmo expresado en un lenguaje que una máquina puede ejecutar (bloques, C++, Python…).",
+    taughtIn: "kids-programa-al-robot",
+  },
+  bucle: {
+    id: "bucle",
+    term: "Bucle (repetición)",
+    kids: "Un bloque que hace lo mismo varias veces para que no tengas que repetirlo tú.",
+    technical: "Estructura de control que ejecuta un bloque de instrucciones repetidamente: un número fijo de veces (for) o mientras se cumpla una condición (while).",
+    taughtIn: "kids-programa-al-robot",
+  },
+  serie: {
+    id: "serie",
+    term: "Conexión en serie",
+    kids: "Piezas puestas una detrás de otra, en un solo camino.",
+    technical: "Elementos conectados uno a continuación de otro, de modo que circula por todos la misma corriente; sus resistencias se suman: Req = R1 + R2 + …",
+    taughtIn: "eng-divisor-de-voltaje",
+  },
+  "divisor-de-voltaje": {
+    id: "divisor-de-voltaje",
+    term: "Divisor de voltaje",
+    kids: "Dos resistencias que reparten el voltaje de la pila.",
+    technical: "Dos resistencias en serie cuyo punto medio entrega una fracción del voltaje de entrada: Vout = Vin · R2 / (R1 + R2). Solo es preciso si la carga toma muy poca corriente.",
+    unit: "V",
+    taughtIn: "eng-divisor-de-voltaje",
+  },
 };
 
 export function glossaryTerm(id: string): GlossaryTerm | undefined {

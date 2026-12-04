@@ -1875,3 +1875,51 @@ button.lineNo {
 .completionEng p {
   margin: 0;
 }
+
+
+/* Diseñador de divisor (interactivo de lección). */
+.dividerLab {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: var(--space-4);
+  align-items: start;
+}
+
+.dividerControls {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  align-items: flex-start;
+}
+
+.dividerControls :global(.select) {
+  min-width: 0;
+  width: 100%;
+}
+
+.dividerLab > p {
+  grid-column: 1 / -1;
+  margin: 0;
+}
+
+@media (max-width: 640px) {
+  .dividerLab {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  /* Tres lecturas en fila no caben en un teléfono: una por renglón, etiqueta y valor. */
+  .dividerLab .meter {
+    grid-template-columns: 1fr;
+  }
+
+  .dividerLab .meter > div {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: var(--space-3);
+  }
+
+  .dividerLab .meter dd {
+    white-space: nowrap;
+  }
+}

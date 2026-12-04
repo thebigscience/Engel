@@ -7,7 +7,15 @@
  * lo que dice el programa, incluso chocar.
  */
 import { useEffect, useMemo, useState, type ReactNode } from "react";
-import { KIDS_LEVELS, countBlocks, parseLevel, runProgram, type Block, type Level, type RunResult } from "@/simulators/blocks";
+import {
+  KIDS_LEVELS,
+  countBlocks,
+  parseLevel,
+  runProgram,
+  type Block,
+  type Level,
+  type RunResult,
+} from "@/simulators/blocks";
 import k from "./kids.module.css";
 
 type Op = Block["op"];
@@ -50,9 +58,17 @@ function getList(program: Block[], slot: Slot): Block[] {
 }
 
 /** Copia inmutable del programa aplicando `fn` a la lista indicada por `slot`. */
-function editList(program: Block[], slot: Slot, fn: (list: Block[]) => Block[]): Block[] {
+function editList(
+  program: Block[],
+  slot: Slot,
+  fn: (list: Block[]) => Block[],
+): Block[] {
   if (slot.length === 0) return fn(program);
-  const [i, branch, ...rest] = slot as [number, "body" | "then" | "else", ...Slot];
+  const [i, branch, ...rest] = slot as [
+    number,
+    "body" | "then" | "else",
+    ...Slot,
+  ];
   return program.map((b, j) => {
     if (j !== i) return b;
     const child = (b as Record<string, unknown>)[branch] as Block[];
@@ -60,7 +76,8 @@ function editList(program: Block[], slot: Slot, fn: (list: Block[]) => Block[]):
   });
 }
 
-const sameSlot = (a: Slot, b: Slot) => a.length === b.length && a.every((x, i) => x === b[i]);
+const sameSlot = (a: Slot, b: Slot) =>
+  a.length === b.length && a.every((x, i) => x === b[i]);
 /** La ruta de ejecución del intérprete ([0, 2] o [1, 0|1, ...]) a índices de bloque. */
 function pathKey(path: number[]): string {
   return path.join(".");
@@ -68,17 +85,37 @@ function pathKey(path: number[]): string {
 
 function loadSolved(): string[] {
   try {
-    const raw = typeof window === "undefined" ? null : window.localStorage.getItem(STORAGE);
+    const raw =
+      typeof window === "undefined"
+        ? null
+        : window.localStorage.getItem(STORAGE);
     const v: unknown = raw ? JSON.parse(raw) : [];
-    return Array.isArray(v) ? v.filter((x): x is string => typeof x === "string") : [];
+    return Array.isArray(v)
+      ? v.filter((x): x is string => typeof x === "string")
+      : [];
   } catch {
     return [];
   }
 }
 
-export function KidsBlocksArena() {
+/**
+ * `levels` limita los niveles (una lección usa uno solo); `onSolved` avisa al motor de
+ * lecciones cuando el robot llega a la meta. Sin `levels` es la arena completa.
+ */
+export function KidsBlocksArena({
+  levels,
+  onSolved,
+}: {
+  levels?: readonly string[];
+  onSolved?: (levelId: string, blocksUsed: number) => void;
+} = {}) {
+  const LEVELS = useMemo(
+    () =>
+      levels ? KIDS_LEVELS.filter((l) => levels.includes(l.id)) : KIDS_LEVELS,
+    [levels],
+  );
   const [levelIdx, setLevelIdx] = useState(0);
-  const level = KIDS_LEVELS[levelIdx]!;
+  const level = LEVELS[levelIdx] ?? KIDS_LEVELS[0]!;
   const [program, setProgram] = useState<Block[]>([]);
   const [slot, setSlot] = useState<Slot>([]);
   const [result, setResult] = useState<RunResult | null>(null);
@@ -103,6 +140,7 @@ export function KidsBlocksArena() {
 
   useEffect(() => {
     if (!finished || !result || result.outcome !== "meta") return;
+    onSolved?.(level.id, result.blocksUsed);
     const id = requestAnimationFrame(() =>
       setSolved((prev) => {
         if (prev.includes(level.id)) return prev;
@@ -116,7 +154,7 @@ export function KidsBlocksArena() {
       }),
     );
     return () => cancelAnimationFrame(id);
-  }, [finished, result, level.id]);
+  }, [finished, result, level.id, onSolved]);
 
   function chooseLevel(i: number) {
     setLevelIdx(i);
@@ -137,10 +175,19 @@ export function KidsBlocksArena() {
     edit(editList(program, at, (l) => l.filter((_, j) => j !== i)));
     // Si se borra el contenedor seleccionado (o uno que lo contiene), vuelve al nivel principal.
     const prefix = [...at, i];
-    if (slot.length >= prefix.length && prefix.every((x, j) => slot[j] === x)) setSlot([]);
+    if (slot.length >= prefix.length && prefix.every((x, j) => slot[j] === x))
+      setSlot([]);
   }
   function setTimes(at: Slot, i: number, delta: number) {
-    edit(editList(program, at, (l) => l.map((b, j) => (j === i && b.op === "repetir" ? { ...b, times: Math.min(9, Math.max(1, b.times + delta)) } : b))));
+    edit(
+      editList(program, at, (l) =>
+        l.map((b, j) =>
+          j === i && b.op === "repetir"
+            ? { ...b, times: Math.min(9, Math.max(1, b.times + delta)) }
+            : b,
+        ),
+      ),
+    );
   }
   function go() {
     setResult(runProgram(level, program));
@@ -149,38 +196,61 @@ export function KidsBlocksArena() {
 
   const world = useMemo(() => parseLevel(level), [level]);
   const step = result && cursor >= 0 ? result.trace[cursor] : null;
-  const robot = step ?? { x: world.start.x, y: world.start.y, heading: world.start.heading, lit: [] as string[], kind: "move" as const };
+  const robot = step ?? {
+    x: world.start.x,
+    y: world.start.y,
+    heading: world.start.heading,
+    lit: [] as string[],
+    kind: "move" as const,
+  };
   const activePath = step ? pathKey(step.path) : null;
   const target = getList(program, slot);
   const used = countBlocks(program);
 
   return (
     <div className={k.arena}>
-      <nav className={k.levels} aria-label="Niveles">
-        {KIDS_LEVELS.map((l, i) => (
-          <button
-            key={l.id}
-            type="button"
-            className={k.levelBtn}
-            aria-current={i === levelIdx ? "step" : undefined}
-            aria-label={`Nivel ${i + 1}: ${l.title}${solved.includes(l.id) ? ", resuelto" : ""}`}
-            onClick={() => chooseLevel(i)}
-          >
-            <span className={k.levelNum}>{i + 1}</span>
-            {solved.includes(l.id) ? <Star small /> : null}
-          </button>
-        ))}
-      </nav>
+      {LEVELS.length > 1 ? (
+        <nav className={k.levels} aria-label="Niveles">
+          {LEVELS.map((l, i) => (
+            <button
+              key={l.id}
+              type="button"
+              className={k.levelBtn}
+              aria-current={i === levelIdx ? "step" : undefined}
+              aria-label={`Nivel ${i + 1}: ${l.title}${solved.includes(l.id) ? ", resuelto" : ""}`}
+              onClick={() => chooseLevel(i)}
+            >
+              <span className={k.levelNum}>{i + 1}</span>
+              {solved.includes(l.id) ? <Star small /> : null}
+            </button>
+          ))}
+        </nav>
+      ) : null}
 
       <div className={k.board}>
-        <Board level={level} robot={robot} crashed={finished && result?.outcome === "choque"} />
+        <Board
+          level={level}
+          robot={robot}
+          crashed={finished && result?.outcome === "choque"}
+        />
         <p className={k.hint}>{level.hint}</p>
       </div>
 
       <section className={k.editor} aria-label="Tu programa">
-        <div className={k.palette} role="group" aria-label="Bloques disponibles: toca uno para agregarlo">
+        <div
+          className={k.palette}
+          role="group"
+          aria-label="Bloques disponibles: toca uno para agregarlo"
+        >
           {level.palette.map((op) => (
-            <button key={op} type="button" className={k.blockBtn} data-op={op} onClick={() => add(op)} disabled={playing}>
+            <button
+              key={op}
+              type="button"
+              className={k.blockBtn}
+              data-op={op}
+              onClick={() => add(op)}
+              disabled={playing}
+            >
               <BlockIcon op={op} />
               <span>{LABEL[op]}</span>
             </button>
@@ -199,23 +269,43 @@ export function KidsBlocksArena() {
             onTimes={setTimes}
             disabled={playing}
           />
-          {program.length === 0 ? <p className={k.empty}>Toca un bloque de arriba para empezar.</p> : null}
+          {program.length === 0 ? (
+            <p className={k.empty}>Toca un bloque de arriba para empezar.</p>
+          ) : null}
         </div>
 
         <div className={k.actions}>
-          <button type="button" className={k.go} onClick={go} disabled={program.length === 0 || playing}>
+          <button
+            type="button"
+            className={k.go}
+            onClick={go}
+            disabled={program.length === 0 || playing}
+          >
             <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
               <path d="M7 4l13 8-13 8z" fill="currentColor" />
             </svg>
             Ir
           </button>
-          <button type="button" className="btn btn--secondary" onClick={() => (setResult(null), setCursor(-1))} disabled={!result}>
+          <button
+            type="button"
+            className="btn btn--secondary"
+            onClick={() => (setResult(null), setCursor(-1))}
+            disabled={!result}
+          >
             Volver al inicio
           </button>
-          <button type="button" className="btn btn--ghost" onClick={() => (edit([]), setSlot([]))} disabled={program.length === 0 || playing}>
+          <button
+            type="button"
+            className="btn btn--ghost"
+            onClick={() => (edit([]), setSlot([]))}
+            disabled={program.length === 0 || playing}
+          >
             Borrar todo
           </button>
-          <span className={k.counter} aria-label={`${used} ${used === 1 ? "bloque usado" : "bloques usados"}${level.par ? `, reto: ${level.par}` : ""}`}>
+          <span
+            className={k.counter}
+            aria-label={`${used} ${used === 1 ? "bloque usado" : "bloques usados"}${level.par ? `, reto: ${level.par}` : ""}`}
+          >
             {used}
             {level.par ? <span className={k.par}> / {level.par}</span> : null}
           </span>
@@ -223,15 +313,38 @@ export function KidsBlocksArena() {
         {slot.length > 0 ? (
           <p className={k.into}>
             Los bloques nuevos entran en «{LABEL[getParentOp(program, slot)]}».{" "}
-            <button type="button" className="btn btn--ghost" onClick={() => setSlot([])}>
+            <button
+              type="button"
+              className="btn btn--ghost"
+              onClick={() => setSlot([])}
+            >
               Agregar al programa principal
             </button>
           </p>
         ) : null}
-        <p role="status" aria-live="polite" className={k.status} data-outcome={finished ? result?.outcome : undefined}>
-          {finished && result ? <Outcome result={result} par={level.par} next={levelIdx < KIDS_LEVELS.length - 1 ? () => chooseLevel(levelIdx + 1) : null} /> : null}
+        <p
+          role="status"
+          aria-live="polite"
+          className={k.status}
+          data-outcome={finished ? result?.outcome : undefined}
+        >
+          {finished && result ? (
+            <Outcome
+              result={result}
+              par={level.par}
+              next={
+                levelIdx < LEVELS.length - 1
+                  ? () => chooseLevel(levelIdx + 1)
+                  : null
+              }
+            />
+          ) : null}
         </p>
-        {target.length === 0 && slot.length > 0 ? <p className={k.empty}>Este bloque está vacío: toca bloques para llenarlo.</p> : null}
+        {target.length === 0 && slot.length > 0 ? (
+          <p className={k.empty}>
+            Este bloque está vacío: toca bloques para llenarlo.
+          </p>
+        ) : null}
       </section>
     </div>
   );
@@ -243,12 +356,22 @@ function getParentOp(program: Block[], slot: Slot): Op {
   return list[slot.at(-2) as number]?.op ?? "repetir";
 }
 
-function Outcome({ result, par, next }: { result: RunResult; par?: number; next: (() => void) | null }) {
+function Outcome({
+  result,
+  par,
+  next,
+}: {
+  result: RunResult;
+  par?: number;
+  next: (() => void) | null;
+}) {
   if (result.outcome === "meta")
     return (
       <>
         <strong>¡Llegaste!</strong>
-        {par && result.blocksUsed <= par ? " Con pocos bloques: ¡reto cumplido!" : ""}{" "}
+        {par && result.blocksUsed <= par
+          ? " Con pocos bloques: ¡reto cumplido!"
+          : ""}{" "}
         {next ? (
           <button type="button" className="btn btn--primary" onClick={next}>
             Siguiente nivel
@@ -256,11 +379,17 @@ function Outcome({ result, par, next }: { result: RunResult; par?: number; next:
         ) : null}
       </>
     );
-  if (result.outcome === "choque") return <strong>¡Pum! El robot chocó con un muro. Revisa tus bloques.</strong>;
-  if (result.outcome === "limite") return <strong>El robot no paró nunca. ¿Tu bucle tiene salida?</strong>;
+  if (result.outcome === "choque")
+    return (
+      <strong>¡Pum! El robot chocó con un muro. Revisa tus bloques.</strong>
+    );
+  if (result.outcome === "limite")
+    return <strong>El robot no paró nunca. ¿Tu bucle tiene salida?</strong>;
   return (
     <strong>
-      {result.starsLit < result.starsTotal ? "Faltan luces por encender." : "El robot se detuvo antes de la meta."}
+      {result.starsLit < result.starsTotal
+        ? "Faltan luces por encender."
+        : "El robot se detuvo antes de la meta."}
     </strong>
   );
 }
@@ -291,12 +420,22 @@ function List({
       {blocks.map((b, i) => {
         const path = [...pathPrefix, i];
         const active = activePath === pathKey(path);
-        const container = (branch: "body" | "then" | "else", label: ReactNode, branchPath: number[]) => {
+        const container = (
+          branch: "body" | "then" | "else",
+          label: ReactNode,
+          branchPath: number[],
+        ) => {
           const s: Slot = [...at, i, branch];
           const selected = sameSlot(s, slot);
           return (
             <div className={k.inner} data-selected={selected || undefined}>
-              <button type="button" className={k.innerHead} onClick={() => setSlot(selected ? [] : s)} aria-pressed={selected} disabled={disabled}>
+              <button
+                type="button"
+                className={k.innerHead}
+                onClick={() => setSlot(selected ? [] : s)}
+                aria-pressed={selected}
+                disabled={disabled}
+              >
                 {label}
               </button>
               <List
@@ -314,28 +453,61 @@ function List({
           );
         };
         return (
-          <li key={i} className={k.item} data-op={b.op} data-active={active || undefined}>
+          <li
+            key={i}
+            className={k.item}
+            data-op={b.op}
+            data-active={active || undefined}
+          >
             <div className={k.itemHead}>
               <BlockIcon op={b.op} />
               <span className={k.itemLabel}>{LABEL[b.op]}</span>
               {b.op === "repetir" ? (
                 <span className={k.times} role="group" aria-label="Veces">
-                  <button type="button" onClick={() => onTimes(at, i, -1)} disabled={disabled || b.times <= 1} aria-label="Una vez menos">
+                  <button
+                    type="button"
+                    onClick={() => onTimes(at, i, -1)}
+                    disabled={disabled || b.times <= 1}
+                    aria-label="Una vez menos"
+                  >
                     −
                   </button>
                   <span aria-live="polite">{b.times}×</span>
-                  <button type="button" onClick={() => onTimes(at, i, 1)} disabled={disabled || b.times >= 9} aria-label="Una vez más">
+                  <button
+                    type="button"
+                    onClick={() => onTimes(at, i, 1)}
+                    disabled={disabled || b.times >= 9}
+                    aria-label="Una vez más"
+                  >
                     +
                   </button>
                 </span>
               ) : null}
-              <button type="button" className={k.remove} onClick={() => onRemove(at, i)} disabled={disabled} aria-label={`Quitar ${LABEL[b.op]}`}>
-                <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
-                  <path d="M6 6l12 12M18 6L6 18" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" />
+              <button
+                type="button"
+                className={k.remove}
+                onClick={() => onRemove(at, i)}
+                disabled={disabled}
+                aria-label={`Quitar ${LABEL[b.op]}`}
+              >
+                <svg
+                  viewBox="0 0 24 24"
+                  width="18"
+                  height="18"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M6 6l12 12M18 6L6 18"
+                    stroke="currentColor"
+                    strokeWidth="2.5"
+                    strokeLinecap="round"
+                  />
                 </svg>
               </button>
             </div>
-            {b.op === "repetir" || b.op === "hasta-meta" ? container("body", "Toca aquí para meter bloques", path) : null}
+            {b.op === "repetir" || b.op === "hasta-meta"
+              ? container("body", "Toca aquí para meter bloques", path)
+              : null}
             {b.op === "si-camino" ? (
               <>
                 {container("then", "Sí hay camino", [...path, 0])}
@@ -350,7 +522,17 @@ function List({
 }
 
 function BlockIcon({ op }: { op: Op }) {
-  const common = { width: 26, height: 26, viewBox: "0 0 24 24", "aria-hidden": true as const, fill: "none", stroke: "currentColor", strokeWidth: 2.4, strokeLinecap: "round" as const, strokeLinejoin: "round" as const };
+  const common = {
+    width: 26,
+    height: 26,
+    viewBox: "0 0 24 24",
+    "aria-hidden": true as const,
+    fill: "none",
+    stroke: "currentColor",
+    strokeWidth: 2.4,
+    strokeLinecap: "round" as const,
+    strokeLinejoin: "round" as const,
+  };
   switch (op) {
     case "avanzar":
       return (
@@ -399,34 +581,70 @@ function BlockIcon({ op }: { op: Op }) {
 
 function Star({ small = false }: { small?: boolean }) {
   return (
-    <svg viewBox="0 0 24 24" width={small ? 14 : 22} height={small ? 14 : 22} aria-hidden="true">
-      <path d="M12 2.5l2.9 6 6.6.8-4.9 4.6 1.3 6.5L12 17.2l-5.9 3.2 1.3-6.5L2.5 9.3l6.6-.8z" fill="currentColor" />
+    <svg
+      viewBox="0 0 24 24"
+      width={small ? 14 : 22}
+      height={small ? 14 : 22}
+      aria-hidden="true"
+    >
+      <path
+        d="M12 2.5l2.9 6 6.6.8-4.9 4.6 1.3 6.5L12 17.2l-5.9 3.2 1.3-6.5L2.5 9.3l6.6-.8z"
+        fill="currentColor"
+      />
     </svg>
   );
 }
 
-function Board({ level, robot, crashed }: { level: Level; robot: { x: number; y: number; heading: number; lit: string[] }; crashed: boolean }) {
+function Board({
+  level,
+  robot,
+  crashed,
+}: {
+  level: Level;
+  robot: { x: number; y: number; heading: number; lit: string[] };
+  crashed: boolean;
+}) {
   const C = 56;
   const rows = level.rows;
   const W = rows[0]!.length * C;
   const H = rows.length * C;
   const goal = findChar(rows, "M");
   return (
-    <svg viewBox={`0 0 ${W} ${H}`} className={k.boardSvg} role="img" aria-label={`Tablero del nivel ${level.title}. Robot en la columna ${robot.x + 1}, fila ${robot.y + 1}.`}>
+    <svg
+      viewBox={`0 0 ${W} ${H}`}
+      className={k.boardSvg}
+      role="img"
+      aria-label={`Tablero del nivel ${level.title}. Robot en la columna ${robot.x + 1}, fila ${robot.y + 1}.`}
+    >
       {rows.map((row, y) =>
         [...row].map((ch, x) => (
-          <rect key={`${x},${y}`} x={x * C} y={y * C} width={C} height={C} className={ch === "#" ? k.wall : k.floor} rx={ch === "#" ? 0 : 6} />
+          <rect
+            key={`${x},${y}`}
+            x={x * C}
+            y={y * C}
+            width={C}
+            height={C}
+            className={ch === "#" ? k.wall : k.floor}
+            rx={ch === "#" ? 0 : 6}
+          />
         )),
       )}
       {goal ? (
-        <g transform={`translate(${goal.x * C + C / 2} ${goal.y * C + C / 2})`} className={k.goal}>
+        <g
+          transform={`translate(${goal.x * C + C / 2} ${goal.y * C + C / 2})`}
+          className={k.goal}
+        >
           <path d="M-10 16V-16M-10 -16h20l-5 7 5 7h-20" />
         </g>
       ) : null}
       {rows.map((row, y) =>
         [...row].map((ch, x) =>
           ch === "*" ? (
-            <g key={`s${x},${y}`} transform={`translate(${x * C + C / 2 - 14} ${y * C + C / 2 - 14})`} className={robot.lit.includes(`${x},${y}`) ? k.starOn : k.starOff}>
+            <g
+              key={`s${x},${y}`}
+              transform={`translate(${x * C + C / 2 - 14} ${y * C + C / 2 - 14})`}
+              className={robot.lit.includes(`${x},${y}`) ? k.starOn : k.starOff}
+            >
               <svg width="28" height="28" viewBox="0 0 24 24">
                 <path d="M12 2.5l2.9 6 6.6.8-4.9 4.6 1.3 6.5L12 17.2l-5.9 3.2 1.3-6.5L2.5 9.3l6.6-.8z" />
               </svg>
@@ -434,8 +652,21 @@ function Board({ level, robot, crashed }: { level: Level; robot: { x: number; y:
           ) : null,
         ),
       )}
-      <g className={k.robot} data-crashed={crashed || undefined} style={{ transform: `translate(${robot.x * C + C / 2}px, ${robot.y * C + C / 2}px) rotate(${robot.heading * 90}deg)` }}>
-        <rect x={-18} y={-18} width={36} height={36} rx={9} className={k.robotBody} />
+      <g
+        className={k.robot}
+        data-crashed={crashed || undefined}
+        style={{
+          transform: `translate(${robot.x * C + C / 2}px, ${robot.y * C + C / 2}px) rotate(${robot.heading * 90}deg)`,
+        }}
+      >
+        <rect
+          x={-18}
+          y={-18}
+          width={36}
+          height={36}
+          rx={9}
+          className={k.robotBody}
+        />
         <circle cx={-7} cy={-6} r={3.5} className={k.robotEye} />
         <circle cx={7} cy={-6} r={3.5} className={k.robotEye} />
         <path d="M-8 -22 L0 -30 L8 -22" className={k.robotNose} />
