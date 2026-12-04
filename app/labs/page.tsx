@@ -30,7 +30,8 @@ export default async function LabsPage({
   const { area } = await searchParams;
   const requested = firstParam(area);
   const active: LabArea | "todas" = isLabArea(requested) ? requested : "todas";
-  const featured = LABS.find((l) => l.status.kind === "disponible");
+  const featured = LABS.find((l) => l.status.kind === "disponible" && !l.status.href);
+  const linked = LABS.filter((l) => l.status.kind === "disponible" && l.status.href && (active === "todas" || l.area === active));
   const showFeatured = featured && (active === "todas" || active === featured.area);
   const planned = LABS.filter((l) => l.status.kind === "planificado" && (active === "todas" || l.area === active));
   const availableCount = LABS.filter((l) => l.status.kind === "disponible").length;
@@ -40,10 +41,10 @@ export default async function LabsPage({
       <PageHeader
         eyebrow="Laboratorios"
         title="Experimenta con modelos explícitos"
-        lead="Cada recurso declara su modelo, unidades, límites y casos de validación. Solo se marca como disponible lo que ya funciona."
+        lead="Cada recurso declara su modelo, unidades, límites y casos de validación. Solo se marca como disponible lo que ya funciona en la interfaz."
         actions={
           <p className="stat-inline">
-            <strong>{availableCount}</strong> disponible · <strong>{LABS.length - availableCount}</strong> planificados
+            <strong>{availableCount}</strong> {availableCount === 1 ? "disponible" : "disponibles"} · <strong>{LABS.length - availableCount}</strong> planificados
           </p>
         }
       />
@@ -67,6 +68,34 @@ export default async function LabsPage({
       </nav>
 
       {showFeatured && featured ? <FeaturedLab lab={featured} /> : null}
+
+      {linked.length > 0 ? (
+        <section aria-labelledby="disponibles" className="lab-section">
+          <h2 id="disponibles" className="section-heading">
+            Disponibles
+          </h2>
+          <ul className="lab-grid">
+            {linked.map((lab) => (
+              <li key={lab.id} className="lab-card">
+                <div className="lab-card__head">
+                  <span className="lab-card__icon" aria-hidden="true">
+                    <Icon name={AREA_ICON[lab.area]} size={18} />
+                  </span>
+                  <StatusBadge tone="success">Disponible</StatusBadge>
+                </div>
+                <h3 className="lab-card__title">{lab.name}</h3>
+                <p className="lab-card__area">{LAB_AREA_LABELS[lab.area]}</p>
+                <p className="lab-card__model">{lab.model}</p>
+                {lab.status.kind === "disponible" && lab.status.href ? (
+                  <Link href={lab.status.href} className="btn btn--secondary">
+                    Abrir en {lab.status.where}
+                  </Link>
+                ) : null}
+              </li>
+            ))}
+          </ul>
+        </section>
+      ) : null}
 
       {planned.length > 0 ? (
         <section aria-labelledby="planificados" className="lab-section">

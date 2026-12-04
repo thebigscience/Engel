@@ -70,31 +70,31 @@ Una fila `VERIFIED` puede tener aún una revisión de Codex o del coach pendient
 | F4-LED | 4 | Simulador LED + resistencia | FR-05 | — | VERIFIED | simulators/led.ts | Casos analíticos | unit + e2e | — | Codex fase 1 |
 | F4-OHM | 4 | Explorador de Ohm (I–V, potencia) | FR-06 | — | VERIFIED | simulators/ohm.ts | I=V/R; aviso > 1/4 W | unit + e2e | — | — |
 | F4-KCIRC | 4 | Circuito Kids (conectividad, polaridad, corto) | FR-06 | — | VERIFIED | simulators/kids-circuit.ts | Abierto/cerrado/invertido/corto | unit + e2e | — | — |
-| F4-DIVIDER | 4 | Divisor de voltaje con carga | FR-06 | — | NOT_STARTED | — | Casos analíticos | — | — | — |
-| F4-PWM | 4 | PWM: ciclo de trabajo y promedio | FR-06 | — | NOT_STARTED | — | 0/50/100 % | — | — | — |
+| F4-DIVIDER | 4 | Divisor de voltaje con carga | FR-06 | — | TESTED | simulators/divider.ts | Casos analíticos | unit (casos analíticos, carga) | Interfaz de laboratorio | — |
+| F4-PWM | 4 | PWM: ciclo de trabajo y promedio | FR-06 | — | TESTED | simulators/pwm.ts | 0/50/100 % | unit (0/50/100 %, RMS, analogWrite) | Interfaz de laboratorio | — |
 | F4-HBRIDGE | 4 | Puente H: tabla de verdad | FR-06 | — | NOT_STARTED | — | Contrastada con datasheet | — | Datasheet citado | — |
-| F4-SENSORS | 4 | Sensores: ultrasonido y reflectancia | FR-06 | — | NOT_STARTED | — | d = c·t/2; umbral calibrable | — | — | — |
+| F4-SENSORS | 4 | Sensores: ultrasonido y reflectancia | FR-06 | — | TESTED | simulators/ultrasonic.ts, line-follower.ts (reflectancia) | d = c·t/2; umbral calibrable | unit (c(T), eco, mediana, cobertura) | Interfaz de laboratorio y calibración de reflectancia | — |
 | F4-BREAD | 4 | Protoboard virtual | FR-06 | — | NOT_STARTED | — | Conexiones y validación eléctrica | — | — | — |
 | F4-SCOPE | 4 | Visualización de señales (osciloscopio didáctico) | FR-06 | F4-PWM | NOT_STARTED | — | Señal con unidades | — | — | — |
-| F4-BLOCKS | 4 | Programación por bloques ejecutable | FR-11 | — | NOT_STARTED | — | Bloques mueven un robot virtual | — | — | — |
+| F4-BLOCKS | 4 | Programación por bloques ejecutable | FR-11 | — | VERIFIED | simulators/blocks.ts, features/arena/KidsBlocksArena.tsx | Bloques mueven un robot virtual | unit (7) + e2e arenas.spec (desktop/móvil) | Exportar programa (F4-EXPORT) | — |
 | F4-CPP | 4 | Editor C++ con verificación | FR-11 | — | NOT_STARTED | — | Errores reales; sin compilación simulada | — | Compilación real requiere servicio aislado | — |
 | F4-ARDUINO | 4 | Compilación Arduino/ESP32 real | FR-11 | F4-CPP | BLOCKED | — | Compilación aislada con límites | — | Infraestructura externa (decisión y costo) | — |
 | F4-PY | 4 | Entorno Python aislado | FR-11 | — | NOT_STARTED | — | Ejecución en navegador aislada | — | Evaluar Pyodide (tamaño, licencia) | — |
 | F4-SERIAL | 4 | Monitor serial del robot virtual | FR-11 | F4-BLOCKS | NOT_STARTED | — | Mensajes del programa visibles | — | — | — |
 | F4-VISION | 4 | Visión: umbral y segmentación en imágenes de prueba | — | — | NOT_STARTED | — | Imágenes etiquetadas | — | — | — |
 | F4-EXPORT | 4 | Exportar programas | FR-11 | F4-BLOCKS | NOT_STARTED | — | Descarga de archivo real | — | — | — |
-| F5-GEARS | 5 | Engranajes y transmisión | FR-12 | — | NOT_STARTED | — | 12:36 → 3:1 | — | — | — |
+| F5-GEARS | 5 | Engranajes y transmisión | FR-12 | — | TESTED | simulators/gears.ts | 12:36 → 3:1 | unit (12:36 → 3:1, tren, par y potencia) | Interfaz de laboratorio | — |
 | F5-TORQUE | 5 | Torque, tracción y fricción | FR-12 | — | NOT_STARTED | — | Modelo y supuestos explícitos | — | — | — |
 | F5-COG | 5 | Centro de gravedad y estabilidad | FR-12 | — | NOT_STARTED | — | Vuelco en rampa | — | — | — |
-| F5-DIFF | 5 | Cinemática diferencial | FR-12 | — | NOT_STARTED | — | v=(vR+vL)/2, ω=(vR−vL)/b | — | — | — |
+| F5-DIFF | 5 | Cinemática diferencial | FR-12 | — | TESTED | simulators/diff-drive.ts | v=(vR+vL)/2, ω=(vR−vL)/b | unit (recta, giro, arco exacto); usado por la Arena Line | Página de laboratorio propia | — |
 | F5-MECH | 5 | Laboratorio de mecánica (página) | FR-12 | F5-GEARS | NOT_STARTED | — | Parámetros con unidades | — | — | — |
 | F5-BUILDER | 5 | Robot Builder: montaje, compatibilidad, BOM | FR-13 | F5-LIB | NOT_STARTED | — | Montaje modular y BOM | — | — | — |
 | F5-LIB | 5 | Biblioteca de componentes | FR-15 | — | NOT_STARTED | — | Fichas buscables con referencias | — | Datasheets citados; no inventar pinouts | — |
 | F5-PORTFOLIO | 5 | Portafolio técnico y proyectos | FR-16 | F2-EVIDENCE | NOT_STARTED | — | Proyectos y bitácoras | — | — | — |
-| F6-KIDS | 6 | Arena Kids | FR-14 | F4-BLOCKS | NOT_STARTED | — | Robot responde al programa | — | — | — |
-| F6-LINE | 6 | Arena Line (seguidor con P/PD/PID, telemetría) | FR-14 | F5-DIFF | NOT_STARTED | — | Ejecutar/pausa/paso/reset reproducible | — | — | — |
-| F6-MAZE | 6 | Arena Maze (cuadrícula, sensores, algoritmos) | FR-14 | — | NOT_STARTED | — | Resolver laberintos | — | — | — |
-| F6-CHALL | 6 | Desafíos progresivos y comparación de intentos | FR-14 | F6-LINE | NOT_STARTED | — | Historial de intentos | — | — | — |
+| F6-KIDS | 6 | Arena Kids | FR-14 | F4-BLOCKS | VERIFIED | features/arena/KidsBlocksArena.tsx, app/arena/kids | Robot responde al programa | e2e: meta, choque, Repetir anidado; capturas docs/evidencia/*arena-kids* | Más niveles | — |
+| F6-LINE | 6 | Arena Line (seguidor con P/PD/PID, telemetría) | FR-14 | F5-DIFF | VERIFIED | simulators/line-follower.ts, track.ts, features/arena/LineArena.tsx | Ejecutar/pausa/paso/reset reproducible | unit (diferenciación de controladores) + e2e vuelta real y Kp=0 sale | Pistas adicionales | — |
+| F6-MAZE | 6 | Arena Maze (cuadrícula, sensores, algoritmos) | FR-14 | — | VERIFIED | simulators/maze.ts, features/arena/MazeArena.tsx, maze-presets.ts | Resolver laberintos | unit (isla, DFS+BFS óptimo, votación) + e2e comparación y carrera | — | — |
+| F6-CHALL | 6 | Desafíos progresivos y comparación de intentos | FR-14 | F6-LINE | VERIFIED | content/arena-challenges.ts, features/arena/attempts.ts | Historial de intentos | unit: cada reto tiene solución de referencia y los difíciles fallan con valores por defecto; e2e historial | Historial solo local (no sincroniza) | — |
 | F7-TUTOR | 7 | Tutor IA con pistas graduadas | FR-17 | F2-AUTH | BLOCKED | — | Integración real en servidor | — | Credenciales de API no configuradas | — |
 | F7-HINTS | 7 | Pistas graduadas sin IA en lecciones | FR-17 | F11-ENGINE | VERIFIED | features/lesson-engine/blocks.tsx | Pistas no penalizan | e2e / revisión | — | — |
 | F7-ANALYTICS | 7 | Analítica individual y grupal del coach | FR-18 | F2-PROG | NOT_STARTED | — | Métricas derivadas de evidencias | — | — | — |

@@ -30,3 +30,21 @@ Blockly para Kids; Monaco u otro editor para C++/Python. Python en entorno aisla
 
 ## Arena
 Kids: rutas cortas y obstáculos. Line: trayectorias, intersecciones, obstáculos, rampas y rescate según reglas. Maze: laberintos, sensores, exploración, elementos de rescate. Estado ejecutar/pausa/reset, velocidad de simulación, seed, telemetría, métricas de tiempo simulado, colisiones, objetivos y repetición. Empezar con 2D; evaluar Webots/3D posterior. Reglamentos versionados y revisados por coach, no inventar reglas oficiales.
+
+## Implementado (fase 4 y fase 6, 2026-12-04)
+Todos los modelos son deterministas: cuando incluyen ruido, usan un generador con semilla (`simulators/random.ts`, mulberry32 y Box–Muller). Cada archivo declara en su cabecera las hipótesis y los límites del modelo.
+
+| Modelo | Archivo | Qué calcula | Pruebas |
+|---|---|---|---|
+| Divisor de voltaje | `simulators/divider.ts` | Vout = Vin·R2/(R1+R2), con carga en paralelo; corriente y potencias | Casos analíticos y efecto de la carga |
+| PWM | `simulators/pwm.ts` | Promedio D·V, RMS √D·V, `analogWrite` de 8 bits, forma de onda | 0/50/100 % |
+| Ultrasonido HC-SR04 | `simulators/ultrasonic.ts` | c = 331.3 + 0.606·T; d = c·t/2; rango 2–400 cm; ruido y mediana | Ida y vuelta, temperatura, rango |
+| Engranajes | `simulators/gears.ts` | Relación por etapa y tren, rpm, par ideal con eficiencia, sentido | 12:36 → 3:1; 200 → 66.67 rpm |
+| Robot diferencial | `simulators/diff-drive.ts` | v = (vR+vL)/2; ω = (vR−vL)/b; integración exacta del arco | Recta, giro en sitio, círculo |
+| Seguidor de línea | `simulators/line-follower.ts`, `track.ts` | Reflectancia por cobertura de la mancha de lectura, error ponderado, control binario/P/PD/PID con anti-windup, motor de primer orden, adherencia μg | Diferencia entre controladores en curvas cerradas; Kp = 0 se sale; reproducible |
+| Laberinto | `simulators/maze.ts` | Paredes por bits, sensores con error y votación por mayoría, seguidor de pared, DFS y DFS seguido de BFS | Laberinto perfecto; la isla derrota al seguidor de pared; la segunda pasada es óptima; binomial |
+| Bloques Kids | `simulators/blocks.ts` | Intérprete de bloques con traza; límite de 300 pasos | Meta, choque, repetir, condición, bucle infinito |
+
+**Arenas (UI):** `/arena/kids`, `/arena/linea` y `/arena/laberinto`. Cada arena tiene ejecutar, pausar, paso, reiniciar y velocidad de reproducción; la Line añade telemetría. El historial de intentos se guarda en localStorage. Los retos de `content/arena-challenges.ts` se evalúan sobre el resultado real del modelo, y cada reto tiene en los tests una configuración de referencia que lo cumple. Las pistas y los laberintos son escenarios de aprendizaje, no reglamentos oficiales.
+
+**Pendiente:** páginas de laboratorio para el divisor, PWM, ultrasonido, engranajes y la cinemática; calibración de reflectancia; obstáculos, intersecciones y rampas en la Line; sincronizar el historial con Supabase.

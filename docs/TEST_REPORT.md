@@ -13,3 +13,15 @@ Cada ejecución registra comando, fecha, resultado y entorno. Nunca se anota un 
 - **Integración de base de datos:** pendiente (F2-SCHEMA).
 - **End-to-end:** navegación, lección LED, motor de lecciones (Kids y Engineering), datos dañados.
 - **Autorización:** pendiente (F2-RLS).
+
+
+## Ejecuciones posteriores
+| Fecha | Comando | Resultado | Notas |
+|---|---|---|---|
+| 2026-12-04 | `npx vitest run` | 192/192 (13 archivos) | Incluye 20 de RLS en PGlite, 36 de modelos y 17 de retos e historial |
+| 2026-12-04 | `PORT=3001 PLAYWRIGHT_CHANNEL=chrome npx playwright test` | 30/30 | Añade `arenas.spec.ts` (4 escenarios × 2 dispositivos) |
+| 2026-12-04 | `playwright test tests/e2e/arenas.spec.ts --repeat-each=2` | 16/16 | Estabilidad tras corregir la carrera de hidratación |
+| 2026-12-04 | `npm run build` | salida 0 | 4 rutas de arena estáticas |
+| 2026-12-04 | `npx tsc --noEmit`, `npx eslint .` | salida 0 | — |
+
+**Cobertura añadida:** integración de base de datos (RLS) en PGlite; modelos de simulación; retos con solución de referencia; historial con datos corruptos; e2e de las tres arenas.

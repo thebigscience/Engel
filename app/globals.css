@@ -720,6 +720,10 @@ a.nav-link:hover {
   padding: var(--space-6) clamp(16px, 4vw, 48px) var(--space-8);
 }
 
+.page--wide {
+  max-width: 1360px;
+}
+
 .page--narrow {
   max-width: 640px;
   padding-top: var(--space-8);
@@ -2723,4 +2727,55 @@ a.task__title:hover {
   max-width: 1080px;
   margin: 0 auto;
   padding: var(--space-5) var(--space-4) 0;
+}
+
+/* Arena: lista de las tres arenas (una por ruta). */
+.arena-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.arena-item {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--space-4);
+  padding: var(--space-5);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--route);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  color: var(--text);
+  text-decoration: none;
+}
+
+.arena-item:hover {
+  border-color: var(--border-strong);
+  border-left-color: var(--route);
+  box-shadow: var(--shadow-md);
+}
+
+.arena-item__body {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.arena-item__name {
+  font-size: 1.125rem;
+  font-weight: 700;
+}
+
+.arena-item__what {
+  max-width: 70ch;
+  color: var(--text-2);
+}
+
+.arena-item__meta {
+  color: var(--text-2);
+  font-size: 0.875rem;
 }

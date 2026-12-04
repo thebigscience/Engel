@@ -1,7 +1,7 @@
 /**
- * Catálogo de laboratorios (fase 1).
- * Fuente: docs/SIMULATORS.md y docs/MASTER_PLAN.md. Solo el recurso LED + resistencia
- * está disponible, y únicamente dentro de la lección; el resto está planificado.
+ * Catálogo de laboratorios.
+ * Fuente: docs/SIMULATORS.md y docs/MASTER_PLAN.md. Solo se marca «disponible» lo que
+ * funciona en la interfaz; los modelos probados sin interfaz siguen «planificados».
  */
 
 export const LAB_AREAS = ["electronica", "codigo", "mecanica", "arena"] as const;
@@ -15,7 +15,7 @@ export const LAB_AREA_LABELS: Record<LabArea, string> = {
 };
 
 export type LabStatus =
-  | { kind: "disponible"; where: string }
+  | { kind: "disponible"; where: string; href?: string }
   | { kind: "planificado"; phase: number };
 
 export interface LabResource {
@@ -89,7 +89,7 @@ export const LABS: LabResource[] = [
     name: "Bloques para Kids",
     model: "Programación visual ejecutable en entorno educativo.",
     validation: "Ejecución real, errores visibles y tests",
-    status: { kind: "planificado", phase: 4 },
+    status: { kind: "disponible", where: "Arena Kids", href: "/arena/kids" },
   },
   {
     id: "editor",
@@ -129,7 +129,7 @@ export const LABS: LabResource[] = [
     name: "Seguimiento de línea",
     model: "Sensor virtual, error, control binario / P / PD / PID, saturación y telemetría.",
     validation: "Recta, curva, pérdida de línea y ruido; signo y dt definidos",
-    status: { kind: "planificado", phase: 6 },
+    status: { kind: "disponible", where: "Arena Line", href: "/arena/linea" },
   },
   {
     id: "laberinto",
@@ -137,7 +137,7 @@ export const LABS: LabResource[] = [
     name: "Laberinto",
     model: "Cuadrícula, colisiones, sensores, estados, mapa y algoritmos.",
     validation: "Escenarios conocidos, colisión y recuperación",
-    status: { kind: "planificado", phase: 6 },
+    status: { kind: "disponible", where: "Arena Maze", href: "/arena/laberinto" },
   },
   {
     id: "vision",

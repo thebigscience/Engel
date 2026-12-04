@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { countBlocks, KIDS_LEVELS, runProgram, type Block } from "@/simulators/blocks";
-import { generateMaze, hasWall, mazeFromRows, runMaze, shortestPath, type Dir } from "@/simulators/maze";
+import { generateMaze, hasWall, majorityError, mazeFromRows, runMaze, shortestPath, type Dir } from "@/simulators/maze";
 
 const level = (id: string) => KIDS_LEVELS.find((l) => l.id === id)!;
 const A: Block = { op: "avanzar" };
@@ -89,5 +89,12 @@ describe("laberinto (Arena Maze)", () => {
     const r = runMaze(m, "dfs-luego-bfs");
     expect(r.outcome).toBe("meta");
     expect(r.metrics.finalRunMoves).toBe(r.metrics.optimal);
+  });
+
+  it("votar por mayoría reduce el error de lectura (binomial)", () => {
+    expect(majorityError(0.05, 1)).toBeCloseTo(0.05, 12);
+    expect(majorityError(0.05, 3)).toBeCloseTo(3 * 0.05 ** 2 * 0.95 + 0.05 ** 3, 12);
+    expect(majorityError(0.05, 4)).toBeCloseTo(majorityError(0.05, 5), 12); // se fuerza impar
+    expect(majorityError(0.05, 5)).toBeLessThan(0.002);
   });
 });

@@ -4,7 +4,9 @@
  * Cada celda guarda sus paredes como máscara de bits: N=1, E=2, S=4, W=8. El robot ocupa
  * una celda y mira hacia una de las 4 direcciones. Sus sensores (frente, izquierda,
  * derecha) detectan si hay pared adyacente; con `sensorError` > 0 cada lectura se invierte
- * con esa probabilidad (semilla reproducible). Modelo discreto: no simula giros continuos
+ * con esa probabilidad (semilla reproducible). Con `samples` > 1 el robot lee cada sensor
+ * varias veces y decide por mayoría (filtro de votación): con error p y 3 lecturas, el
+ * error efectivo baja a 3p²(1−p) + p³. Modelo discreto: no simula giros continuos
  * ni deslizamiento; eso se estudia en la Arena Line y en el laboratorio de cinemática.
  *
  * Algoritmos:
@@ -172,8 +174,32 @@ export interface MazeRun {
   metrics(): { steps: number; uniqueCells: number; moves: number; optimal: number | null; finalRunMoves: number | null };
 }
 
-export function createMazeRun(m: Maze, algorithm: MazeAlgorithm, opts: { maxSteps?: number; sensorError?: number; seed?: number } = {}): MazeRun {
-  const { maxSteps = 2000, sensorError = 0, seed = 1 } = opts;
+export interface MazeRunOptions {
+  maxSteps?: number;
+  /** Probabilidad de que una lectura de pared salga invertida (0–1). */
+  sensorError?: number;
+  seed?: number;
+  /** Lecturas por sensor en cada decisión; se decide por mayoría (se fuerza impar). */
+  samples?: number;
+}
+
+/** Probabilidad de error tras votar por mayoría con n lecturas independientes. */
+export function majorityError(p: number, n: number): number {
+  const k = Math.max(1, Math.floor(n)) | 1;
+  let total = 0;
+  for (let wrong = Math.floor(k / 2) + 1; wrong <= k; wrong++) total += binom(k, wrong) * p ** wrong * (1 - p) ** (k - wrong);
+  return total;
+}
+
+function binom(n: number, k: number): number {
+  let r = 1;
+  for (let i = 1; i <= k; i++) r = (r * (n - k + i)) / i;
+  return r;
+}
+
+export function createMazeRun(m: Maze, algorithm: MazeAlgorithm, opts: MazeRunOptions = {}): MazeRun {
+  const { maxSteps = 2000, sensorError = 0, seed = 1, samples = 1 } = opts;
+  const votes = Math.max(1, Math.floor(samples)) | 1; // impar para que no haya empates
   const rand = mulberry32(seed);
   let x = m.start.x;
   let y = m.start.y;
@@ -197,7 +223,9 @@ export function createMazeRun(m: Maze, algorithm: MazeAlgorithm, opts: { maxStep
   function sense(): Sensed {
     const read = (d: Dir) => {
       const truth = hasWall(m, x, y, d);
-      return sensorError > 0 && rand() < sensorError ? !truth : truth;
+      let yes = 0;
+      for (let i = 0; i < votes; i++) if (sensorError > 0 && rand() < sensorError ? !truth : truth) yes++;
+      return yes * 2 > votes;
     };
     const s = { front: read(rel(0)), left: read(rel(-1)), right: read(rel(1)) };
     // El robot registra lo que cree ver (incluye la pared trasera solo si ya la conocía).
@@ -361,7 +389,7 @@ export function createMazeRun(m: Maze, algorithm: MazeAlgorithm, opts: { maxStep
   };
 }
 
-export function runMaze(m: Maze, algorithm: MazeAlgorithm, opts?: { maxSteps?: number; sensorError?: number; seed?: number }) {
+export function runMaze(m: Maze, algorithm: MazeAlgorithm, opts?: MazeRunOptions) {
   const run = createMazeRun(m, algorithm, opts);
   while (run.outcome === "en-curso") run.step();
   return { outcome: run.outcome, metrics: run.metrics() };

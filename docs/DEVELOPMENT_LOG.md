@@ -67,3 +67,28 @@ Capturas en `docs/evidencia/{desktop,mobile}-chromium-{kids-mapa,kids-circuito,k
 - La lección LED de fase 1 aún no está migrada al motor; se conserva tal cual para no romper su progreso.
 - Las fases 2–8 no se han empezado. La fase 2 necesita autorización para crear recursos externos (ver TASKS.md).
 - No hay commits: el repositorio sigue sin línea base y hace falta autorización del usuario.
+
+
+## 2026-12-04 — Fase 2 (commit 6d960ba)
+Esquema Supabase con RLS de denegación por defecto, verificado en PGlite (20 pruebas de autorización). Capa de sincronización con redacción de respuestas abiertas. Panel de cuenta y panel del coach con datos reales; ambos se ocultan si Supabase no está configurado. La verificación contra un proyecto Supabase real sigue BLOQUEADA: hace falta autorización para crearlo.
+
+## 2026-12-04 — Modelos de simulación y arenas (commits f49247d y siguiente)
+**Modelos.** Divisor, PWM, ultrasonido, engranajes, cinemática diferencial, seguidor de línea, laberinto e intérprete de bloques (ver SIMULATORS.md).
+
+**Arenas.** Kids (bloques), Line (PID con telemetría) y Maze (algoritmos con mapa del robot), con retos, historial local y comparación de algoritmos.
+
+**Decisiones**
+- **El simulador se avanza fuera de los *updaters* de React.** En modo estricto un *updater* puede ejecutarse dos veces, lo que avanzaría la física dos veces. La vista se guarda en una ref espejo y se publica con `commit`.
+- **Historial con `useSyncExternalStore`.** El servidor siempre ve un historial vacío, así que no hay desajuste de hidratación.
+- **Retos con solución de referencia probada.** Además, los retos difíciles se comprueban como NO cumplibles con los valores por defecto.
+- **Votación por mayoría en el laberinto.** Con un error de sensor del 5 % todos los algoritmos chocaban, porque una sola lectura falsa basta. Se añadió la opción de releer cada sensor (3 o 5 lecturas), con su fórmula binomial. El reto «Sensores dudosos» enseña esa técnica.
+
+**Hallazgos y correcciones**
+1. El nivel 5 de Kids no se podía resolver con su pista. Se rediseñó el tablero.
+2. La isla de prueba estaba cerrada: la meta era inalcanzable. Se abrió el anillo.
+3. CSS Modules rechaza selectores sin clase local (`[data-op]`). Se acotaron a `.blockBtn` e `.item`.
+4. En modo oscuro, los bloques Kids con texto blanco sobre `--maze` o `--success` claros no tenían contraste. Se usan colores fijos con contraste ≥ 4.5:1.
+5. En modo oscuro, el tablero Kids mostraba los muros más claros que el piso. Ahora es un tapete fijo: muro oscuro, piso claro.
+6. En móvil, el resultado tapaba la pista. Ahora va debajo del lienzo.
+7. Al terminar, el botón de arranque quedaba deshabilitado sin explicación. Ahora dice «Nueva vuelta» o «Nueva carrera».
+8. La e2e del laberinto fallaba de forma intermitente porque la selección ocurría antes de la hidratación. Ahora reintenta hasta que la interfaz la refleja.
