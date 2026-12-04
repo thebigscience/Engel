@@ -1,0 +1,111 @@
+/**
+ * Registro local de eventos educativos (bandeja de salida para fase 2).
+ *
+ * Cada evento lleva identificadores, timestamp, versión de contenido y metadatos mínimos.
+ * Nunca texto libre del alumno ni datos personales: para respuestas abiertas solo se
+ * registra la longitud. Se guardan como máximo MAX_EVENTS; los más antiguos se descartan.
+ * En fase 2 un sincronizador enviará la bandeja al servidor (event_log, DATABASE.md) con
+ * claves idempotentes (`id`) y la vaciará al confirmar.
+ */
+import { readKey, writeKey } from "@/lib/storage";
+
+export const EVENT_TYPES = [
+  "lesson_started",
+  "lesson_completed",
+  "step_completed",
+  "exercise_attempted",
+  "exercise_answered",
+  "hint_requested",
+  "simulator_started",
+  "simulator_parameter_changed",
+  "simulator_experiment_completed",
+  "competency_updated",
+] as const;
+
+export type EventType = (typeof EVENT_TYPES)[number];
+
+export type EventData = Record<string, string | number | boolean | null>;
+
+export interface LearningEvent {
+  id: string;
+  type: EventType;
+  at: string;
+  lessonId: string;
+  contentVersion: string;
+  blockId?: string;
+  data?: EventData;
+}
+
+export const EVENTS_KEY = "robotics-academy:events:v1";
+export const MAX_EVENTS = 500;
+/** Intervalo mínimo entre eventos de cambio de parámetro del mismo bloque. */
+export const PARAMETER_THROTTLE_MS = 2000;
+
+const lastParameterEvent = new Map<string, number>();
+
+function newId(): string {
+  if (typeof crypto !== "undefined" && "randomUUID" in crypto) return crypto.randomUUID();
+  return `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 10)}`;
+}
+
+export function readEvents(): LearningEvent[] {
+  const raw = readKey(EVENTS_KEY);
+  if (!raw) return [];
+  try {
+    const data: unknown = JSON.parse(raw);
+    if (!Array.isArray(data)) return [];
+    return data.filter(
+      (e): e is LearningEvent =>
+        typeof e === "object" &&
+        e !== null &&
+        typeof (e as LearningEvent).id === "string" &&
+        (EVENT_TYPES as readonly string[]).includes((e as LearningEvent).type) &&
+        typeof (e as LearningEvent).lessonId === "string",
+    );
+  } catch {
+    return [];
+  }
+}
+
+function sanitize(data: EventData | undefined): EventData | undefined {
+  if (!data) return undefined;
+  const out: EventData = {};
+  for (const [k, v] of Object.entries(data)) {
+    if (typeof v === "string") out[k] = v.slice(0, 64);
+    else if (typeof v === "number") out[k] = Number.isFinite(v) ? v : null;
+    else out[k] = v;
+  }
+  return out;
+}
+
+export function logEvent(
+  type: EventType,
+  context: { lessonId: string; contentVersion: string; blockId?: string },
+  data?: EventData,
+  now: () => number = Date.now,
+): LearningEvent | null {
+  if (type === "simulator_parameter_changed") {
+    const key = `${context.lessonId}:${context.blockId ?? ""}`;
+    const last = lastParameterEvent.get(key) ?? -Infinity;
+    if (now() - last < PARAMETER_THROTTLE_MS) return null;
+    lastParameterEvent.set(key, now());
+  }
+  const event: LearningEvent = {
+    id: newId(),
+    type,
+    at: new Date(now()).toISOString(),
+    lessonId: context.lessonId,
+    contentVersion: context.contentVersion,
+    ...(context.blockId ? { blockId: context.blockId } : {}),
+    ...(data ? { data: sanitize(data) } : {}),
+  };
+  const events = readEvents();
+  events.push(event);
+  writeKey(EVENTS_KEY, JSON.stringify(events.slice(-MAX_EVENTS)));
+  return event;
+}
+
+/** Solo para pruebas. */
+export function resetEventThrottleForTests(): void {
+  lastParameterEvent.clear();
+}

@@ -1,0 +1,916 @@
+"use client";
+
+import { useId, useState, type FormEvent, type ReactNode } from "react";
+import { GLOSSARY, parseRich } from "@/content/glossary";
+import {
+  gradeChoice,
+  gradeMatching,
+  gradeNumeric,
+  gradeOpen,
+  gradeOrdering,
+  gradePrediction,
+  seededShuffle,
+  type Verdict,
+} from "@/lib/lessons/grading";
+import type {
+  Block,
+  CalloutBlock,
+  CodeBlock,
+  ComponentCardsBlock,
+  ConceptBlock,
+  FormulaBlock,
+  IllustrationBlock,
+  InteractiveBlock,
+  MatchingBlock,
+  MissionBlock,
+  MultipleChoiceBlock,
+  NumericBlock,
+  OpenResponseBlock,
+  OrderingBlock,
+  PredictionBlock,
+  RobotLinkBlock,
+  TextBlock,
+  WorkedExampleBlock,
+} from "@/lib/lessons/types";
+import { Chispa } from "@/features/kids/Chispa";
+import { parseDecimal } from "@/features/lesson/format";
+import { Illustration } from "./illustrations";
+import { InteractiveHost } from "./interactives";
+import { CheckGlyph, AlertGlyph, InfoGlyph, FeedbackLine, type Tone } from "./feedback";
+import { useRuntime } from "./runtime";
+import styles from "./engine.module.css";
+
+// ---------------------------------------------------------------------------
+// Piezas comunes
+// ---------------------------------------------------------------------------
+
+export function RichText({ text }: { text: string }) {
+  return (
+    <>
+      {parseRich(text).map((seg, i) =>
+        seg.kind === "text" ? <span key={i}>{seg.text}</span> : <GlossaryTerm key={i} id={seg.id} text={seg.text} />,
+      )}
+    </>
+  );
+}
+
+function GlossaryTerm({ id, text }: { id: string; text: string }) {
+  const { track } = useRuntime();
+  const [open, setOpen] = useState(false);
+  const defId = useId();
+  const term = GLOSSARY[id];
+  if (!term) return <>{text}</>;
+  return (
+    <>
+      <button
+        type="button"
+        className={styles.term}
+        aria-expanded={open}
+        aria-controls={defId}
+        onClick={() => setOpen((v) => !v)}
+      >
+        {text}
+      </button>
+      {open ? (
+        <span id={defId} className={styles.termDef} role="note">
+          <strong>{term.term}{term.unit ? ` (${term.unit})` : ""}:</strong> {track === "kids" ? term.kids : term.technical}
+        </span>
+      ) : null}
+    </>
+  );
+}
+
+function VerdictView({ verdict }: { verdict: Verdict | null }) {
+  return (
+    <div role="status" aria-live="polite" className={styles.verdictSlot}>
+      {verdict ? <FeedbackLine tone={verdict.invalid ? "info" : verdict.correct ? "success" : "warning"}>{verdict.message}</FeedbackLine> : null}
+    </div>
+  );
+}
+
+export function Hints({ block, hints }: { block: Block; hints: string[] | undefined }) {
+  const { stateOf, hint, track } = useRuntime();
+  if (!hints || hints.length === 0) return null;
+  const used = stateOf(block.id)?.hintsUsed ?? 0;
+  return (
+    <div className={styles.hints}>
+      {used > 0 ? (
+        <ol className={styles.hintList} aria-label="Pistas">
+          {hints.slice(0, used).map((h) => (
+            <li key={h}>{h}</li>
+          ))}
+        </ol>
+      ) : null}
+      {used < hints.length ? (
+        <button type="button" className={styles.ghostBtn} onClick={() => hint(block, hints.length)}>
+          {track === "kids" ? `Pedir pista (${used + 1} de ${hints.length})` : `Ver pista ${used + 1} de ${hints.length}`}
+        </button>
+      ) : null}
+    </div>
+  );
+}
+
+
+function SolvedBadge({ blockId }: { blockId: string }) {
+  const { stateOf, track } = useRuntime();
+  const st = stateOf(blockId);
+  if (!st?.correct) return null;
+  return (
+    <span className={styles.solved}>
+      <CheckGlyph /> {track === "kids" ? "¡Logrado!" : `Resuelto · ${st.attempts} ${st.attempts === 1 ? "intento" : "intentos"}`}
+    </span>
+  );
+}
+
+// ---------------------------------------------------------------------------
+// Exposición
+// ---------------------------------------------------------------------------
+
+function TextView({ block }: { block: TextBlock }) {
+  return (
+    <div className={styles.prose}>
+      {block.body.map((p, i) => (
+        <p key={i}>
+          <RichText text={p} />
+        </p>
+      ))}
+    </div>
+  );
+}
+
+const CALLOUT_TITLE_ICON: Record<CalloutBlock["tone"], Tone> = {
+  idea: "info",
+  fact: "info",
+  safety: "error",
+  warning: "warning",
+  limit: "warning",
+};
+
+function CalloutView({ block }: { block: CalloutBlock }) {
+  const tone = CALLOUT_TITLE_ICON[block.tone];
+  return (
+    <aside className={`${styles.callout} ${styles[`callout_${block.tone}`]}`} aria-label={block.title}>
+      <p className={styles.calloutTitle}>
+        <span aria-hidden="true">{tone === "info" ? <InfoGlyph /> : <AlertGlyph />}</span>
+        {block.title}
+      </p>
+      <p>
+        <RichText text={block.body} />
+      </p>
+    </aside>
+  );
+}
+
+function MissionView({ block }: { block: MissionBlock }) {
+  return (
+    <div className={styles.mission}>
+      <div className={styles.missionArt}>
+        <Illustration id={block.illustration} />
+      </div>
+      <div className={styles.missionText}>
+        <p className={styles.missionQuestion}>{block.question}</p>
+        {block.companionLine ? (
+          <p className={styles.bubble}>
+            <span className={styles.bubbleName}>Chispa</span>
+            {block.companionLine}
+          </p>
+        ) : null}
+      </div>
+    </div>
+  );
+}
+
+function IllustrationView({ block }: { block: IllustrationBlock }) {
+  return (
+    <figure className={styles.figure}>
+      <div role="img" aria-label={block.alt} className={styles.figureArt}>
+        <Illustration id={block.illustration} />
+      </div>
+      <figcaption>{block.caption}</figcaption>
+    </figure>
+  );
+}
+
+function ConceptView({ block }: { block: ConceptBlock }) {
+  const rows: [string, string | undefined][] = [
+    ["Qué es", block.definition],
+    ["Por qué existe", block.why],
+    ["Cómo funciona o se mide", block.how],
+    ["Dónde aparece en tu robot", block.where],
+    ["Ejemplo", block.example],
+    ["Límites", block.limitation],
+    ["Conecta con", block.connects],
+  ];
+  return (
+    <section className={styles.concept} aria-labelledby={`${block.id}-t`}>
+      <header className={styles.conceptHead}>
+        <h3 id={`${block.id}-t`}>{block.term}</h3>
+        {block.symbol || block.unit ? (
+          <p className={styles.conceptMeta}>
+            {block.symbol ? (
+              <span>
+                Símbolo <span className={styles.math}>{block.symbol}</span>
+              </span>
+            ) : null}
+            {block.unit ? (
+              <span>
+                Unidad {block.unit.name} (<span className={styles.math}>{block.unit.symbol}</span>)
+              </span>
+            ) : null}
+          </p>
+        ) : null}
+      </header>
+      <dl className={styles.conceptRows}>
+        {rows
+          .filter((r): r is [string, string] => Boolean(r[1]))
+          .map(([k, v]) => (
+            <div key={k} className={styles.conceptRow}>
+              <dt>{k}</dt>
+              <dd>{v}</dd>
+            </div>
+          ))}
+      </dl>
+    </section>
+  );
+}
+
+function FormulaView({ block }: { block: FormulaBlock }) {
+  return (
+    <section className={styles.formula} aria-labelledby={`${block.id}-t`}>
+      <h3 id={`${block.id}-t`} className={styles.blockTitle}>
+        {block.name}
+      </h3>
+      <p className={styles.formulaMain}>
+        <span className={styles.math}>{block.expression}</span>
+      </p>
+      {block.rearranged?.length ? (
+        <p className={styles.formulaAlt}>
+          Despejes:{" "}
+          {block.rearranged.map((r) => (
+            <span key={r} className={styles.math}>
+              {r}
+            </span>
+          ))}
+        </p>
+      ) : null}
+      <table className={styles.varTable}>
+        <caption className={styles.srOnly}>Variables de {block.name}</caption>
+        <thead>
+          <tr>
+            <th scope="col">Símbolo</th>
+            <th scope="col">Significado</th>
+            <th scope="col">Unidad</th>
+          </tr>
+        </thead>
+        <tbody>
+          {block.variables.map((v) => (
+            <tr key={v.symbol}>
+              <th scope="row" className={styles.math}>
+                {v.symbol}
+              </th>
+              <td>{v.meaning}</td>
+              <td>{v.unit}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      <div className={styles.formulaNotes}>
+        <div>
+          <h4>De dónde surge</h4>
+          <p>{block.origin}</p>
+        </div>
+        <div>
+          <h4>Interpretación física</h4>
+          <p>{block.interpretation}</p>
+        </div>
+        <div>
+          <h4>Cuándo es válida</h4>
+          <ul>
+            {block.validity.map((v) => (
+              <li key={v}>{v}</li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function WorkedExampleView({ block }: { block: WorkedExampleBlock }) {
+  return (
+    <section className={styles.example} aria-labelledby={`${block.id}-t`}>
+      <h3 id={`${block.id}-t`} className={styles.blockTitle}>
+        {block.title}
+      </h3>
+      <p>{block.context}</p>
+      <p className={styles.given}>
+        <span className={styles.givenLabel}>Datos</span>
+        {block.given.map((g) => (
+          <span key={g} className={styles.math}>
+            {g}
+          </span>
+        ))}
+      </p>
+      <ol className={styles.exampleSteps}>
+        {block.steps.map((s) => (
+          <li key={s.label}>
+            <span className={styles.stepLabel}>{s.label}</span>
+            <span className={styles.math}>{s.work}</span>
+            {s.why ? <span className={styles.stepWhy}>{s.why}</span> : null}
+          </li>
+        ))}
+      </ol>
+      <p className={styles.result}>
+        <strong>Resultado:</strong> {block.result}
+      </p>
+      {block.check ? <p className={styles.muted}>{block.check}</p> : null}
+    </section>
+  );
+}
+
+const CPP_KEYWORDS = /\b(float|int|bool|void|if|else|return|for|while|const|true|false|double|long|unsigned|char)\b/;
+
+function highlight(line: string): ReactNode[] {
+  const commentAt = line.indexOf("//");
+  const code = commentAt >= 0 ? line.slice(0, commentAt) : line;
+  const comment = commentAt >= 0 ? line.slice(commentAt) : "";
+  const parts = code.split(/(\b\d+\.?\d*f?\b|\b[a-z]+\b)/i);
+  const out: ReactNode[] = parts.map((p, i) => {
+    if (/^\d/.test(p)) return <span key={i} className={styles.tokNum}>{p}</span>;
+    if (CPP_KEYWORDS.test(p) && p.match(CPP_KEYWORDS)?.[0] === p) return <span key={i} className={styles.tokKw}>{p}</span>;
+    return p;
+  });
+  if (comment) out.push(<span key="c" className={styles.tokComment}>{comment}</span>);
+  return out;
+}
+
+function CodeView({ block }: { block: CodeBlock }) {
+  const lines = block.source.split("\n");
+  const [active, setActive] = useState<number | null>(null);
+  const explanation = block.lines.find((l) => l.line === active);
+  return (
+    <section className={styles.code} aria-labelledby={`${block.id}-t`}>
+      <h3 id={`${block.id}-t`} className={styles.blockTitle}>
+        {block.title}
+      </h3>
+      <p>
+        <strong>Propósito:</strong> {block.purpose}
+      </p>
+      <div className={styles.codeWrap}>
+        <pre className={styles.pre} aria-label={`Código ${block.language}`}>
+          {lines.map((line, i) => {
+            const n = i + 1;
+            const explained = block.lines.some((l) => l.line === n);
+            return (
+              <span key={n} className={styles.codeLine} data-active={active === n ? "true" : undefined}>
+                {explained ? (
+                  <button
+                    type="button"
+                    className={styles.lineNo}
+                    aria-pressed={active === n}
+                    aria-label={`Explicar línea ${n}`}
+                    onClick={() => setActive(active === n ? null : n)}
+                  >
+                    {n}
+                  </button>
+                ) : (
+                  <span className={styles.lineNo} aria-hidden="true">
+                    {n}
+                  </span>
+                )}
+                <code>{highlight(line)}</code>
+                {"\n"}
+              </span>
+            );
+          })}
+        </pre>
+        <div className={styles.lineExplain} role="status" aria-live="polite">
+          {explanation ? (
+            <p>
+              <strong>Línea {explanation.line}.</strong> {explanation.explain}
+            </p>
+          ) : (
+            <p className={styles.muted}>Pulsa un número de línea para ver qué hace.</p>
+          )}
+        </div>
+      </div>
+      <details className={styles.details}>
+        <summary>Explicación completa, línea por línea</summary>
+        <ol className={styles.plainList}>
+          {block.lines.map((l) => (
+            <li key={l.line}>
+              <strong>Línea {l.line}:</strong> {l.explain}
+            </li>
+          ))}
+        </ol>
+      </details>
+      {block.io ? (
+        <p>
+          <strong>Entradas y salidas:</strong> {block.io}
+        </p>
+      ) : null}
+      {block.pitfalls?.length ? (
+        <div>
+          <h4 className={styles.h4}>Errores frecuentes</h4>
+          <ul className={styles.plainList}>
+            {block.pitfalls.map((p) => (
+              <li key={p}>{p}</li>
+            ))}
+          </ul>
+        </div>
+      ) : null}
+      <FeedbackLine tone="info">{block.executionNote}</FeedbackLine>
+    </section>
+  );
+}
+
+function ComponentCardsView({ block }: { block: ComponentCardsBlock }) {
+  const [open, setOpen] = useState<string[]>([]);
+  return (
+    <div>
+      <p className={styles.prompt}>{block.prompt}</p>
+      <ul className={styles.cards}>
+        {block.cards.map((c) => {
+          const isOpen = open.includes(c.id);
+          return (
+            <li key={c.id}>
+              <button
+                type="button"
+                className={styles.partCard}
+                aria-expanded={isOpen}
+                onClick={() => setOpen((o) => (isOpen ? o.filter((x) => x !== c.id) : [...o, c.id]))}
+              >
+                <Illustration id={c.illustration} className={styles.partArt} />
+                <span className={styles.partName}>{c.name}</span>
+                <span className={styles.partRole} data-open={isOpen ? "true" : undefined}>
+                  {isOpen ? c.role : "¿Qué hace?"}
+                </span>
+                {isOpen && c.detail ? <span className={styles.partDetail}>{c.detail}</span> : null}
+              </button>
+            </li>
+          );
+        })}
+      </ul>
+      <p className={styles.muted} aria-live="polite">
+        {open.length === block.cards.length ? "¡Las conoces todas!" : `${open.length} de ${block.cards.length} descubiertas`}
+      </p>
+    </div>
+  );
+}
+
+function RobotLinkView({ block }: { block: RobotLinkBlock }) {
+  const { track } = useRuntime();
+  return (
+    <section className={styles.robotLink} aria-labelledby={`${block.id}-t`}>
+      {block.illustration ? <Illustration id={block.illustration} className={styles.robotArt} /> : null}
+      {track === "kids" && !block.illustration ? (
+        <div className={styles.robotArt}>
+          <Chispa parts={block.reward?.part === "eyes" ? ["body", "eyes"] : ["body"]} size={160} />
+        </div>
+      ) : null}
+      <div>
+        <h3 id={`${block.id}-t`} className={styles.blockTitle}>
+          {block.title}
+        </h3>
+        <p>
+          <RichText text={block.body} />
+        </p>
+        {block.reward ? (
+          <p className={styles.reward}>
+            Al terminar la misión, Chispa gana: <strong>{block.reward.label}</strong>
+          </p>
+        ) : null}
+      </div>
+    </section>
+  );
+}
+
+// ---------------------------------------------------------------------------
+// Evaluables
+// ---------------------------------------------------------------------------
+
+function MultipleChoiceView({ block }: { block: MultipleChoiceBlock }) {
+  const { stateOf, respond, track } = useRuntime();
+  const saved = stateOf(block.id)?.last;
+  const initial = saved?.kind === "choice" ? saved.value : [];
+  const [selected, setSelected] = useState<string[]>(initial);
+  const [verdict, setVerdict] = useState<Verdict | null>(saved?.kind === "choice" ? gradeChoice(block, saved.value) : null);
+  const multi = block.correct.length > 1;
+  const name = useId();
+  const visual = block.variant === "visual";
+  const instant = track === "kids" && !multi;
+
+  function check(choice: string[]) {
+    const v = gradeChoice(block, choice);
+    setVerdict(v);
+    respond(block, { kind: "choice", value: choice }, v);
+  }
+
+  function toggle(id: string) {
+    const next = multi ? (selected.includes(id) ? selected.filter((x) => x !== id) : [...selected, id]) : [id];
+    setSelected(next);
+    if (instant) check(next);
+  }
+
+  return (
+    <fieldset className={styles.exercise}>
+      <legend className={styles.prompt}>
+        {block.prompt} <SolvedBadge blockId={block.id} />
+      </legend>
+      {multi ? <p className={styles.muted}>Puedes elegir varias opciones.</p> : null}
+      <div className={visual ? styles.visualOptions : styles.options}>
+        {block.options.map((o) => {
+          const isSel = selected.includes(o.id);
+          return (
+            <label key={o.id} className={visual ? styles.visualOption : styles.option} data-selected={isSel ? "true" : undefined}>
+              <input
+                type={multi ? "checkbox" : "radio"}
+                name={name}
+                value={o.id}
+                checked={isSel}
+                onChange={() => toggle(o.id)}
+                className={visual ? styles.srOnlyInput : undefined}
+              />
+              {o.illustration ? <Illustration id={o.illustration} className={styles.optionArt} /> : null}
+              <span className={styles.optionLabel}>{o.label}</span>
+            </label>
+          );
+        })}
+      </div>
+      {!instant ? (
+        <div className={styles.actions}>
+          <button type="button" className={styles.primaryBtn} disabled={selected.length === 0} onClick={() => check(selected)}>
+            Comprobar
+          </button>
+        </div>
+      ) : null}
+      <VerdictView verdict={verdict} />
+      <Hints block={block} hints={block.hints} />
+    </fieldset>
+  );
+}
+
+function PredictionView({ block }: { block: PredictionBlock }) {
+  const { stateOf, respond, track } = useRuntime();
+  const saved = stateOf(block.id)?.last;
+  const recorded = saved?.kind === "prediction" ? saved.value : null;
+  const [choice, setChoice] = useState<string>(recorded ?? "");
+  const name = useId();
+
+  function submit(e: FormEvent) {
+    e.preventDefault();
+    if (!choice) return;
+    respond(block, { kind: "prediction", value: choice }, gradePrediction(block, choice));
+  }
+
+  const recordedLabel = block.options.find((o) => o.id === recorded)?.label;
+  return (
+    <form className={styles.exercise} onSubmit={submit}>
+      <fieldset className={styles.bare}>
+        <legend className={styles.prompt}>{block.prompt}</legend>
+        <p className={styles.muted}>{track === "kids" ? "No hay respuesta mala: es lo que tú crees." : "Una predicción no se califica: sirve para contrastar con lo que observes."}</p>
+        <div className={styles.options}>
+          {block.options.map((o) => (
+            <label key={o.id} className={styles.option} data-selected={choice === o.id ? "true" : undefined}>
+              <input type="radio" name={name} value={o.id} checked={choice === o.id} onChange={() => setChoice(o.id)} />
+              <span className={styles.optionLabel}>{o.label}</span>
+            </label>
+          ))}
+        </div>
+      </fieldset>
+      <div className={styles.actions}>
+        <button type="submit" className={styles.primaryBtn} disabled={!choice || choice === recorded}>
+          {recorded ? "Cambiar predicción" : "Guardar predicción"}
+        </button>
+      </div>
+      <div role="status" aria-live="polite">
+        {recordedLabel ? (
+          <FeedbackLine tone="info">
+            Tu predicción: <strong>{recordedLabel}</strong>. {block.reveal}
+          </FeedbackLine>
+        ) : null}
+      </div>
+    </form>
+  );
+}
+
+function OrderingView({ block }: { block: OrderingBlock }) {
+  const { stateOf, respond } = useRuntime();
+  const saved = stateOf(block.id)?.last;
+  const [order, setOrder] = useState<string[]>(
+    saved?.kind === "ordering" && saved.value.length === block.items.length ? saved.value : seededShuffle(block.items.map((i) => i.id), block.id),
+  );
+  const [verdict, setVerdict] = useState<Verdict | null>(null);
+  const label = (id: string) => block.items.find((i) => i.id === id)?.label ?? id;
+
+  function move(index: number, delta: -1 | 1) {
+    const target = index + delta;
+    if (target < 0 || target >= order.length) return;
+    const next = [...order];
+    [next[index], next[target]] = [next[target]!, next[index]!];
+    setOrder(next);
+    setVerdict(null);
+  }
+
+  function check() {
+    const v = gradeOrdering(block, order);
+    setVerdict(v);
+    respond(block, { kind: "ordering", value: order }, v);
+  }
+
+  return (
+    <div className={styles.exercise} role="group" aria-labelledby={`${block.id}-p`}>
+      <p id={`${block.id}-p`} className={styles.prompt}>
+        {block.prompt} <SolvedBadge blockId={block.id} />
+      </p>
+      <ol className={styles.orderList}>
+        {order.map((id, i) => (
+          <li key={id} className={styles.orderItem}>
+            <span className={styles.orderPos} aria-hidden="true">
+              {i + 1}
+            </span>
+            <span className={styles.orderText}>{label(id)}</span>
+            <span className={styles.orderBtns}>
+              <button type="button" className={styles.iconBtn} onClick={() => move(i, -1)} disabled={i === 0} aria-label={`Subir: ${label(id)}`}>
+                <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+                  <path d="M6 15l6-6 6 6" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
+                </svg>
+              </button>
+              <button
+                type="button"
+                className={styles.iconBtn}
+                onClick={() => move(i, 1)}
+                disabled={i === order.length - 1}
+                aria-label={`Bajar: ${label(id)}`}
+              >
+                <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+                  <path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
+                </svg>
+              </button>
+            </span>
+          </li>
+        ))}
+      </ol>
+      <div className={styles.actions}>
+        <button type="button" className={styles.primaryBtn} onClick={check}>
+          Comprobar orden
+        </button>
+      </div>
+      <VerdictView verdict={verdict} />
+      <Hints block={block} hints={block.hints} />
+    </div>
+  );
+}
+
+function MatchingView({ block }: { block: MatchingBlock }) {
+  const { stateOf, respond } = useRuntime();
+  const saved = stateOf(block.id)?.last;
+  const [answer, setAnswer] = useState<Record<string, string>>(saved?.kind === "matching" ? saved.value : {});
+  const [picked, setPicked] = useState<string | null>(null);
+  const [verdict, setVerdict] = useState<Verdict | null>(null);
+  const rights = seededShuffle(block.pairs.map((p) => p.id), `${block.id}-r`);
+  const pairNo = (leftId: string) => block.pairs.findIndex((p) => p.id === leftId) + 1;
+  const ownerOf = (rightId: string) => Object.keys(answer).find((l) => answer[l] === rightId);
+
+  function chooseRight(rightId: string) {
+    if (!picked) return;
+    const next = { ...answer };
+    for (const k of Object.keys(next)) if (next[k] === rightId) delete next[k];
+    next[picked] = rightId;
+    setAnswer(next);
+    setPicked(null);
+    setVerdict(null);
+  }
+
+  function check() {
+    const v = gradeMatching(block, answer);
+    setVerdict(v);
+    respond(block, { kind: "matching", value: answer }, v);
+  }
+
+  return (
+    <div className={styles.exercise} role="group" aria-labelledby={`${block.id}-p`}>
+      <p id={`${block.id}-p`} className={styles.prompt}>
+        {block.prompt} <SolvedBadge blockId={block.id} />
+      </p>
+      <p className={styles.muted}>{picked ? "Ahora toca su pareja a la derecha." : "Toca un elemento de la izquierda y luego su pareja."}</p>
+      <div className={styles.matchGrid}>
+        <ul className={styles.matchCol} aria-label="Elementos">
+          {block.pairs.map((p) => {
+            const paired = answer[p.id];
+            const pairedLabel = block.pairs.find((x) => x.id === paired)?.right;
+            return (
+              <li key={p.id}>
+                <button
+                  type="button"
+                  className={styles.matchBtn}
+                  aria-pressed={picked === p.id}
+                  data-paired={paired ? String(pairNo(p.id)) : undefined}
+                  onClick={() => setPicked(picked === p.id ? null : p.id)}
+                >
+                  {p.illustration ? <Illustration id={p.illustration} className={styles.matchArt} /> : null}
+                  <span>{p.left}</span>
+                  {pairedLabel ? <span className={styles.matchTag}>→ {pairedLabel}</span> : null}
+                </button>
+              </li>
+            );
+          })}
+        </ul>
+        <ul className={styles.matchCol} aria-label="Parejas">
+          {rights.map((rid) => {
+            const pair = block.pairs.find((p) => p.id === rid)!;
+            const owner = ownerOf(rid);
+            return (
+              <li key={rid}>
+                <button
+                  type="button"
+                  className={styles.matchBtn}
+                  disabled={!picked}
+                  data-paired={owner ? String(pairNo(owner)) : undefined}
+                  onClick={() => chooseRight(rid)}
+                >
+                  <span>{pair.right}</span>
+                </button>
+              </li>
+            );
+          })}
+        </ul>
+      </div>
+      <div className={styles.actions}>
+        <button type="button" className={styles.primaryBtn} onClick={check} disabled={Object.keys(answer).length < block.pairs.length}>
+          Comprobar parejas
+        </button>
+      </div>
+      <VerdictView verdict={verdict} />
+      <Hints block={block} hints={block.hints} />
+    </div>
+  );
+}
+
+function NumericView({ block }: { block: NumericBlock }) {
+  const { stateOf, respond } = useRuntime();
+  const st = stateOf(block.id);
+  const saved = st?.last;
+  const [text, setText] = useState(saved?.kind === "numeric" ? String(saved.value) : "");
+  const [verdict, setVerdict] = useState<Verdict | null>(saved?.kind === "numeric" ? gradeNumeric(block, saved.value) : null);
+  const [showSolution, setShowSolution] = useState(false);
+  const inputId = useId();
+  const fbId = useId();
+
+  function submit(e: FormEvent) {
+    e.preventDefault();
+    const value = parseDecimal(text);
+    const v = gradeNumeric(block, value);
+    setVerdict(v);
+    respond(block, { kind: "numeric", value }, v);
+  }
+
+  const canSeeSolution = st?.correct || (st?.attempts ?? 0) >= 3;
+  return (
+    <form className={styles.exercise} onSubmit={submit} noValidate>
+      <label htmlFor={inputId} className={styles.prompt}>
+        {block.prompt} <SolvedBadge blockId={block.id} />
+      </label>
+      <div className={styles.numericRow}>
+        <input
+          id={inputId}
+          className={styles.numberInput}
+          type="text"
+          inputMode="decimal"
+          autoComplete="off"
+          value={text}
+          aria-describedby={fbId}
+          aria-invalid={verdict?.invalid ? true : undefined}
+          onChange={(e) => setText(e.target.value)}
+        />
+        <span className={styles.unit}>{block.unit}</span>
+        <button type="submit" className={styles.primaryBtn} disabled={text.trim() === ""}>
+          Comprobar
+        </button>
+      </div>
+      <div id={fbId}>
+        <VerdictView verdict={verdict} />
+      </div>
+      <Hints block={block} hints={block.hints} />
+      {canSeeSolution ? (
+        showSolution ? (
+          <p className={styles.solution}>
+            <strong>Solución:</strong> <span className={styles.math}>{block.solution}</span>
+          </p>
+        ) : (
+          <button type="button" className={styles.ghostBtn} onClick={() => setShowSolution(true)}>
+            Ver solución desarrollada
+          </button>
+        )
+      ) : null}
+    </form>
+  );
+}
+
+function OpenResponseView({ block }: { block: OpenResponseBlock }) {
+  const { stateOf, respond } = useRuntime();
+  const saved = stateOf(block.id)?.last;
+  const [text, setText] = useState(saved?.kind === "open" ? saved.value : "");
+  const [verdict, setVerdict] = useState<Verdict | null>(null);
+  const id = useId();
+
+  function submit(e: FormEvent) {
+    e.preventDefault();
+    const v = gradeOpen(block, text);
+    setVerdict(v);
+    respond(block, { kind: "open", value: text.slice(0, 4000) }, v);
+  }
+
+  return (
+    <form className={styles.exercise} onSubmit={submit}>
+      <label htmlFor={id} className={styles.prompt}>
+        {block.prompt}
+      </label>
+      <ul className={styles.plainList}>
+        {block.guidance.map((g) => (
+          <li key={g}>{g}</li>
+        ))}
+      </ul>
+      <textarea id={id} className={styles.textarea} rows={5} value={text} maxLength={4000} onChange={(e) => setText(e.target.value)} />
+      <div className={styles.actions}>
+        <button type="submit" className={styles.primaryBtn}>
+          Guardar respuesta
+        </button>
+        <span className={styles.muted}>
+          {text.trim().length}/{block.minLength} caracteres mínimos · se guarda solo en este navegador
+        </span>
+      </div>
+      <VerdictView verdict={verdict} />
+    </form>
+  );
+}
+
+function InteractiveView({ block }: { block: InteractiveBlock }) {
+  const { stateOf, track } = useRuntime();
+  const achieved = stateOf(block.id)?.correct ?? false;
+  return (
+    <section className={styles.interactive} aria-labelledby={`${block.id}-t`}>
+      <header className={styles.interactiveHead}>
+        <p id={`${block.id}-t`} className={styles.prompt}>
+          {block.instructions}
+        </p>
+        {block.goal ? (
+          <p className={styles.goal} data-done={achieved ? "true" : undefined}>
+            {achieved ? <CheckGlyph /> : <span className={styles.goalDot} aria-hidden="true" />}
+            <span>
+              {track === "kids" ? "Meta" : "Objetivo"}: {block.goal}
+              {achieved ? <span className={styles.srOnly}> (logrado)</span> : null}
+            </span>
+          </p>
+        ) : null}
+      </header>
+      <InteractiveHost block={block} />
+      <Hints block={block} hints={block.hints} />
+      <details className={styles.modelNote}>
+        <summary>{track === "kids" ? "¿Cómo funciona este simulador?" : "Modelo e hipótesis"}</summary>
+        <p>{block.modelNote}</p>
+      </details>
+    </section>
+  );
+}
+
+// ---------------------------------------------------------------------------
+
+export function BlockView({ block }: { block: Block }) {
+  switch (block.kind) {
+    case "text":
+      return <TextView block={block} />;
+    case "callout":
+      return <CalloutView block={block} />;
+    case "mission":
+      return <MissionView block={block} />;
+    case "illustration":
+      return <IllustrationView block={block} />;
+    case "concept":
+      return <ConceptView block={block} />;
+    case "formula":
+      return <FormulaView block={block} />;
+    case "worked-example":
+      return <WorkedExampleView block={block} />;
+    case "code":
+      return <CodeView block={block} />;
+    case "component-cards":
+      return <ComponentCardsView block={block} />;
+    case "robot-link":
+      return <RobotLinkView block={block} />;
+    case "multiple-choice":
+      return <MultipleChoiceView block={block} />;
+    case "prediction":
+      return <PredictionView block={block} />;
+    case "ordering":
+      return <OrderingView block={block} />;
+    case "matching":
+      return <MatchingView block={block} />;
+    case "numeric":
+      return <NumericView block={block} />;
+    case "open-response":
+      return <OpenResponseView block={block} />;
+    case "interactive":
+      return <InteractiveView block={block} />;
+  }
+}

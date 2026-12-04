@@ -1,0 +1,380 @@
+/*
+ * Inicio Kids — mapa de misiones como pista de seguidor de línea.
+ * Usa los tokens globales (tema claro/oscuro). Botones ≥ 56 px, una acción principal.
+ */
+
+.home {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: var(--space-5) var(--space-4) var(--space-7);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* ---------- Héroe: Chispa + siguiente misión ---------- */
+.hero {
+  display: grid;
+  gap: var(--space-5);
+  align-items: center;
+  padding: var(--space-5);
+  border: 2px solid var(--border);
+  border-radius: 24px;
+  background:
+    linear-gradient(var(--ill-grid-minor) 1px, transparent 1px) 0 0 / 24px 24px,
+    linear-gradient(90deg, var(--ill-grid-minor) 1px, transparent 1px) 0 0 / 24px 24px,
+    var(--surface);
+}
+
+@media (min-width: 760px) {
+  .hero {
+    grid-template-columns: auto 1fr;
+    padding: var(--space-6) var(--space-7);
+    gap: var(--space-7);
+  }
+}
+
+.robot {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.colors {
+  display: flex;
+  gap: var(--space-2);
+}
+
+.swatch {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 3px solid var(--surface);
+  box-shadow: 0 0 0 2px var(--border-strong);
+  cursor: pointer;
+}
+
+.swatch[aria-checked="true"] {
+  box-shadow: 0 0 0 3px var(--text);
+}
+
+.swatch:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}
+
+.heroText {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  align-items: flex-start;
+}
+
+.title {
+  margin: 0;
+  font-size: clamp(2rem, 1.4rem + 2.4vw, 2.75rem);
+  line-height: 1.1;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.bubble {
+  position: relative;
+  margin: 0;
+  max-width: 34ch;
+  padding: var(--space-3) var(--space-4);
+  border: 2px solid var(--ill-ink);
+  border-radius: 18px;
+  background: var(--surface);
+  font-size: 1.1875rem;
+  line-height: 1.4;
+  font-weight: 600;
+}
+
+.bubble::before {
+  content: "";
+  position: absolute;
+  left: -11px;
+  top: 22px;
+  width: 18px;
+  height: 18px;
+  background: var(--surface);
+  border-left: 2px solid var(--ill-ink);
+  border-bottom: 2px solid var(--ill-ink);
+  transform: rotate(45deg);
+}
+
+@media (max-width: 759px) {
+  .bubble::before {
+    left: 40px;
+    top: -11px;
+    transform: rotate(135deg);
+  }
+}
+
+.cta {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  min-height: 64px;
+  padding: var(--space-3) var(--space-6);
+  border-radius: 16px;
+  background: var(--action);
+  color: var(--on-action);
+  font-size: 1.3125rem;
+  font-weight: 800;
+  text-decoration: none;
+  box-shadow: 0 4px 0 var(--action-hover);
+  transition: transform 120ms ease, box-shadow 120ms ease;
+}
+
+.cta:hover {
+  text-decoration: none;
+  background: var(--action-hover);
+}
+
+.cta:active {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 var(--action-hover);
+}
+
+.cta:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}
+
+.ctaSub {
+  font-size: 0.9375rem;
+  font-weight: 600;
+  opacity: 0.92;
+}
+
+.count {
+  margin: 0;
+  color: var(--text-2);
+  font-weight: 600;
+}
+
+/* ---------- Pista ---------- */
+.mapSection {
+  position: relative;
+}
+
+.track {
+  position: relative;
+  list-style: none;
+  margin: 0;
+  padding: var(--space-4) 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+/* Cinta negra de la pista */
+.track::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 28px;
+  width: 12px;
+  margin-left: -6px;
+  border-radius: 6px;
+  background: var(--ill-track);
+}
+
+.station {
+  position: relative;
+  display: grid;
+  grid-template-columns: 56px 1fr;
+}
+
+/* Ramal de la pista hacia la tarjeta */
+.station::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 28px;
+  width: 30px;
+  height: 8px;
+  margin-top: -4px;
+  background: var(--ill-track);
+}
+
+.stationCard {
+  grid-column: 2;
+  position: static;
+  display: flex;
+  gap: var(--space-4);
+  align-items: center;
+  min-height: 88px;
+  padding: var(--space-4) var(--space-5);
+  border: 2px solid var(--border-strong);
+  border-radius: 18px;
+  background: var(--surface);
+  color: var(--text);
+  text-decoration: none;
+  z-index: 1;
+}
+
+a.stationCard:hover {
+  text-decoration: none;
+  border-color: var(--text-2);
+}
+
+a.stationCard:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}
+
+.station[data-next="true"] .stationCard {
+  border-color: var(--action);
+  box-shadow: 0 0 0 4px var(--accent-soft);
+}
+
+.station[data-status="proximamente"] .stationCard {
+  border-style: dashed;
+  background: transparent;
+  color: var(--text-2);
+}
+
+.node {
+  position: absolute;
+  left: 28px;
+  top: 50%;
+  width: 52px;
+  height: 52px;
+  margin: -26px 0 0 -26px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 4px solid var(--ill-track);
+  background: var(--surface);
+  color: var(--text);
+  font-weight: 800;
+  font-size: 1.25rem;
+  z-index: 2;
+}
+
+.station[data-status="completada"] .node {
+  background: var(--success);
+  border-color: var(--success);
+  color: var(--surface);
+}
+
+.station[data-next="true"] .node {
+  background: var(--action);
+  border-color: var(--action);
+  color: var(--on-action);
+}
+
+.station[data-status="proximamente"] .node {
+  color: var(--text-3);
+}
+
+.stationBody {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.stationUnit {
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: var(--text-2);
+}
+
+.stationTitle {
+  font-size: 1.25rem;
+  font-weight: 800;
+  line-height: 1.25;
+}
+
+.stationGoal {
+  font-size: 1rem;
+  color: var(--text-2);
+}
+
+.stationMeta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-4);
+  margin-top: var(--space-2);
+  font-size: 0.875rem;
+  color: var(--text-2);
+}
+
+.status {
+  font-weight: 700;
+  padding: 1px 10px;
+  border-radius: var(--radius-pill);
+  background: var(--surface-2);
+  color: var(--text-2);
+}
+
+.status[data-status="completada"] {
+  background: var(--success-soft);
+  color: var(--success);
+}
+
+.status[data-status="en-curso"] {
+  background: var(--warning-soft);
+  color: var(--warning);
+}
+
+.status[data-status="nueva"] {
+  background: var(--accent-soft);
+  color: var(--link);
+}
+
+@media (min-width: 900px) {
+  .track::before {
+    left: 50%;
+  }
+
+  .station {
+    grid-template-columns: 1fr 96px 1fr;
+  }
+
+  .station::after {
+    left: auto;
+    right: calc(50% + 6px);
+    width: 42px;
+  }
+
+  .station[data-side="right"]::after {
+    right: auto;
+    left: calc(50% + 6px);
+  }
+
+  .stationCard {
+    grid-column: 1;
+  }
+
+  .station[data-side="right"] .stationCard {
+    grid-column: 3;
+  }
+
+  .node {
+    left: 50%;
+  }
+}
+
+.note {
+  margin: 0;
+  color: var(--text-2);
+  font-size: 0.9375rem;
+  text-align: center;
+}

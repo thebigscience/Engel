@@ -1,0 +1,69 @@
+# Bitácora de desarrollo
+
+## Entrada inicial — 2026-12-04
+Según la captura compartida por el usuario, Claude Code 2.1.337 fue invocado desde Codex. Primera llamada: ECONNREFUSED y salida 1. Reintento con acceso a red autorizado puntualmente: respuesta de Claude y salida 0. La prueba fue en modo plan; no demuestra todavía edición autorizada, pruebas, despliegue ni automatización persistente. No se reportaron modificaciones del proyecto durante la prueba. Este paquete es una especificación inicial y no código de aplicación.
+
+## Plantilla de entrada
+Fecha; agente; tarea; alcance; comandos y códigos de salida; archivos afectados; pruebas; hallazgos; decisiones; bloqueos; siguiente paso; aprobación. No incluir credenciales ni datos privados.
+2026-12-04 · Codex verificó los 18 documentos previstos, git status, claude --help, Node 24.19.0 y npm 11.17.0. Se trabaja sobre el árbol inicial sin commits, preservando los documentos originales. Se solicitó plan de solo lectura para FR-01 a FR-07.
+Claude devolvió plan con salida 0. Codex aprobó shell Next/TS, paleta slate/azul, modelo didáctico Vf 2 V y aviso por encima de 20 mA, dominio por reto y datos sintéticos. Se delegaron archivos de implementación a Claude en acceptEdits restringido sin terminal. Claude reportó ausencia de skill UX específica, aplicará DESIGN_SYSTEM.
+
+## Cierre técnico de Fase 1 · 2026-12-04
+
+Se cotejaron los 4 documentos raíz y los 14 de docs con el inventario. La llamada conjunta de implementación quedó sin respuesta ni archivos durante más de diez minutos. Se cerró únicamente ese proceso y se dividió la implementación en base técnica, vistas y lección/persistencia. Las tres entregas de Claude y las dos solicitudes de corrección finalizaron con código 0. Codex instaló, integró y auditó los resultados. El repositorio inicial carecía de commits y todos los archivos figuraban sin seguimiento, por lo que git diff no ofrecía una línea base. Se inspeccionaron directamente las fuentes, las dependencias y la aplicación compilada.
+
+| Requisito | Evidencia |
+|---|---|
+| FR-01 | Shell de alumno y coach, navegación real, temas y dos tamaños probados |
+| FR-02 | CTA abre la misión; estado por ruta y recapitulación de evidencia |
+| FR-03 | Currículos Kids, Line y Maze, unidades, filtros y prerrequisitos orientativos |
+| FR-04 | Seis pasos, predicción, práctica, reto, pistas, reintentos y reanudación |
+| FR-05 | 5 V / 220 Ω con Vf 2 V produce 13.63636 mA; V ≤ Vf produce 0; 20 mA sin aviso, 30 mA con aviso; R cero y V fuera de rango rechazadas |
+| FR-06 | Catálogo por área. LED disponible dentro de la lección y recursos futuros identificados |
+| FR-07 | Equipos sintéticos, selector funcional, tareas, evidencias y tabla de competencias |
+
+### Verificación independiente
+
+- npm install --package-lock-only y npm ci, salida 0. Next 16.5.0, React 19.3.1, Node 24.19.0. Dependencias directas MIT o Apache-2.0. npm avisa de fin de soporte de ESLint 9.39.5.
+- npm run lint, npm run typecheck, npm test y npm run build, salida 0. Vitest aprobó 61 pruebas de motor, componente, reto y persistencia. Next genera las tres variantes de lección.
+- Primeras pruebas unitarias encontraron cinco fallos por DOM compartido. Claude corrigió cleanup y la presentación del índice de paso. Primer recorrido e2e aprobó 10/14: faltaba el icono y el selector de pasos ensanchaba la lección móvil 284 px. Claude reparó la disposición de pasos, el icono y el orden móvil de la misión. Codex ajustó el contraste del estado de éxito que medía 4.44:1.
+- Prueba final con Chrome local sobre compilación de producción, PLAYWRIGHT_CHANNEL=chrome, npm run test:e2e -- --workers=2, salida 0. Pasaron 14/14 en 1440×900 y 390×844. Se verificaron corriente, aviso, reset, reto, recarga, independencia entre rutas, datos dañados, 404, selección de equipo, CTA, foco y consola en los flujos instrumentados.
+- Axe WCAG 2 A/AA y 2.1 AA en seis vistas, dos temas, doce combinaciones sin infracciones detectadas. Revisión visual de capturas reales en docs/evidencia. Alcance de navegador: Chrome con emulación móvil; sin certificación de accesibilidad ni pruebas en dispositivos físicos.
+- Servidor de producción en http://127.0.0.1:3000, accesible solo en la máquina. README.md documenta arranque, pruebas y modelo. Las rutas y el contenido residen en app y content, el shell en components, la lección en features/lesson, el modelo en simulators y el adaptador en lib/progress.ts.
+- La sesión reportó ausencia de skill exclusiva de frontend; Claude aplicó el sistema de diseño y reportó una escala ordinal basada en su skill de visualización. La ilustración técnica es original y los estilos y recursos se sirven localmente.
+- Decisiones de producto para revisión del coach: Rescue Line como ruta inicial, nivelación LED en Maze, prerrequisitos orientativos y paleta provisional. El avance y los intentos viven en el navegador, los ajustes momentáneos del simulador se restablecen al reabrirlo. Coach usa fixtures independientes. Sin recursos remotos de datos, despliegue ni inicio de Fase 2.
+
+## Fase 1.1 · 2026-12-04 · Claude Code
+
+**Alcance.** Kids visual y basado en misiones, motor de lecciones reutilizable y una lección Engineering rigurosa (ley de Ohm). Fase 1 se conserva: la lección LED sigue en `/academia/[ruta]/led-resistencia` con su progreso v1. Las lecciones nuevas viven en `/lecciones/[id]` y su progreso en `robotics-academy:lesson:v2:<id>`.
+
+**Decisiones.**
+- Las lecciones son datos versionados (`content/lessons/*.ts`). Un solo reproductor las interpreta. Añadir una lección no crea páginas.
+- Cada bloque evaluable tiene una compuerta (`none`, `attempt`, `correct`). Siguiente se bloquea mostrando el motivo.
+- El progreso se guarda por versión mayor del contenido. Si los datos están dañados o son de otra versión, se descartan y se avisa.
+- Los eventos se guardan en un buzón local (outbox) para enviarlos en fase 2. No se guarda texto libre: de las respuestas abiertas solo se guarda la longitud.
+- El dominio se calcula con reglas visibles: ≥ 80 % de evidencias resueltas = dominio; 3 o más intentos sin acierto = refuerzo.
+- Kids: el mapa es una pista de seguidor de línea. Chispa muestra en línea punteada las piezas que aún no gana. Kids no tiene páginas largas de texto: el validador avisa si un párrafo pasa de 220 caracteres.
+- Los simuladores dicen lo que modelan. El circuito Kids es conectividad con un LED ideal. El explorador de Ohm usa un resistor ideal de 1/4 W. Cada interactivo muestra sus hipótesis y límites.
+
+**Hallazgos y correcciones verificadas.**
+1. El validador detectó que el error frecuente `9/4.7` coincidía numéricamente con la respuesta correcta en mA. Se eliminó y quedó un comentario explicativo.
+2. La e2e detectó que la meta "apaga con el interruptor" no se podía cumplir, porque el historial del circuito no incluía el estado inicial encendido. Se corrigió.
+3. La e2e móvil detectó que la página medía 1 526 px de ancho. Dos causas: el elemento de rejilla sin `min-width: 0`, y textos `.srOnly` absolutos que escapaban del recorte de la lista de pasos. Se corrigió; en móvil, la pista Kids muestra solo números.
+4. La e2e de datos dañados competía con el primer autosave. Ahora siembra los datos con `addInitScript`.
+5. En la revisión visual, las estaciones bloqueadas eran translúcidas y el interruptor era ilegible. Ahora las estaciones son opacas, el interruptor y el LED se redibujaron y el circuito lleva los nombres de las piezas.
+
+**Comandos (salida 0).**
+- `npx tsc --noEmit`
+- `npx eslint .`
+- `npx vitest run`: 103/103 pruebas en 6 archivos.
+- `npm run build`: genera las 3 lecciones de forma estática.
+- `PORT=3001 PLAYWRIGHT_CHANNEL=chrome npx playwright test`: 22/22 en 1440×900 y 390×844.
+
+Capturas en `docs/evidencia/{desktop,mobile}-chromium-{kids-mapa,kids-circuito,kids-comprueba,kids-recompensa,kids-robot-interactivo,eng-ohm-inicio,eng-ohm-conceptos}.png`.
+
+**Pendiente.**
+- Revisión técnica del contenido por el coach: las tres lecciones están en `revision-tecnica`.
+- La lección LED de fase 1 aún no está migrada al motor; se conserva tal cual para no romper su progreso.
+- Las fases 2–8 no se han empezado. La fase 2 necesita autorización para crear recursos externos (ver TASKS.md).
+- No hay commits: el repositorio sigue sin línea base y hace falta autorización del usuario.

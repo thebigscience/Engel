@@ -1,0 +1,206 @@
+/**
+ * Validación de contenido (sección 20 del plan): detecta referencias rotas, prerrequisitos
+ * inexistentes, ejercicios sin respuesta válida y lecciones incompletas ANTES de publicar.
+ * Se ejecuta en las pruebas sobre todo el registro; un error rompe el build de pruebas.
+ */
+import { GLOSSARY, termRefs } from "@/content/glossary";
+import { isIllustrationId } from "@/content/illustrations";
+import { ROUTES } from "@/content/routes";
+import { withinRel } from "./grading";
+import { allBlocks, gateOf, type Block, type InteractiveId, type LessonDefinition } from "./types";
+
+export interface ContentIssue {
+  lessonId: string;
+  where: string;
+  severity: "error" | "warning";
+  message: string;
+}
+
+export const INTERACTIVE_IDS: readonly InteractiveId[] = ["kids-circuit", "sense-think-act", "ohm-explorer", "led-resistor"];
+const KIDS_CIRCUIT_GOALS = new Set(["lit", "toggle", "short"]);
+/** Longitud máxima recomendada de un párrafo Kids (una idea por pantalla). */
+export const KIDS_MAX_PARAGRAPH = 220;
+
+function illustrationsOf(block: Block): string[] {
+  switch (block.kind) {
+    case "mission":
+    case "illustration":
+      return [block.illustration];
+    case "component-cards":
+      return block.cards.map((c) => c.illustration);
+    case "robot-link":
+      return block.illustration ? [block.illustration] : [];
+    case "multiple-choice":
+      return block.options.flatMap((o) => (o.illustration ? [o.illustration] : []));
+    case "matching":
+      return block.pairs.flatMap((p) => (p.illustration ? [p.illustration] : []));
+    default:
+      return [];
+  }
+}
+
+function textsOf(block: Block): string[] {
+  switch (block.kind) {
+    case "text":
+      return block.body;
+    case "callout":
+      return [block.body];
+    default:
+      return [];
+  }
+}
+
+function dupes(ids: string[]): string[] {
+  const seen = new Set<string>();
+  const out = new Set<string>();
+  for (const id of ids) (seen.has(id) ? out : seen).add(id);
+  return [...out];
+}
+
+export function validateLesson(lesson: LessonDefinition, knownLessonIds: ReadonlySet<string>): ContentIssue[] {
+  const issues: ContentIssue[] = [];
+  const err = (where: string, message: string) => issues.push({ lessonId: lesson.id, where, severity: "error", message });
+  const warn = (where: string, message: string) => issues.push({ lessonId: lesson.id, where, severity: "warning", message });
+
+  if (!/^\d+\.\d+\.\d+$/.test(lesson.version)) err("version", `versión no semántica: ${lesson.version}`);
+  if (lesson.steps.length === 0) err("steps", "la lección no tiene pasos");
+  if (!(lesson.minutes > 0)) err("minutes", "duración inválida");
+  if (lesson.routes.length === 0) err("routes", "sin rutas");
+
+  const unit = ROUTES[lesson.unit.route]?.units.find((u) => u.code === lesson.unit.code);
+  if (!unit) err("unit", `unidad inexistente ${lesson.unit.route}/${lesson.unit.code}`);
+  for (const extra of lesson.alsoIn ?? []) {
+    if (!ROUTES[extra.route]?.units.some((u) => u.code === extra.code)) err("alsoIn", `unidad inexistente ${extra.route}/${extra.code}`);
+    if (!lesson.routes.includes(extra.route)) err("alsoIn", `ruta no declarada: ${extra.route}`);
+  }
+
+  for (const p of lesson.prerequisites) {
+    if (p === lesson.id) err("prerequisites", "la lección es prerrequisito de sí misma");
+    else if (!knownLessonIds.has(p)) err("prerequisites", `prerrequisito inexistente: ${p}`);
+  }
+  for (const g of lesson.glossary) if (!GLOSSARY[g]) err("glossary", `término inexistente: ${g}`);
+
+  for (const d of dupes(lesson.steps.map((s) => s.id))) err("steps", `id de paso duplicado: ${d}`);
+  const blocks = allBlocks(lesson);
+  for (const d of dupes(blocks.map((b) => b.id))) err("blocks", `id de bloque duplicado: ${d}`);
+
+  const usedCompetencies = new Set<string>();
+
+  lesson.steps.forEach((step, si) => {
+    if (step.blocks.length === 0) err(`steps.${step.id}`, "paso vacío");
+    for (const block of step.blocks) {
+      const where = `${step.id}/${block.id}`;
+      for (const ill of illustrationsOf(block)) if (!isIllustrationId(ill)) err(where, `ilustración inexistente: ${ill}`);
+      for (const text of textsOf(block)) {
+        for (const ref of termRefs(text)) if (!GLOSSARY[ref]) err(where, `término de glosario inexistente: ${ref}`);
+        if (lesson.track === "kids" && text.length > KIDS_MAX_PARAGRAPH) {
+          warn(where, `párrafo Kids de ${text.length} caracteres (máx. recomendado ${KIDS_MAX_PARAGRAPH})`);
+        }
+      }
+      if ("competencies" in block && block.competencies) {
+        for (const c of block.competencies) {
+          usedCompetencies.add(c);
+          if (!lesson.competencies.includes(c)) err(where, `competencia no declarada en la lección: ${c}`);
+        }
+      }
+
+      switch (block.kind) {
+        case "multiple-choice": {
+          if (block.options.length < 2) err(where, "menos de dos opciones");
+          for (const d of dupes(block.options.map((o) => o.id))) err(where, `opción duplicada: ${d}`);
+          if (block.correct.length === 0) err(where, "sin respuesta correcta");
+          for (const c of block.correct) if (!block.options.some((o) => o.id === c)) err(where, `respuesta correcta inexistente: ${c}`);
+          if (block.correct.length === block.options.length) err(where, "todas las opciones son correctas");
+          for (const o of block.options) if (!o.explain.trim()) err(where, `opción sin explicación: ${o.id}`);
+          break;
+        }
+        case "prediction":
+          if (!block.options.some((o) => o.id === block.expected)) err(where, "la predicción esperada no es una opción");
+          break;
+        case "ordering":
+          if (block.items.length < 2) err(where, "ordenamiento con menos de dos elementos");
+          for (const d of dupes(block.items.map((i) => i.id))) err(where, `elemento duplicado: ${d}`);
+          break;
+        case "matching":
+          if (block.pairs.length < 2) err(where, "asociación con menos de dos parejas");
+          for (const d of dupes(block.pairs.map((p) => p.id))) err(where, `pareja duplicada: ${d}`);
+          for (const d of dupes(block.pairs.map((p) => p.right))) err(where, `lado derecho ambiguo: ${d}`);
+          break;
+        case "numeric":
+          if (!Number.isFinite(block.answer)) err(where, "respuesta numérica inválida");
+          if (!(block.relTolerance > 0 && block.relTolerance < 0.5)) err(where, "tolerancia fuera de (0, 0.5)");
+          for (const m of block.misconceptions ?? []) {
+            if (withinRel(m.value, block.answer, block.relTolerance)) err(where, `error frecuente ${m.value} coincide con la respuesta correcta`);
+          }
+          if (!block.solution.trim()) err(where, "sin solución explicada");
+          break;
+        case "interactive": {
+          if (!INTERACTIVE_IDS.includes(block.interactive)) err(where, `interactivo no registrado: ${block.interactive}`);
+          if (!block.modelNote.trim()) err(where, "interactivo sin hipótesis del modelo");
+          if (block.interactive === "kids-circuit") {
+            const goal = block.config.goal;
+            if (typeof goal !== "string" || !KIDS_CIRCUIT_GOALS.has(goal)) err(where, "kids-circuit sin objetivo válido");
+          }
+          if (gateOf(block) === "correct" && !block.goal) err(where, "exige acierto pero no define objetivo");
+          break;
+        }
+        case "formula":
+          if (block.variables.length === 0) err(where, "fórmula sin variables definidas");
+          if (block.validity.length === 0) err(where, "fórmula sin condiciones de validez");
+          break;
+        case "code": {
+          const lineCount = block.source.split("\n").length;
+          for (const l of block.lines) if (l.line < 1 || l.line > lineCount) err(where, `explicación de línea inexistente: ${l.line}`);
+          if (!block.executionNote.trim()) err(where, "código sin nota de ejecución");
+          break;
+        }
+        case "open-response":
+          if (!(block.minLength > 0)) err(where, "longitud mínima inválida");
+          break;
+        default:
+          break;
+      }
+
+      if (lesson.track === "kids" && si === 0 && block.kind !== "mission") {
+        err(where, "una lección Kids empieza con una misión");
+      }
+    }
+  });
+
+  for (const c of lesson.competencies) {
+    if (!usedCompetencies.has(c)) warn("competencies", `competencia sin evidencia vinculada: ${c}`);
+  }
+
+  if (lesson.track === "kids") {
+    const last = lesson.steps[lesson.steps.length - 1];
+    if (!last?.blocks.some((b) => b.kind === "robot-link")) err("steps", "una lección Kids termina con la aplicación en un robot real");
+    if (!blocks.some((b) => b.kind === "interactive")) err("steps", "una lección Kids necesita una experiencia manipulable");
+  }
+  if (!blocks.some((b) => gateOf(b) === "correct")) err("steps", "la lección no tiene comprobación de aprendizaje");
+
+  return issues;
+}
+
+export function validateRegistry(lessons: readonly LessonDefinition[], legacy: readonly string[] = []): ContentIssue[] {
+  const ids = lessons.map((l) => l.id);
+  const known = new Set([...ids, ...legacy]);
+  const issues: ContentIssue[] = dupes(ids).map((d) => ({ lessonId: d, where: "registry", severity: "error" as const, message: "id de lección duplicado" }));
+  for (const lesson of lessons) issues.push(...validateLesson(lesson, known));
+  // Ciclos de prerrequisitos.
+  const byId = new Map(lessons.map((l) => [l.id, l]));
+  const visiting = new Set<string>();
+  const done = new Set<string>();
+  const visit = (id: string, path: string[]): void => {
+    if (done.has(id)) return;
+    if (visiting.has(id)) {
+      issues.push({ lessonId: id, where: "prerequisites", severity: "error", message: `ciclo: ${[...path, id].join(" → ")}` });
+      return;
+    }
+    visiting.add(id);
+    for (const p of byId.get(id)?.prerequisites ?? []) visit(p, [...path, id]);
+    visiting.delete(id);
+    done.add(id);
+  };
+  for (const id of ids) visit(id, []);
+  return issues;
+}

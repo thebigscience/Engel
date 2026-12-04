@@ -1,0 +1,154 @@
+/**
+ * Catálogo de laboratorios (fase 1).
+ * Fuente: docs/SIMULATORS.md y docs/MASTER_PLAN.md. Solo el recurso LED + resistencia
+ * está disponible, y únicamente dentro de la lección; el resto está planificado.
+ */
+
+export const LAB_AREAS = ["electronica", "codigo", "mecanica", "arena"] as const;
+export type LabArea = (typeof LAB_AREAS)[number];
+
+export const LAB_AREA_LABELS: Record<LabArea, string> = {
+  electronica: "Electrónica",
+  codigo: "Código",
+  mecanica: "Mecánica",
+  arena: "Arena y percepción",
+};
+
+export type LabStatus =
+  | { kind: "disponible"; where: string }
+  | { kind: "planificado"; phase: number };
+
+export interface LabResource {
+  id: string;
+  area: LabArea;
+  name: string;
+  model: string;
+  validation: string;
+  status: LabStatus;
+}
+
+export const LED_LAB_PARAMETERS = [
+  { name: "Fuente V", range: "0–9 V", note: "Control deslizante y numérico" },
+  { name: "Resistencia R", range: "> 0 Ω", note: "Debe ser positiva; entradas inválidas se señalan" },
+  { name: "Caída del LED Vf", range: "2 V", note: "Fija y documentada en el modelo" },
+  { name: "Aviso", range: "> 20 mA", note: "Sobrecorriente según el supuesto" },
+] as const;
+
+export const LABS: LabResource[] = [
+  {
+    id: "led-resistencia",
+    area: "electronica",
+    name: "LED + resistencia",
+    model: "I = max(0, (V − Vf) / R) con Vf fija; modelo didáctico simplificado.",
+    validation: "5 V, Vf 2 V, 220 Ω → 13.636 mA · V < Vf → 0 mA · aviso por sobrecorriente",
+    status: { kind: "disponible", where: "Dentro de la lección LED y resistencia" },
+  },
+  {
+    id: "ohm-divisor",
+    area: "electronica",
+    name: "Ohm y divisor de tensión",
+    model: "V, R y carga opcional; corriente y potencia.",
+    validation: "Casos analíticos con tolerancia numérica",
+    status: { kind: "planificado", phase: 4 },
+  },
+  {
+    id: "pwm",
+    area: "electronica",
+    name: "PWM",
+    model: "Ciclo de trabajo 0–100 % y frecuencia; promedio ideal y gráfica.",
+    validation: "0 %, 50 % y 100 %",
+    status: { kind: "planificado", phase: 4 },
+  },
+  {
+    id: "driver-h",
+    area: "electronica",
+    name: "Driver puente H",
+    model: "Estados lógicos, enable/PWM, dirección y frenado según el driver real.",
+    validation: "Tabla de verdad contrastada con datasheet",
+    status: { kind: "planificado", phase: 4 },
+  },
+  {
+    id: "ultrasonido",
+    area: "electronica",
+    name: "Ultrasonido",
+    model: "Tiempo de vuelo, velocidad del sonido, distancia y ruido.",
+    validation: "d = c·t / 2 con unidades correctas",
+    status: { kind: "planificado", phase: 4 },
+  },
+  {
+    id: "reflectancia",
+    area: "electronica",
+    name: "Reflectancia",
+    model: "Superficie, sensor, umbral y ruido.",
+    validation: "Negro y blanco calibrables; sin polaridad universal",
+    status: { kind: "planificado", phase: 4 },
+  },
+  {
+    id: "bloques",
+    area: "codigo",
+    name: "Bloques para Kids",
+    model: "Programación visual ejecutable en entorno educativo.",
+    validation: "Ejecución real, errores visibles y tests",
+    status: { kind: "planificado", phase: 4 },
+  },
+  {
+    id: "editor",
+    area: "codigo",
+    name: "Editor C++ / Python",
+    model: "Editor con consola y diagnósticos; ejecución aislada sin red ni secretos.",
+    validation: "Nunca compilación simulada con respuestas prefabricadas",
+    status: { kind: "planificado", phase: 4 },
+  },
+  {
+    id: "engranajes",
+    area: "mecanica",
+    name: "Engranajes",
+    model: "Dientes, RPM de entrada, relación, torque ideal y eficiencia.",
+    validation: "12:36 → 3:1, 200 → 66.67 RPM",
+    status: { kind: "planificado", phase: 5 },
+  },
+  {
+    id: "traccion",
+    area: "mecanica",
+    name: "Tracción y chasis",
+    model: "Masa, fricción, ruedas, geometría y centro de masa.",
+    validation: "Casos límite con supuestos explícitos",
+    status: { kind: "planificado", phase: 5 },
+  },
+  {
+    id: "diferencial",
+    area: "mecanica",
+    name: "Robot diferencial",
+    model: "vL / vR, paso temporal, radio de rueda y separación; trayectoria.",
+    validation: "v = (vR + vL) / 2, ω = (vR − vL) / b; recta y giro",
+    status: { kind: "planificado", phase: 5 },
+  },
+  {
+    id: "seguimiento",
+    area: "arena",
+    name: "Seguimiento de línea",
+    model: "Sensor virtual, error, control binario / P / PD / PID, saturación y telemetría.",
+    validation: "Recta, curva, pérdida de línea y ruido; signo y dt definidos",
+    status: { kind: "planificado", phase: 6 },
+  },
+  {
+    id: "laberinto",
+    area: "arena",
+    name: "Laberinto",
+    model: "Cuadrícula, colisiones, sensores, estados, mapa y algoritmos.",
+    validation: "Escenarios conocidos, colisión y recuperación",
+    status: { kind: "planificado", phase: 6 },
+  },
+  {
+    id: "vision",
+    area: "arena",
+    name: "Visión",
+    model: "Imágenes de prueba, espacios de color, umbral, segmentación y detección.",
+    validation: "Imágenes etiquetadas y casos de iluminación",
+    status: { kind: "planificado", phase: 6 },
+  },
+];
+
+export function isLabArea(value: unknown): value is LabArea {
+  return typeof value === "string" && (LAB_AREAS as readonly string[]).includes(value);
+}
