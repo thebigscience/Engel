@@ -46,7 +46,10 @@ function formatValue(o: OutputValue): string {
   if (o.text) return o.text;
   if (!Number.isFinite(o.value)) return "—";
   const digits = o.digits ?? 2;
-  return o.value.toLocaleString("es-MX", { minimumFractionDigits: 0, maximumFractionDigits: digits });
+  return o.value.toLocaleString("es-MX", {
+    minimumFractionDigits: 0,
+    maximumFractionDigits: digits,
+  });
 }
 
 function ParamControl({ spec, value, kids, uid, onChange }: { spec: ParamSpec; value: number; kids: boolean; uid: string; onChange: (v: number) => void }) {
@@ -159,21 +162,44 @@ export function ModelLab({ block }: { block: InteractiveBlock }) {
     const ok = goalMet(res, goal);
     setChecked(ok);
     const summary = show.map((id) => `${id}:${values[id]}`).join(";");
-    const status = goal.map((c) => describeCondition(res.outputs.find((o) => o.id === c[0]), c)).join("; ");
+    const status = goal
+      .map((c) =>
+        describeCondition(
+          res.outputs.find((o) => o.id === c[0]),
+          c,
+        ),
+      )
+      .join("; ");
     const now = goal
       .map(([id]) => res.outputs.find((o) => o.id === id))
       .filter((o): o is OutputValue => Boolean(o))
       .map((o) => `${o.label}: ${formatValue(o)}${o.text ? "" : o.unit ? ` ${o.unit}` : ""}`)
       .join("; ");
-    respond(block, { kind: "interactive", value: { achieved: ok, summary } }, { correct: ok, message: ok ? `Logrado. ${now}.` : `Todavía no. Ahora: ${now}. Se necesita: ${status}.` });
+    respond(
+      block,
+      { kind: "interactive", value: { achieved: ok, summary } },
+      {
+        correct: ok,
+        message: ok ? `Logrado. ${now}.` : `Todavía no. Ahora: ${now}. Se necesita: ${status}.`,
+      },
+    );
     if (ok) simEvent(block, "simulator_experiment_completed", { model: model.id });
   }
 
-  const specs = show.map((id) => model.params.find((p) => p.id === id)!).filter(Boolean);
+  // En los diagramas la parte se elige tocando el dibujo (cada parte es un botón accesible).
+  const specs = show.map((id) => model.params.find((p) => p.id === id)!).filter((p) => p && !(model.visual === "diagram" && p.id === "part"));
   return (
     <div className={s.lab} data-kids={kids ? "true" : undefined} data-status={result.status}>
       <div className={s.stage}>
-        <ModelVisual model={model} params={values} result={result} />
+        <ModelVisual
+          model={model}
+          params={values}
+          result={result}
+          onParam={(id, v) => {
+            const spec = model.params.find((p) => p.id === id);
+            if (spec && show.includes(id)) change(spec, v);
+          }}
+        />
         <dl className={s.outputs} aria-live="polite">
           {shown.map((o) => (
             <div key={o.id} data-flag={o.text !== undefined && o.unit === "" ? (o.value ? "yes" : "no") : undefined}>
@@ -202,7 +228,17 @@ export function ModelLab({ block }: { block: InteractiveBlock }) {
           </button>
         </div>
         <p role="status" className={s.verdict} data-ok={checked === null ? undefined : String(checked)}>
-          {checked === true ? (kids ? "¡Lo lograste!" : "Objetivo cumplido según el modelo.") : checked === false ? (kids ? "Casi. Mueve los controles y prueba otra vez." : "Aún no se cumple: revisa los resultados y ajusta.") : achieved ? "Ya cumpliste este objetivo; puedes seguir explorando." : ""}
+          {checked === true
+            ? kids
+              ? "¡Lo lograste!"
+              : "Objetivo cumplido según el modelo."
+            : checked === false
+              ? kids
+                ? "Casi. Mueve los controles y prueba otra vez."
+                : "Aún no se cumple: revisa los resultados y ajusta."
+              : achieved
+                ? "Ya cumpliste este objetivo; puedes seguir explorando."
+                : ""}
         </p>
       </div>
       <details className={s.formula}>

@@ -89,7 +89,13 @@ export type VisualId =
   | "scatter"
   | "grid-policy"
   | "cone"
-  | "camera";
+  | "camera"
+  | "grid"
+  | "image"
+  | "code"
+  | "list"
+  | "sorter"
+  | "diagram";
 
 export interface Model {
   id: string;

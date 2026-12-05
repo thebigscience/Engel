@@ -3,6 +3,7 @@
  * y los datos `draw` que calcula el modelo: si el modelo cambia, el dibujo cambia con él.
  * Los dibujos son estáticos (sin animación continua); describen su estado en `aria-label`.
  */
+import { useEffect, useRef } from "react";
 import type { Model, ModelResult, Params, SeriesSpec } from "@/simulators/models";
 import s from "./model-lab.module.css";
 
@@ -68,7 +69,11 @@ export function XYChart({ series, scatter = false, title }: { series: SeriesSpec
   const unit = (u: string) => (u ? ` (${u})` : "");
   return (
     <figure className={s.chart}>
-      <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`${title}: ${series.map((x) => x.label).join(", ")}; eje horizontal ${first.xLabel}${unit(first.xUnit)}, eje vertical ${first.yLabel}${unit(first.yUnit)}.`}>
+      <svg
+        viewBox={`0 0 ${W} ${H}`}
+        role="img"
+        aria-label={`${title}: ${series.map((x) => x.label).join(", ")}; eje horizontal ${first.xLabel}${unit(first.xUnit)}, eje vertical ${first.yLabel}${unit(first.yUnit)}.`}
+      >
         {yt.map((v) => (
           <g key={`y${v}`}>
             <line x1={L} x2={W - R} y1={sy(v)} y2={sy(v)} className={s.grid} />
@@ -95,7 +100,9 @@ export function XYChart({ series, scatter = false, title }: { series: SeriesSpec
         {series.map((sp, i) =>
           scatter && !sp.reference ? (
             <g key={sp.id} className={SERIES_CLASS[i % 4]}>
-              {sp.points.map((p, j) => (i % 2 ? <rect key={j} x={sx(p.x) - 3} y={sy(p.y) - 3} width={6} height={6} className={s.mark} /> : <circle key={j} cx={sx(p.x)} cy={sy(p.y)} r={3.2} className={s.mark} />))}
+              {sp.points.map((p, j) =>
+                i % 2 ? <rect key={j} x={sx(p.x) - 3} y={sy(p.y) - 3} width={6} height={6} className={s.mark} /> : <circle key={j} cx={sx(p.x)} cy={sy(p.y)} r={3.2} className={s.mark} />,
+              )}
             </g>
           ) : (
             <path key={sp.id} d={path(sp)} className={`${s.line} ${SERIES_CLASS[i % 4]} ${sp.reference ? s.ref : ""}`} />
@@ -138,7 +145,14 @@ function Wheel({ d }: { d: DrawData | undefined }) {
       <line x1={20} x2={340} y1={180} y2={180} className={s.ground} />
       <circle cx={20 + r} cy={180 - r} r={r} className={s.part} />
       {[0, 60, 120].map((a) => (
-        <line key={a} x1={20 + r - r * Math.cos((a * Math.PI) / 180)} y1={180 - r - r * Math.sin((a * Math.PI) / 180)} x2={20 + r + r * Math.cos((a * Math.PI) / 180)} y2={180 - r + r * Math.sin((a * Math.PI) / 180)} className={s.thin} />
+        <line
+          key={a}
+          x1={20 + r - r * Math.cos((a * Math.PI) / 180)}
+          y1={180 - r - r * Math.sin((a * Math.PI) / 180)}
+          x2={20 + r + r * Math.cos((a * Math.PI) / 180)}
+          y2={180 - r + r * Math.sin((a * Math.PI) / 180)}
+          className={s.thin}
+        />
       ))}
       <line x1={20 + r} x2={20 + r + len} y1={192} y2={192} className={s.arrow} markerEnd="url(#ml-arrow)" />
       <text x={20 + r + len / 2} y={176} textAnchor="middle" className={s.label}>
@@ -245,7 +259,13 @@ function Tip({ d }: { d: DrawData | undefined }) {
         <circle cx={48} cy={-6} r={8} className={s.dot} />
         <circle cx={x * k} cy={-h * k} r={6} className={s.cog} />
       </g>
-      <line x1={180 + x * k * Math.cos((ang * Math.PI) / 180) - h * k * Math.sin((ang * Math.PI) / 180)} y1={160 - h * k * Math.cos((ang * Math.PI) / 180) - x * k * Math.sin((ang * Math.PI) / 180)} x2={180 + x * k * Math.cos((ang * Math.PI) / 180) - h * k * Math.sin((ang * Math.PI) / 180)} y2={196} className={s.plumb} />
+      <line
+        x1={180 + x * k * Math.cos((ang * Math.PI) / 180) - h * k * Math.sin((ang * Math.PI) / 180)}
+        y1={160 - h * k * Math.cos((ang * Math.PI) / 180) - x * k * Math.sin((ang * Math.PI) / 180)}
+        x2={180 + x * k * Math.cos((ang * Math.PI) / 180) - h * k * Math.sin((ang * Math.PI) / 180)}
+        y2={196}
+        className={s.plumb}
+      />
     </Frame>
   );
 }
@@ -267,8 +287,22 @@ function RobotPath({ d }: { d: DrawData | undefined }) {
       </Frame>
     );
   }
-  const xs = pts.map((q) => q[0]);
-  const ys = pts.map((q) => q[1]);
+  const tr = arr(d, "track");
+  const trackPts: [number, number][] = [];
+  for (let i = 0; i + 1 < tr.length; i += 2) trackPts.push([tr[i]!, tr[i + 1]!]);
+  const box = arr(d, "box");
+  const all = [
+    ...pts,
+    ...trackPts,
+    ...(box.length === 4
+      ? ([
+          [box[0]!, box[1]!],
+          [box[0]! + box[2]!, box[1]! + box[3]!],
+        ] as [number, number][])
+      : []),
+  ];
+  const xs = all.map((q) => q[0]);
+  const ys = all.map((q) => q[1]);
   const span = Math.max(1e-6, Math.max(...xs) - Math.min(...xs), Math.max(...ys) - Math.min(...ys));
   const k = 170 / span;
   const cx = (Math.max(...xs) + Math.min(...xs)) / 2;
@@ -276,9 +310,12 @@ function RobotPath({ d }: { d: DrawData | undefined }) {
   const X = (x: number) => 180 + (x - cx) * k;
   const Y = (y: number) => 100 - (y - cy) * k;
   const last = pts[pts.length - 1]!;
-  const th = n(d, "heading", 0);
+  const prev = pts[Math.max(0, pts.length - 3)]!;
+  const th = Math.hypot(last[0] - prev[0], last[1] - prev[1]) > 1e-6 ? Math.atan2(last[1] - prev[1], last[0] - prev[0]) : n(d, "heading", 0);
   return (
-    <Frame label={`Trayectoria del robot: termina en (${fmt(last[0])}, ${fmt(last[1])}).`}>
+    <Frame label={`Trayectoria del robot${trackPts.length ? " sobre la pista" : ""}: termina en (${fmt(last[0])}, ${fmt(last[1])}) cm.`}>
+      {trackPts.length ? <polyline points={trackPts.map((q) => `${X(q[0]).toFixed(1)},${Y(q[1]).toFixed(1)}`).join(" ")} className={s.tape} style={{ strokeWidth: Math.max(2, 1.9 * k) }} /> : null}
+      {box.length === 4 ? <rect x={X(box[0]!)} y={Y(box[1]! + box[3]!)} width={box[2]! * k} height={box[3]! * k} className={s.partBad} /> : null}
       <polyline points={pts.map((q) => `${X(q[0]).toFixed(1)},${Y(q[1]).toFixed(1)}`).join(" ")} className={s.path} />
       <circle cx={X(pts[0]![0])} cy={Y(pts[0]![1])} r={4} className={s.dot} />
       <g transform={`translate(${X(last[0])} ${Y(last[1])}) rotate(${(-th * 180) / Math.PI})`}>
@@ -560,8 +597,316 @@ function Defs() {
   );
 }
 
+// ---------------------------------------------------------------------------
+// Cuadrícula, imagen, código, estructuras, clasificación y diagramas
+// ---------------------------------------------------------------------------
+
+const CELL_CLASS: Record<number, string | undefined> = {
+  1: s.cWall,
+  2: s.cVisited,
+  3: s.cFrontier,
+  4: s.cPath,
+  5: s.cStart,
+  6: s.cGoal,
+  7: s.cCurrent,
+  8: s.cUnknown,
+  9: s.cHidden,
+  10: s.cRobot,
+};
+const CELL_NAME: Record<number, string> = {
+  1: "pared",
+  2: "visitada",
+  3: "frontera",
+  4: "ruta",
+  5: "inicio",
+  6: "meta",
+  7: "actual",
+  8: "desconocida",
+  9: "obstáculo descubierto",
+  10: "robot",
+};
+
+function GridScene({ d }: { d: DrawData | undefined }) {
+  const w = n(d, "w", 1);
+  const h = n(d, "h", 1);
+  const cells = arr(d, "cells");
+  const costs = arr(d, "costs");
+  const labels = arr(d, "labels");
+  const size = Math.min(320 / w, 220 / h);
+  const counts = new Map<number, number>();
+  cells.forEach((c) => counts.set(c, (counts.get(c) ?? 0) + 1));
+  const legend = [...counts.keys()].filter((c) => CELL_NAME[c]).sort((a, b) => a - b);
+  return (
+    <figure className={s.chart}>
+      <svg viewBox={`0 0 ${w * size} ${h * size}`} role="img" aria-label={`Cuadrícula de ${w} × ${h}: ${legend.map((c) => `${counts.get(c)} ${CELL_NAME[c]}`).join(", ")}.`} className={s.scene}>
+        {cells.map((c, i) => {
+          const x = (i % w) * size;
+          const y = Math.floor(i / w) * size;
+          const label = labels[i] !== undefined && labels[i]! >= 0 && c !== 1 ? String(labels[i]) : costs[i] !== undefined && costs[i]! > 1 && c !== 1 ? String(costs[i]) : "";
+          return (
+            <g key={i}>
+              <rect x={x} y={y} width={size} height={size} className={`${s.cell} ${CELL_CLASS[c] ?? ""}`} />
+              {c === 10 ? <circle cx={x + size / 2} cy={y + size / 2} r={size * 0.3} className={s.cog} /> : null}
+              {label ? (
+                <text x={x + size / 2} y={y + size / 2 + 4} textAnchor="middle" className={s.cellText}>
+                  {label}
+                </text>
+              ) : null}
+            </g>
+          );
+        })}
+      </svg>
+      <figcaption className={s.legend}>
+        {legend.map((c) => (
+          <span key={c}>
+            <i className={`${s.keySquare} ${s.cellKey} ${CELL_CLASS[c] ?? ""}`} aria-hidden="true" />
+            {CELL_NAME[c]}
+          </span>
+        ))}
+      </figcaption>
+    </figure>
+  );
+}
+
+function PixelCanvas({ w, h, data, channels, label }: { w: number; h: number; data: number[]; channels: number; label: string }) {
+  const ref = useRef<HTMLCanvasElement>(null);
+  useEffect(() => {
+    const cv = ref.current;
+    const ctx = cv?.getContext("2d");
+    if (!cv || !ctx) return;
+    const img = ctx.createImageData(w, h);
+    for (let i = 0; i < w * h; i++) {
+      const [r, g, bl] = channels === 3 ? [data[3 * i] ?? 0, data[3 * i + 1] ?? 0, data[3 * i + 2] ?? 0] : [data[i] ?? 0, data[i] ?? 0, data[i] ?? 0];
+      img.data.set([r, g, bl, 255], 4 * i);
+    }
+    ctx.putImageData(img, 0, 0);
+  }, [w, h, data, channels]);
+  return <canvas ref={ref} width={w} height={h} className={s.pixels} role="img" aria-label={label} />;
+}
+
+function Overlay({ d, w, h }: { d: DrawData | undefined; w: number; h: number }) {
+  const pts = arr(d, "pts");
+  const rect = arr(d, "rect");
+  const lines = arr(d, "lines");
+  const poly = arr(d, "poly");
+  return (
+    <svg viewBox={`0 0 ${w} ${h}`} className={s.overlay} aria-hidden="true" preserveAspectRatio="none">
+      {rect.length >= 4
+        ? Array.from({ length: Math.floor(rect.length / 4) }, (_, i) => <rect key={i} x={rect[4 * i]} y={rect[4 * i + 1]} width={rect[4 * i + 2]} height={rect[4 * i + 3]} className={s.ovRect} />)
+        : null}
+      {lines.length >= 4 ? <line x1={lines[0]} y1={lines[1]} x2={lines[2]} y2={lines[3]} className={s.ovLine} /> : null}
+      {poly.length >= 6 ? <polygon points={poly.join(" ")} className={s.ovRect} /> : null}
+      {Array.from({ length: Math.floor(pts.length / 2) }, (_, i) => (
+        <path key={i} d={`M${pts[2 * i]! - 1.6} ${pts[2 * i + 1]}h3.2M${pts[2 * i]} ${pts[2 * i + 1]! - 1.6}v3.2`} className={s.ovPoint} />
+      ))}
+    </svg>
+  );
+}
+
+function ImageScene({ d }: { d: DrawData | undefined }) {
+  const w = n(d, "w", 1);
+  const h = n(d, "h", 1);
+  const a = arr(d, "a");
+  const b = arr(d, "b");
+  return (
+    <div className={s.images}>
+      <figure>
+        <div className={s.pixelBox}>
+          <PixelCanvas w={w} h={h} data={a} channels={n(d, "ac", 3)} label={`Imagen original de ${w} × ${h} píxeles.`} />
+          {b.length ? null : <Overlay d={d} w={w} h={h} />}
+        </div>
+        <figcaption>Original</figcaption>
+      </figure>
+      {b.length ? (
+        <figure>
+          <div className={s.pixelBox}>
+            <PixelCanvas w={w} h={h} data={b} channels={n(d, "bc", 1)} label={`Resultado de la operación, ${w} × ${h} píxeles.`} />
+            <Overlay d={d} w={w} h={h} />
+          </div>
+          <figcaption>Resultado</figcaption>
+        </figure>
+      ) : null}
+    </div>
+  );
+}
+
+function CodeScene({ d }: { d: DrawData | undefined }) {
+  const code = typeof d?.code === "string" ? d.code.split("\n") : [];
+  const line = n(d, "line", -1);
+  const vars = typeof d?.vars === "string" && d.vars ? d.vars.split("|") : [];
+  const consoleText = typeof d?.console === "string" ? d.console : "";
+  const stack = typeof d?.stack === "string" && d.stack ? d.stack.split("|") : [];
+  const lang = d?.lang === "python" ? "Python" : d?.lang === "git" ? "Git" : "Arduino C++";
+  return (
+    <div className={s.codeView}>
+      <pre className={s.code} aria-label={`Programa en ${lang}; línea activa ${line + 1}.`}>
+        {code.map((l, i) => (
+          <span key={i} className={i === line ? s.codeActive : undefined} aria-current={i === line ? "step" : undefined}>
+            <span className={s.lineNo} aria-hidden="true">
+              {i + 1}
+            </span>
+            {l || " "}
+            {"\n"}
+          </span>
+        ))}
+      </pre>
+      <div className={s.memory}>
+        <p className={s.memTitle}>Memoria</p>
+        {vars.length ? (
+          <table className={s.varTable}>
+            <tbody>
+              {vars.map((v) => {
+                const [k, ...rest] = v.split("=");
+                return (
+                  <tr key={v}>
+                    <th scope="row">{k}</th>
+                    <td>{rest.join("=")}</td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+        ) : (
+          <p className={s.muted}>Sin variables todavía.</p>
+        )}
+        {stack.length ? (
+          <>
+            <p className={s.memTitle}>Pila de llamadas</p>
+            <ol className={s.stack} reversed>
+              {[...stack].reverse().map((c, i) => (
+                <li key={i}>{c}</li>
+              ))}
+            </ol>
+          </>
+        ) : null}
+        {consoleText ? (
+          <>
+            <p className={s.memTitle}>Salida</p>
+            <pre className={s.console}>{consoleText}</pre>
+          </>
+        ) : null}
+      </div>
+    </div>
+  );
+}
+
+function ListScene({ d }: { d: DrawData | undefined }) {
+  const items = typeof d?.items === "string" && d.items ? d.items.split("|") : [];
+  const kind = n(d, "kind", 0);
+  const names = ["Pila: entra y sale por arriba", "Cola: entra por la derecha, sale por la izquierda", "Cola de prioridad: sale el menor", "Conjunto: sin repetidos"];
+  return (
+    <figure className={s.chart}>
+      <div className={kind === 0 ? s.stackBox : s.queueBox} role="img" aria-label={`${names[kind]}. Contenido: ${items.join(", ") || "vacía"}.`}>
+        {(kind === 0 ? [...items].reverse() : items).map((it, i) => (
+          <span key={`${it}-${i}`} className={s.item}>
+            {it}
+          </span>
+        ))}
+        {items.length === 0 ? <span className={s.muted}>vacía</span> : null}
+      </div>
+      <figcaption className={s.legend}>{names[kind]}</figcaption>
+    </figure>
+  );
+}
+
+function SorterScene({ d }: { d: DrawData | undefined }) {
+  const cats = typeof d?.cats === "string" ? d.cats.split("|") : [];
+  const placed = typeof d?.placed === "string" ? d.placed.split("|").map((x) => x.split("§") as [string, string]) : [];
+  const why = typeof d?.why === "string" && d.why ? d.why.split("|") : [];
+  return (
+    <div className={s.sorter}>
+      <div
+        className={s.bins}
+        style={{
+          gridTemplateColumns: `repeat(${Math.min(cats.length, 3)}, minmax(0, 1fr))`,
+        }}
+      >
+        {cats.map((c, ci) => (
+          <section key={c} className={s.bin} aria-label={`Grupo ${c}`}>
+            <h4>{c}</h4>
+            <ul>
+              {placed
+                .filter(([, v]) => Number(v) === ci)
+                .map(([label]) => (
+                  <li key={label}>{label}</li>
+                ))}
+            </ul>
+          </section>
+        ))}
+      </div>
+      {why.length ? (
+        <details className={s.why}>
+          <summary>Por qué va cada uno en su grupo</summary>
+          <ul>
+            {why.map((w) => (
+              <li key={w}>{w}</li>
+            ))}
+          </ul>
+        </details>
+      ) : null}
+    </div>
+  );
+}
+
+function DiagramScene({ d, onParam }: { d: DrawData | undefined; onParam?: (id: string, v: number) => void }) {
+  const parts = typeof d?.parts === "string" ? d.parts.split("|").map((p) => p.split("§")) : [];
+  const links = typeof d?.links === "string" && d.links ? d.links.split("|").map((p) => p.split("§")) : [];
+  const sel = n(d, "sel", -1);
+  const center = (id: string) => {
+    const p = parts.find((q) => q[0] === id);
+    return p
+      ? {
+          x: Number(p[2]) + Number(p[4]) / 2,
+          y: Number(p[3]) + Number(p[5]) / 2,
+        }
+      : null;
+  };
+  return (
+    <svg viewBox="0 0 360 220" className={s.scene} role="group" aria-label="Diagrama: toca una parte para ver qué hace">
+      <Defs />
+      {links.map(([a, b, label], i) => {
+        const p = center(a!);
+        const q = center(b!);
+        if (!p || !q) return null;
+        return (
+          <g key={i}>
+            <line x1={p.x} y1={p.y} x2={q.x} y2={q.y} className={s.wire} />
+            {label ? (
+              <text x={(p.x + q.x) / 2} y={(p.y + q.y) / 2 - 4} textAnchor="middle" className={s.label}>
+                {label}
+              </text>
+            ) : null}
+          </g>
+        );
+      })}
+      {parts.map(([id, label, x, y, w, h], i) => (
+        <g
+          key={id}
+          role="button"
+          tabIndex={0}
+          aria-pressed={sel === i}
+          aria-label={label}
+          className={s.part2}
+          onClick={() => onParam?.("part", i)}
+          onKeyDown={(e) => {
+            if (e.key === "Enter" || e.key === " ") {
+              e.preventDefault();
+              onParam?.("part", i);
+            }
+          }}
+        >
+          <rect x={Number(x)} y={Number(y)} width={Number(w)} height={Number(h)} rx={6} className={sel === i ? s.partSel : s.partBox} />
+          <text x={Number(x) + Number(w) / 2} y={Number(y) + Number(h) / 2 + 4} textAnchor="middle" className={s.partLabel}>
+            {label}
+          </text>
+        </g>
+      ))}
+    </svg>
+  );
+}
+
 /** Escena + gráfica del modelo. Devuelve null si el modelo no tiene representación propia. */
-export function ModelVisual({ model, params, result }: { model: Model; params: Params; result: ModelResult }) {
+export function ModelVisual({ model, params, result, onParam }: { model: Model; params: Params; result: ModelResult; onParam?: (id: string, v: number) => void }) {
   const d = result.draw;
   const series = result.series ?? [];
   let scene: React.ReactNode = null;
@@ -622,6 +967,24 @@ export function ModelVisual({ model, params, result }: { model: Model; params: P
       break;
     case "arm":
       scene = <Arm d={d} />;
+      break;
+    case "grid":
+      scene = <GridScene d={d} />;
+      break;
+    case "image":
+      scene = <ImageScene d={d} />;
+      break;
+    case "code":
+      scene = <CodeScene d={d} />;
+      break;
+    case "list":
+      scene = <ListScene d={d} />;
+      break;
+    case "sorter":
+      scene = <SorterScene d={d} />;
+      break;
+    case "diagram":
+      scene = <DiagramScene d={d} onParam={onParam} />;
       break;
     default:
       scene = null;

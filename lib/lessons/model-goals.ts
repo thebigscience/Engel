@@ -13,7 +13,8 @@
  * se cumpla con los valores iniciales y que exista al menos una combinación alcanzable con
  * los controles visibles (búsqueda en rejilla).
  */
-import { clampParam, defaults, getModel, type Model, type ModelResult, type OutputValue } from "@/simulators/models";
+import { clampParam, defaults, type Model, type ModelResult, type OutputValue } from "@/simulators/models";
+import { getModel } from "./model-registry";
 
 export type GoalCondition = [output: string, min: number | null, max: number | null];
 
@@ -49,11 +50,19 @@ export function readModelLab(config: Record<string, unknown>): ModelLabRead {
   if (raw !== undefined) {
     if (typeof raw !== "object" || raw === null) return { ok: false, error: "model-lab: params debe ser un objeto" };
     for (const [k, v] of Object.entries(raw)) {
-      if (!ids.has(k)) return { ok: false, error: `model-lab: parámetro inexistente «${k}» en ${id}` };
+      if (!ids.has(k))
+        return {
+          ok: false,
+          error: `model-lab: parámetro inexistente «${k}» en ${id}`,
+        };
       if (typeof v !== "number" || !Number.isFinite(v)) return { ok: false, error: `model-lab: valor inválido para «${k}»` };
       const spec = model.params.find((p) => p.id === k)!;
       const c = clampParam(spec, v);
-      if (Math.abs(c - v) > 1e-9) return { ok: false, error: `model-lab: «${k}» = ${v} fuera de rango o de paso en ${id}` };
+      if (Math.abs(c - v) > 1e-9)
+        return {
+          ok: false,
+          error: `model-lab: «${k}» = ${v} fuera de rango o de paso en ${id}`,
+        };
       initial[k] = v;
     }
   }
@@ -76,8 +85,18 @@ export function readModelLab(config: Record<string, unknown>): ModelLabRead {
   }
   const probe = model.compute(initial);
   const outIds = new Set(probe.outputs.map((o) => o.id));
-  for (const o of outputs ?? []) if (!outIds.has(o)) return { ok: false, error: `model-lab: resultado inexistente «${o}» en ${id}` };
-  for (const [o] of goal) if (!outIds.has(o)) return { ok: false, error: `model-lab: el objetivo usa un resultado inexistente «${o}» en ${id}` };
+  for (const o of outputs ?? [])
+    if (!outIds.has(o))
+      return {
+        ok: false,
+        error: `model-lab: resultado inexistente «${o}» en ${id}`,
+      };
+  for (const [o] of goal)
+    if (!outIds.has(o))
+      return {
+        ok: false,
+        error: `model-lab: el objetivo usa un resultado inexistente «${o}» en ${id}`,
+      };
   return { ok: true, config: { model, initial, show, outputs, goal } };
 }
 

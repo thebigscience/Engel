@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { ALL_MODELS, MODELS, clampParam, defaults, getModel, type Model } from "@/simulators/models";
+import { clampParam, defaults, type Model } from "@/simulators/models";
+import { ALL_MODELS, getModel } from "@/lib/lessons/model-registry";
 import { findSolution, goalMet, readModelLab } from "@/lib/lessons/model-goals";
 
 const out = (m: Model, p: Record<string, number>, id: string) => {
@@ -11,7 +12,7 @@ const val = (id: string, p: Record<string, number>, o: string) => out(getModel(i
 
 describe("registro de modelos", () => {
   it("ids únicos y metadatos completos", () => {
-    expect(MODELS.size).toBe(ALL_MODELS.length);
+    expect(new Set(ALL_MODELS.map((m) => m.id)).size).toBe(ALL_MODELS.length);
     for (const m of ALL_MODELS) {
       expect(m.formula.length, m.id).toBeGreaterThan(0);
       expect(m.assumptions.length, m.id).toBeGreaterThan(20);
@@ -59,7 +60,7 @@ describe("física y matemáticas de referencia", () => {
   });
   it("ultrasonido: 2·d/c", () => {
     const c = 331.3 + 0.606 * 20;
-    expect(val("ultrasonic-echo", { d: 100, T: 20 }, "t")).toBeCloseTo((2 * 1) / c * 1e6, 3);
+    expect(val("ultrasonic-echo", { d: 100, T: 20 }, "t")).toBeCloseTo(((2 * 1) / c) * 1e6, 3);
   });
   it("LED: corriente con caída directa de 2 V", () => {
     expect(val("led-brightness", { V: 5, R: 150 }, "I")).toBeCloseTo(20, 6);
@@ -152,5 +153,75 @@ describe("configuración y objetivos de model-lab", () => {
     const bad = readModelLab({ model: "ohm-law", params: { V: 5 }, show: ["R"], goal: [["I", 900, null]] });
     if (!bad.ok) throw new Error(bad.error);
     expect(findSolution(bad.config)).toBeNull();
+  });
+});
+
+describe("algoritmos sobre cuadrícula", () => {
+  const cost = (algo: number) => val("grid-search", { map: 1, algo, step: 80 }, "cost");
+  it("Dijkstra y A* encuentran el costo mínimo; BFS no considera el costo del terreno", () => {
+    expect(cost(2)).toBe(10);
+    expect(cost(3)).toBe(10);
+    expect(cost(0)).toBeGreaterThan(10);
+  });
+  it("A* expande menos celdas que Dijkstra con la misma ruta óptima", () => {
+    expect(val("grid-search", { map: 1, algo: 3, step: 80 }, "expanded")).toBeLessThan(val("grid-search", { map: 1, algo: 2, step: 80 }, "expanded"));
+  });
+  it("replanificar cuando aparece un obstáculo permite llegar a la meta", () => {
+    expect(val("replan", { aware: 1, step: 30 }, "goal")).toBe(1);
+  });
+  it("la exploración por fronteras usa menos movimientos que DFS", () => {
+    expect(val("exploration", { map: 0, strategy: 1, step: 200 }, "total")).toBeLessThan(val("exploration", { map: 0, strategy: 0, step: 200 }, "total"));
+  });
+});
+
+describe("visión por computadora con operaciones reales", () => {
+  it("con sombra, el umbral adaptativo se equivoca en menos píxeles que Otsu", () => {
+    expect(val("img-threshold", { scene: 1, method: 2 }, "wrong")).toBeLessThan(val("img-threshold", { scene: 1, method: 1 }, "wrong"));
+  });
+  it("la apertura morfológica elimina las motas sueltas", () => {
+    expect(val("img-morphology", { op: 0 }, "blobs")).toBeGreaterThan(10);
+    expect(val("img-morphology", { op: 2 }, "blobs")).toBeLessThan(val("img-morphology", { op: 0 }, "blobs"));
+  });
+  it("la plantilla reconoce la letra sin rotar y pierde correlación al girarla", () => {
+    expect(val("img-template", { letter: 0, rot: 0 }, "sH")).toBeGreaterThan(0.9);
+    expect(val("img-template", { letter: 0, rot: 90 }, "sH")).toBeLessThan(0.9);
+  });
+  it("el marcador girado se lee solo al probar las cuatro rotaciones", () => {
+    expect(val("img-marker", { check: 0 }, "ok")).toBe(0);
+    expect(val("img-marker", { check: 1 }, "ok")).toBe(1);
+  });
+  it("corregir con el coeficiente de distorsión verdadero endereza las líneas", () => {
+    expect(val("img-distortion", { k1: -0.24 }, "bend")).toBeLessThan(0.5);
+    expect(val("img-distortion", { k1: 0 }, "bend")).toBeGreaterThan(1.5);
+  });
+  it("la tubería completa (suavizado, umbral adaptativo, apertura, ROI) reduce el error de la línea", () => {
+    expect(Math.abs(val("img-pipeline", { blur: 1, thr: 2, open: 1, roi: 1 }, "err"))).toBeLessThan(Math.abs(val("img-pipeline", {}, "err")));
+  });
+});
+
+describe("trazas de programas", () => {
+  it("el ciclo termina con N parpadeos", () => {
+    const m = getModel("prog-loops")!;
+    const r = m.compute({ ...defaults(m), N: 3, step: 120 });
+    expect(r.outputs.find((o) => o.id === "done")!.value).toBe(1);
+    expect(String(r.draw?.vars)).toContain("parpadeos=3");
+  });
+  it("cada traza declara que no es un compilador", () => {
+    for (const m of ALL_MODELS.filter((x) => x.visual === "code" && x.id.startsWith("prog-"))) expect(m.assumptions.toLowerCase(), m.id).toContain("compilador");
+  });
+});
+
+describe("seguidor de línea", () => {
+  it("lazo cerrado corrige la diferencia entre motores; lazo abierto no", () => {
+    expect(val("open-closed", { mode: 1 }, "dev")).toBeLessThan(2);
+    expect(val("open-closed", { mode: 0 }, "dev")).toBeGreaterThan(20);
+  });
+  it("con reglas sensatas el robot completa la pista", () => {
+    const p = { n: 2, track: 0, v: 20, rNone: 0, rLeft: 1, rRight: 2, rBoth: 0 };
+    expect(val("rule-follower", p, "progress")).toBeGreaterThan(95);
+  });
+  it("sin reducir velocidad en curvas el robot derrapa a alta velocidad", () => {
+    expect(out(getModel("adaptive-speed")!, { vmax: 100, k: 0 }, "outcome").text).toBe("derrapó");
+    expect(out(getModel("adaptive-speed")!, { vmax: 100, k: 40 }, "outcome").text).toBe("vuelta completa");
   });
 });

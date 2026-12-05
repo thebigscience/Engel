@@ -1,10 +1,16 @@
 /**
- * Registro de modelos del laboratorio genérico `model-lab`.
+ * Registro de modelos de SIMULACIÓN del laboratorio genérico `model-lab`.
+ * Las actividades de contenido (clasificar, explorar diagramas) se registran en
+ * lib/lessons/model-registry.ts junto con estos modelos.
  */
 import { ADVANCED_MODELS } from "./advanced";
 import { COMMS_MODELS } from "./comms";
 import { CONTROL_MODELS } from "./control";
 import { ELECTRICITY_MODELS } from "./electricity";
+import { GRID_MODELS } from "./grid";
+import { LINE_MODELS } from "./line";
+import { PROGRAM_MODELS } from "./programs";
+import { VISION_MODELS } from "./vision";
 import { MECHANICS_MODELS } from "./mechanics";
 import { SENSOR_MODELS } from "./sensors";
 import { SPATIAL_MODELS } from "./spatial";
@@ -18,6 +24,10 @@ export const ALL_MODELS: readonly Model[] = [
   ...COMMS_MODELS,
   ...SPATIAL_MODELS,
   ...ADVANCED_MODELS,
+  ...GRID_MODELS,
+  ...VISION_MODELS,
+  ...PROGRAM_MODELS,
+  ...LINE_MODELS,
 ];
 
 export const MODELS: ReadonlyMap<string, Model> = new Map(ALL_MODELS.map((m) => [m.id, m]));
