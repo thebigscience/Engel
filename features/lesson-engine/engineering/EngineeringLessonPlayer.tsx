@@ -1,11 +1,14 @@
 "use client";
 /**
- * Reproductor Engineering: índice de pasos a un lado, migas de pan hacia la ruta y una
- * pantalla por fase de la disciplina (intuición, fundamento, cálculo, experimento…).
- * Comparte progreso, compuertas y eventos con Kids (core/useLessonController).
+ * Reproductor Engineering con formato de libro de ciencia interactivo (SCA-05): un solo índice
+ * en el margen (pasos y, dentro del paso actual, sus secciones según la disciplina, con la que
+ * se está leyendo resaltada), una cabeza de página con la disciplina y la sección de la matriz,
+ * y una columna de lectura donde el contenido domina. Comparte progreso, compuertas y eventos
+ * con Kids (core/useLessonController).
  */
 import Link from "next/link";
-import { useRef, type RefObject } from "react";
+import { useEffect, useRef, useState, type RefObject } from "react";
+import { DISCIPLINE_NAME } from "@/content/curriculum/disciplines";
 import { COMPETENCY_LABELS } from "@/content/lessons/competencies";
 import { ROUTES } from "@/content/routes";
 import { competencyEvidence, MASTERY_LABEL } from "@/lib/lessons/mastery";
@@ -16,7 +19,7 @@ import { LessonLoading, LessonNotices, ResetControl } from "../core/LessonNotice
 import { useLessonController, type LessonController } from "../core/useLessonController";
 import { LessonRuntimeProvider } from "../runtime";
 import styles from "../engine.module.css";
-import { ConceptRenderer } from "./ConceptRenderer";
+import { ConceptRenderer, conceptParts, partAnchor } from "./ConceptRenderer";
 
 export function EngineeringLessonPlayer({ lesson }: { lesson: LessonDefinition }) {
   const headingRef = useRef<HTMLHeadingElement>(null);
@@ -61,9 +64,16 @@ export function EngineeringLessonPlayer({ lesson }: { lesson: LessonDefinition }
                 <Completion lesson={lesson} c={c} headingRef={headingRef} />
               ) : (
                 <>
-                  <p className={styles.stepCount}>
-                    Paso {c.stepIndex + 1} de {lesson.steps.length}
-                    {c.step.label && c.step.label !== c.step.title ? ` · ${c.step.label}` : ""}
+                  <p className={styles.runningHead}>
+                    {c.step.discipline ? (
+                      <span>
+                        {DISCIPLINE_NAME[c.step.discipline]}
+                        {c.step.concept ? `, sección ${c.step.concept.split("-")[0]}` : ""}
+                      </span>
+                    ) : null}
+                    <span className={styles.stepCount}>
+                      Paso {c.stepIndex + 1} de {lesson.steps.length}
+                    </span>
                   </p>
                   <h2 id="step-heading" ref={headingRef} tabIndex={-1} className={styles.stepHeading}>
                     {c.step.title}
@@ -113,9 +123,43 @@ function BottomNav({ lesson, c }: { lesson: LessonDefinition; c: LessonControlle
   );
 }
 
+/** Sección visible ahora: la última cuyo título ya pasó la parte alta de la ventana. */
+function useActiveSection(ids: readonly string[]): string | null {
+  const [active, setActive] = useState<string | null>(null);
+  const key = ids.join("|");
+  useEffect(() => {
+    const list = key ? key.split("|") : [];
+    if (!list.length || typeof window === "undefined") return;
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      let current = list[0] ?? null;
+      for (const id of list) {
+        const el = document.getElementById(id);
+        if (el && el.getBoundingClientRect().top <= window.innerHeight * 0.3) current = id;
+      }
+      setActive(current);
+    };
+    const onScroll = () => {
+      if (!frame) frame = window.requestAnimationFrame(update);
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      if (frame) window.cancelAnimationFrame(frame);
+    };
+  }, [key]);
+  // Al cambiar de paso, mientras no se mide, vale la primera sección.
+  return active !== null && ids.includes(active) ? active : (ids[0] ?? null);
+}
+
 function StepNav({ lesson, c }: { lesson: LessonDefinition; c: LessonController }) {
+  const parts = c.showCompletion ? null : conceptParts(c.step);
+  const anchors = parts?.map(({ part }) => partAnchor(c.step, part.id)) ?? [];
+  const active = useActiveSection(anchors);
   return (
-    <nav className={styles.stepNav} aria-label="Pasos de la lección">
+    <nav className={styles.stepNav} aria-label="Índice de la lección">
       <ol>
         {lesson.steps.map((st, i) => {
           const current = i === c.stepIndex;
@@ -130,6 +174,20 @@ function StepNav({ lesson, c }: { lesson: LessonDefinition; c: LessonController 
                 <span>{st.title}</span>
                 {!enabled ? <span className={styles.srOnly}> (bloqueado)</span> : null}
               </button>
+              {current && parts ? (
+                <ol className={styles.tocParts} aria-label={`Secciones de ${st.title}`}>
+                  {parts.map(({ part }) => {
+                    const id = partAnchor(st, part.id);
+                    return (
+                      <li key={part.id}>
+                        <a href={`#${id}`} aria-current={active === id ? "location" : undefined}>
+                          {part.title}
+                        </a>
+                      </li>
+                    );
+                  })}
+                </ol>
+              ) : null}
             </li>
           );
         })}

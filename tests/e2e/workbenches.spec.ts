@@ -18,7 +18,8 @@ async function shot(page: Page, info: { project: { name: string } }, name: strin
 test("Convolución: Sobel x en uint8 borra el borde izquierdo y el reto se cumple con un kernel de bordes", async ({ page }, info) => {
   const errors = trackErrors(page);
   await page.goto("/lecciones/line-filtros-y-morfologia");
-  const experiment = page.locator("[data-part=experimenta]");
+  // Visión (SCA-05): la simulación está en «Resultado» y el reto en «Aplicación».
+  const experiment = page.locator("[data-discipline=vision] [data-part=resultado]");
   await experiment.getByRole("button", { name: "Sobel x" }).click();
   await expect(experiment.getByText(/Suma = -633; recortado a 0–255 = 0 \(los negativos se vuelven 0\)/)).toBeVisible();
 
@@ -31,7 +32,7 @@ test("Convolución: Sobel x en uint8 borra el borde izquierdo y el reto se cumpl
   await expect(experiment.getByText("Cálculo en el píxel (3, 2)")).toBeVisible();
   await shot(page, info, "banco-convolucion");
 
-  const practice = page.locator("[data-part=practica]");
+  const practice = page.locator("[data-discipline=vision] [data-part=aplicacion]");
   await practice.getByRole("button", { name: "Comprobar con el modelo" }).click();
   await expect(practice.getByText("Aún no se cumple: revisa los resultados y ajusta.")).toBeVisible();
   await practice.getByRole("button", { name: "Laplaciano" }).click();
@@ -43,7 +44,8 @@ test("Convolución: Sobel x en uint8 borra el borde izquierdo y el reto se cumpl
 test("SLAM de cuadrícula: recorrido paso a paso y reto de partículas", async ({ page }, info) => {
   const errors = trackErrors(page);
   await page.goto("/lecciones/maze-slam-y-kalman");
-  const experiment = page.locator("[data-part=experimenta]");
+  // Navegación (SCA-05): la simulación está en «Ejecución» y el reto en «Pruebas».
+  const experiment = page.locator("[data-discipline=navegacion] [data-part=ejecucion]");
   await expect(experiment.getByRole("img", { name: /Laberinto real/ })).toBeVisible();
   await experiment.getByRole("button", { name: "Inicio", exact: true }).click();
   await expect(experiment.getByText(/^Paso 0 de \d+: inicio\./)).toBeVisible();
@@ -51,7 +53,7 @@ test("SLAM de cuadrícula: recorrido paso a paso y reto de partículas", async (
   await expect(experiment.getByText(/^Paso 1 de \d+:/)).toBeVisible();
   await shot(page, info, "banco-slam");
 
-  const practice = page.locator("[data-part=practica]");
+  const practice = page.locator("[data-discipline=navegacion] [data-part=pruebas]");
   await practice.getByRole("button", { name: "10", exact: true }).click();
   await practice.getByRole("button", { name: "Comprobar con el modelo" }).click();
   await expect(practice.getByText("Aún no se cumple: revisa los resultados y ajusta.")).toBeVisible();

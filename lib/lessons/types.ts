@@ -426,7 +426,13 @@ export interface LessonStep {
    * composición visual de la pantalla.
    */
   scene?: string;
+  /** Engineering: disciplina del concepto; decide la composición del paso (SCA-05). */
+  discipline?: Discipline;
 }
+
+/** Disciplinas de Engineering (content/curriculum/disciplines.ts). */
+export const DISCIPLINES = ["matematicas", "fisica", "electronica", "mecanica", "programacion", "vision", "control", "navegacion"] as const;
+export type Discipline = (typeof DISCIPLINES)[number];
 
 export type RobotPart = "body" | "eyes" | "antenna" | "wheels" | "sensors" | "arm";
 

@@ -32,6 +32,7 @@ import { isGraded } from "@/lib/lessons/types";
 import { getConcept, sectionOf, type Pathway } from "./catalog";
 import { composeKidsSteps } from "./kids-compose";
 import { KIDS_EXPERIENCE_OF } from "@/content/curriculum/kids-experiences";
+import { disciplineOf } from "@/content/curriculum/disciplines";
 
 /** Elemento que no aplica a un concepto, con su justificación. */
 export interface NA {
@@ -338,7 +339,8 @@ function engineeringStep(spec: CurriculumLessonSpec, unit: ConceptUnit, index: n
   const items = connect?.(unit.id) ?? [];
   if (items.length) blocks.push({ kind: "connections", id: `${s}-links`, items });
   else if (links.after.length) blocks.push({ kind: "text", id: `${s}-links`, body: [`Después usarás esto en: ${linkNames(links.after)}.`] });
-  return { id: `${s}-paso`, title: matrix?.concepto ?? conceptName(unit), label: conceptName(unit), concept: unit.id, blocks };
+  const discipline = disciplineOf(unit.id);
+  return { id: `${s}-paso`, title: matrix?.concepto ?? conceptName(unit), label: conceptName(unit), concept: unit.id, ...(discipline ? { discipline } : {}), blocks };
 }
 
 /** Títulos de las lecciones que preceden a esta (sus prerrequisitos) y de las que la usan como prerrequisito. */

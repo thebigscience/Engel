@@ -2746,3 +2746,333 @@ button.lineNo {
   background: var(--accent-soft);
   font-weight: 700;
 }
+
+/* ==========================================================================
+   Engineering: libro de ciencia interactivo (SCA-05)
+   Plex Sans para la interfaz y los títulos; Plex Serif para leer; el contenido manda.
+   Un solo índice en el margen (pasos y secciones); la página es una hoja continua donde el
+   texto se lee a 68 caracteres y las figuras, fórmulas y simulaciones usan todo el ancho.
+   ========================================================================== */
+.eng {
+  --read: var(--font-eng-serif, "Iowan Old Style", Georgia, serif);
+  --measure: 68ch;
+  max-width: 1240px;
+}
+
+.eng .lessonTitle {
+  font-size: clamp(1.75rem, 1.3rem + 1.6vw, 2.5rem);
+  letter-spacing: -0.02em;
+}
+
+.eng .lessonSub {
+  font-family: var(--read);
+  font-size: 1.125rem;
+}
+
+.eng .metaRow li {
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+}
+
+.eng .metaRow {
+  gap: var(--space-2) var(--space-5);
+}
+
+.eng .stage {
+  gap: var(--space-3);
+  border-radius: var(--radius-md);
+}
+
+@media (min-width: 720px) {
+  .eng .stage {
+    padding: var(--space-6) clamp(var(--space-5), 4vw, var(--space-8, 4rem)) var(--space-7);
+  }
+}
+
+.eng .stage > * {
+  max-width: none;
+}
+
+.runningHead {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-4);
+  margin: 0;
+  padding-bottom: var(--space-2);
+  border-bottom: 1px solid var(--border);
+  font-size: 0.875rem;
+  color: var(--text-2);
+}
+
+.runningHead .stepCount {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.eng .stepHeading {
+  margin-top: var(--space-3);
+  font-size: clamp(1.625rem, 1.2rem + 1.4vw, 2.25rem);
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+}
+
+/* Lectura: serif, medida de libro. */
+.eng .prose p,
+.eng .callout p:not(.calloutTitle),
+.eng .more .prose p {
+  font-family: var(--read);
+  font-size: 1.0625rem;
+  line-height: 1.7;
+}
+
+.eng :is(.prose, .callout, .more, .leadQuestion, .concept, .exercise) {
+  max-width: var(--measure);
+}
+
+/* Secciones del paso */
+.eng .conceptParts {
+  gap: var(--space-8, 4rem);
+  margin-top: var(--space-4);
+}
+
+.eng .partTitle {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-3);
+  padding-bottom: 0;
+  border-bottom: 0;
+  color: var(--text);
+  font-size: 1.375rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.partNum {
+  min-width: 1.5ch;
+  color: var(--route, var(--action));
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+}
+
+@media (min-width: 1024px) {
+  .partNav {
+    display: none;
+  }
+}
+
+/* Pregunta de entrada */
+.leadQuestion {
+  margin: 0;
+  padding-left: var(--space-4);
+  border-left: 3px solid var(--route, var(--action));
+  font-family: var(--read);
+  font-size: 1.375rem;
+  font-style: italic;
+  line-height: 1.45;
+}
+
+.leadQuestionLabel {
+  display: block;
+  margin-bottom: var(--space-1);
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  font-style: normal;
+  font-weight: 600;
+  color: var(--text-2);
+}
+
+/* Concepto como texto de libro */
+.eng .concept {
+  border: 0;
+  border-radius: 0;
+  overflow: visible;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.eng .conceptHead {
+  padding: 0;
+  background: none;
+  border: 0;
+  align-items: flex-start;
+}
+
+.eng .conceptHead :is(h3, h4) {
+  font-size: 1.5rem;
+  letter-spacing: -0.01em;
+}
+
+.eng .conceptMeta {
+  display: flex;
+  gap: var(--space-4);
+  margin: 0;
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm, 6px);
+  background: var(--surface-2);
+}
+
+.eng .conceptMeta div {
+  display: flex;
+  flex-direction: column;
+}
+
+.eng .conceptMeta dt {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--text-2);
+}
+
+.eng .conceptMeta dd {
+  margin: 0;
+  color: var(--text);
+}
+
+.conceptLead {
+  margin: 0;
+  font-family: var(--read);
+  font-size: 1.25rem;
+  line-height: 1.6;
+}
+
+.eng .conceptRows {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.eng .conceptRow {
+  display: block;
+  padding: 0;
+  border: 0;
+}
+
+.eng .conceptRow dt {
+  margin-bottom: 2px;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.eng .conceptRow dd {
+  font-family: var(--read);
+  font-size: 1.0625rem;
+  line-height: 1.7;
+}
+
+/* Fórmula: ecuación centrada, como en un libro. */
+.eng .formulaMain {
+  border: 0;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  border-radius: 0;
+  background: none;
+  font-size: 2.125rem;
+}
+
+/* Índice del margen */
+@media (min-width: 1024px) {
+  .eng .layout {
+    grid-template-columns: 228px minmax(0, 1fr);
+    gap: var(--space-6);
+  }
+  .eng .stepNav {
+    max-height: calc(100vh - 2 * var(--space-5));
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+}
+
+.tocParts {
+  margin: var(--space-1) 0 var(--space-3) 26px !important;
+  padding: 0 !important;
+  list-style: none;
+  border-left: 1px solid var(--border);
+  flex-direction: column !important;
+  gap: 0 !important;
+}
+
+@media (max-width: 1023px) {
+  .tocParts {
+    display: none !important;
+  }
+}
+
+.tocParts a {
+  display: block;
+  margin-left: -1px;
+  padding: 5px var(--space-3);
+  border-left: 2px solid transparent;
+  color: var(--text-2);
+  font-size: 0.875rem;
+  line-height: 1.35;
+  text-decoration: none;
+}
+
+.tocParts a:hover {
+  color: var(--text);
+}
+
+.tocParts a[aria-current="location"] {
+  border-left-color: var(--route, var(--action));
+  color: var(--text);
+  font-weight: 600;
+}
+
+/* Disciplinas: la composición cambia, y también lo que domina cada sección. */
+[data-discipline="programacion"] [data-part="codigo"] :is(pre, code) {
+  font-size: 0.9375rem;
+}
+
+[data-discipline="vision"] [data-part="imagen"] .figure,
+[data-discipline="mecanica"] [data-part="mecanismo"] .figure,
+[data-discipline="navegacion"] [data-part="situacion"] .figure,
+[data-discipline="fisica"] [data-part="fenomeno"] .figure {
+  padding: var(--space-4);
+  border-radius: var(--radius-md);
+  background: var(--surface-2);
+}
+
+[data-discipline="matematicas"] [data-part="derivacion"] .formulaMain,
+[data-discipline="control"] [data-part="modelo"] .formulaMain {
+  font-size: 2.375rem;
+}
+
+[data-discipline="electronica"] [data-part="diagnostico"] .more {
+  border-left: 3px solid var(--warning, var(--border-strong));
+}
+
+/* Nota al margen: con espacio, el símbolo y la unidad salen de la columna de lectura. */
+@media (min-width: 1280px) {
+  .eng .concept {
+    display: grid;
+    grid-template-columns: minmax(0, var(--measure)) minmax(150px, 200px);
+    column-gap: var(--space-7);
+    row-gap: var(--space-4);
+    max-width: none;
+    align-items: start;
+  }
+  .eng .conceptHead {
+    display: contents;
+  }
+  .eng .conceptHead > :is(h3, h4) {
+    grid-column: 1;
+  }
+  .eng .conceptMeta {
+    grid-column: 2;
+    grid-row: 1 / span 3;
+    flex-direction: column;
+    gap: var(--space-2);
+    padding: 0 0 0 var(--space-3);
+    border: 0;
+    border-left: 2px solid var(--route, var(--border-strong));
+    border-radius: 0;
+    background: none;
+  }
+  .eng .conceptLead,
+  .eng .conceptRows {
+    grid-column: 1;
+  }
+}

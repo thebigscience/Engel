@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { createContext, useContext, useId, useMemo, useState, type FormEvent, type ReactNode } from "react";
 import { GLOSSARY, parseRich } from "@/content/glossary";
+import { mathParts } from "@/lib/lessons/math-text";
 import {
   gradeChoice,
   gradeMatching,
@@ -54,6 +55,8 @@ import styles from "./engine.module.css";
  * (h2) y usan h3; dentro del ConceptRenderer cuelgan de una parte (h3) y bajan a h4.
  */
 export const BlockHeadingLevel = createContext<3 | 4>(3);
+/** Título del paso que contiene los bloques: si el concepto se llama igual, su título no se repite a la vista. */
+export const StepTitleContext = createContext<string | null>(null);
 
 function BlockTitle({ id, className, children }: { id: string; className?: string; children: ReactNode }) {
   const level = useContext(BlockHeadingLevel);
@@ -237,9 +240,14 @@ function IllustrationView({ block }: { block: IllustrationBlock }) {
   );
 }
 
+/**
+ * Ficha de concepto con formato de libro: el término y su definición como párrafo de entrada;
+ * símbolo y unidad en una nota al margen; el resto como apartados cortos de lectura.
+ */
 function ConceptView({ block }: { block: ConceptBlock }) {
+  const stepTitle = useContext(StepTitleContext);
+  const repeatsStep = stepTitle !== null && stepTitle.trim().toLowerCase() === block.term.trim().toLowerCase();
   const rows: [string, string | undefined][] = [
-    ["Qué es", block.definition],
     ["Por qué existe", block.why],
     ["Cómo funciona o se mide", block.how],
     ["Dónde aparece en tu robot", block.where],
@@ -250,33 +258,53 @@ function ConceptView({ block }: { block: ConceptBlock }) {
   return (
     <section className={styles.concept} aria-labelledby={`${block.id}-t`}>
       <header className={styles.conceptHead}>
-        <BlockTitle id={`${block.id}-t`}>{block.term}</BlockTitle>
+        <BlockTitle id={`${block.id}-t`} className={repeatsStep ? styles.srOnly : undefined}>
+          {block.term}
+        </BlockTitle>
         {block.symbol || block.unit ? (
-          <p className={styles.conceptMeta}>
+          <dl className={styles.conceptMeta} aria-label="Símbolo y unidad">
             {block.symbol ? (
-              <span>
-                Símbolo <span className={styles.math}>{block.symbol}</span>
-              </span>
+              <div>
+                <dt>Símbolo</dt>
+                <dd className={styles.math}>{block.symbol}</dd>
+              </div>
             ) : null}
             {block.unit ? (
-              <span>
-                Unidad {block.unit.name} (<span className={styles.math}>{block.unit.symbol}</span>)
-              </span>
+              <div>
+                <dt>Unidad</dt>
+                <dd>
+                  {block.unit.name} (<span className={styles.math}>{block.unit.symbol}</span>)
+                </dd>
+              </div>
             ) : null}
-          </p>
+          </dl>
         ) : null}
       </header>
+      <p className={styles.conceptLead}>
+        <RichText text={block.definition} />
+      </p>
       <dl className={styles.conceptRows}>
         {rows
           .filter((r): r is [string, string] => Boolean(r[1]))
           .map(([k, v]) => (
             <div key={k} className={styles.conceptRow}>
               <dt>{k}</dt>
-              <dd>{v}</dd>
+              <dd>
+                <RichText text={v} />
+              </dd>
             </div>
           ))}
       </dl>
     </section>
+  );
+}
+
+/** Expresión con subíndices y superíndices reales (lib/lessons/math-text.ts). */
+function MathText({ text }: { text: string }) {
+  return (
+    <>
+      {mathParts(text).map((p, i) => (p.kind === "sub" ? <sub key={i}>{p.text}</sub> : p.kind === "sup" ? <sup key={i}>{p.text}</sup> : <span key={i}>{p.text}</span>))}
+    </>
   );
 }
 
@@ -287,14 +315,16 @@ function FormulaView({ block }: { block: FormulaBlock }) {
         {block.name}
       </BlockTitle>
       <p className={styles.formulaMain}>
-        <span className={styles.math}>{block.expression}</span>
+        <span className={styles.math}>
+          <MathText text={block.expression} />
+        </span>
       </p>
       {block.rearranged?.length ? (
         <p className={styles.formulaAlt}>
           Despejes:{" "}
           {block.rearranged.map((r) => (
             <span key={r} className={styles.math}>
-              {r}
+              <MathText text={r} />
             </span>
           ))}
         </p>
@@ -312,7 +342,7 @@ function FormulaView({ block }: { block: FormulaBlock }) {
           {block.variables.map((v) => (
             <tr key={v.symbol}>
               <th scope="row" className={styles.math}>
-                {v.symbol}
+                <MathText text={v.symbol} />
               </th>
               <td>{v.meaning}</td>
               <td>{v.unit}</td>
