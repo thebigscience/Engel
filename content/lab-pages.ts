@@ -15,6 +15,30 @@ export interface LabPage {
 
 export const LAB_PAGES: LabPage[] = [
   {
+    id: "protoboard",
+    title: "Protoboard y multímetro",
+    lead: "Monta resistores, LED, cables, un botón y un potenciómetro en una protoboard de media medida y mide como en el taller: voltaje entre dos puntos, corriente en serie y resistencia con la fuente apagada.",
+    formula: "En cada nodo Σ I = 0;  resistor: I = (Va − Vb) / R;  LED encendido: I = (Va − Vb − Vf) / Rd, apagado: I ≈ 0",
+    origin:
+      "Cada tira de 5 agujeros y cada riel es un nodo. La ley de corrientes de Kirchhoff en cada nodo, con la ley de Ohm en cada componente, da un sistema lineal cuyas incógnitas son los voltajes de los nodos (análisis nodal). El LED cambia entre encendido y apagado según el voltaje que recibe, así que se resuelve el sistema, se revisa el estado de cada LED y se repite hasta que todo es coherente.",
+    variables: [
+      { symbol: "Va, Vb", meaning: "Voltaje de los nodos donde están las patas, medido desde el riel − de arriba", unit: "V" },
+      { symbol: "R", meaning: "Resistencia del componente (serie E12)", unit: "Ω" },
+      { symbol: "Vf", meaning: "Caída directa típica supuesta del LED según su color", unit: "V" },
+      { symbol: "Rd", meaning: "Resistencia del LED encendido (0.5 Ω)", unit: "Ω" },
+      { symbol: "I", meaning: "Corriente que entra por la primera pata", unit: "A" },
+    ],
+    limits: [
+      "Solo régimen estable de corriente continua: sin capacitores, inductancias ni transitorios.",
+      "La fuente tiene 0.05 Ω de resistencia interna y no limita la corriente: un corto se detecta por la corriente enorme, no se modela la protección de una fuente real.",
+      "Vf del LED es un valor típico supuesto (rojo 2.0 V, amarillo 2.1 V, azul 3.1 V). La caída real y la corriente máxima están en la hoja de datos de tu LED; el aviso usa 20 mA.",
+      "Cables y botón cerrado valen 0.01 Ω; los contactos de una protoboard real añaden algo más y pueden fallar.",
+      "El óhmetro trata los LED como abiertos: la prueba de diodo de un multímetro real es otra función.",
+      "Protoboard de media medida con rieles continuos; en algunas protoboards largas los rieles se cortan a la mitad.",
+    ],
+    source: "simulators/breadboard.ts",
+  },
+  {
     id: "ohm-divisor",
     title: "Divisor de voltaje",
     lead: "Dos resistores en serie reparten el voltaje de la fuente. Conecta una carga y observa por qué un divisor no sirve para alimentar motores.",
@@ -123,6 +147,48 @@ export const LAB_PAGES: LabPage[] = [
       "Las mediciones automáticas usan solo lo que se ve en pantalla, como en un osciloscopio real.",
     ],
     source: "simulators/scope.ts",
+  },
+  {
+    id: "vision",
+    title: "Vision Studio",
+    lead: "Lo que ve la cámara de un robot de Rescue Line, procesado con OpenCV de verdad: de la imagen al centro de la línea y a la decisión en una intersección con verde.",
+    formula: "gris = 0.299·R + 0.587·G + 0.114·B;  línea si gris < T (o < media local − C);  cx = m10 / m00;  error = (cx − W/2) / (W/2)",
+    origin:
+      "La línea es más oscura que el piso, así que un umbral separa sus píxeles (máscara binaria). Los momentos de la máscara en la franja inferior dan su centro: m00 cuenta los píxeles y m10 suma sus coordenadas x. Para el verde se usa HSV porque el tono H casi no cambia con la iluminación, a diferencia de R, G y B.",
+    variables: [
+      { symbol: "T", meaning: "Umbral fijo, o el que calcula Otsu", unit: "0–255" },
+      { symbol: "C", meaning: "Margen del umbral adaptativo bajo la media del vecindario", unit: "0–255" },
+      { symbol: "m00, m10", meaning: "Momentos de la máscara: área y suma de x", unit: "px, px²" },
+      { symbol: "cx", meaning: "Centro de la línea en la franja inferior", unit: "px" },
+      { symbol: "H, S, V", meaning: "Tono (0–180 en OpenCV), saturación y valor", unit: "0–255" },
+    ],
+    limits: [
+      "Se ejecuta OpenCV.js (OpenCV compilado a WebAssembly) en tu navegador. No es Python: el código en Python es una traducción de referencia que no se ejecuta aquí.",
+      "Las escenas son sintéticas (160×120) y reproducibles; no modelan lente, desenfoque de movimiento ni balance de blancos de una cámara real.",
+      "Tu foto se procesa solo en el navegador y no se guarda ni se envía.",
+      "El rango de verde por defecto está calibrado para estas escenas; con tu cámara y tu pista hay que recalibrarlo.",
+    ],
+    source: "lib/vision/pipeline.ts",
+  },
+  {
+    id: "editor",
+    title: "Editor de código",
+    lead: "Programa en Python con ejercicios que se comprueban solos, o arma con bloques el programa del robot y obtén su C++ de Arduino listo para el IDE.",
+    formula: "bloques → C++ (Arduino UNO R3 + TB6612FNG);  Python 3 → Pyodide (WebAssembly) en un Web Worker",
+    origin:
+      "Python corre de verdad: Pyodide es el intérprete CPython compilado a WebAssembly. Cada ejercicio ejecuta tu código y después una comprobación con assert en el mismo espacio de nombres. El C++ sale de los bloques con los pines del constructor de robots y la tabla de verdad del TB6612FNG del Atlas.",
+    variables: [
+      { symbol: "analogRead", meaning: "Lectura de un sensor de línea", unit: "0–1023" },
+      { symbol: "motores(i, d)", meaning: "Velocidad con signo de cada rueda (PWM)", unit: "−255–255" },
+      { symbol: "delay(ms)", meaning: "Pausa del programa", unit: "ms" },
+    ],
+    limits: [
+      "Python se ejecuta en tu navegador dentro de un Web Worker: sin acceso a la página, sin red y sin tus archivos; se detiene a los 5 segundos. Solo está la biblioteca estándar; no se instalan paquetes.",
+      "El C++ generado solo se declara compilado si arduino-cli lo compiló en el servidor. Ese compilador viene apagado y solo lo enciende quien administra el servidor; si no está, el código se copia al Arduino IDE.",
+      "El servidor nunca sube programas a una placa ni ejecuta lo que compila.",
+      "Los pines son los del diseño por defecto del constructor; si cableas distinto, cambia las constantes al inicio del código.",
+    ],
+    source: "lib/codegen/arduino.ts, public/workers/python-worker.mjs",
   },
   {
     id: "engranajes",

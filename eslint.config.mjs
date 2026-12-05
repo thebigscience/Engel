@@ -14,6 +14,8 @@ const eslintConfig = [
       "playwright-report/**",
       "test-results/**",
       "next-env.d.ts",
+      // Motores de terceros copiados desde node_modules (scripts/copy-vendor.mjs), no versionados.
+      "public/vendor/**",
     ],
   },
 ];

@@ -3081,3 +3081,12 @@ html:has([data-track="kids"]) {
   scroll-padding-bottom: 120px;
   scroll-padding-top: 84px;
 }
+
+/* Marcador mientras llega el fragmento de un laboratorio (features/labs/registry.tsx). */
+.lab-loading {
+  margin: 0;
+  padding: var(--space-5);
+  border: 1px dashed var(--border-strong);
+  border-radius: var(--radius-lg);
+  color: var(--text-2);
+}

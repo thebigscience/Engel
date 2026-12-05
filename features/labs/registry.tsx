@@ -1,20 +1,34 @@
 "use client";
-/** Une cada id del catálogo de laboratorios con su componente interactivo. */
+/**
+ * Une cada id del catálogo de laboratorios con su componente interactivo. Cada laboratorio se
+ * carga en su propio fragmento: la página de un laboratorio no descarga el código de los demás
+ * (CodeMirror, el editor de bloques o Vision Studio solo llegan a su propia página).
+ */
+import dynamic from "next/dynamic";
 import type { ComponentType } from "react";
-import { DividerLab, PwmLab, UltrasonicLab } from "./ElectronicsLabs";
-import { DiffDriveLab, GearsLab } from "./MechanicsLabs";
-import { HBridgeLab } from "./MotorLabs";
-import { ReflectanceLab, ScopeLab } from "./SensorLabs";
+
+function Loading() {
+  return (
+    <p role="status" className="lab-loading">
+      Cargando el laboratorio…
+    </p>
+  );
+}
 
 const LAB_COMPONENTS: Record<string, ComponentType> = {
-  "ohm-divisor": DividerLab,
-  pwm: PwmLab,
-  "puente-h": HBridgeLab,
-  ultrasonido: UltrasonicLab,
-  reflectancia: ReflectanceLab,
-  osciloscopio: ScopeLab,
-  engranajes: GearsLab,
-  diferencial: DiffDriveLab,
+  protoboard: dynamic(() => import("./BreadboardLab").then((m) => m.BreadboardLab), { loading: Loading }),
+  "ohm-divisor": dynamic(() => import("./ElectronicsLabs").then((m) => m.DividerLab), { loading: Loading }),
+  pwm: dynamic(() => import("./ElectronicsLabs").then((m) => m.PwmLab), { loading: Loading }),
+  "puente-h": dynamic(() => import("./MotorLabs").then((m) => m.HBridgeLab), { loading: Loading }),
+  ultrasonido: dynamic(() => import("./ElectronicsLabs").then((m) => m.UltrasonicLab), { loading: Loading }),
+  reflectancia: dynamic(() => import("./SensorLabs").then((m) => m.ReflectanceLab), { loading: Loading }),
+  osciloscopio: dynamic(() => import("./SensorLabs").then((m) => m.ScopeLab), { loading: Loading }),
+  engranajes: dynamic(() => import("./MechanicsLabs").then((m) => m.GearsLab), { loading: Loading }),
+  diferencial: dynamic(() => import("./MechanicsLabs").then((m) => m.DiffDriveLab), { loading: Loading }),
+  vision: dynamic(() => import("./VisionStudio").then((m) => m.VisionStudio), { loading: Loading }),
+  // Solo en el cliente: CodeMirror y el worker de Python no funcionan en el servidor, y un
+  // HTML prerenderado mostraría botones que aún no responden (los clics antes de hidratar se pierden).
+  editor: dynamic(() => import("@/features/code/CodeLab").then((m) => m.CodeLab), { loading: Loading, ssr: false }),
 };
 
 export function LabRunner({ id }: { id: string }) {

@@ -1,0 +1,77 @@
+import { expect, test, type Page } from "@playwright/test";
+
+/** Editor de código: Python real (Pyodide en Web Worker) y bloques → C++ de Arduino. */
+function trackErrors(page: Page): string[] {
+  const errors: string[] = [];
+  page.on("pageerror", (error) => errors.push(error.message));
+  page.on("console", (message) => {
+    if (message.type() === "error") errors.push(message.text());
+  });
+  return errors;
+}
+
+async function replaceCode(page: Page, label: string, code: string) {
+  const editor = page.getByRole("textbox", { name: label });
+  await editor.click();
+  await page.keyboard.press("ControlOrMeta+a");
+  await page.keyboard.press("Delete");
+  // insertText no dispara el autocierre de paréntesis de CodeMirror.
+  await page.keyboard.insertText(code);
+}
+
+test("Python: ejecutar, comprobar con asserts reales y cortar un bucle infinito", async ({ page }, info) => {
+  test.setTimeout(120_000);
+  const errors = trackErrors(page);
+  await page.goto("/labs/editor");
+  const consoleOut = page.getByRole("region", { name: "Consola" });
+
+  await page.getByRole("button", { name: "Ejecutar" }).click();
+  await expect(consoleOut.getByText(/Python .* en un Web Worker: sin acceso a la página, sin red y sin tus archivos/)).toBeVisible({ timeout: 60_000 });
+  await expect(page.getByRole("status").filter({ hasText: /Programa ejecutado en \d+ ms/ })).toBeVisible();
+
+  await page.getByRole("button", { name: "Comprobar" }).click();
+  await expect(page.getByText("Comprobación no aprobada: adc_a_voltaje(1023) debe dar 5 V.")).toBeVisible();
+
+  await replaceCode(page, "Código de Python: Lectura del ADC a voltaje", "def adc_a_voltaje(lectura, vref=5.0):\n    return lectura * vref / 1023\n\nprint(round(adc_a_voltaje(512), 3))\n");
+  await page.getByRole("button", { name: "Comprobar" }).click();
+  await expect(page.getByText("Comprobación aprobada: todas las pruebas pasaron.")).toBeVisible();
+  await expect(page.getByLabel("Salida del programa")).toContainText("2.502");
+  await page.screenshot({ path: `docs/evidencia/${info.project.name}-editor-python.png`, fullPage: false });
+
+  // El borrador se guarda en este navegador.
+  await page.reload();
+  await expect(page.getByRole("textbox", { name: "Código de Python: Lectura del ADC a voltaje" })).toContainText("return lectura * vref / 1023");
+
+  await page.getByRole("button", { name: "Consola libre" }).click();
+  await replaceCode(page, "Código de Python: Consola libre", "print('antes')\nwhile True:\n    pass\n");
+  await page.getByRole("button", { name: "Ejecutar" }).click();
+  await expect(page.getByText(/El programa tardó más de 5 s y se detuvo/)).toBeVisible({ timeout: 70_000 });
+  expect(errors).toEqual([]);
+});
+
+test("Arduino: los bloques generan C++ con los pines del constructor y la compilación no se finge", async ({ page }, info) => {
+  const errors = trackErrors(page);
+  await page.goto("/labs/editor");
+  await page.getByRole("tab", { name: "Arduino C++ con bloques" }).click();
+  const cpp = page.getByRole("textbox", { name: "Código C++ generado a partir de los bloques" });
+  await expect(cpp).toContainText("const int PWMA = 9;");
+  // CodeMirror solo dibuja las líneas cercanas a la vista: se baja al final del editor.
+  const compileButton = page.getByRole("button", { name: "Compilar con arduino-cli" });
+  await compileButton.scrollIntoViewIfNeeded();
+  await expect(cpp).toContainText("if (leerLinea(2) > 600) {");
+  await expect(cpp).toContainText("motores(60, 160);");
+
+  await page.getByRole("button", { name: "Parpadeo y prueba de motores" }).click();
+  await compileButton.scrollIntoViewIfNeeded();
+  await expect(cpp).toContainText("digitalWrite(LED_BUILTIN, HIGH);");
+  await page.getByLabel("Bloque para agregar en loop()").selectOption({ label: "Repetir N veces" });
+  await page.getByRole("button", { name: "Agregar en loop()" }).click();
+  await compileButton.scrollIntoViewIfNeeded();
+  await expect(cpp).toContainText("for (int i0 = 0; i0 < 3; i0++) {");
+
+  // En el servidor de pruebas arduino-cli está apagado: el botón no compila y se dice por qué.
+  await expect(page.getByText(/La compilación real está apagada en este servidor.*El código no se ha compilado/)).toBeVisible();
+  await expect(compileButton).toBeDisabled();
+  await page.screenshot({ path: `docs/evidencia/${info.project.name}-editor-arduino.png`, fullPage: false });
+  expect(errors).toEqual([]);
+});

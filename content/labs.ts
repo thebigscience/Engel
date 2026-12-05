@@ -92,6 +92,14 @@ export const LABS: LabResource[] = [
     status: { kind: "disponible", where: "su laboratorio", href: "/labs/osciloscopio" },
   },
   {
+    id: "protoboard",
+    area: "electronica",
+    name: "Protoboard y multímetro",
+    model: "Análisis nodal en corriente continua: resistores, LED por tramos, cables, botón y potenciómetro; voltímetro, amperímetro en serie y óhmetro.",
+    validation: "LED 5 V/220 Ω ≈ 13.6 mA · divisor 10 k/10 k = 2.5 V · KCL en cada nodo · corto, LED invertido, tira puenteada y rieles sin fuente",
+    status: { kind: "disponible", where: "su laboratorio", href: "/labs/protoboard" },
+  },
+  {
     id: "bloques",
     area: "codigo",
     name: "Bloques para Kids",
@@ -102,10 +110,10 @@ export const LABS: LabResource[] = [
   {
     id: "editor",
     area: "codigo",
-    name: "Editor C++ / Python",
-    model: "Editor con consola y diagnósticos; ejecución aislada sin red ni secretos.",
-    validation: "Nunca compilación simulada con respuestas prefabricadas",
-    status: { kind: "planificado", phase: 4 },
+    name: "Editor: Python y Arduino C++",
+    model: "Python 3 real (Pyodide) en un Web Worker sin red; bloques que generan C++ para el robot del constructor; compilación con arduino-cli solo si el servidor la habilita.",
+    validation: "Ejercicios comprobados ejecutando Python; filtro del preprocesador probado contra includes, asm, _Pragma y ##; sin compilador, se dice que el código no se compiló",
+    status: { kind: "disponible", where: "su laboratorio", href: "/labs/editor" },
   },
   {
     id: "engranajes",
@@ -150,10 +158,10 @@ export const LABS: LabResource[] = [
   {
     id: "vision",
     area: "arena",
-    name: "Visión",
-    model: "Imágenes de prueba, espacios de color, umbral, segmentación y detección.",
-    validation: "Imágenes etiquetadas y casos de iluminación",
-    status: { kind: "planificado", phase: 6 },
+    name: "Vision Studio (OpenCV.js)",
+    model: "OpenCV.js real en el navegador: gris, desenfoque, umbral fijo/Otsu/adaptativo, HSV, morfología, momentos y contornos sobre escenas de pista con verdad conocida.",
+    validation: "Pruebas con el mismo opencv.js: sombra (solo el adaptativo acierta), ruido (la apertura deja 1 mancha), hueco, marcador verde a la izquierda",
+    status: { kind: "disponible", where: "su laboratorio", href: "/labs/vision" },
   },
 ];
 

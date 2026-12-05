@@ -1,0 +1,387 @@
+/* Protoboard: herramientas arriba, tablero a lo ancho, multímetro y lecturas debajo. */
+.lab {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 300px;
+  grid-template-areas:
+    "toolbar toolbar"
+    "board meter"
+    "parts meter"
+    "try try";
+  gap: var(--space-4);
+  align-items: start;
+}
+
+@media (max-width: 960px) {
+  .lab {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "toolbar" "board" "meter" "parts" "try";
+  }
+}
+
+.toolbar,
+.boardWrap,
+.meter,
+.parts {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  min-width: 0;
+}
+
+.toolbar {
+  grid-area: toolbar;
+}
+.boardWrap {
+  grid-area: board;
+}
+.meter {
+  grid-area: meter;
+}
+.parts {
+  grid-area: parts;
+}
+
+.tools,
+.presets,
+.probes {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.presetsLabel {
+  margin-right: var(--space-1);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--text-2);
+}
+
+.options {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
+  gap: var(--space-3);
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 2px var(--space-3);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-pill);
+  background: var(--surface);
+  color: inherit;
+  font: inherit;
+  font-size: 0.875rem;
+  cursor: pointer;
+}
+
+.chip[aria-pressed="true"],
+.chip[aria-checked="true"] {
+  border-color: var(--action);
+  background: var(--accent-soft);
+  font-weight: 650;
+}
+
+.chip:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.instruction {
+  margin: 0;
+  font-weight: 600;
+}
+
+.status,
+.note {
+  margin: 0;
+  font-size: 0.875rem;
+  color: var(--text-2);
+}
+
+.scroll {
+  overflow-x: auto;
+}
+
+.board {
+  display: block;
+  width: 100%;
+  min-width: 520px;
+  height: auto;
+}
+
+.board:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+  border-radius: 8px;
+}
+
+.body {
+  fill: var(--surface-2);
+  stroke: var(--border-strong);
+}
+
+.channel {
+  fill: var(--surface-3);
+}
+
+.railPlus {
+  stroke: var(--danger);
+  stroke-width: 1.5;
+}
+
+.railMinus {
+  stroke: var(--link);
+  stroke-width: 1.5;
+}
+
+.railLabel,
+.rowLabel,
+.pinLabel {
+  fill: var(--text-2);
+  font-family: var(--font-mono);
+  font-size: 9px;
+}
+
+.railLabel {
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.hole,
+.holeCursor,
+.holePending {
+  fill: var(--surface-3);
+  stroke: var(--border-strong);
+  stroke-width: 0.8;
+  cursor: pointer;
+}
+
+.holeCursor {
+  stroke: var(--focus);
+  stroke-width: 2;
+}
+
+.holePending {
+  fill: var(--warning);
+  stroke: var(--warning);
+}
+
+.supplyOn,
+.supplyOff {
+  fill: var(--surface);
+  stroke: var(--text);
+  stroke-width: 1.2;
+}
+
+.supplyOff {
+  stroke-dasharray: 3 2;
+  opacity: 0.6;
+}
+
+.supplyText {
+  fill: var(--text);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.leadPlus,
+.leadMinus {
+  fill: none;
+  stroke-width: 2;
+}
+.leadPlus {
+  stroke: var(--danger);
+}
+.leadMinus {
+  stroke: var(--link);
+}
+
+.lead {
+  stroke: var(--text-3);
+  stroke-width: 1.6;
+}
+
+.pin {
+  fill: var(--text-2);
+}
+
+.wire {
+  fill: none;
+  stroke: var(--line);
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+
+.resistor {
+  fill: var(--warning-soft);
+  stroke: var(--text-2);
+}
+
+.led {
+  stroke: var(--text-2);
+  fill: var(--surface);
+}
+
+.led[data-color="rojo"] {
+  --led: #d93025;
+}
+.led[data-color="amarillo"] {
+  --led: #e0a400;
+}
+.led[data-color="azul"] {
+  --led: #2b6fe0;
+}
+.glow[data-color="rojo"] {
+  fill: #d93025;
+}
+.glow[data-color="amarillo"] {
+  fill: #e0a400;
+}
+.glow[data-color="azul"] {
+  fill: #2b6fe0;
+}
+
+.led {
+  fill: color-mix(in srgb, var(--led) 28%, var(--surface));
+}
+
+.led[data-on] {
+  fill: var(--led);
+}
+
+.led[data-damaged] {
+  stroke: var(--danger);
+  stroke-width: 2.5;
+  stroke-dasharray: 2 2;
+}
+
+.button {
+  fill: var(--surface);
+  stroke: var(--text);
+}
+
+.button[data-pressed] {
+  fill: var(--text-3);
+}
+
+.pot {
+  fill: var(--surface-3);
+  stroke: var(--text-2);
+}
+
+.potKnob {
+  fill: var(--action);
+}
+
+.probeRed line,
+.probeBlack line {
+  stroke-width: 2.5;
+  stroke-linecap: round;
+}
+.probeRed line {
+  stroke: #d93025;
+}
+.probeRed circle {
+  fill: #d93025;
+}
+.probeBlack line {
+  stroke: var(--text);
+}
+.probeBlack circle {
+  fill: var(--text);
+}
+
+.dotRed,
+.dotBlack {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+.dotRed {
+  background: #d93025;
+}
+.dotBlack {
+  background: var(--text);
+}
+
+.display {
+  display: block;
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-md);
+  background: var(--text);
+  color: var(--surface);
+  font-family: var(--font-mono);
+  font-size: 1.75rem;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.display[data-error] {
+  color: var(--text-3);
+}
+
+.supply {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin: 0;
+  padding: var(--space-3);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+}
+
+.supply > legend {
+  padding: 0 var(--space-1);
+  font-size: 0.875rem;
+  font-weight: 650;
+}
+
+.warnings {
+  margin: 0;
+  padding: var(--space-3) var(--space-3) var(--space-3) calc(var(--space-3) + 1.1em);
+  border-radius: var(--radius-md);
+  background: var(--warning-soft);
+  font-size: 0.875rem;
+}
+
+.warnings li + li {
+  margin-top: 4px;
+}
+
+.warnings li[data-code="corto"],
+.warnings li[data-code="led-sobrecorriente"] {
+  color: var(--danger);
+  font-weight: 600;
+}
+
+.tableWrap {
+  overflow-x: auto;
+}
+
+.kind {
+  display: block;
+  font-size: 0.8125rem;
+  font-weight: 400;
+  color: var(--text-2);
+}
+
+.rowActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.rowActions input[type="range"] {
+  width: 110px;
+  accent-color: var(--action);
+}

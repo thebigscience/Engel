@@ -1,0 +1,296 @@
+/* Editor de código y laboratorio de programación. */
+.editor {
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  background: var(--surface);
+}
+
+.editor :global(.cm-editor) {
+  min-height: inherit;
+}
+
+.lab {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.tab {
+  min-height: 40px;
+  padding: 4px var(--space-4);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-pill);
+  background: var(--surface);
+  color: inherit;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.tab[aria-selected="true"] {
+  border-color: var(--action);
+  background: var(--accent-soft);
+}
+
+.tab:focus-visible,
+.chip:focus-visible,
+.console:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.panel {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: var(--space-4);
+  align-items: start;
+}
+
+@media (max-width: 960px) {
+  .panel {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  min-width: 0;
+}
+
+.wide {
+  grid-column: 1 / -1;
+}
+
+.h2 {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.note {
+  margin: 0;
+  font-size: 0.875rem;
+  color: var(--text-2);
+}
+
+.status {
+  margin: 0;
+  padding: var(--space-3);
+  border-radius: var(--radius-sm);
+  font-size: 0.875rem;
+  border-left: 3px solid var(--border-strong);
+  background: var(--surface-2);
+}
+
+.status[data-tone="ok"] {
+  border-left-color: var(--success);
+  background: var(--success-soft);
+}
+
+.status[data-tone="warn"] {
+  border-left-color: var(--warning);
+  background: var(--warning-soft);
+}
+
+.status[data-tone="error"] {
+  border-left-color: var(--danger);
+  background: var(--danger-soft);
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.chip {
+  min-height: 36px;
+  padding: 2px var(--space-3);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-pill);
+  background: var(--surface);
+  color: inherit;
+  font: inherit;
+  font-size: 0.875rem;
+  cursor: pointer;
+}
+
+.chip[aria-pressed="true"] {
+  border-color: var(--action);
+  background: var(--accent-soft);
+  font-weight: 650;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.console {
+  min-height: 8em;
+  max-height: 22em;
+  margin: 0;
+  padding: var(--space-3);
+  overflow: auto;
+  border-radius: var(--radius-md);
+  background: var(--text);
+  color: var(--surface);
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.stderr {
+  color: #ffb4a8;
+}
+
+.prompt {
+  margin: 0;
+  max-width: 75ch;
+}
+
+/* ---------- Bloques de Arduino ---------- */
+.blocks {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.block {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--border-strong);
+  border-left: 4px solid var(--link);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+}
+
+.block[data-kind="control"] {
+  border-left-color: var(--warning);
+}
+
+.block[data-kind="salida"] {
+  border-left-color: var(--line);
+}
+
+.blockHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: 0.875rem;
+}
+
+.blockName {
+  font-weight: 650;
+}
+
+.blockHead input[type="number"],
+.blockHead input[type="text"],
+.blockHead select {
+  min-height: 32px;
+  padding: 0 6px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: inherit;
+  font: inherit;
+  font-size: 0.875rem;
+}
+
+.blockHead input[type="number"] {
+  width: 5.5em;
+}
+
+.blockHead input[type="text"] {
+  width: 14em;
+  max-width: 100%;
+}
+
+.blockTools {
+  display: flex;
+  gap: 2px;
+  margin-left: auto;
+}
+
+.iconBtn {
+  min-width: 32px;
+  min-height: 32px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: inherit;
+  font: inherit;
+  font-size: 0.8125rem;
+  cursor: pointer;
+}
+
+.iconBtn:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 1px;
+}
+
+.iconBtn:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.nested {
+  margin-left: var(--space-3);
+  padding-left: var(--space-3);
+  border-left: 2px dashed var(--border-strong);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.slotLabel {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--text-2);
+}
+
+.adder {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  align-items: center;
+}
+
+.adder select {
+  min-height: 32px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: inherit;
+  font: inherit;
+  font-size: 0.8125rem;
+}
+
+.problems {
+  margin: 0;
+  padding-left: 1.2em;
+  color: var(--danger);
+  font-size: 0.875rem;
+}
