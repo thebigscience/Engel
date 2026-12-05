@@ -84,6 +84,29 @@ export interface IllustrationBlock {
   alt: string;
 }
 
+/**
+ * Ejemplo con dibujos (Kids): dos o tres cuadros de una misma situación del robot. Cada cuadro
+ * es un estado del modelo de simulación (lo dibuja el mismo modelo, con sus números) o una
+ * ilustración del catálogo. En el texto, `{salida}` se sustituye por el valor que calcula el
+ * modelo en ese cuadro, así el texto nunca contradice al dibujo.
+ */
+export interface VisualExampleFrame {
+  /** Parámetros del modelo en este cuadro (sobre `base`). */
+  set?: Record<string, number>;
+  /** Ilustración del catálogo, para cuadros sin modelo. */
+  illustration?: string;
+  caption: string;
+}
+
+export interface VisualExampleBlock {
+  kind: "visual-example";
+  id: string;
+  title: string;
+  model?: string;
+  base?: Record<string, number>;
+  frames: VisualExampleFrame[];
+}
+
 export interface ConceptBlock {
   kind: "concept";
   id: string;
@@ -365,6 +388,7 @@ export type Block =
   | CalloutBlock
   | MissionBlock
   | IllustrationBlock
+  | VisualExampleBlock
   | MoreBlock
   | ConceptBlock
   | FormulaBlock

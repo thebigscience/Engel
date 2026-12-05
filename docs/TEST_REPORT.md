@@ -207,3 +207,19 @@ Commit de partida `8c297be`.
 - Ningún especialista revisó los modelos ni las fuentes transcritas en las pruebas: la verificación es automática.
 - 24 conceptos sin cantidades que contrastar siguen pendientes (12 sin modelo y 12 actividades conceptuales).
 - No hay contraste con mediciones de hardware real.
+
+### Ejemplos con dibujos Kids (2026-12-05)
+
+| Fecha | Comando | Resultado | Notas |
+|---|---|---|---|
+| 2026-12-05 | `npx vitest run tests/unit/kids-visual-examples.test.ts` | 102 pasan | Hay un ejemplo por concepto Kids (98) y ninguno fuera de Kids. Cada uno se resuelve con controles válidos del modelo, sin llaves sin sustituir, sin cuadros iguales y con ilustraciones existentes. Rueda de 6,5 cm: π·6,5 = 20,4 cm; LED: (5 − 2) V / 220 Ω = 13,6 mA, calculados a mano. Se publican 98 bloques |
+| 2026-12-05 | `npx vitest run tests/unit/kids-visual-example-view.test.tsx` | 98 pasan | Componente real: cada cuadro tiene dibujo (SVG, clasificación o código), el texto resuelto y ningún control; el dibujo es `inert` |
+| 2026-12-05 | `node scripts/quality-matrix.mjs` | pedagógica 395/399 (99 %) | Antes 300/399 (75,2 %). Ejemplo Kids: 98 cumple |
+| 2026-12-05 | `npx tsc --noEmit`, `npx eslint` sobre los archivos cambiados | salida 0 | |
+| 2026-12-05 | `npx vitest run` | 1547 pasan, 1 omitida (70 archivos) | |
+| 2026-12-05 | `npx next build` + `next start` en el puerto 3002 | Revisión en el navegador | `kids-ruedas-y-ejes`, pantalla «¿Qué descubriste?»: el ejemplo aparece antes de la pregunta, en escritorio (dos cuadros en fila) y en móvil a 375 px (en columna). Revisada a ojo la escena nueva de umbral de línea en `kids-umbral-y-calibracion` y `line-calibracion-y-color`. Las otras cuatro escenas nuevas solo tienen la prueba de render |
+
+**Hallazgos de la prueba de render:**
+- 5 modelos no dibujaban nada; ahora tienen escena.
+- La vista de código tenía un `<pre tabindex=0>` dentro de un contenedor `aria-hidden`. Ahora el dibujo es `inert`.
+- La etiqueta «1 vuelta = …» del dibujo de rueda tapaba la rueda; ahora va debajo de la flecha.

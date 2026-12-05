@@ -137,25 +137,27 @@ function Frame({ label, children, h = 200 }: { label: string; children: React.Re
 
 function Wheel({ d }: { d: DrawData | undefined }) {
   const dia = n(d, "d", 6);
-  const r = Math.max(10, Math.min(80, dia * 6));
+  const r = Math.max(10, Math.min(72, dia * 6));
   const circ = Math.PI * dia;
   const len = Math.min(320, circ * 6);
+  // El suelo deja espacio debajo para la flecha y su texto: así nunca tapan la rueda.
+  const ground = 152;
   return (
     <Frame label={`Rueda de ${fmt(dia)} cm de diámetro: una vuelta avanza ${fmt(circ)} cm.`}>
-      <line x1={20} x2={340} y1={180} y2={180} className={s.ground} />
-      <circle cx={20 + r} cy={180 - r} r={r} className={s.part} />
+      <line x1={20} x2={340} y1={ground} y2={ground} className={s.ground} />
+      <circle cx={20 + r} cy={ground - r} r={r} className={s.part} />
       {[0, 60, 120].map((a) => (
         <line
           key={a}
           x1={20 + r - r * Math.cos((a * Math.PI) / 180)}
-          y1={180 - r - r * Math.sin((a * Math.PI) / 180)}
+          y1={ground - r - r * Math.sin((a * Math.PI) / 180)}
           x2={20 + r + r * Math.cos((a * Math.PI) / 180)}
-          y2={180 - r + r * Math.sin((a * Math.PI) / 180)}
+          y2={ground - r + r * Math.sin((a * Math.PI) / 180)}
           className={s.thin}
         />
       ))}
-      <line x1={20 + r} x2={20 + r + len} y1={192} y2={192} className={s.arrow} markerEnd="url(#ml-arrow)" />
-      <text x={20 + r + len / 2} y={176} textAnchor="middle" className={s.label}>
+      <line x1={20 + r} x2={20 + r + len} y1={ground + 14} y2={ground + 14} className={s.arrow} markerEnd="url(#ml-arrow)" />
+      <text x={20 + r + len / 2} y={ground + 38} textAnchor="middle" className={s.label}>
         1 vuelta = {fmt(circ)} cm
       </text>
       <Defs />
@@ -906,6 +908,204 @@ function DiagramScene({ d, onParam }: { d: DrawData | undefined; onParam?: (id: 
   );
 }
 
+// ---------------------------------------------------------------------------
+// Señales y sensores digitales: corto, niveles lógicos, umbral, calibración y contacto
+// ---------------------------------------------------------------------------
+
+/** Pila con lo que se le conecta; el cable se dibuja más grueso cuanto más corriente pasa. */
+function ShortScene({ d }: { d: DrawData | undefined }) {
+  const I = n(d, "I", 0);
+  const short = b(d, "short");
+  const kind = n(d, "kind", 2);
+  const w = Math.max(1.5, Math.min(10, 1.5 + Math.log10(1 + I * 20) * 3.5));
+  const what = kind === 0 ? "un cable directo" : kind === 1 ? "un motor" : "un LED con su resistencia";
+  return (
+    <Frame label={`Pila conectada a ${what}: pasan ${fmt(I, 2)} A.${short ? " Cortocircuito: la pila se calienta." : ""}`}>
+      <path d="M70 62 V30 H280 V66 M280 134 V170 H70 V138" fill="none" className={s.thin} style={{ strokeWidth: w }} />
+      <rect x={40} y={62} width={60} height={76} rx={6} className={short ? s.partBad : s.part} />
+      <text x={70} y={92} textAnchor="middle" className={s.big}>
+        +
+      </text>
+      <text x={70} y={124} textAnchor="middle" className={s.big}>
+        −
+      </text>
+      {kind === 0 ? (
+        <line x1={280} x2={280} y1={66} y2={134} className={s.thin} style={{ strokeWidth: w }} />
+      ) : kind === 1 ? (
+        <g>
+          <circle cx={280} cy={100} r={30} className={s.partAlt} />
+          <text x={280} y={106} textAnchor="middle" className={s.big}>
+            M
+          </text>
+        </g>
+      ) : (
+        <g>
+          <rect x={268} y={66} width={24} height={30} rx={3} className={s.partAlt} />
+          <path d="M266 108 H294 L280 132 Z" className={s.led} />
+        </g>
+      )}
+      <text x={175} y={22} textAnchor="middle" className={s.label}>
+        {fmt(I, 2)} A
+      </text>
+      {short ? (
+        <text x={175} y={106} textAnchor="middle" className={s.bad}>
+          ¡La pila se calienta!
+        </text>
+      ) : null}
+    </Frame>
+  );
+}
+
+/** Escala de 0 a 5 V con las zonas LOW, indefinida y HIGH, y la aguja en el voltaje del pin. */
+function LogicLevel({ d }: { d: DrawData | undefined }) {
+  const Vin = n(d, "Vin", 0);
+  const vil = n(d, "vil", 1.5);
+  const vih = n(d, "vih", 3);
+  const x = (v: number) => 30 + (Math.max(0, Math.min(5, v)) / 5) * 300;
+  const state = Vin <= vil ? "LOW (0)" : Vin >= vih ? "HIGH (1)" : "indefinido";
+  return (
+    <Frame label={`${fmt(Vin)} V en el pin: la placa lee ${state}. LOW hasta ${fmt(vil)} V, HIGH desde ${fmt(vih)} V.`}>
+      <rect x={x(0)} y={80} width={x(vil) - x(0)} height={40} className={s.partAlt} />
+      <rect x={x(vil)} y={80} width={x(vih) - x(vil)} height={40} className={s.surface} />
+      <rect x={x(vih)} y={80} width={x(5) - x(vih)} height={40} className={s.part} />
+      <text x={(x(0) + x(vil)) / 2} y={105} textAnchor="middle" className={s.label}>
+        LOW
+      </text>
+      <text x={(x(vil) + x(vih)) / 2} y={105} textAnchor="middle" className={s.label}>
+        ?
+      </text>
+      <text x={(x(vih) + x(5)) / 2} y={105} textAnchor="middle" className={s.label}>
+        HIGH
+      </text>
+      {[0, 1, 2, 3, 4, 5].map((v) => (
+        <text key={v} x={x(v)} y={140} textAnchor="middle" className={s.tick}>
+          {v} V
+        </text>
+      ))}
+      <line x1={x(Vin)} x2={x(Vin)} y1={60} y2={124} className={s.marker} />
+      <text x={x(Vin)} y={52} textAnchor="middle" className={s.label}>
+        {fmt(Vin)} V
+      </text>
+      <text x={180} y={180} textAnchor="middle" className={state === "indefinido" ? s.bad : s.big}>
+        La placa lee {state}
+      </text>
+    </Frame>
+  );
+}
+
+/** Arriba, el sensor sobre el piso o sobre la cinta; abajo, la escala 0–1023 con blanco, negro, umbral y lectura. */
+function LineScale({ d }: { d: DrawData | undefined }) {
+  const white = n(d, "white", 180);
+  const black = n(d, "black", 820);
+  const thr = n(d, "thr", 500);
+  const now = n(d, "now", 0);
+  const onLine = b(d, "onLine");
+  const x = (v: number) => 30 + (Math.max(0, Math.min(1023, v)) / 1023) * 300;
+  return (
+    <Frame label={`Lectura ${fmt(now, 0)} con umbral ${fmt(thr, 0)}: ${onLine ? "sobre la línea" : "sobre el piso"}. Blanco mide ${fmt(white, 0)} y negro ${fmt(black, 0)}.`}>
+      <rect x={30} y={14} width={300} height={56} rx={6} className={s.surface} style={{ fill: "var(--surface)" }} />
+      <rect x={200} y={14} width={40} height={56} className={s.cWall} />
+      <circle cx={onLine ? 220 : 110} cy={42} r={11} className={s.partAlt} />
+      <text x={onLine ? 220 : 110} y={88} textAnchor="middle" className={s.label}>
+        {onLine ? "Sobre la línea" : "Sobre el piso"}
+      </text>
+      <line x1={30} x2={330} y1={140} y2={140} className={s.ground} />
+      {[0, 512, 1023].map((v) => (
+        <text key={v} x={x(v)} y={192} textAnchor="middle" className={s.tick}>
+          {v}
+        </text>
+      ))}
+      <line x1={x(thr)} x2={x(thr)} y1={112} y2={160} className={s.plumb} />
+      <text x={x(thr)} y={108} textAnchor="middle" className={s.label}>
+        umbral {fmt(thr, 0)}
+      </text>
+      <rect x={x(white) - 6} y={134} width={12} height={12} className={s.partAlt} />
+      <text x={x(white)} y={176} textAnchor="middle" className={s.tick}>
+        blanco
+      </text>
+      <rect x={x(black) - 6} y={134} width={12} height={12} className={s.cWall} />
+      <text x={x(black)} y={176} textAnchor="middle" className={s.tick}>
+        negro
+      </text>
+      <path d={`M${x(now)} 132 l-6 -10 h12 Z`} className={s.arrowHead} />
+      <text x={x(now)} y={160} textAnchor="middle" className={s.tick}>
+        ahora {fmt(now, 0)}
+      </text>
+    </Frame>
+  );
+}
+
+/** Sensores sobre la cinta, el barrido de lado a lado y el contraste que vio cada uno (válido desde 200). */
+function Calibration({ d }: { d: DrawData | undefined }) {
+  const offs = arr(d, "offs");
+  const spans = arr(d, "spans");
+  const sweep = n(d, "sweep", 1);
+  const px = 20;
+  const valid = spans.filter((v) => v >= 200).length;
+  return (
+    <Frame label={`Barrido de ${fmt(sweep)} cm a cada lado: ${valid} de ${spans.length} sensores vieron blanco y negro.`}>
+      <rect x={20} y={14} width={320} height={60} rx={6} className={s.surface} style={{ fill: "var(--surface)" }} />
+      <rect x={180 - 0.95 * px} y={14} width={1.9 * px} height={60} className={s.cWall} />
+      <line x1={180 - sweep * px} x2={180 + sweep * px} y1={88} y2={88} className={s.arrow} markerStart="url(#ml-arrow)" markerEnd="url(#ml-arrow)" />
+      {offs.map((o, i) => {
+        const cx = 180 + o * px;
+        const span = spans[i] ?? 0;
+        const ok = span >= 200;
+        const h = Math.max(2, (span / 760) * 70);
+        return (
+          <g key={i}>
+            <circle cx={cx} cy={44} r={7} className={s.partAlt} />
+            <rect x={cx - 8} y={180 - h} width={16} height={h} className={ok ? s.part : s.partBad} />
+          </g>
+        );
+      })}
+      <line x1={20} x2={340} y1={180} y2={180} className={s.ground} />
+      <line x1={20} x2={340} y1={180 - (200 / 760) * 70} y2={180 - (200 / 760) * 70} className={s.plumb} />
+      <text x={24} y={174 - (200 / 760) * 70} className={s.tick}>
+        mínimo
+      </text>
+      <Defs />
+    </Frame>
+  );
+}
+
+/** Pin con resistencia pull-up a 5 V y el botón del parachoques hacia GND. */
+function Bumper({ d }: { d: DrawData | undefined }) {
+  const pressed = b(d, "pressed");
+  const pullup = b(d, "pullup");
+  const level = typeof d?.level === "string" ? d.level : pressed ? "LOW" : "HIGH";
+  return (
+    <Frame label={`Botón ${pressed ? "presionado: une el pin con GND" : "suelto"}${pullup ? ", con pull-up a 5 V" : ", sin pull-up"}. digitalRead da ${level}.`}>
+      <text x={120} y={22} textAnchor="middle" className={s.label}>
+        5 V
+      </text>
+      {pullup ? (
+        <g>
+          <line x1={120} x2={120} y1={28} y2={44} className={s.thin} />
+          <rect x={110} y={44} width={20} height={36} rx={3} className={s.partAlt} />
+          <line x1={120} x2={120} y1={80} y2={100} className={s.thin} />
+        </g>
+      ) : null}
+      <circle cx={120} cy={100} r={4} className={s.dot} />
+      <line x1={120} x2={230} y1={100} y2={100} className={s.thin} />
+      <rect x={230} y={84} width={90} height={32} rx={5} className={s.part} />
+      <text x={275} y={105} textAnchor="middle" className={s.label}>
+        pin: {level}
+      </text>
+      <line x1={120} x2={120} y1={100} y2={128} className={s.thin} />
+      <line x1={120} x2={pressed ? 120 : 140} y1={128} y2={pressed ? 152 : 146} className={s.marker} />
+      <line x1={120} x2={120} y1={152} y2={170} className={s.thin} />
+      <line x1={104} x2={136} y1={170} y2={170} className={s.ground} />
+      <text x={120} y={190} textAnchor="middle" className={s.label}>
+        GND
+      </text>
+      <text x={160} y={144} className={s.label}>
+        {pressed ? "botón presionado" : "botón suelto"}
+      </text>
+    </Frame>
+  );
+}
+
 /** Escena + gráfica del modelo. Devuelve null si el modelo no tiene representación propia. */
 export function ModelVisual({ model, params, result, onParam }: { model: Model; params: Params; result: ModelResult; onParam?: (id: string, v: number) => void }) {
   const d = result.draw;
@@ -986,6 +1186,21 @@ export function ModelVisual({ model, params, result, onParam }: { model: Model; 
       break;
     case "diagram":
       scene = <DiagramScene d={d} onParam={onParam} />;
+      break;
+    case "short":
+      scene = <ShortScene d={d} />;
+      break;
+    case "logic-level":
+      scene = <LogicLevel d={d} />;
+      break;
+    case "line-scale":
+      scene = <LineScale d={d} />;
+      break;
+    case "calibration":
+      scene = <Calibration d={d} />;
+      break;
+    case "bumper":
+      scene = <Bumper d={d} />;
       break;
     default:
       scene = null;

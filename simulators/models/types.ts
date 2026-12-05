@@ -68,6 +68,11 @@ export type Params = Readonly<Record<string, number>>;
 
 export type VisualId =
   | "bars"
+  | "short"
+  | "logic-level"
+  | "line-scale"
+  | "calibration"
+  | "bumper"
   | "wheel"
   | "gears"
   | "lever"

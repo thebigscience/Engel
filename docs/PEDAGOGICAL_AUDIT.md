@@ -191,3 +191,29 @@ Límites:
 | Validación humana | 0 | 0 | Sin cambios |
 
 Quedan 24 conceptos sin verificación científica: no tienen cantidades que contrastar y necesitan un especialista.
+
+### Ejemplos con dibujos de los conceptos Kids (2026-12-05, después de `76023a2`)
+
+Cada uno de los 98 conceptos Kids tiene un ejemplo con dibujos de 2 o 3 cuadros (`content/curriculum/kids-examples.ts`). Un cuadro lo dibuja el modelo del simulador de la unidad con valores fijos. Los números del texto son los que calcula ese modelo en ese cuadro (`{salida}` se sustituye al resolverlo). Los 19 conceptos sin modelo numérico usan ilustraciones del catálogo y su texto no cita salidas.
+
+| Indicador | Antes | Después | Qué cambió |
+|---|---|---|---|
+| Ejemplo (Kids) | 98 «parcial»: frase breve | 98 «cumple» | Ejemplo con dibujos resuelto por el modelo |
+| Calidad pedagógica revisada (automática) | 300 (75,2 %) | 395 (99 %) | El criterio de ejemplo acepta para Kids un ejemplo con dibujos válido; Engineering sigue exigiendo las 13 partes |
+| Validación humana | 0 | 0 | Sin cambios |
+
+**Dónde aparece.** Después de la predicción y de la explicación, y antes de las comprobaciones calificadas, en los siete tipos de experiencia. Primero se ve un caso resuelto y luego se pregunta. El ejemplo nunca aparece antes de la predicción, para no adelantar la respuesta.
+
+**Revisión del texto.** Se leyó cada texto con los números ya resueltos. Se reescribieron 23 ejemplos que el modelo contradecía o que no coincidían con su dibujo:
+- La palanca nunca alcanzaba el torque.
+- «Buscar» se presentaba como la mejor regla con dos sensores, cuando con dos sensores la línea va entre ellos.
+- El circuito cerrado hablaba de un motor, pero el dibujo muestra un LED; y el sensor de 1.1-006 se describía como de línea, pero el dibujo es un ultrasónico.
+- La altura del sensor estaba en centímetros y no en milímetros.
+- La batería de 6 V se describía como «suficiente para los motores» con 20 mA.
+- Había errores de concordancia («luz rojo») y de doble puntuación tras «¡Se quema!».
+
+**Dibujos que faltaban.** Cinco modelos (cortocircuito, nivel lógico, umbral de línea, calibración automática y sensor de contacto) no tenían escena: su simulador solo mostraba números. Ahora tienen dibujo, también en los simuladores de sus lecciones.
+
+**Límites:**
+- Los textos los escribió el agente de desarrollo; ningún docente los ha revisado.
+- Los modelos son simplificados: el ejemplo muestra lo que calcula el modelo, no una medición.

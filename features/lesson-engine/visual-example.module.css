@@ -1,0 +1,93 @@
+/* Ejemplo con dibujos: cuadros en fila que se leen de izquierda a derecha. */
+.strip {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 800;
+  line-height: 1.25;
+}
+
+.frames {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+  gap: var(--space-3);
+  counter-reset: frame;
+}
+
+.frame {
+  position: relative;
+  display: grid;
+  grid-template-rows: auto 1fr;
+  border: 2px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  overflow: hidden;
+}
+
+/* La flecha entre cuadros dice el orden de lectura sin depender del color. */
+.frame + .frame::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: calc(-1 * var(--space-3));
+  width: var(--space-3);
+  height: 2px;
+  background: var(--border-strong);
+}
+
+.art {
+  background: var(--surface-2);
+  padding: var(--space-2);
+  min-height: 140px;
+  display: grid;
+  place-items: center;
+}
+
+.art > * {
+  width: 100%;
+  max-width: 100%;
+}
+
+.art svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 220px;
+}
+
+.caption {
+  margin: 0;
+  padding: var(--space-3);
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: var(--space-2);
+  align-items: start;
+  font-size: 1.0625rem;
+  line-height: 1.4;
+}
+
+.num {
+  display: inline-grid;
+  place-items: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: 999px;
+  background: var(--brand-primary, var(--action));
+  color: #fff;
+  font-weight: 800;
+  font-size: 0.95rem;
+}
+
+@media (max-width: 560px) {
+  .frame + .frame::before {
+    display: none;
+  }
+}

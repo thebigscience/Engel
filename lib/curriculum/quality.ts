@@ -21,6 +21,7 @@ import { ACTIVITY_MODELS } from "@/content/activities";
 import { WRITTEN_EXPERIMENT_WITHOUT_EVIDENCE } from "@/content/curriculum/experiments/evidence";
 import { validateLesson } from "@/lib/lessons/validate";
 import { workedMissingParts } from "@/lib/lessons/types";
+import { resolveVisualExample } from "@/lib/lessons/visual-example";
 
 export type QualityStatus = "cumple" | "parcial" | "no-cumple" | "no-aplica" | "pendiente" | "bloqueado" | "sin-bloqueo";
 
@@ -107,6 +108,13 @@ function example(unit: ConceptUnit): StateResult {
   if (unit.worked) {
     const missing = workedMissingParts(unit.worked);
     return missing.length ? st("parcial", `Ejemplo resuelto incompleto: falta ${missing.join(", ")}.`) : ok("Ejemplo resuelto completo (13 partes).");
+  }
+  if (unit.visualExample) {
+    const r = resolveVisualExample(unit.visualExample);
+    if (!r.ok) return st("no-cumple", `Ejemplo con dibujos inválido: ${r.error}.`);
+    const drawn = r.frames.filter((f) => f.result).length;
+    const source = drawn ? `${drawn} ${drawn === 1 ? "dibujado" : "dibujados"} por el modelo ${unit.visualExample.model} con los números que calcula` : "con ilustraciones del catálogo";
+    return ok(`Ejemplo con dibujos de ${r.frames.length} cuadros, ${source} (tests/unit/kids-visual-examples.test.ts).`);
   }
   return unit.example.trim() ? st("parcial", "Solo ejemplo breve en el robot; sin ejemplo resuelto paso a paso.") : st("no-cumple", "Sin ejemplo.");
 }

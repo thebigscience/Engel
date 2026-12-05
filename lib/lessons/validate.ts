@@ -30,6 +30,7 @@ import {
 import { lineTunerReferenceWorks, mazeExplorerSolutions, readLineTunerGoal, readMazeExplorerGoal } from "./interactive-goals-arena";
 import { readTrafficGoal, trafficCheck, trafficReference } from "./interactive-goals-traffic";
 import { findSolution, goalMet, readModelLab } from "./model-goals";
+import { resolveVisualExample } from "./visual-example";
 import { allBlocks, gateOf, type Block, type InteractiveId, type LessonDefinition } from "./types";
 
 export interface ContentIssue {
@@ -49,6 +50,8 @@ function illustrationsOf(block: Block): string[] {
     case "mission":
     case "illustration":
       return [block.illustration];
+    case "visual-example":
+      return block.frames.flatMap((f) => (f.illustration ? [f.illustration] : []));
     case "component-cards":
       return block.cards.map((c) => c.illustration);
     case "robot-link":
@@ -70,6 +73,8 @@ function textsOf(block: Block): string[] {
       return [block.body];
     case "more":
       return block.title.trim() ? block.body : ["(lectura sin título)"];
+    case "visual-example":
+      return block.frames.map((f) => f.caption);
     default:
       return [];
   }
@@ -176,6 +181,13 @@ export function validateLesson(lesson: LessonDefinition, knownLessonIds: Readonl
           }
           if (!block.solution.trim()) err(where, "sin solución explicada");
           break;
+        case "visual-example": {
+          const r = resolveVisualExample(block);
+          if (!r.ok) err(where, `ejemplo con dibujos: ${r.error}`);
+          else if (new Set(r.frames.filter((f) => f.params).map((f) => JSON.stringify(f.params))).size < r.frames.filter((f) => f.params).length)
+            err(where, "ejemplo con dibujos: dos cuadros usan los mismos valores del modelo");
+          break;
+        }
         case "interactive": {
           if (!INTERACTIVE_IDS.includes(block.interactive)) err(where, `interactivo no registrado: ${block.interactive}`);
           if (!block.modelNote.trim()) err(where, "interactivo sin hipótesis del modelo");

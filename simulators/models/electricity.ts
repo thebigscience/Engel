@@ -172,7 +172,7 @@ export const batteryPack = defineModel({
 export const shortCircuit = defineModel({
   id: "short-circuit",
   title: "Cortocircuito",
-  visual: "bars",
+  visual: "short",
   params: [
     { id: "Rload", label: "Resistencia de lo conectado", kids: "Qué conectas a la pila", unit: "Ω", min: 0.01, max: 100, step: 0.01, value: 50, choices: [{ value: 50, label: "Un LED con su resistencia (≈ 50 Ω o más)" }, { value: 5, label: "Un motor pequeño (≈ 5 Ω)" }, { value: 0.01, label: "Un cable directo (≈ 0.01 Ω)" }] },
     { id: "V", label: "Batería", unit: "V", min: 1.5, max: 9, step: 1.5, value: 4.5 },
@@ -188,6 +188,8 @@ export const shortCircuit = defineModel({
       outputs: [out("I", "Corriente", "A", I, 2), out("heat", "Calor dentro de la pila", "W", heat, 2), flag("short", "Estado", !short, "Normal", "¡Cortocircuito!")],
       say: short ? "El cable directo casi no tiene resistencia: pasa muchísima corriente y la pila se calienta. ¡Peligro!" : "La corriente pasa por algo que la limita: no hay corto.",
       status: short ? "bad" : "ok",
+      // kind: 0 cable directo, 1 motor, 2 LED con su resistencia (solo para el dibujo).
+      draw: { I, short, kind: short ? 0 : Rload < 10 ? 1 : 2 },
     };
   },
 });
@@ -426,7 +428,7 @@ export const pwmSignal = defineModel({
 export const digitalThreshold = defineModel({
   id: "digital-threshold",
   title: "Señal digital: HIGH, LOW y zona indefinida",
-  visual: "bars",
+  visual: "logic-level",
   params: [
     { id: "Vin", label: "Voltaje en el pin", kids: "Voltaje que llega al pin", unit: "V", min: 0, max: 5, step: 0.1, value: 0.4 },
     { id: "vil", label: "Máximo que cuenta como LOW", unit: "V", min: 0.5, max: 2, step: 0.1, value: 1.5 },
@@ -436,7 +438,7 @@ export const digitalThreshold = defineModel({
   assumptions: "Umbrales de EJEMPLO para una placa de 5 V; los reales están en la hoja de datos del microcontrolador (dependen de su alimentación).",
   compute: ({ Vin, vil, vih }) => {
     const state = Vin <= vil ? "LOW (0)" : Vin >= vih ? "HIGH (1)" : "indefinido";
-    return { outputs: [{ id: "state", label: "Lectura", unit: "", value: Vin <= vil ? 0 : Vin >= vih ? 1 : 0.5, text: state, kids: "El pin lee" }], say: state === "indefinido" ? "En la zona gris la placa podría leer 0 o 1: evítala." : `La placa lee ${state}.`, status: state === "indefinido" ? "warn" : "ok" };
+    return { outputs: [{ id: "state", label: "Lectura", unit: "", value: Vin <= vil ? 0 : Vin >= vih ? 1 : 0.5, text: state, kids: "El pin lee" }], say: state === "indefinido" ? "En la zona gris la placa podría leer 0 o 1: evítala." : `La placa lee ${state}.`, status: state === "indefinido" ? "warn" : "ok", draw: { Vin, vil, vih } };
   },
 });
 

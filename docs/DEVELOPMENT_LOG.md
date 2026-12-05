@@ -354,3 +354,20 @@ Encargo: cubrir la matriz curricular (`content/curriculum/matriz.json`, 399 conc
 
 **Decisiones**
 - Las actividades con datos técnicos cuentan como contrastadas porque cada dato coincide con la fuente transcrita en la prueba. Esto no sustituye que un especialista revise la fuente.
+
+## 2026-12-05 · Ejemplos con dibujos de los 98 conceptos Kids
+
+- **Bloque `visual-example`** (`lib/lessons/types.ts`, `lib/lessons/visual-example.ts`, `features/lesson-engine/VisualExample.tsx`): 2 o 3 cuadros numerados. El reproductor, el validador de lecciones y las pruebas lo resuelven con la misma función: valida controles y rangos, calcula el modelo y sustituye `{salida}` por el valor formateado.
+- **Contenido** (`content/curriculum/kids-examples.ts`): 98 ejemplos, enlazados en `CURRICULUM_SPECS`. Falla la compilación si uno no tiene unidad, si está en una unidad que no es Kids o si está duplicado.
+- **Posición:** después de la predicción y la explicación, antes de las comprobaciones calificadas, en los siete tipos de experiencia (`lib/curriculum/kids-compose.ts`).
+- **Matriz:** el criterio «ejemplo» acepta para Kids un ejemplo con dibujos que se resuelve; Engineering sigue exigiendo las 13 partes. Pedagógica: 300 → 395.
+- **Escenas nuevas:** `short`, `logic-level`, `line-scale`, `calibration` y `bumper`. Antes esos cinco modelos usaban `bars` y no dibujaban nada; ahora sus modelos entregan `draw` con valores que ya calculaban.
+
+**Errores encontrados y corregidos**
+- 23 ejemplos cuyo texto contradecía el modelo o que no coincidían con su dibujo (detalle en `PEDAGOGICAL_AUDIT.md`).
+- El dibujo de rueda encimaba la etiqueta sobre la rueda.
+- La vista de código, enfocable, quedaba dentro de un contenedor `aria-hidden`.
+
+**Decisiones**
+- Para Kids, el ejemplo es visual de 2 o 3 cuadros y no de 13 partes; se documenta como criterio distinto en la matriz.
+- El dibujo del ejemplo es `inert`: el texto del cuadro cuenta lo mismo para el lector de pantalla.

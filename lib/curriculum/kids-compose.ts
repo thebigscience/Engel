@@ -38,6 +38,11 @@ export interface KidsParts {
   checks: Block[];
   challenge?: Block;
   safety?: Block;
+  /**
+   * Ejemplo con dibujos: va después de la predicción y de la explicación, y antes de las
+   * comprobaciones calificadas (primero se muestra un caso resuelto y luego se pregunta).
+   */
+  example?: Block;
   robot: Block;
   mistakes: Block;
   code?: Block;
@@ -99,47 +104,47 @@ export function kidsScreens(kind: KidsExperience, p: KidsParts, own: ReturnType<
     case "descubrimiento-visual":
       return [
         { key: "mira", label: "Mira", scene: "mirar", title: "{name}", blocks: [p.question, p.explain] },
-        { key: "descubre", label: "Descubre", scene: "descubrir", title: "{name}: descúbrelo", blocks: [p.predict, p.sim, p.science, ...p.checks] },
+        { key: "descubre", label: "Descubre", scene: "descubrir", title: "{name}: descúbrelo", blocks: [p.predict, p.sim, p.science, p.example, ...p.checks] },
         apply("Úsalo", "{name}: úsalo"),
       ];
     case "experimentacion":
       return [
         { key: "predice", label: p.predict ? "Predice" : "Pregunta", scene: "predecir", title: "{name}", blocks: [p.question, p.predict] },
         { key: "prueba", label: "Prueba", scene: "probar", title: "{name}: pruébalo", blocks: [p.sim] },
-        { key: "concluye", label: "¿Qué descubriste?", scene: "concluir", title: "¿Qué descubriste?", blocks: [p.explain, p.science, ...p.checks] },
+        { key: "concluye", label: "¿Qué descubriste?", scene: "concluir", title: "¿Qué descubriste?", blocks: [p.explain, p.science, p.example, ...p.checks] },
         apply("Úsalo", "{name}: úsalo"),
       ];
     case "construccion":
       return [
         { key: "reto", label: "Tu reto", scene: "reto", title: "{name}", blocks: [p.question, p.safety] },
         { key: "construye", label: "Construye", scene: "construir", title: "{name}: constrúyelo", blocks: [p.sim, p.predict] },
-        { key: "explica", label: "¿Por qué funciona?", scene: "explicar", title: "¿Por qué funciona?", blocks: [p.explain, p.science, ...p.checks] },
+        { key: "explica", label: "¿Por qué funciona?", scene: "explicar", title: "¿Por qué funciona?", blocks: [p.explain, p.science, p.example, ...p.checks] },
         { key: "aplica", label: "En tu robot", scene: "aplicar", title: "{name} en tu robot", blocks: [p.challenge, p.robot, p.mistakes, p.code, p.relations] },
       ];
     case "ensamblaje":
       return [
         { key: "pieza", label: "La pieza", scene: "pieza", title: "{name}", blocks: [p.question, p.explain, p.safety] },
         { key: "arma", label: "Arma", scene: "armar", title: "{name}: ármalo", blocks: [p.sim, p.predict] },
-        { key: "comprueba", label: "Comprueba", scene: "comprobar", title: "{name}: compruébalo", blocks: [p.science, ...p.checks, p.challenge, p.robot, p.mistakes, p.code, p.relations] },
+        { key: "comprueba", label: "Comprueba", scene: "comprobar", title: "{name}: compruébalo", blocks: [p.science, p.example, ...p.checks, p.challenge, p.robot, p.mistakes, p.code, p.relations] },
       ];
     case "exploracion-componentes":
       return [
         { key: "pieza", label: "Conoce la pieza", scene: "pieza", title: "{name}", blocks: [p.question, own.anatomy] },
-        { key: "funciona", label: "¿Cómo funciona?", scene: "explicar", title: "¿Cómo funciona?", blocks: [p.explain, p.predict, p.sim, p.science] },
+        { key: "funciona", label: "¿Cómo funciona?", scene: "explicar", title: "¿Cómo funciona?", blocks: [p.explain, p.predict, p.sim, p.science, p.example] },
         apply("Encuéntrala", "{name}: encuéntrala", p.checks),
       ];
     case "programacion":
       return [
         { key: "tarea", label: "La tarea", scene: "mision", title: "{name}", blocks: [p.question, p.explain] },
         { key: "programa", label: "Programa", scene: "programar", title: "{name}: prográmalo", blocks: [p.predict, p.sim] },
-        { key: "codigo", label: "Mira el código", scene: "codigo", title: "Así se escribe", blocks: [p.code, p.science, ...p.checks] },
+        { key: "codigo", label: "Mira el código", scene: "codigo", title: "Así se escribe", blocks: [p.code, p.science, p.example, ...p.checks] },
         { key: "mejora", label: "Arregla y mejora", scene: "depurar", title: "Arregla y mejora", blocks: [p.mistakes, p.challenge, p.safety, p.robot, p.relations] },
       ];
     case "clasificacion":
       return [
         { key: "observa", label: "Observa", scene: "observar", title: "{name}", blocks: [p.question, p.explain] },
         { key: "clasifica", label: "Clasifica", scene: "clasificar", title: "{name}: clasifica", blocks: [own.sort, p.predict, p.sim] },
-        { key: "porque", label: "¿Por qué?", scene: "explicar", title: "¿Por qué va ahí?", blocks: [p.science, ...p.checks] },
+        { key: "porque", label: "¿Por qué?", scene: "explicar", title: "¿Por qué va ahí?", blocks: [p.science, p.example, ...p.checks] },
         apply("Úsalo", "{name}: úsalo"),
       ];
     case "mision":
@@ -147,21 +152,21 @@ export function kidsScreens(kind: KidsExperience, p: KidsParts, own: ReturnType<
         { key: "meta", label: "Tu meta", scene: "mision", title: "{name}", blocks: [p.question, p.safety] },
         { key: "planea", label: "Planea", scene: "planear", title: "Planea antes de probar", blocks: [p.explain, p.predict, p.science] },
         { key: "resuelve", label: "Resuelve", scene: "resolver", title: "{name}: resuélvelo", blocks: [p.sim, p.challenge] },
-        { key: "revisa", label: "Revisa", scene: "revisar", title: "Revisa lo que hiciste", blocks: [...p.checks, p.robot, p.mistakes, p.code, p.relations] },
+        { key: "revisa", label: "Revisa", scene: "revisar", title: "Revisa lo que hiciste", blocks: [p.example, ...p.checks, p.robot, p.mistakes, p.code, p.relations] },
       ];
     case "diagnostico":
       return [
         // El síntoma ES la pregunta inicial: no se repite la tarjeta genérica de pregunta.
         { key: "falla", label: "Algo falla", scene: "falla", title: "{name}", blocks: [own.symptom ?? p.question] },
         { key: "investiga", label: "Investiga", scene: "investigar", title: "Investiga la causa", blocks: [own.investigate, p.predict] },
-        { key: "arregla", label: "Arregla", scene: "arreglar", title: "Arréglalo", blocks: [own.fix, p.sim, p.explain, p.science] },
+        { key: "arregla", label: "Arregla", scene: "arreglar", title: "Arréglalo", blocks: [own.fix, p.sim, p.explain, p.science, p.example] },
         { key: "comprueba", label: "Comprueba", scene: "comprobar", title: "{name}: compruébalo", blocks: [...p.checks, p.challenge, p.safety, p.robot, p.mistakes, p.code, p.relations] },
       ];
     case "mecanismo":
       return [
         { key: "mira", label: "Mira cómo se mueve", scene: "mecanismo", title: "{name}", blocks: [p.question, p.explain] },
         { key: "mueve", label: "Mueve las partes", scene: "mover", title: "{name}: muévelo", blocks: [p.sim, p.predict] },
-        { key: "partes", label: "¿Qué hace cada parte?", scene: "explicar", title: "¿Qué hace cada parte?", blocks: [p.science, ...p.checks] },
+        { key: "partes", label: "¿Qué hace cada parte?", scene: "explicar", title: "¿Qué hace cada parte?", blocks: [p.science, p.example, ...p.checks] },
         { key: "aplica", label: "En tu robot", scene: "aplicar", title: "{name} en tu robot", blocks: [p.challenge, p.safety, p.robot, p.mistakes, p.code, p.relations] },
       ];
   }

@@ -26,6 +26,7 @@ import type {
   RobotPart,
   RouteId,
   Track,
+  VisualExampleBlock,
   WorkedExampleBlock,
 } from "@/lib/lessons/types";
 import { isGraded } from "@/lib/lessons/types";
@@ -126,6 +127,8 @@ export interface ConceptUnit {
   worked?: Omit<WorkedExampleBlock, "kind" | "id">;
   /** 5. Ejemplo aplicado a un robot real. */
   example: string;
+  /** Kids: el mismo ejemplo en cuadros dibujados por el modelo (content/curriculum/kids-examples.ts). */
+  visualExample?: Omit<VisualExampleBlock, "kind" | "id">;
   /** 6. Simulación interactiva. */
   sim: SimSpec | NA;
   /** 7. Experimento guiado (predicción que la simulación confirma). */
@@ -301,6 +304,7 @@ function kidsSteps(spec: CurriculumLessonSpec, unit: ConceptUnit, index: number,
     checks: checkBlocks(s, unit, true),
     ...(isNA(unit.challenge) ? {} : { challenge: simBlock(`${s}-challenge`, unit.challenge, unit.id) }),
     ...(unit.safety ? { safety: { kind: "callout", id: `${s}-safety`, tone: "safety", title: "Con un adulto", body: unit.safety } as Block } : {}),
+    ...(unit.visualExample ? { example: { kind: "visual-example", id: `${s}-example`, ...unit.visualExample } as Block } : {}),
     robot: { kind: "robot-link", id: `${s}-robot`, title: "En tu robot", body: robotBody, ...(isLast && spec.reward ? { reward: spec.reward } : {}) },
     mistakes: { kind: "more", id: `${s}-mistakes`, title: "Si algo sale mal", body: more },
     ...(isNA(unit.code) ? {} : { code: { kind: "code", id: `${s}-code`, ...unit.code } as Block }),

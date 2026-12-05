@@ -45,6 +45,7 @@ import type { AnatomyId } from "@/content/curriculum/kids-experiences";
 import { LearningMascot } from "@/features/mascot/LearningMascot";
 import { parseDecimal } from "@/features/lesson/format";
 import { Illustration } from "./illustrations";
+import { VisualExampleView } from "./VisualExample";
 import { InteractiveHost } from "./interactives";
 import { CheckGlyph, AlertGlyph, InfoGlyph, FeedbackLine, type Tone } from "./feedback";
 import { useRuntime } from "./runtime";
@@ -1221,6 +1222,8 @@ export function BlockView({ block }: { block: Block }) {
       return <MissionView block={block} />;
     case "illustration":
       return <IllustrationView block={block} />;
+    case "visual-example":
+      return <VisualExampleView block={block} />;
     case "more":
       return <MoreView block={block} />;
     case "concept":

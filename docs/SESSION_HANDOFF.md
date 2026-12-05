@@ -1,18 +1,18 @@
 # Traspaso de sesión
 
-**Actualizado:** 2026-12-05 (validación científica por pruebas de referencia y evidencia de experimentos) · **Agente:** Claude Code · **Rama:** `main`, commits locales. Nada se ha subido (push) ni desplegado.
+**Actualizado:** 2026-12-05 (ejemplos con dibujos de los 98 conceptos Kids) · **Agente:** Claude Code · **Rama:** `main`, commits locales. Nada se ha subido (push) ni desplegado.
 
 ## Estado verificable hoy
 
 | Qué | Cómo se obtiene | Valor |
 |---|---|---|
-| Funcionalidades | `node scripts/completion.mjs` (fuente: `COMPLETION_MATRIX.md`) | 113; 36 VERIFIED, 53 TESTED, 4 IMPLEMENTED, 3 BLOCKED, 4 IN_PROGRESS, 13 NOT_STARTED |
+| Funcionalidades | `node scripts/completion.mjs` (fuente: `COMPLETION_MATRIX.md`) | 114; 36 VERIFIED, 54 TESTED, 4 IMPLEMENTED, 3 BLOCKED, 4 IN_PROGRESS, 13 NOT_STARTED |
 | Cobertura curricular | `node scripts/curriculum-coverage.mjs` | 399/399 conceptos en 105 lecciones (120 lecciones en total) |
-| Calidad por concepto | `node scripts/quality-matrix.mjs` → `CURRICULUM_QUALITY_MATRIX.json` | Estructural 100 %, funcional 100 %, científica 94 % (375), pedagógica 75,2 % (300), humana 0 % |
+| Calidad por concepto | `node scripts/quality-matrix.mjs` → `CURRICULUM_QUALITY_MATRIX.json` | Estructural 100 %, funcional 100 %, científica 94 % (375), pedagógica 99 % (395), humana 0 % |
 | Prerrequisitos tipados | misma matriz | 399/399 conceptos |
-| Ejemplos resueltos de 13 partes | misma matriz | 301 de 301 conceptos de Engineering; Kids 0 de 98 (tienen ejemplo breve, por decisión) |
+| Ejemplos | misma matriz | Engineering: 301 de 301 resueltos de 13 partes. Kids: 98 de 98 con ejemplo con dibujos de 2 o 3 cuadros (79 dibujados por el modelo de la unidad con los números que calcula, 19 con ilustraciones) |
 | Experimentos | misma matriz | 310 diseñados: 306 con evidencia recalculada por prueba, 4 con razón registrada; 0 borradores; 89 no pertinentes |
-| Pruebas unitarias e integración | `npx vitest run` | 1347 pasan, 1 omitida (compilación real con arduino-cli), 68 archivos |
+| Pruebas unitarias e integración | `npx vitest run` | 1547 pasan, 1 omitida (compilación real con arduino-cli), 70 archivos |
 | E2E | `PORT=3002 PLAYWRIGHT_CHANNEL=chrome npx playwright test` sobre `npm run build` + `next start` | 244 pasan, 1 omitida (245), con `ROBOTICS_ACCESS=demo`; detalle en `TEST_REPORT.md` |
 
 Las cinco métricas de calidad son independientes a propósito. La validación humana es 0 % porque nadie ha revisado el contenido.

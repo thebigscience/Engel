@@ -456,7 +456,7 @@ export const trials = defineModel({
 export const autoCalibration = defineModel({
   id: "auto-calibration",
   title: "Calibración automática: barrer y guardar mínimos y máximos",
-  visual: "bars",
+  visual: "calibration",
   params: [
     {
       id: "sweep",
@@ -499,6 +499,7 @@ export const autoCalibration = defineModel({
     const offs = range(-((n - 1) / 2) * spacing, ((n - 1) / 2) * spacing, n);
     let valid = 0;
     let worst = 1023;
+    const spans: number[] = [];
     for (const off of offs) {
       let mn = 1023;
       let mx = 0;
@@ -509,6 +510,7 @@ export const autoCalibration = defineModel({
         mx = Math.max(mx, reading);
       }
       const span = mx - mn;
+      spans.push(span);
       worst = Math.min(worst, span);
       if (span >= 200) valid++;
     }
@@ -519,6 +521,7 @@ export const autoCalibration = defineModel({
         out("worst", "Contraste del peor sensor", "cuentas", worst, 0),
         flag("all", "¿Todos vieron blanco y negro?", valid === n, "Sí", "No: falta barrer más"),
       ],
+      draw: { sweep, offs, spans },
     };
   },
 });

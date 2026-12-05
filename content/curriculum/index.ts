@@ -29,6 +29,7 @@ import { NA_EXPERIMENT_DEF } from "./author";
 import { SPEC_1 } from "./spec-1";
 import { RECOMIENDA, RELACIONA, REQUIERE } from "./prerequisites";
 import { WORKED } from "./worked";
+import { KIDS_EXAMPLES } from "./kids-examples";
 import { EXPERIMENT_DRAFTS } from "./experiment-drafts";
 import { EXPERIMENTS_KIDS } from "./experiments/kids";
 import { EXPERIMENTS_LINE } from "./experiments/line";
@@ -79,14 +80,27 @@ export const AUTHORED: readonly CurriculumLessonSpec[] = (() => {
  * tiene experimento diseñado, su borrador registrado (content/curriculum/experiment-drafts.ts)
  * o la razón concreta por la que no aplica.
  */
-export const CURRICULUM_SPECS: readonly CurriculumLessonSpec[] = AUTHORED.map((spec) => ({
-  ...spec,
-  units: spec.units.map((u) => {
-    const worked = WORKED[u.id];
-    if (worked && u.worked) throw new Error(`${u.id}: ejemplo resuelto duplicado (unidad y registro)`);
-    return applyExperiment(worked ? { ...u, worked: worked.block } : u, NA_EXPERIMENT_DEF, EXPERIMENT_DRAFTS);
-  }),
-}));
+export const CURRICULUM_SPECS: readonly CurriculumLessonSpec[] = (() => {
+  const used = new Set<string>();
+  const specs = AUTHORED.map((spec) => ({
+    ...spec,
+    units: spec.units.map((u) => {
+      const worked = WORKED[u.id];
+      if (worked && u.worked) throw new Error(`${u.id}: ejemplo resuelto duplicado (unidad y registro)`);
+      const visual = KIDS_EXAMPLES[u.id];
+      if (visual) {
+        if (spec.track !== "kids") throw new Error(`${u.id}: ejemplo con dibujos en una unidad que no es Kids`);
+        if (u.visualExample) throw new Error(`${u.id}: ejemplo con dibujos duplicado (unidad y registro)`);
+        used.add(u.id);
+      }
+      const withExamples = { ...u, ...(worked ? { worked: worked.block } : {}), ...(visual ? { visualExample: visual } : {}) };
+      return applyExperiment(withExamples, NA_EXPERIMENT_DEF, EXPERIMENT_DRAFTS);
+    }),
+  }));
+  const orphan = Object.keys(KIDS_EXAMPLES).filter((id) => !used.has(id));
+  if (orphan.length) throw new Error(`Ejemplos con dibujos sin unidad: ${orphan.join(", ")}`);
+  return specs;
+})();
 
 const PLACES = conceptPlaces(CURRICULUM_SPECS);
 const EDGES = buildGraphEdges(CURRICULUM_SPECS, { requiere: REQUIERE, recomienda: RECOMIENDA, relaciona: RELACIONA });

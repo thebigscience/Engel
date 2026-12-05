@@ -69,7 +69,7 @@ export const irReflect = defineModel({
 export const lineThreshold = defineModel({
   id: "line-threshold",
   title: "Umbral y calibración de un sensor de línea",
-  visual: "bars",
+  visual: "line-scale",
   params: [
     { id: "white", label: "Lectura medida en blanco", unit: "", min: 0, max: 1023, step: 1, value: 180 },
     { id: "black", label: "Lectura medida en negro", unit: "", min: 0, max: 1023, step: 1, value: 820 },
@@ -88,6 +88,7 @@ export const lineThreshold = defineModel({
       outputs: [out("mid", "Umbral recomendado", "", mid, 0), out("margin", "Margen del umbral", "cuentas", between ? margin : 0, 0), flag("onLine", "Decisión", onLine, "Sobre la línea", "Sobre el piso"), out("norm", "Lectura normalizada", "", norm, 2), flag("valid", "¿Umbral entre blanco y negro?", between, "Sí", "No: nunca distinguirá")],
       say: between ? (onLine ? "El robot cree que está sobre la línea." : "El robot cree que está sobre el piso blanco.") : "Ese umbral está fuera del rango medido: el robot siempre verá lo mismo.",
       status: between ? "ok" : "bad",
+      draw: { white, black, thr, now, onLine },
     };
   },
 });
@@ -128,7 +129,7 @@ export const ultrasonicEcho = defineModel({
 export const contactSwitch = defineModel({
   id: "contact-switch",
   title: "Sensor de contacto con resistencia pull-up",
-  visual: "bars",
+  visual: "bumper",
   params: [
     { id: "pressed", label: "Botón", kids: "¿Chocó el robot?", unit: "", min: 0, max: 1, step: 1, value: 0, choices: [{ value: 0, label: "Sin tocar" }, { value: 1, label: "Presionado (choque)" }] },
     { id: "pullup", label: "Pull-up", unit: "", min: 0, max: 1, step: 1, value: 1, choices: [{ value: 1, label: "Con INPUT_PULLUP" }, { value: 0, label: "Sin resistencia (pin al aire)" }] },
@@ -138,7 +139,7 @@ export const contactSwitch = defineModel({
   compute: ({ pressed, pullup }) => {
     const floating = !pressed && !pullup;
     const level = pressed ? "LOW" : pullup ? "HIGH" : "flota (al azar)";
-    return { outputs: [{ id: "level", label: "digitalRead()", unit: "", value: pressed ? 0 : pullup ? 1 : 0.5, text: level }, flag("hit", "El robot entiende", Boolean(pressed), "¡Choqué!", floating ? "No sé (lectura al azar)" : "Libre")], status: floating ? "warn" : "ok", say: floating ? "Sin pull-up el pin escucha ruido: a veces lee 1 y a veces 0." : pressed ? "El botón une el pin con GND: lee LOW." : "La resistencia sube el pin a HIGH." };
+    return { outputs: [{ id: "level", label: "digitalRead()", unit: "", value: pressed ? 0 : pullup ? 1 : 0.5, text: level }, flag("hit", "El robot entiende", Boolean(pressed), "¡Choqué!", floating ? "No sé (lectura al azar)" : "Libre")], status: floating ? "warn" : "ok", say: floating ? "Sin pull-up el pin escucha ruido: a veces lee 1 y a veces 0." : pressed ? "El botón une el pin con GND: lee LOW." : "La resistencia sube el pin a HIGH.", draw: { pressed: Boolean(pressed), pullup: Boolean(pullup), level } };
   },
 });
 
