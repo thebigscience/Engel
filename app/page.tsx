@@ -1,24 +1,11 @@
-import { unitStatus } from "@/content/lessons";
 import { ROUTE_PATHS } from "@/content/lessons/route-path";
 import Link from "next/link";
-import { Icon } from "@/components/icons";
 import { RobotBlueprint } from "@/components/illustrations/RobotBlueprint";
-import {
-  CompetencyList,
-  NextMissionCard,
-  RouteProgressSummary,
-} from "@/components/progress/LessonProgress";
-import { EmptyState, SectionTitle, StatusBadge } from "@/components/ui";
+import { NextMissionCard, RouteProgressSummary } from "@/components/progress/LessonProgress";
+import { RememberRoute } from "@/components/shell/RememberRoute";
+import { EmptyState } from "@/components/ui";
 import { KidsHome } from "@/features/kids/KidsHome";
-import { tasksForRoute } from "@/content/coach-demo";
-import {
-  ROUTE_IDS,
-  ROUTES,
-  firstParam,
-  isRouteId,
-  lessonHref,
-  type RouteId,
-} from "@/content/routes";
+import { ROUTE_IDS, ROUTES, firstParam, isRouteId, type RouteId } from "@/content/routes";
 
 const DEFAULT_ROUTE: RouteId = "line";
 
@@ -29,11 +16,14 @@ export default async function HomePage({
 }) {
   const { ruta } = await searchParams;
   const requested = firstParam(ruta);
-  const routeId: RouteId = isRouteId(requested) ? requested : DEFAULT_ROUTE;
+  const explicit = isRouteId(requested);
+  const routeId: RouteId = explicit ? requested : DEFAULT_ROUTE;
+  const remember = <RememberRoute route={routeId} explicit={explicit} />;
   if (routeId === "kids") {
-    // Kids no recibe un tablero: su inicio es el mapa de misiones (PEDAGOGY / plan §4.1).
+    // Kids no recibe un tablero: la siguiente misión, su objetivo y un botón (plan §7.2).
     return (
       <>
+        {remember}
         <div className="kids-switch">
           <RouteSwitch current={routeId} />
         </div>
@@ -44,15 +34,15 @@ export default async function HomePage({
 
   const route = ROUTES[routeId];
   const hasLessons = ROUTE_PATHS[routeId].items.length > 0;
-  const unitsWithContent = route.units.filter((u) => unitStatus(routeId, u) === "disponible").length;
-  const tasks = tasksForRoute(routeId).filter((t) => t.state === "abierta");
 
+  // Una acción principal (la siguiente lección) y el progreso discreto; el resto vive en
+  // Aprender, Laboratorio y Mis proyectos.
   return (
     <div className="page page--home" data-route={routeId}>
+      {remember}
       <section className="hero" aria-labelledby="hero-title">
         <div className="hero__text">
           <RouteSwitch current={routeId} />
-
           <p className="eyebrow">
             {route.audience} · {route.lessonLength}
           </p>
@@ -60,85 +50,21 @@ export default async function HomePage({
             {route.name}
           </h1>
           <p className="hero__lead">{route.tagline}</p>
-
           <RouteProgressSummary route={routeId} />
-
           <p className="hero__meta">
-            <Icon name="academy" size={16} />
-            {unitsWithContent} de {route.units.length} unidades con contenido publicado ·{" "}
-            <Link href={`/academia/${routeId}`}>Ver mapa de la ruta</Link>
+            <Link href={`/academia/${routeId}`}>Ver todas las unidades de la ruta</Link>
           </p>
         </div>
       </section>
 
-      {/*
-        Orden del DOM = orden en móvil: texto del hero → misión (único CTA) → plano.
-        En escritorio la cuadrícula de .page--home coloca el plano dentro del área del
-        hero, a la derecha, sin duplicar contenido ni alterar el orden de foco.
-      */}
       <div className="home-mission">
-        {hasLessons ? (
-          <NextMissionCard route={routeId} />
-        ) : (
-          <EmptyState icon="academy" title="Esta ruta aún no tiene lecciones publicadas" />
-        )}
+        {hasLessons ? <NextMissionCard route={routeId} /> : <EmptyState icon="academy" title="Esta ruta aún no tiene lecciones publicadas" />}
       </div>
 
       <figure className="hero__art">
         <RobotBlueprint />
-        <figcaption>Plano ilustrativo · el detalle usa el mismo modelo que la lección LED.</figcaption>
+        <figcaption>Plano ilustrativo del robot de la ruta.</figcaption>
       </figure>
-
-      <section className="card home-competencies" aria-labelledby="competencias">
-        <SectionTitle id="competencias" aside={<span className="muted small">De la lección LED y resistencia</span>}>
-          Competencias
-        </SectionTitle>
-        <CompetencyList route={routeId} competencies={route.lessonCompetencies} />
-      </section>
-
-      <aside className="home-grid__side">
-        <section className="card" aria-labelledby="tareas">
-          <SectionTitle id="tareas" aside={<StatusBadge tone="demo">Demo</StatusBadge>}>
-            Tareas del coach
-          </SectionTitle>
-          {tasks.length > 0 ? (
-            <ul className="task-list">
-              {tasks.map((task) => (
-                <li key={task.id} className="task">
-                  <span className="task__icon" aria-hidden="true">
-                    <Icon name="clipboard" size={18} />
-                  </span>
-                  <div className="task__body">
-                    {task.lessonRoute ? (
-                      <Link href={lessonHref(task.lessonRoute)} className="task__title">
-                        {task.title}
-                      </Link>
-                    ) : (
-                      <p className="task__title">{task.title}</p>
-                    )}
-                    <p className="task__meta">{task.due}</p>
-                  </div>
-                </li>
-              ))}
-            </ul>
-          ) : (
-            <EmptyState icon="clipboard" title="Sin tareas abiertas" />
-          )}
-          <p className="card__foot">
-            Ejemplos sintéticos. Las asignaciones reales llegan con cuentas en la fase 2.
-          </p>
-        </section>
-
-        <section className="card" aria-labelledby="proyectos">
-          <SectionTitle id="proyectos">Proyectos recientes</SectionTitle>
-          <EmptyState icon="folder" title="Todavía no hay proyectos">
-            <p>
-              Tus proyectos aparecerán aquí cuando el portafolio esté disponible (fase 5). Primer
-              proyecto previsto en esta ruta: <strong>{route.projects[0]}</strong>.
-            </p>
-          </EmptyState>
-        </section>
-      </aside>
     </div>
   );
 }

@@ -1,92 +1,135 @@
 /**
- * Mapa de misiones Kids: orden pedagógico de estaciones (unidades de CURRICULUM_KIDS.md).
- * Una estación es una lección del motor, la lección LED de fase 1 o una unidad futura
- * marcada como "próximamente" (nunca se presenta como disponible).
+ * Mapa de misiones Kids: capítulos (unidades de la ruta) con sus misiones (lecciones), en el
+ * orden pedagógico del recorrido publicado. Nunca se muestran los 98 conceptos como lista:
+ * el alumno ve capítulos y, dentro del capítulo actual, sus misiones.
  */
-import { KIDS_LESSONS, lessonPath } from "@/content/lessons";
+import { getLesson } from "@/content/lessons";
+import { LEGACY_PATH_ID, ROUTE_PATHS } from "@/content/lessons/route-path";
+import { ROUTES } from "@/content/routes";
 import type { EngineProgress } from "@/lib/lessons/progress";
 import type { RobotPart } from "@/lib/lessons/types";
 
-export type StationKind = "engine" | "legacy" | "future";
+export type StationKind = "engine" | "legacy";
 
 export interface Station {
   id: string;
   kind: StationKind;
+  /** Código de la unidad (capítulo) a la que pertenece. */
+  chapter: string;
   unit: string;
   title: string;
   /** Lo que el alumno logra, en una frase corta. */
   goal: string;
-  href?: string;
+  href: string;
   minutes?: number;
+  /** Pieza nueva de Chispa que se anuncia en el mapa: solo en la primera misión que la entrega. */
   reward?: { part: RobotPart; label: string };
+  /** Pieza que la misión entrega al completarla (puede repetir una ya anunciada). */
+  grants?: RobotPart;
 }
 
-export const LEGACY_LED_ID = "legacy:led-resistencia";
+export interface Chapter {
+  code: string;
+  title: string;
+  /** Pregunta que guía el capítulo. */
+  question: string;
+  stations: Station[];
+}
 
-function engineStation(id: string, goal: string): Station {
-  const lesson = KIDS_LESSONS.find((l) => l.id === id);
-  if (!lesson) throw new Error(`Misión Kids inexistente: ${id}`);
-  const reward = lesson.steps
-    .flatMap((s) => s.blocks)
+export const LEGACY_LED_ID = LEGACY_PATH_ID;
+
+/** Títulos de capítulo pensados para primaria; el nombre técnico de la unidad queda como subtítulo. */
+const CHAPTER_COPY: Record<string, { title: string; question: string }> = {
+  "0": { title: "Conoce a Chispa", question: "¿Qué hace que un robot sea robot?" },
+  "1": { title: "La energía de Chispa", question: "¿Cómo llega la energía a cada pieza sin dañarla?" },
+  "2": { title: "Piensa como robot", question: "¿Cómo se le dan órdenes claras a una máquina?" },
+  "3": { title: "El cerebro de Chispa", question: "¿Cómo decide Arduino qué encender y cuándo?" },
+  "4": { title: "Ruedas en marcha", question: "¿Cómo avanza y gira un robot sin volante?" },
+  "5": { title: "Ojos para la línea", question: "¿Cómo ve Chispa una línea negra?" },
+  "6": { title: "Sigue la línea", question: "¿Cómo corrige Chispa su camino solo?" },
+  "7": { title: "Arma tu robot", question: "¿Cómo se construye un robot que no se desarme?" },
+  "8": { title: "Día de pista", question: "¿Cómo se prueba, se mejora y se documenta un robot?" },
+};
+
+const LEGACY_REWARD = { part: "antenna" as RobotPart, label: "Antena con LED" };
+
+function lessonReward(id: string): { part: RobotPart; label: string } | undefined {
+  const block = getLesson(id)
+    ?.steps.flatMap((s) => s.blocks)
     .find((b) => b.kind === "robot-link" && b.reward);
-  return {
-    id,
-    kind: "engine",
-    unit: `Unidad ${lesson.unit.code}`,
-    title: lesson.title,
-    goal,
-    href: lessonPath(id),
-    minutes: lesson.minutes,
-    reward: reward && reward.kind === "robot-link" ? reward.reward : undefined,
-  };
+  return block && block.kind === "robot-link" ? block.reward : undefined;
 }
 
-export const STATIONS: readonly Station[] = [
-  engineStation("kids-que-es-un-robot", "Descubre qué hace que un robot sea robot."),
-  engineStation("kids-circuito-cerrado", "Cierra un circuito y enciende un LED."),
-  {
-    id: LEGACY_LED_ID,
-    kind: "legacy",
-    unit: "Unidad 1",
-    title: "Enciende un LED sin quemarlo",
-    goal: "Elige la resistencia que protege al LED.",
-    href: "/academia/kids/led-resistencia",
-    minutes: 12,
-    reward: { part: "antenna", label: "Antena con LED" },
-  },
-  engineStation("kids-programa-al-robot", "Ordena bloques y usa repetir para llevar a Chispa a la meta."),
-  engineStation("kids-arduino-semaforo", "Programa un semáforo con LEDs y el botón del peatón."),
-  engineStation("kids-ruedas", "Haz que Chispa vaya derecho, curve y gire sin volante."),
-  engineStation("kids-sensores", "Enséñale a Chispa a distinguir la línea negra del piso."),
-  { id: "u6", kind: "future", unit: "Unidad 6", title: "Sigue la línea", goal: "Un seguidor de línea con bloques." },
-  { id: "u7", kind: "future", unit: "Unidad 7", title: "Arma tu robot", goal: "Chasis, controlador y cables." },
-  { id: "u8", kind: "future", unit: "Unidad 8", title: "Día de pista", goal: "Misiones de competencia." },
-];
+function buildStations(): Station[] {
+  const given = new Set<RobotPart>();
+  return ROUTE_PATHS.kids.items.map((item) => {
+    const legacy = item.id === LEGACY_PATH_ID;
+    const lesson = legacy ? undefined : getLesson(item.id);
+    const chapter = legacy ? "1" : (lesson?.unit.code ?? "");
+    const reward = legacy ? LEGACY_REWARD : lessonReward(item.id);
+    const first = reward && !given.has(reward.part) ? reward : undefined;
+    if (first) given.add(first.part);
+    return {
+      id: item.id,
+      kind: legacy ? "legacy" : "engine",
+      chapter,
+      unit: item.unitLabel.split(" · ")[0] ?? item.unitLabel,
+      title: item.title,
+      goal: item.objective,
+      href: item.href,
+      minutes: lesson?.minutes ?? (legacy ? 12 : undefined),
+      reward: first,
+      grants: reward?.part,
+    };
+  });
+}
 
-export type StationStatus = "completada" | "en-curso" | "nueva" | "proximamente";
+export const STATIONS: readonly Station[] = buildStations();
+
+export const CHAPTERS: readonly Chapter[] = ROUTES.kids.units
+  .map((unit) => ({
+    code: unit.code,
+    title: CHAPTER_COPY[unit.code]?.title ?? unit.title,
+    question: CHAPTER_COPY[unit.code]?.question ?? unit.title,
+    stations: STATIONS.filter((s) => s.chapter === unit.code),
+  }))
+  .filter((c) => c.stations.length > 0);
+
+export type StationStatus = "completada" | "en-curso" | "nueva";
 
 export function stationStatus(
   station: Station,
   engine: ReadonlyMap<string, EngineProgress>,
   legacy: { completed: boolean; started: boolean },
 ): StationStatus {
-  if (station.kind === "future") return "proximamente";
   if (station.kind === "legacy") return legacy.completed ? "completada" : legacy.started ? "en-curso" : "nueva";
   const p = engine.get(station.id);
   return p?.completedAt ? "completada" : p?.startedAt ? "en-curso" : "nueva";
 }
 
-/** Siguiente misión: la primera disponible que no esté completada (en curso primero en orden). */
+/** Siguiente misión: la primera en curso o sin empezar, en el orden del recorrido. */
 export function nextStation(statuses: readonly StationStatus[]): number {
-  const idx = statuses.findIndex((s) => s === "en-curso" || s === "nueva");
-  return idx;
+  return statuses.findIndex((s) => s === "en-curso" || s === "nueva");
 }
 
-/** Piezas ganadas: cuerpo base siempre visible como plano; cada misión completada añade la suya. */
+/** Capítulo actual: el de la siguiente misión; si todo está completo, el último. */
+export function currentChapter(statuses: readonly StationStatus[]): string {
+  const idx = nextStation(statuses);
+  return (idx >= 0 ? STATIONS[idx]?.chapter : CHAPTERS.at(-1)?.code) ?? "0";
+}
+
+/** Piezas ganadas: cualquier misión completada que entrega una pieza la añade (una sola vez). */
 export function earnedParts(engine: readonly EngineProgress[], legacyCompleted = false): RobotPart[] {
   const done = new Set(engine.filter((p) => p.completedAt).map((p) => p.lessonId));
   if (legacyCompleted) done.add(LEGACY_LED_ID);
   const parts: RobotPart[] = [];
-  for (const s of STATIONS) if (s.reward && done.has(s.id)) parts.push(s.reward.part);
+  for (const s of STATIONS) if (s.grants && done.has(s.id) && !parts.includes(s.grants)) parts.push(s.grants);
   return parts;
 }
+
+/** Etiqueta de cada pieza (la de su primera misión) y las misiones que la entregan. */
+export const PARTS: readonly { part: RobotPart; label: string; stations: Station[] }[] = STATIONS.filter((s) => s.reward).map((s) => ({
+  part: s.reward!.part,
+  label: s.reward!.label,
+  stations: STATIONS.filter((t) => t.grants === s.reward!.part),
+}));

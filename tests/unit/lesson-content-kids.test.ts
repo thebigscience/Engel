@@ -82,12 +82,12 @@ describe("Kids 4 y 5 en el registro y el mapa", () => {
     expect(errorsOf(getLesson("kids-sensores")!)).toEqual([]);
   });
   it("el mapa las publica como misiones y los sensores son la recompensa de la unidad 5", () => {
-    const ids = STATIONS.filter((s) => s.kind !== "future").map((s) => s.id);
+    const ids = STATIONS.map((s) => s.id);
     expect(ids).toContain("kids-ruedas");
     expect(ids).toContain("kids-sensores");
     expect(STATIONS.find((s) => s.id === "kids-sensores")!.reward?.part).toBe("sensors");
     const parts = STATIONS.flatMap((s) => (s.reward ? [s.reward.part] : []));
-    expect(new Set(parts).size).toBe(parts.length); // ninguna pieza se promete dos veces
+    expect(new Set(parts).size).toBe(parts.length); // el mapa anuncia cada pieza una sola vez
     expect(earnedParts([{ lessonId: "kids-sensores", completedAt: "2026-12-04T00:00:00Z" } as never])).toEqual(["sensors"]);
   });
   it("el validador rechaza metas Kids inválidas", () => {

@@ -378,3 +378,389 @@ a.stationCard:focus-visible {
   font-size: 0.9375rem;
   text-align: center;
 }
+
+/* ---------- Inicio: contexto discreto ---------- */
+.kicker {
+  margin: 0;
+  font-weight: 700;
+  color: var(--text-2);
+}
+
+.quietLink {
+  color: var(--link);
+  font-weight: 600;
+}
+
+/* ---------- Encabezado de Misiones y Mi robot ---------- */
+.pageHead {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.lead {
+  margin: 0;
+  max-width: 60ch;
+  font-size: 1.125rem;
+  color: var(--text-2);
+}
+
+/* ---------- Capítulos ---------- */
+.chapters {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.chapter {
+  border: 2px solid var(--border);
+  border-radius: 20px;
+  background: var(--surface);
+}
+
+.chapter[data-current="true"] {
+  border-color: var(--action);
+}
+
+.chapterDetails > .track {
+  padding: 0 var(--space-4) var(--space-5);
+}
+
+.chapterSummary {
+  display: grid;
+  grid-template-columns: 48px 1fr auto;
+  gap: var(--space-4);
+  align-items: center;
+  min-height: 72px;
+  padding: var(--space-3) var(--space-4);
+  cursor: pointer;
+  list-style: none;
+  border-radius: 18px;
+}
+
+.chapterSummary::-webkit-details-marker {
+  display: none;
+}
+
+.chapterSummary:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.chapterNumber {
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--surface-2);
+  font-weight: 800;
+  font-size: 1.125rem;
+}
+
+.chapter[data-complete="true"] .chapterNumber {
+  background: var(--success);
+  color: var(--surface);
+}
+
+.chapter[data-current="true"] .chapterNumber {
+  background: var(--action);
+  color: var(--on-action);
+}
+
+.chapterText {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.chapterTitle {
+  font-size: 1.1875rem;
+  font-weight: 800;
+}
+
+.chapterQuestion {
+  color: var(--text-2);
+}
+
+.chapterCount {
+  font-weight: 700;
+  color: var(--text-2);
+  white-space: nowrap;
+}
+
+/* ---------- Mi robot ---------- */
+.robotPanel {
+  display: grid;
+  gap: var(--space-5);
+  padding: var(--space-5);
+  border: 2px solid var(--border);
+  border-radius: 24px;
+  background: var(--surface);
+}
+
+@media (min-width: 760px) {
+  .robotPanel {
+    grid-template-columns: auto 1fr;
+    gap: var(--space-7);
+  }
+}
+
+.partsBox {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.parts {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--space-2);
+}
+
+.part {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 2px var(--space-3);
+  align-items: baseline;
+  padding: var(--space-3) var(--space-4);
+  border: 2px dashed var(--border-strong);
+  border-radius: 14px;
+}
+
+.part[data-has="true"] {
+  border-style: solid;
+  border-color: var(--success);
+}
+
+.partState {
+  grid-row: span 2;
+  font-size: 0.875rem;
+  font-weight: 700;
+  padding: 1px 10px;
+  border-radius: var(--radius-pill);
+  background: var(--surface-2);
+  color: var(--text-2);
+}
+
+.part[data-has="true"] .partState {
+  background: var(--success-soft);
+  color: var(--success);
+}
+
+.partName {
+  font-weight: 800;
+  font-size: 1.0625rem;
+}
+
+.partHow {
+  color: var(--text-2);
+  font-size: 0.9375rem;
+}
+
+.secondaryCta {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  min-height: 52px;
+  padding: 0 var(--space-5);
+  border: 2px solid var(--action);
+  border-radius: 14px;
+  background: var(--surface);
+  color: var(--text);
+  font-weight: 800;
+  font-size: 1.0625rem;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.secondaryCta:hover {
+  text-decoration: none;
+  background: var(--accent-soft);
+}
+
+.secondaryCta:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}
+
+.secondaryCta:disabled {
+  border-color: var(--border);
+  color: var(--text-3);
+  cursor: not-allowed;
+  background: transparent;
+}
+
+/* ---------- Bitácora ---------- */
+.panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  padding: var(--space-5);
+  border: 2px solid var(--border);
+  border-radius: 24px;
+  background: var(--surface);
+}
+
+.panelTitle {
+  margin: 0;
+  font-size: 1.375rem;
+  font-weight: 800;
+}
+
+.panelLead {
+  margin: 0;
+  color: var(--text-2);
+}
+
+.logForm {
+  display: grid;
+  gap: var(--space-4);
+  max-width: 720px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  font-weight: 700;
+}
+
+.field select,
+.field textarea {
+  font: inherit;
+  font-weight: 400;
+  padding: var(--space-3);
+  border: 2px solid var(--border-strong);
+  border-radius: 12px;
+  background: var(--surface);
+  color: var(--text);
+}
+
+.field select:focus-visible,
+.field textarea:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 1px;
+}
+
+.drawings {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.drawings legend {
+  font-weight: 700;
+  margin-bottom: var(--space-2);
+}
+
+.drawing {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-1);
+  width: 96px;
+  padding: var(--space-2);
+  border: 2px solid var(--border);
+  border-radius: 14px;
+  cursor: pointer;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.drawing[data-selected="true"] {
+  border-color: var(--action);
+  background: var(--accent-soft);
+}
+
+.drawing:focus-within {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.drawingArt {
+  width: 64px;
+  height: 64px;
+}
+
+.hint {
+  margin: 0;
+  color: var(--text-2);
+  font-size: 0.9375rem;
+  min-height: 1.2em;
+}
+
+.empty {
+  margin: 0;
+  color: var(--text-2);
+}
+
+.logList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--space-3);
+}
+
+.logEntry {
+  display: grid;
+  grid-template-columns: 72px 1fr;
+  gap: var(--space-4);
+  padding: var(--space-4);
+  border: 2px solid var(--border);
+  border-radius: 16px;
+}
+
+.logArt {
+  width: 72px;
+  height: 72px;
+}
+
+.logMeta {
+  margin: 0 0 var(--space-2);
+  font-weight: 700;
+  color: var(--text-2);
+}
+
+.logAnswers {
+  margin: 0;
+  display: grid;
+  gap: var(--space-2);
+}
+
+.logAnswers dt {
+  font-weight: 700;
+}
+
+.logAnswers dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.textButton {
+  margin-top: var(--space-2);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--link);
+  font: inherit;
+  font-weight: 600;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.goal {
+  margin: 0;
+  font-size: 1.125rem;
+  color: var(--text-2);
+}

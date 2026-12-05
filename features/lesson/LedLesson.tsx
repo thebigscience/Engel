@@ -91,7 +91,7 @@ function LessonHeader({ content, progress }: { content: LessonContent; progress:
       <nav aria-label="Ruta de navegación">
         <ol className={styles.breadcrumbs}>
           <li>
-            <Link href="/academia">Academia</Link>
+            <Link href="/academia">Aprender</Link>
           </li>
           <li>
             <Link href={`/academia/${content.ruta}`}>{content.routeName}</Link>

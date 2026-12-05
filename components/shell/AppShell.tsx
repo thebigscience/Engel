@@ -6,58 +6,44 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import { BrandMark, Icon, type IconName } from "@/components/icons";
 import { AutoSync } from "@/features/account/AutoSync";
 import { ThemeToggle } from "@/components/shell/ThemeToggle";
+import { ROUTES, type RouteId } from "@/content/routes";
+import { experienceOf, rememberRoute, routeForPath, useStoredRoute } from "@/lib/experience";
 
 interface NavLink {
   href: string;
   label: string;
   icon: IconName;
-  children?: { href: string; label: string }[];
+  /** Otras rutas que pertenecen a este espacio (para marcarlo como activo). */
+  also?: string[];
 }
 
-interface FutureModule {
-  label: string;
-  icon: IconName;
-  phase: number;
-}
-
-const STUDENT_NAV: NavLink[] = [
-  { href: "/", label: "Inicio", icon: "home" },
-  { href: "/academia", label: "Academia", icon: "academy" },
-  {
-    href: "/labs",
-    label: "Laboratorios",
-    icon: "labs",
-    children: [
-      { href: "/labs?area=electronica", label: "Electrónica" },
-      { href: "/labs?area=codigo", label: "Código" },
-      { href: "/labs?area=mecanica", label: "Mecánica" },
-    ],
-  },
-  {
-    href: "/arena",
-    label: "Arena",
-    icon: "arena",
-    children: [
-      { href: "/arena/kids", label: "Bloques Kids" },
-      { href: "/arena/linea", label: "Seguidor de línea" },
-      { href: "/arena/laberinto", label: "Laberinto" },
-    ],
-  },
-  { href: "/robots", label: "Mis robots", icon: "robot" },
-  { href: "/biblioteca", label: "Biblioteca", icon: "library" },
+/** Primaria: tres espacios. Simuladores, ejercicios y bitácora viven dentro de ellos. */
+const KIDS_NAV: NavLink[] = [
+  { href: "/?ruta=kids", label: "Inicio", icon: "home" },
+  { href: "/misiones", label: "Misiones", icon: "flag", also: ["/academia/kids", "/lecciones/kids-"] },
+  { href: "/mi-robot", label: "Mi robot", icon: "robot", also: ["/arena/kids"] },
 ];
 
-const STUDENT_FUTURE: FutureModule[] = [{ label: "Portafolio", icon: "portfolio", phase: 5 }];
+/** Secundaria y preparatoria: cuatro espacios; las herramientas avanzadas viven dentro. */
+function engineeringNav(route: RouteId): NavLink[] {
+  return [
+    { href: `/?ruta=${route}`, label: "Inicio", icon: "home" },
+    { href: `/academia/${route}`, label: "Aprender", icon: "academy", also: ["/academia", "/lecciones/"] },
+    { href: "/laboratorio", label: "Laboratorio", icon: "labs", also: ["/labs", "/arena", "/biblioteca"] },
+    { href: "/proyectos", label: "Mis proyectos", icon: "folder", also: ["/robots"] },
+  ];
+}
 
 const COACH_NAV: NavLink[] = [{ href: "/coach", label: "Equipos y evidencias", icon: "coach" }];
 
-const COACH_FUTURE: FutureModule[] = [
-  { label: "Asignaciones", icon: "clipboard", phase: 2 },
-  { label: "Rúbricas", icon: "check-circle", phase: 7 },
-];
+function isActive(pathname: string, item: NavLink): boolean {
+  const base = item.href.split("?")[0]!;
+  if (base === "/") return pathname === "/";
+  if (pathname === base || pathname.startsWith(`${base}/`)) return true;
+  return (item.also ?? []).some((p) => (p.endsWith("/") || p.endsWith("-") ? pathname.startsWith(p) : pathname === p || pathname.startsWith(`${p}/`)));
+}
 
-function isActive(pathname: string, href: string): boolean {
-  if (href === "/") return pathname === "/";
+function pathActive(pathname: string, href: string): boolean {
   return pathname === href || pathname.startsWith(`${href}/`);
 }
 
@@ -69,9 +55,17 @@ export function AppShell({ children }: { children: ReactNode }) {
   const [open, setOpen] = useState(false);
   const closeRef = useRef<HTMLButtonElement>(null);
   const menuRef = useRef<HTMLButtonElement>(null);
+  const stored = useStoredRoute();
+  const route = routeForPath(pathname, "", stored);
+  const kids = experienceOf(route) === "kids";
 
-  const nav = isCoach ? COACH_NAV : STUDENT_NAV;
-  const future = isCoach ? COACH_FUTURE : STUDENT_FUTURE;
+  // Las páginas propias de una ruta la recuerdan para las páginas compartidas (cuenta, ayuda).
+  useEffect(() => {
+    if (!isCoach && route !== stored) rememberRoute(route);
+  }, [isCoach, route, stored]);
+
+  const nav = isCoach ? COACH_NAV : kids ? KIDS_NAV : engineeringNav(route);
+  const home = isCoach ? "/coach" : `/?ruta=${route}`;
 
   useEffect(() => {
     if (!open) return;
@@ -98,13 +92,13 @@ export function AppShell({ children }: { children: ReactNode }) {
   const close = () => setOpen(false);
 
   return (
-    <div className="shell" data-drawer={open ? "open" : "closed"} data-mode={isCoach ? "coach" : "student"}>
+    <div className="shell" data-drawer={open ? "open" : "closed"} data-mode={isCoach ? "coach" : "student"} data-experience={isCoach ? undefined : kids ? "kids" : "engineering"}>
       <a href="#contenido" className="skip-link">
         Saltar al contenido
       </a>
 
       <header className="topbar" inert={open ? true : undefined}>
-        <Link href={isCoach ? "/coach" : "/"} className="brand" aria-label="Robotics Academy, inicio">
+        <Link href={home} className="brand" aria-label="Robotics Academy, inicio">
           <BrandMark size={26} />
           <span className="brand__name">Robotics Academy</span>
         </Link>
@@ -130,11 +124,11 @@ export function AppShell({ children }: { children: ReactNode }) {
         aria-label={isCoach ? "Navegación del coach" : "Navegación principal"}
       >
         <div className="sidebar__head">
-          <Link href={isCoach ? "/coach" : "/"} className="brand" onClick={close}>
+          <Link href={home} className="brand" onClick={close}>
             <BrandMark />
             <span className="brand__stack">
               <span className="brand__name">Robotics Academy</span>
-              <span className="brand__sub">{isCoach ? "Panel del coach" : "Academia de robótica"}</span>
+              <span className="brand__sub">{isCoach ? "Panel del coach" : ROUTES[route].name}</span>
             </span>
           </Link>
           <button
@@ -148,53 +142,19 @@ export function AppShell({ children }: { children: ReactNode }) {
           </button>
         </div>
 
-        <nav className="sidebar__nav">
-          <p className="nav-heading">{isCoach ? "Coach" : "Aprender"}</p>
+        <nav className="sidebar__nav" aria-label={isCoach ? "Coach" : "Espacios"}>
           <ul className="nav-list">
             {nav.map((item) => {
-              const active = isActive(pathname, item.href);
+              const active = isActive(pathname, item);
               return (
                 <li key={item.href}>
-                  <Link
-                    href={item.href}
-                    className="nav-link"
-                    aria-current={active ? "page" : undefined}
-                    onClick={close}
-                  >
+                  <Link href={item.href} className="nav-link" aria-current={active ? "page" : undefined} onClick={close}>
                     <Icon name={item.icon} />
                     <span>{item.label}</span>
                   </Link>
-                  {item.children ? (
-                    <ul className="nav-sublist">
-                      {item.children.map((child) => (
-                        <li key={child.href}>
-                          <Link href={child.href} className="nav-sublink" onClick={close}>
-                            {child.label}
-                          </Link>
-                        </li>
-                      ))}
-                    </ul>
-                  ) : null}
                 </li>
               );
             })}
-          </ul>
-
-          <p className="nav-heading" id="nav-proximos">
-            Próximamente
-          </p>
-          <ul className="nav-list" aria-labelledby="nav-proximos">
-            {future.map((item) => (
-              <li key={item.label}>
-                <span className="nav-link nav-link--future">
-                  <Icon name={item.icon} />
-                  <span>{item.label}</span>
-                  <span className="nav-phase">
-                    <span className="visually-hidden">, no disponible hasta la </span>Fase {item.phase}
-                  </span>
-                </span>
-              </li>
-            ))}
           </ul>
         </nav>
 
@@ -208,21 +168,20 @@ export function AppShell({ children }: { children: ReactNode }) {
             <Link
               href="/coach"
               className="nav-link"
-              aria-current={isActive(pathname, "/coach") ? "page" : undefined}
+              aria-current={pathActive(pathname, "/coach") ? "page" : undefined}
               onClick={close}
             >
               <Icon name="coach" />
               <span>Panel del coach</span>
             </Link>
           )}
-          <Link
-            href="/cuenta"
-            className="nav-link"
-            aria-current={isActive(pathname, "/cuenta") ? "page" : undefined}
-            onClick={close}
-          >
+          <Link href="/ayuda" className="nav-link" aria-current={pathActive(pathname, "/ayuda") ? "page" : undefined} onClick={close}>
+            <Icon name="info" />
+            <span>Ayuda</span>
+          </Link>
+          <Link href="/cuenta" className="nav-link" aria-current={pathActive(pathname, "/cuenta") ? "page" : undefined} onClick={close}>
             <Icon name="settings" />
-            <span>Mi cuenta</span>
+            <span>Mi cuenta y ajustes</span>
           </Link>
           <ThemeToggle />
           <AutoSync />

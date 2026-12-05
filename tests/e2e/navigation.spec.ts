@@ -1,4 +1,4 @@
-﻿import { expect, test } from "@playwright/test";
+import { expect, test } from "@playwright/test";
 
 test("navegación pública, vista adaptable y capturas de auditoría", async ({ page }, info) => {
   const errors: string[] = [];
@@ -6,7 +6,7 @@ test("navegación pública, vista adaptable y capturas de auditoría", async ({ 
   page.on("console", (message) => {
     if (message.type() === "error") errors.push(message.text());
   });
-  for (const path of ["/", "/academia", "/academia/kids", "/academia/line", "/academia/maze", "/labs", "/coach"]) {
+  for (const path of ["/", "/academia", "/academia/kids", "/academia/line", "/academia/maze", "/laboratorio", "/proyectos", "/misiones", "/mi-robot", "/ayuda", "/cuenta", "/labs", "/coach"]) {
     const response = await page.goto(path);
     expect(response?.status(), path).toBe(200);
     await expect(page.locator("h1")).toBeVisible();
@@ -17,7 +17,7 @@ test("navegación pública, vista adaptable y capturas de auditoría", async ({ 
   }
   await page.getByLabel("Equipo", { exact: true }).selectOption({ index: 1 });
   await expect(page.getByLabel("Equipo", { exact: true }).locator("option:checked")).toContainText("Line");
-  await page.goto("/");
+  await page.goto("/?ruta=line");
   await page.getByRole("link", { name: /empezar misión/i }).click();
   await expect(page).toHaveURL(/led-resistencia/);
   await expect(page.locator("h1")).toBeVisible();

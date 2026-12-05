@@ -93,7 +93,7 @@ function Player({ lesson }: { lesson: LessonDefinition }) {
           ) : (
             <ol>
               <li>
-                <Link href="/academia">Academia</Link>
+                <Link href="/academia">Aprender</Link>
               </li>
               <li>
                 <Link href={`/academia/${lesson.unit.route}?unidad=${lesson.unit.code}`}>{routeName}</Link>

@@ -5,13 +5,13 @@ import { Icon } from "@/components/icons";
 import { PageHeader, StatusBadge } from "@/components/ui";
 import { CONTENT_VERSION, ROUTE_IDS, ROUTES } from "@/content/routes";
 
-export const metadata: Metadata = { title: "Academia" };
+export const metadata: Metadata = { title: "Aprender" };
 
 export default function AcademiaPage() {
   return (
     <div className="page">
       <PageHeader
-        eyebrow="Academia"
+        eyebrow="Aprender"
         title="Tres rutas, un mismo método"
         lead="Cada ruta progresa por unidades con prerrequisitos explícitos. Predices, experimentas, compruebas y explicas; el dominio se demuestra con evidencia, no con tiempo de pantalla."
       />

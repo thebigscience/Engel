@@ -145,10 +145,12 @@ test("constructor: datos guardados dañados se descartan con aviso", async ({ pa
   await expect(page.getByLabel("Nombre", { exact: true })).toHaveValue("Mi primer robot");
 });
 
-test("navegación: «Mis robots» abre el constructor", async ({ page, isMobile }) => {
-  await page.goto("/");
+test("navegación: «Mis proyectos» lleva al constructor", async ({ page, isMobile }) => {
+  await page.goto("/?ruta=line");
   if (isMobile) await page.getByRole("button", { name: "Abrir menú" }).click();
-  await page.getByRole("link", { name: "Mis robots" }).click();
+  await page.getByRole("link", { name: "Mis proyectos", exact: true }).click();
+  await expect(page).toHaveURL(/\/proyectos$/);
+  await page.getByRole("link", { name: /Constructor de robots/ }).click();
   await expect(page).toHaveURL(/\/robots$/);
   await expect(page.getByRole("heading", { level: 1, name: "Constructor de robots" })).toBeVisible();
 });

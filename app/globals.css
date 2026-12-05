@@ -1253,14 +1253,11 @@ a.nav-link:hover {
 }
 
 /*
- * Inicio. El orden del DOM es el de móvil: hero (texto) → misión con el único CTA →
- * plano → competencias → tareas/proyectos. Así el CTA queda antes del plano alto.
- * En escritorio, una cuadrícula con áreas recompone la vista: el plano se sitúa en
- * el área del hero, a la derecha del texto, sobre el fondo del propio hero.
+ * Inicio. El orden del DOM es el de móvil: hero (texto) → misión con el único CTA → plano.
+ * Así el CTA queda antes del plano alto. En escritorio, una cuadrícula con áreas recompone
+ * la vista: el plano se sitúa en el área del hero, a la derecha del texto.
  */
 .home-mission,
-.home-competencies,
-.home-grid__side,
 .page--home > .hero__art {
   min-width: 0;
 }
@@ -1268,12 +1265,6 @@ a.nav-link:hover {
 .home-mission {
   display: flex;
   flex-direction: column;
-}
-
-.home-grid__side {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-5);
 }
 
 @media (min-width: 1100px) {
@@ -1288,12 +1279,10 @@ a.nav-link:hover {
     --hero-art-w: calc((100% - var(--hero-pad-start) - var(--hero-pad-end) - var(--hero-gap)) * 0.525);
 
     display: grid;
-    grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
-    grid-template-rows: auto auto 1fr;
+    grid-template-columns: minmax(0, 1fr);
     grid-template-areas:
-      "hero    hero"
-      "mission side"
-      "comp    side";
+      "hero"
+      "mission";
     align-items: start;
   }
 
@@ -1316,14 +1305,7 @@ a.nav-link:hover {
 
   .home-mission {
     grid-area: mission;
-  }
-
-  .home-competencies {
-    grid-area: comp;
-  }
-
-  .page--home > .home-grid__side {
-    grid-area: side;
+    max-width: 760px;
   }
 }
 
@@ -1671,11 +1653,9 @@ a.task__title:hover {
   fill: var(--ill-led);
 }
 
+/* Halo fijo: sin animación de fondo constante (plan §6). */
 .blueprint .ill-led-halo {
   fill: var(--ill-led-halo);
-  transform-box: fill-box;
-  transform-origin: center;
-  animation: led-breathe 3.2s ease-in-out infinite;
 }
 
 .blueprint .ill-led-symbol {
@@ -1737,18 +1717,6 @@ a.task__title:hover {
 .blueprint .ill-mono-strong {
   font-size: 15px;
   font-weight: 700;
-}
-
-@keyframes led-breathe {
-  0%,
-  100% {
-    opacity: 0.55;
-    transform: scale(0.9);
-  }
-  50% {
-    opacity: 1;
-    transform: scale(1.15);
-  }
 }
 
 /* ---------- Academia ---------- */
@@ -2696,6 +2664,7 @@ a.task__title:hover {
 }
 
 /* ---------- Accesibilidad de movimiento y alto contraste ---------- */
+/* El sistema lo pide o el alumno eligió «Reducir movimiento» en Mi cuenta (data-motion). */
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -2705,6 +2674,14 @@ a.task__title:hover {
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
+}
+:root[data-motion="reduce"] *,
+:root[data-motion="reduce"] *::before,
+:root[data-motion="reduce"] *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
 }
 
 @media (forced-colors: active) {
@@ -2815,4 +2792,118 @@ a.task__title:hover {
   min-height: 32px;
   display: flex;
   align-items: center;
+}
+
+/* ---------- Aprender: lecciones de una unidad ---------- */
+.unit-lessons {
+  list-style: none;
+  margin: 0 0 var(--space-4);
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md, 12px);
+}
+
+.unit-lessons__item {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: var(--space-2) var(--space-3);
+  align-items: center;
+  padding: var(--space-3) var(--space-4);
+}
+
+.unit-lessons__item + .unit-lessons__item {
+  border-top: 1px solid var(--border);
+}
+
+.unit-lessons__item[data-next="true"] {
+  background: var(--accent-soft);
+}
+
+.unit-lessons__text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.unit-lessons__title {
+  font-weight: 650;
+}
+
+.unit-lessons__meta {
+  color: var(--text-2);
+  font-size: 0.875rem;
+}
+
+.unit-lessons__cta {
+  grid-column: 1 / -1;
+  justify-self: start;
+}
+
+/* ---------- Aprender: especializaciones ---------- */
+.spec-section {
+  margin-top: var(--space-6);
+}
+
+.spec-list {
+  margin: var(--space-2) 0 var(--space-4);
+  padding-left: var(--space-5);
+  display: grid;
+  gap: var(--space-1);
+}
+
+.spec-peek summary {
+  cursor: pointer;
+  color: var(--link);
+  font-weight: 600;
+}
+
+/* ---------- Mi cuenta: ajustes ---------- */
+.pref-group {
+  margin: 0 0 var(--space-4);
+  padding: 0;
+  border: 0;
+  display: grid;
+  gap: var(--space-2);
+}
+
+.pref-group legend {
+  font-weight: 650;
+  margin-bottom: var(--space-2);
+}
+
+.pref-option {
+  display: flex;
+  gap: var(--space-3);
+  align-items: flex-start;
+  cursor: pointer;
+}
+
+.pref-option input {
+  margin-top: 4px;
+  width: 18px;
+  height: 18px;
+  accent-color: var(--action);
+}
+
+/* ---------- Ayuda ---------- */
+.help-section {
+  margin-bottom: var(--space-5);
+}
+
+.help-list {
+  margin: 0;
+  display: grid;
+  gap: var(--space-3);
+}
+
+.help-list dt {
+  font-weight: 650;
+}
+
+.help-list dd {
+  margin: 0;
+  color: var(--text-2);
 }

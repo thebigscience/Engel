@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
 import { AppShell } from "@/components/shell/AppShell";
 import { THEME_INIT_SCRIPT } from "@/components/shell/theme";
+import { PREFS_INIT_SCRIPT } from "@/lib/preferences-init";
 import "./globals.css";
 
 // El icono se declara por convención de archivo (app/icon.svg): Next.js emite
@@ -31,7 +32,7 @@ export default function RootLayout({ children }: Readonly<{ children: ReactNode 
   return (
     <html lang="es" suppressHydrationWarning>
       <head>
-        <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
+        <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT + PREFS_INIT_SCRIPT }} />
       </head>
       <body>
         <AppShell>{children}</AppShell>

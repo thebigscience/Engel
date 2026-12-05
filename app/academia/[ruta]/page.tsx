@@ -2,10 +2,12 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { RevealOnChange } from "@/components/academy/RevealOnChange";
+import { Specializations } from "@/components/academy/Specializations";
+import { UnitLessons } from "@/components/academy/UnitLessons";
 import { Icon } from "@/components/icons";
 import { LessonStatusBadge } from "@/components/progress/LessonProgress";
 import { Breadcrumbs, StatusBadge } from "@/components/ui";
-import { lessonPath, lessonsForUnit, unitStatus } from "@/content/lessons";
+import { lessonsForUnit, unitStatus } from "@/content/lessons";
 import {
   CONTENT_VERSION,
   ROUTES,
@@ -63,13 +65,16 @@ export default async function RoutePage({ params, searchParams }: Props) {
 
   if (!selected) notFound();
 
-  const visible = route.units.filter((u) =>
+  // Las especializaciones no forman parte del mapa principal: tienen su propia sección.
+  const mainUnits = route.units.filter((u) => !u.specialization);
+  const specUnit = route.units.find((u) => u.specialization);
+  const visible = mainUnits.filter((u) =>
     filter === "todas" ? true : filter === "disponibles" ? unitStatus(route.id, u) === "disponible" : unitStatus(route.id, u) === "proximamente",
   );
 
   return (
     <div className="page" data-route={route.id}>
-      <Breadcrumbs items={[{ label: "Academia", href: "/academia" }, { label: route.name }]} />
+      <Breadcrumbs items={[{ label: "Aprender", href: "/academia" }, { label: route.name }]} />
 
       <header className="route-header">
         <div>
@@ -98,8 +103,8 @@ export default async function RoutePage({ params, searchParams }: Props) {
             {f.label}
             <span className="tabs__count">
               {f.id === "todas"
-                ? route.units.length
-                : route.units.filter((u) => (f.id === "disponibles" ? unitStatus(route.id, u) === "disponible" : unitStatus(route.id, u) === "proximamente")).length}
+                ? mainUnits.length
+                : mainUnits.filter((u) => (f.id === "disponibles" ? unitStatus(route.id, u) === "disponible" : unitStatus(route.id, u) === "proximamente")).length}
             </span>
           </Link>
         ))}
@@ -136,31 +141,7 @@ export default async function RoutePage({ params, searchParams }: Props) {
         <UnitDetail route={route} unit={selected} />
       </div>
 
-      <div className="route-extras">
-        <section className="card" aria-labelledby="proyectos-ruta">
-          <h2 id="proyectos-ruta" className="card__title">
-            Proyectos de la ruta
-          </h2>
-          <ul className="pill-list">
-            {route.projects.map((p) => (
-              <li key={p} className="pill">
-                {p}
-              </li>
-            ))}
-          </ul>
-          <p className="card__foot">Se habilitan con el portafolio en fases posteriores.</p>
-        </section>
-        <section className="card" aria-labelledby="notas-ruta">
-          <h2 id="notas-ruta" className="card__title">
-            Notas para el coach
-          </h2>
-          <ul className="bullet-list">
-            {route.notes.map((n) => (
-              <li key={n}>{n}</li>
-            ))}
-          </ul>
-        </section>
-      </div>
+      {specUnit ? <Specializations route={route.id} unitHref={buildHref(route.id, specUnit.code, "todas")} /> : null}
     </div>
   );
 }
@@ -232,22 +213,12 @@ function UnitDetail({ route, unit }: { route: LearningRoute; unit: Unit }) {
         </>
       ) : null}
 
-      {lessonsForUnit(route.id, unit.code).map((l) => (
-        <div key={l.id} className="lesson-callout">
-          <div className="lesson-callout__head">
-            <p className="lesson-callout__title">{l.title}</p>
-            <StatusBadge tone="info">Lección interactiva v{l.version}</StatusBadge>
-          </div>
-          <p className="detail-text">{l.subtitle}</p>
-          <p className="lesson-callout__meta">
-            <Icon name="clock" size={15} /> {l.minutes} min · {l.steps.length} pasos · práctica virtual
-          </p>
-          <Link href={lessonPath(l.id)} className="btn btn--primary">
-            Abrir lección
-            <Icon name="arrow-right" size={18} />
-          </Link>
-        </div>
-      ))}
+      {lessonsForUnit(route.id, unit.code).length > 0 ? (
+        <>
+          <h3 className="detail-heading">Lecciones</h3>
+          <UnitLessons ids={lessonsForUnit(route.id, unit.code).map((l) => l.id)} />
+        </>
+      ) : null}
 
       {unit.lesson ? (
         <div className="lesson-callout">

@@ -1,6 +1,10 @@
 "use client";
-/** Preferencia del sistema «reducir movimiento», segura para SSR (el servidor asume que no). */
+/**
+ * «Reducir movimiento»: preferencia del sistema o la elegida en Mi cuenta. Segura para SSR
+ * (el servidor asume que no).
+ */
 import { useSyncExternalStore } from "react";
+import { usePreferences } from "@/lib/preferences";
 
 const REDUCED_QUERY = "(prefers-reduced-motion: reduce)";
 
@@ -11,9 +15,11 @@ function subscribeReduced(cb: () => void): () => void {
 }
 
 export function usePrefersReducedMotion(): boolean {
-  return useSyncExternalStore(
+  const prefs = usePreferences();
+  const system = useSyncExternalStore(
     subscribeReduced,
     () => window.matchMedia(REDUCED_QUERY).matches,
     () => false,
   );
+  return system || prefs.motion === "reducido";
 }

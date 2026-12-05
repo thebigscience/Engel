@@ -21,13 +21,21 @@ function shot(page: Page, project: string, name: string) {
 const next = (page: Page) => page.getByRole("button", { name: "Siguiente", exact: true });
 const stepHeading = (page: Page) => page.locator("#step-heading");
 
-test("Kids: mapa de misiones, misión completa, reanudación y recompensa", async ({ page }, info) => {
+test("Kids: inicio, mapa de misiones, misión completa, reanudación y recompensa", async ({ page }, info) => {
   const errors = trackErrors(page);
   const p = info.project.name;
 
+  // Inicio: una sola acción principal (la siguiente misión) y el progreso discreto.
   await page.goto("/?ruta=kids");
-  await expect(page.getByRole("heading", { level: 1, name: "Tu mapa de misiones" })).toBeVisible();
-  await expect(page.getByText("0 de 7 misiones logradas")).toBeVisible();
+  await expect(page.getByRole("link", { name: /Empezar misión/ })).toBeVisible();
+  await expect(page.getByText(/^0 de \d+ misiones logradas/)).toBeVisible();
+  await noHorizontalScroll(page, "inicio kids");
+  await shot(page, p, "kids-inicio");
+
+  // Misiones: capítulos con estaciones, no una lista larga de conceptos.
+  await page.getByRole("link", { name: "Ver el mapa" }).click();
+  await expect(page.getByRole("heading", { level: 1, name: "Tus misiones" })).toBeVisible();
+  await expect(page.locator("details[open]")).toHaveCount(1);
   await noHorizontalScroll(page, "mapa kids");
   await shot(page, p, "kids-mapa");
 
@@ -89,7 +97,10 @@ test("Kids: mapa de misiones, misión completa, reanudación y recompensa", asyn
   await shot(page, p, "kids-recompensa");
 
   await page.goto("/?ruta=kids");
-  await expect(page.getByText("1 de 7 misiones logradas")).toBeVisible();
+  await expect(page.getByText(/^1 de \d+ misiones logradas/)).toBeVisible();
+  await page.goto("/mi-robot");
+  await expect(page.getByRole("heading", { level: 1, name: "Mi robot" })).toBeVisible();
+  await expect(page.getByText("Ganada").first()).toBeVisible();
   expect(errors).toEqual([]);
 });
 

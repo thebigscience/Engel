@@ -42,7 +42,7 @@ export function LessonStatusBadge({ route }: { route: string }) {
 }
 
 /** Estado de cada lección del recorrido publicado de la ruta (fase 1 + motor). */
-function useRoutePath(route: RouteId) {
+export function useRoutePath(route: RouteId) {
   const path = ROUTE_PATHS[route];
   const legacy = useProgress(route);
   const engine = useManyProgress(path.engineLessons);

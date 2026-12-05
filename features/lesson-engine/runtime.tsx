@@ -4,6 +4,7 @@
  * Contexto de ejecución de una lección: conecta bloques con progreso (autoguardado) y
  * eventos. Los bloques no conocen el almacenamiento: llaman a `respond`, `hint`, `param`.
  */
+import { playFeedbackTone } from "@/lib/preferences";
 import { createContext, useCallback, useContext, useMemo, type ReactNode } from "react";
 import { logEvent, type EventData } from "@/lib/lessons/events";
 import type { BlockResponse, Verdict } from "@/lib/lessons/grading";
@@ -41,6 +42,7 @@ export function LessonRuntimeProvider({
       const next = updateLesson(lesson, (p) => withResponse(p, block.id, response, verdict, new Date().toISOString()));
       const state = next.blocks[block.id];
       logEvent("exercise_attempted", ctx(block), { kind: block.kind, attempt: state?.attempts ?? 0, correct: verdict.correct });
+      playFeedbackTone(verdict.correct);
       if (verdict.correct && !before?.correct) {
         logEvent("exercise_answered", ctx(block), { kind: block.kind, attempts: state?.attempts ?? 0 });
         const comps = "competencies" in block ? (block.competencies ?? []) : [];

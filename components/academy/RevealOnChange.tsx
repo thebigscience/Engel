@@ -18,7 +18,7 @@ export function RevealOnChange({ targetId, token }: { targetId: string; token: s
     const rect = el.getBoundingClientRect();
     const visible = rect.top >= 0 && rect.top < window.innerHeight * 0.5;
     if (!visible) {
-      const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches || document.documentElement.dataset.motion === "reduce";
       el.scrollIntoView({ block: "start", behavior: reduce ? "auto" : "smooth" });
     }
   }, [targetId, token]);
