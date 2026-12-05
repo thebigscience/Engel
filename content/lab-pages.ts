@@ -59,6 +59,28 @@ export const LAB_PAGES: LabPage[] = [
     source: "simulators/ultrasonic.ts",
   },
   {
+    id: "puente-h",
+    title: "Puente H y driver de motores",
+    lead: "Cuatro interruptores bastan para que un motor gire en los dos sentidos, frene o quede libre. Ármalo a mano, provoca un corto y luego mira cómo el TB6612FNG lo resuelve con dos entradas y un PWM.",
+    formula: "Vmotor = V(OUT1) − V(OUT2);  con PWM que alterna marcha y freno: V̄ = ±D · VM",
+    origin:
+      "Cada lado del puente une su salida a VM (interruptor alto), a GND (bajo) o la deja libre. El motor ve la diferencia entre sus dos terminales. La lógica del TB6612FNG sale de la tabla «H-SW control function» de su hoja de datos (Toshiba, 2007-06-30) y se comprueba fila por fila contra ella.",
+    variables: [
+      { symbol: "VM", meaning: "Voltaje de la batería de motores (la hoja da 15 V como máximo)", unit: "V" },
+      { symbol: "OUT1, OUT2", meaning: "Salidas hacia las terminales del motor: H, L o libre", unit: "—" },
+      { symbol: "IN1, IN2, PWM, STBY", meaning: "Entradas lógicas de un canal del driver", unit: "H/L" },
+      { symbol: "D", meaning: "Ciclo de trabajo en la entrada PWM", unit: "0–1" },
+    ],
+    limits: [
+      "Interruptores ideales: no se resta la resistencia de encendido del TB6612FNG (0,5 Ω típica, alto + bajo, según su hoja).",
+      "Sin inductancia ni fuerza contraelectromotriz del motor; el promedio ±D·VM supone corriente continua en el motor.",
+      "Con el motor girando libre, los diodos internos pueden conducir; no se modela.",
+      "El tiempo muerto interno del TB6612FNG no se dibuja; el modo de interruptores no tiene ninguna protección.",
+      "La hoja no lista IN1 = IN2 = L con PWM = L; el laboratorio no inventa su salida.",
+    ],
+    source: "simulators/hbridge.ts",
+  },
+  {
     id: "reflectancia",
     title: "Sensores de reflectancia y calibración",
     lead: "Una barra de sensores infrarrojos ve el piso y la cinta. Descubre por qué un solo umbral falla y cómo la calibración de cada sensor lo arregla.",

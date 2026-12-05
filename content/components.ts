@@ -463,6 +463,7 @@ export const COMPONENTS: readonly LibraryComponent[] = [
     ],
     related: [
       { label: "Lección: PWM", href: "/lecciones/eng-pwm" },
+      { label: "Laboratorio de puente H", href: "/labs/puente-h" },
       { label: "Lección: robot diferencial", href: "/lecciones/eng-robot-diferencial" },
       { label: "Laboratorio de PWM", href: "/labs/pwm" },
     ],

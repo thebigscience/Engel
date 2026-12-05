@@ -60,12 +60,12 @@ export const LABS: LabResource[] = [
     status: { kind: "disponible", where: "su laboratorio", href: "/labs/pwm" },
   },
   {
-    id: "driver-h",
+    id: "puente-h",
     area: "electronica",
-    name: "Driver puente H",
-    model: "Estados lógicos, enable/PWM, dirección y frenado según el driver real.",
-    validation: "Tabla de verdad contrastada con datasheet",
-    status: { kind: "planificado", phase: 4 },
+    name: "Puente H y driver TB6612FNG",
+    model: "Cuatro interruptores ideales o un canal del TB6612FNG: sentido, freno, paro, standby, corto y PWM (±D·VM).",
+    validation: "Tabla de verdad contrastada fila por fila con la hoja de datos",
+    status: { kind: "disponible", where: "su laboratorio", href: "/labs/puente-h" },
   },
   {
     id: "ultrasonido",

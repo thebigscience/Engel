@@ -228,3 +228,13 @@ La estación «Tu primer Arduino» del mapa Kids era «próximamente». Ahora es
 - **Sin pinouts dibujados:** los módulos cambian según el fabricante. Se dan nombres de señal y, cuando la hoja lo muestra (HC-SR04, TCRT5000), el orden impreso.
 - **Errores de la fuente a la vista:** la tabla del HC-SR04 dice «40Hz» y el texto 40 kHz; la ficha lo señala. La tabla del TB6612FNG no lista IN1 = IN2 = L con PWM = L, y la ficha lo dice.
 - **5 V contra ESP32:** la ficha deduce el riesgo del VIH máximo (VDD + 0,3 V) en lugar de citar una frase que la hoja no contiene.
+
+## 2026-12-04 — Laboratorio de puente H
+- `simulators/hbridge.ts`: medio puente (H, L, libre o corto), análisis del puente (giro en cada sentido, freno por abajo o por arriba, libre, corto en uno o dos lados) y un canal del TB6612FNG escrito desde su hoja. PWM: marcha y freno corto alternados, promedio ±D·VM y forma de onda.
+- `/labs/puente-h`: modo de cuatro interruptores (puente armado a mano, sin protección) y modo TB6612FNG (AIN1, AIN2, STBY, ciclo de trabajo en PWMA e instante dibujado). Diagrama con el camino de la corriente, tabla de la hoja con la fila activa resaltada, voltaje en el motor y promedio con PWM.
+- La ficha del TB6612FNG en la biblioteca enlaza al laboratorio; el catálogo lo marca disponible.
+
+**Decisiones**
+- **La lógica del chip no se copia de la tabla: se escribe desde la hoja y una prueba la contrasta fila por fila con la tabla publicada en la biblioteca.** Así el criterio «contrastada con datasheet» se comprueba en cada ejecución.
+- **IN1 = IN2 = L con PWM = L no está en la hoja:** el laboratorio lo dice y no dibuja salida.
+- **Interruptores ideales:** la resistencia de encendido de 0,5 Ω se cita en los límites pero no se resta; no se modela la inductancia ni la fuerza contraelectromotriz, así que el laboratorio no da corrientes.

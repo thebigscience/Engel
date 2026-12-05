@@ -63,3 +63,7 @@ Cada ejecución registra comando, fecha, resultado y entorno. Nunca se anota un 
 | 2026-12-04 | `PORT=3001 PLAYWRIGHT_CHANNEL=chrome npx playwright test` | 66/66 | Añade `library.spec.ts`: búsqueda por señal, ficha con cita, estado vacío, tabla de verdad, enlace a laboratorio, navegación; sin desplazamiento horizontal |
 | 2026-12-04 | `npm run build` | salida 0 | 46 páginas estáticas |
 | 2026-12-04 | `npx tsc --noEmit`, `npx eslint .` | salida 0 | — |
+| 2026-12-04 | `npx vitest run` | 331/331 (22 archivos) | Añade `hbridge.test.ts` (13): medio puente, giros, frenos, libre, cortos (7 de 16), TB6612FNG contra la tabla de la hoja, combinación no listada, promedio con PWM y forma de onda |
+| 2026-12-04 | `PORT=3001 PLAYWRIGHT_CHANNEL=chrome npx playwright test` | 70/70 | Añade `hbridge-lab.spec.ts`: interruptores, freno, corto, TB6612FNG con fila resaltada, PWM al 25 %, combinación no listada, standby; sin desplazamiento horizontal |
+| 2026-12-04 | `npm run build` | salida 0 | 47 páginas estáticas |
+| 2026-12-04 | `npx tsc --noEmit`, `npx eslint .` | salida 0 | — |

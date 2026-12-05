@@ -45,6 +45,7 @@ Todos los modelos son deterministas: cuando incluyen ruido, usan un generador co
 | Laberinto | `simulators/maze.ts` | Paredes por bits, sensores con error y votación por mayoría, seguidor de pared, DFS y DFS seguido de BFS | Laberinto perfecto; la isla derrota al seguidor de pared; la segunda pasada es óptima; binomial |
 | Semáforo Arduino (Kids) | `simulators/traffic-light.ts` | loop() de bloques: LEDs en pines de salida, botón en pin de entrada; el tiempo solo avanza al esperar; traducción a C++ de Arduino (no se compila) | Línea de tiempo, botón, atorado, 12 motivos de fallo |
 | Reflectancia | `simulators/reflectance.ts` | Barra de 5 sensores IR: s·(k·ρ + ambiente) saturada, ADC de 10 bits, dos cableados, calibración por sensor, posición estimada | Umbral único imposible frente a calibración; cableado invertido; estimación de posición |
+| Puente H | `simulators/hbridge.ts` | Cuatro interruptores ideales (giro, freno, libre, corto) y un canal del TB6612FNG según su tabla; PWM marcha/freno con promedio ±D·VM | Tabla de la hoja fila por fila; combinación no listada sin salida; el driver nunca produce corto |
 | Osciloscopio | `simulators/scope.ts` | PWM, RC exacto en régimen permanente, senoidal, eco del HC-SR04; disparo por nivel y flanco; mediciones en pantalla | Promedio del RC = D·Valto; disparo estable y sin disparo; frecuencia, ancho y distancia |
 | Bloques Kids | `simulators/blocks.ts` | Intérprete de bloques con traza; límite de 300 pasos | Meta, choque, repetir, condición, bucle infinito |
 

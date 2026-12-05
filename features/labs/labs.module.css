@@ -335,3 +335,95 @@
 .scopeTrig {
   fill: var(--action);
 }
+
+/* Puente H */
+.levelGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-2);
+}
+
+.levelGrid :global(.select) {
+  min-width: 0;
+  width: 100%;
+}
+
+.hbResults {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  width: 100%;
+  min-width: 0;
+}
+
+.hbRail {
+  stroke: var(--text);
+  stroke-width: 3;
+}
+
+.hbOn {
+  stroke: var(--text);
+  stroke-width: 2.5;
+}
+
+.hbShort {
+  stroke: var(--danger);
+  stroke-width: 4;
+}
+
+.hbCurrent {
+  fill: none;
+  stroke: var(--action);
+  stroke-width: 4;
+  stroke-linejoin: round;
+  opacity: 0.85;
+}
+
+.hbBrake {
+  fill: none;
+  stroke: var(--action);
+  stroke-width: 3;
+  stroke-dasharray: 6 4;
+  stroke-linejoin: round;
+}
+
+.hbArrow {
+  fill: var(--action);
+}
+
+.truth td,
+.truth th {
+  font-family: var(--font-mono);
+  text-align: center;
+}
+
+.truth th:last-child,
+.truth td:last-child {
+  font-family: var(--font-sans);
+  text-align: left;
+}
+
+.truth tr[data-active] td {
+  background: var(--accent-soft);
+  font-weight: 700;
+}
+
+.caption {
+  caption-side: top;
+  padding-bottom: var(--space-2);
+  color: var(--text-2);
+  font-size: 0.8125rem;
+  text-align: left;
+}
+
+.hint {
+  margin: 0;
+  color: var(--text-3);
+  font-size: 0.8125rem;
+}
+
+.svgWave {
+  display: block;
+  width: 100%;
+  max-width: 480px;
+}

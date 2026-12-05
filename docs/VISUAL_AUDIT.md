@@ -36,3 +36,6 @@ Pendiente: auditoría automática de accesibilidad (axe), revisión del modo osc
 | 2026-12-04 | Osciloscopio | La leyenda bajo la pantalla quedaba recortada | viewBox más alto | `desktop-chromium-lab-osciloscopio.png` |
 | 2026-12-04 | Ficha de componente | El título completo del documento se repetía en cada fila de especificaciones | Con una fuente, solo la sección; con varias, un nombre corto | `desktop-chromium-biblioteca-tb6612.png` |
 | 2026-12-04 | Listado de la biblioteca | Los datos en monoespaciada se partían mal; el placeholder se cortaba en móvil | Tipografía normal y placeholder corto | `mobile-chromium-biblioteca.png` |
+| 2026-12-04 | Puente H, diagrama | La punta de flecha escalaba con el trazo; la etiqueta de OUT1 tocaba el motor | Flecha de tamaño fijo en cada tramo; etiquetas fuera de los brazos | `desktop-chromium-lab-puente-h-corto.png` |
+| 2026-12-04 | Puente H, móvil | Los resultados tomaban el ancho mínimo de la tabla (442 px) | `min-width: 0` en la columna de resultados | `mobile-chromium-lab-puente-h-tb6612.png` |
+| 2026-12-04 | Puente H, controles | Los selectores H/L se cortaban en tres columnas; la etiqueta del promedio tapaba un pulso | Opciones cortas con nota; margen derecho para la etiqueta | Navegador 1440 px |
