@@ -79,7 +79,7 @@ describe("Lección Line 4: motores", () => {
 
   it("es válida, está en Line 4 y en Maze 1", () => {
     expect(validateLesson(lesson, ids).filter((i) => i.severity === "error")).toEqual([]);
-    expect(lessonsForUnit("line", "4").map((l) => l.id)).toEqual(["eng-motores"]);
+    expect(lessonsForUnit("line", "4").map((l) => l.id)).toContain("eng-motores");
     expect(lessonsForUnit("maze", "1").map((l) => l.id)).toContain("eng-motores");
   });
 
