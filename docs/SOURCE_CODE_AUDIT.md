@@ -2,6 +2,12 @@
 
 **Fecha:** 2026-12-05 · **Commit base:** `55becd6` · **Autor:** Claude Code
 
+| Campo | Valor |
+|---|---|
+| Alcance | Código del repositorio en el commit base: contenido curricular, motor de lecciones, simuladores, persistencia y pruebas |
+| Evidencia | `grep` sobre el contenido, build de producción y Playwright, citados en cada hallazgo |
+| Limitaciones | Es la **línea base**: las cifras de esta página describen `55becd6` y no se actualizan. El estado vigente de cada hallazgo está en `REENGINEERING_TASKS.md` (actualizado hasta `4b8390f`) y las cifras actuales en `CURRICULUM_QUALITY_MATRIX.json` |
+
 Cada hallazgo se comprobó contra el repositorio, no contra el informe externo. Las cifras se obtuvieron con `grep` sobre `content/curriculum/*.ts`, con el build de producción (`next start`) y con Playwright. El estado se actualiza en `docs/REENGINEERING_TASKS.md`; aquí queda la evidencia original.
 
 Severidad: **A** bloquea el objetivo educativo o expone datos; **M** degrada la experiencia o la calidad medida; **B** mejora.

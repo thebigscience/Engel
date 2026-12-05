@@ -53,6 +53,7 @@ export const PLATFORM_RESOURCES: readonly PlatformResource[] = [
     summary:
       "Modelos eléctricos explícitos (ley de Ohm, Kirchhoff, serie y paralelo, LED, regulador, buck, boost, MOSFET, diodo, RC, corto circuito) dentro de las lecciones, más los laboratorios de LED, divisor, PWM y puente H.",
     where: [
+      { label: "Protoboard y multímetro", href: "/labs/protoboard" },
       { label: "Divisor de voltaje", href: "/labs/ohm-divisor" },
       { label: "Puente H", href: "/labs/puente-h" },
       { label: "LED y resistencia", href: "/academia/line/led-resistencia" },
@@ -79,35 +80,38 @@ export const PLATFORM_RESOURCES: readonly PlatformResource[] = [
       "divider-designer",
       "hbridge-designer",
     ],
-    gaps: ["No hay protoboard libre para cablear cualquier circuito; cada laboratorio modela un circuito concreto con sus supuestos."],
+    gaps: ["La protoboard libre resuelve solo corriente continua con resistores, LED, botón y potenciómetro: no hay transitorios, circuitos integrados ni microcontrolador sobre la protoboard."],
   },
   {
     id: "5-003",
     status: "parcial",
     summary:
-      "Constructor de robots por etapas: elige chasis, motores, driver, sensores y batería; comprueba compatibilidad con datos citados y entrega lista de materiales, cableado y pruebas por etapa. Kids arma su robot pieza por pieza.",
+      "Constructor de robots por etapas: elige chasis, motores, driver, sensores y batería; comprueba compatibilidad con datos citados y entrega lista de materiales, cableado y pruebas por etapa. En Kids, «Mi robot» arma un robot en 3D pieza por pieza (paso a paso o taller completo), conecta los cables del generador citado y lo prueba antes de llevarlo a la pista.",
     where: [
       { label: "Constructor de robots", href: "/robots" },
       { label: "Mi robot (Kids)", href: "/mi-robot" },
     ],
     uses: [],
-    gaps: ["Es un constructor 2D de configuración, no un editor 3D de piezas; no hay geometría 3D de chasis ni mecanismos."],
+    gaps: ["La vista 3D de Kids arma un robot de 12 piezas fijas; el constructor de Engineering es de configuración en 2D. No hay un editor 3D de piezas libres ni de mecanismos."],
   },
   {
     id: "5-004",
     status: "parcial",
     summary:
-      "Programación por bloques en la Arena Kids y en lecciones: el intérprete es determinista y anima la traza paso a paso, incluidos los choques.",
-    where: [{ label: "Arena Kids", href: "/arena/kids" }],
+      "Programación por bloques en la Arena Kids y en lecciones: el intérprete es determinista y anima la traza paso a paso, incluidos los choques. En el editor, otros bloques generan C++ de Arduino para el robot del constructor.",
+    where: [
+      { label: "Arena Kids", href: "/arena/kids" },
+      { label: "Editor (bloques a C++)", href: "/labs/editor" },
+    ],
     uses: ["kids-blocks", "kids-traffic-light", "sense-think-act"],
-    gaps: ["No genera código C++ a partir de los bloques; la transición a código se enseña con fragmentos explicados línea por línea."],
+    gaps: ["Los bloques de la Arena Kids y los del editor son dos editores distintos: los de Kids no generan C++.", "El C++ generado no se compila en este entorno (falta arduino-cli); la interfaz lo dice."],
   },
   {
     id: "5-005",
     status: "parcial",
     summary:
-      "Programas Arduino C++ explicados línea por línea en cada concepto que lo requiere, y modelos de traza que ejecutan paso a paso programas fijos (secuencia, variables, condicionales, bucles, funciones, arreglos, millis, interrupciones, depuración, pruebas, serie).",
-    where: [],
+      "Programas Arduino C++ explicados línea por línea en cada concepto que lo requiere, modelos de traza que ejecutan paso a paso programas fijos, y un editor de C++ con bloques que generan el sketch del robot del constructor.",
+    where: [{ label: "Editor", href: "/labs/editor" }],
     uses: [
       "prog-sequence",
       "prog-variables",
@@ -127,17 +131,17 @@ export const PLATFORM_RESOURCES: readonly PlatformResource[] = [
       "prog-oop",
     ],
     gaps: [
-      "No hay editor ni compilación: las trazas recorren programas fijos con entradas que el alumno cambia; no se presentan como compilación real.",
-      "Compilar C++ requiere un servicio aislado (sin red ni secretos) que no está desplegado.",
+      "La compilación real está apagada: el servidor solo compila en un contenedor Docker sin red y con imagen fijada (lib/codegen/compile-sandbox.ts), y ni Docker ni arduino-cli están instalados aquí.",
+      "Nada se sube a una placa ni se ejecuta el binario: solo se compila.",
     ],
   },
   {
     id: "5-006",
     status: "parcial",
-    summary: "Fragmentos de Python explicados línea por línea y un modelo de traza de un programa Python fijo (filtrado de lecturas).",
-    where: [],
+    summary: "Python 3 real (Pyodide) en un Web Worker sin red: el alumno escribe, ejecuta y comprueba ejercicios con asserts; además, fragmentos explicados línea por línea y un modelo de traza.",
+    where: [{ label: "Editor", href: "/labs/editor" }],
     uses: ["prog-python"],
-    gaps: ["No hay intérprete de Python en el navegador (Pyodide no está instalado); ejecutarlo requiere descargar y auditar ese paquete."],
+    gaps: ["Solo la biblioteca estándar: NumPy y OpenCV para Python no están instalados, así que los programas de visión no se ejecutan en Python.", "Los fragmentos de Python dentro de las lecciones se leen, no se ejecutan; se ejecutan en el editor."],
   },
   {
     id: "5-007",
@@ -206,8 +210,8 @@ export const PLATFORM_RESOURCES: readonly PlatformResource[] = [
     id: "5-011",
     status: "parcial",
     summary:
-      "Operaciones de imagen reales sobre imágenes de prueba generadas: píxeles, espacios de color, histograma, umbral, máscara y ROI, convolución, gaussiano, morfología, bordes, blobs, Hough, perspectiva, distorsión, balance de blancos, plantillas, marcadores y pipeline completo.",
-    where: [],
+      "Operaciones de imagen reales sobre imágenes de prueba generadas: píxeles, espacios de color, histograma, umbral, máscara y ROI, convolución, gaussiano, morfología, bordes, blobs, Hough, perspectiva, distorsión, balance de blancos, plantillas, marcadores y pipeline completo. Vision Studio aplica OpenCV.js real a escenas de pista con verdad conocida.",
+    where: [{ label: "Vision Studio", href: "/labs/vision" }],
     uses: [
       "img-pixels",
       "img-color",
@@ -233,8 +237,8 @@ export const PLATFORM_RESOURCES: readonly PlatformResource[] = [
       "camera-mount",
     ],
     gaps: [
-      "Las operaciones están implementadas en TypeScript sobre imágenes sintéticas: no es OpenCV ni Python y no se presenta como tal.",
-      "No admite video ni imágenes subidas por el alumno.",
+      "Dentro de las lecciones las operaciones están implementadas en TypeScript sobre imágenes sintéticas. Vision Studio usa OpenCV.js real (JavaScript), no Python cv2, y no se presenta como tal.",
+      "Vision Studio acepta una imagen subida por el alumno; no procesa video.",
     ],
   },
   {
@@ -296,10 +300,13 @@ export const PLATFORM_RESOURCES: readonly PlatformResource[] = [
   {
     id: "5-019",
     status: "parcial",
-    summary: "Osciloscopio virtual de PWM y tramas UART, I²C y SPI bit a bit, como en un analizador lógico; niveles lógicos y ruido.",
-    where: [{ label: "Osciloscopio", href: "/labs/osciloscopio" }],
+    summary: "Osciloscopio virtual de PWM y tramas UART, I²C y SPI bit a bit, como en un analizador lógico; niveles lógicos y ruido. Multímetro (voltímetro, amperímetro en serie y óhmetro) sobre la protoboard.",
+    where: [
+      { label: "Osciloscopio", href: "/labs/osciloscopio" },
+      { label: "Protoboard y multímetro", href: "/labs/protoboard" },
+    ],
     uses: ["pwm-signal", "uart-frame", "i2c-frame", "spi-frame", "logic-levels", "noise-signal", "pwm-designer", "adc-quantize", "digital-threshold"],
-    gaps: ["No hay multímetro virtual independiente; las mediciones de V e I aparecen dentro de cada laboratorio eléctrico."],
+    gaps: ["El multímetro mide solo circuitos de corriente continua armados en la protoboard."],
   },
   {
     id: "5-020",

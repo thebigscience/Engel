@@ -1,5 +1,14 @@
 # Auditoría visual
 
+| Campo | Valor |
+|---|---|
+| Fecha de la última actualización | 2026-12-05 |
+| Commit | `4b8390f` y posteriores de esta sesión (ver `SESSION_HANDOFF.md`) |
+| Versión | 0.1.0; contenido Kids 2.0.0, Engineering 1.0.0 |
+| Evidencia | Capturas del build de producción en `docs/evidencia/` (escritorio 1440×900, móvil Pixel 7) |
+| Alcance | Pantallas y lecciones listadas en cada tabla; no es un barrido de todas las pantallas |
+| Limitaciones | Revisión del equipo de desarrollo sobre capturas; no hubo pruebas con alumnos ni revisión de un diseñador externo |
+
 Se revisan capturas reales (`docs/evidencia/`) en 1440×900 y 390×844. Cada hallazgo indica pantalla, problema, corrección y verificación.
 
 | Fecha | Pantalla | Hallazgo | Corrección | Verificado |
@@ -8,7 +17,7 @@ Se revisan capturas reales (`docs/evidencia/`) en 1440×900 y 390×844. Cada hal
 | 2026-12-04 | Misión Kids | Estaciones bloqueadas translúcidas | Estaciones opacas con color propio | Captura de cerca |
 | 2026-12-04 | Circuito Kids | Interruptor ilegible, LED ambiguo | Interruptor grande, LED redibujado, nombres de piezas | Captura de cerca |
 
-Pendiente: auditoría automática de accesibilidad (axe), revisión del modo oscuro en pantallas de fase 1.1, tableta 768 px.
+Actualización del 2026-12-05: la auditoría automática con axe ya existe (`tests/e2e/a11y.spec.ts`, ver `ACCESSIBILITY_REPORT.md`) y la tableta se cubre en los recorridos por persona. Sigue pendiente revisar el modo oscuro de las pantallas de la fase 1.1.
 
 
 | Fecha | Pantalla | Hallazgo | Corrección | Verificado |
@@ -60,3 +69,16 @@ Pendiente: auditoría automática de accesibilidad (axe), revisión del modo osc
 | 2026-12-04 | Migas de pan largas, móvil | El título de la lección pasa a un segundo renglón | Aceptado: legible y sin desplazamiento | `mobile-chromium-p6-sistemas.png` |
 
 Pendiente: auditoría automática de accesibilidad (axe) y revisión de modo oscuro en las pantallas nuevas.
+
+## Segunda reingeniería (2026-12-05)
+
+| Fecha | Pantalla | Hallazgo | Corrección | Verificado |
+|---|---|---|---|---|
+| 2026-12-05 | Lecciones Kids | Las 98 lecciones repetían la misma plantilla de pantallas | Diez tipos de experiencia con su propia secuencia (`lib/curriculum/kids-compose.ts`); anatomía de piezas y clasificación como interactivos nuevos | `tests/unit/kids-experiences.test.ts`; `*-kids-anatomia-motor.png` |
+| 2026-12-05 | Kids, diagnóstico | La pantalla «Algo falla» mostraba el síntoma y debajo la pregunta genérica, con el mismo sentido | El síntoma reemplaza a la pregunta | Prueba de componente (texto no duplicado) |
+| 2026-12-05 | Kids, misión | «La misión» repetía el encabezado «Misión» | Pantalla renombrada «Tu meta» | Captura en navegador |
+| 2026-12-05 | Lecciones Engineering | Todas las disciplinas usaban el mismo orden de bloques | Composición por disciplina (`features/lesson-engine/engineering/layouts.ts`): secciones numeradas, cabeza de página con disciplina y sección, índice del margen con la sección en lectura resaltada | `tests/unit/engineering-layouts.test.ts`; `*-eng-ohm-conceptos.png` |
+| 2026-12-05 | Engineering, concepto | El término del concepto repetía el título del paso | El término se conserva para lectores de pantalla y se oculta a la vista cuando coincide | Navegador; axe sin violaciones |
+| 2026-12-05 | Engineering, fórmulas | Subíndices escritos con guion bajo («v_R») | `MathText` dibuja subíndices y superíndices | `tests/unit/math-text.test.ts` |
+| 2026-12-05 | Mapa de misiones Kids | Las estaciones eran insignias iguales con distinto texto | Un edificio por estación (fábrica, taller de motores, laboratorio, estación de sensores, taller de programación, pista, centro de construcción); las no alcanzadas, desaturadas | `*-kids-mapa.png` |
+| 2026-12-05 | Mi robot | Primaria veía la elección de placa y la lista de pines desde el inicio | Modo «Paso a paso» con etapas Piezas, Cables, Pruebas y Pista, una tarea a la vez; el taller completo queda como segundo modo | `tests/e2e/kids-robot3d.spec.ts`; `*-kids-mi-robot-3d.png` |

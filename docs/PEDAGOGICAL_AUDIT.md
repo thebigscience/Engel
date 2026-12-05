@@ -1,5 +1,14 @@
 # Auditoría pedagógica
 
+| Campo | Valor |
+|---|---|
+| Fecha de la última actualización | 2026-12-05 |
+| Commit | `4b8390f` y posteriores de esta sesión |
+| Versión de contenido | Kids 2.0.0, Engineering 1.0.0 |
+| Fuente de las cifras | `docs/CURRICULUM_QUALITY_MATRIX.json` y `docs/CURRICULUM_COVERAGE.md`, generados del contenido y vigilados por pruebas |
+| Alcance | 399 conceptos de la matriz y las lecciones escritas a mano de la tabla |
+| Limitaciones | Revisión automática y del equipo de desarrollo. Ningún docente, especialista ni alumno ha revisado el contenido: la validación humana es 0 % |
+
 Criterios: PEDAGOGY.md, QUALITY_STANDARDS.md y las reglas de las secciones 6–7 del protocolo de finalización (Kids visual y manipulativo; Engineering sin saltos de fundamentos).
 
 | Lección | Ruta | Criterios cumplidos | Hallazgos | Estado |
@@ -51,10 +60,10 @@ Fuente de las cifras: `docs/CURRICULUM_COVERAGE.md` (generado del contenido). Ni
 
 9 de las 12 filas de diferenciación tienen evidencia completa; 6-001 (distribución orientativa), 6-003 (programación) y 6-006 (mecánica) son parciales, con lo que falta anotado en el reporte.
 
-**Debilidades conocidas**
-- Solo el 3 % de las unidades Engineering tienen ejemplo resuelto paso a paso; el resto tiene ejemplo aplicado sin desarrollo numérico.
-- El experimento derivado del modelo es una predicción de dirección (sube, baja, cambia de estado); no reemplaza un experimento diseñado por un docente.
-- El grafo solo enlaza conceptos dentro de una lección y lecciones entre sí; faltan prerrequisitos explícitos entre conceptos de lecciones distintas.
+**Debilidades conocidas** (estado del 2026-12-04; la sección siguiente da las cifras actuales)
+- ~~Solo el 3 % de las unidades Engineering tienen ejemplo resuelto paso a paso.~~ Hoy, 174 de 301 (57.8 %).
+- El experimento derivado del modelo es una predicción de dirección (sube, baja, cambia de estado); no reemplaza un experimento diseñado. Hoy quedan 176 borradores.
+- ~~El grafo solo enlaza conceptos dentro de una lección.~~ Hoy los 399 conceptos tienen al menos una relación tipada.
 - Python, C++ y Arduino se muestran y se explican, pero no se ejecutan ni se compilan en la plataforma (se dice en cada bloque de código).
 - Raspberry Pi, OpenCV y ROS 2 se enseñan con modelos y diagramas; no hay hardware ni bibliotecas reales detrás, y la interfaz lo declara.
 - Todo el contenido nuevo está en estado de revisión técnica: falta la revisión del coach concepto por concepto.
@@ -70,3 +79,22 @@ Los recorridos automáticos (`tests/e2e/personas.spec.ts`) comprueban que cada p
 5. **Medir con el coach** si la secuencia y el ritmo (20–40 min por lección) caben en una sesión real de club.
 
 Esto requiere participantes, permisos y datos reales: no se hizo en esta sesión.
+
+## Segunda reingeniería (2026-12-05)
+
+| Indicador (matriz de calidad) | 2026-12-04 | 2026-12-05 | Qué cambió |
+|---|---|---|---|
+| Prerrequisitos con relación tipada | 296 | 399 | Relaciones escritas para los 97 conceptos Kids y 6 de Engineering; todas van de un concepto anterior a uno posterior en la ruta |
+| Ejemplo resuelto de 13 partes | 124 | 174 | 50 ejemplos nuevos (Line 2.2–2.7, Maze 3.2–3.7, Spec 4.1); cada número se calcula con la fórmula que muestra el texto |
+| Experimento diseñado | 99 | 134 | 35 predicciones reescritas desde los borradores, comprobadas contra el modelo de su simulador |
+| Verificación científica | 107 | 115 | Prueba de referencia nueva para los modelos de mecánica (`mechanics-models.test.ts`) |
+| Calidad pedagógica revisada (automática) | 34 | 87 (21.8 %) | Concepto con ejemplo completo, experimento diseñado o no pertinente con razón, y evaluación significativa |
+| Validación humana | 0 | 0 | Nadie ha revisado el contenido |
+
+**Composición.** Las lecciones Kids ya no comparten una plantilla: cada concepto tiene uno de diez tipos de experiencia con su propia secuencia de pantallas (por ejemplo, diagnóstico: «Algo falla → Investiga → Arregla → Comprueba»; mecanismo: «Mira cómo se mueve → Mueve las partes → ¿Qué hace cada parte? → En tu robot»). Engineering se compone por disciplina: matemáticas va de la intuición a la derivación; programación, del problema al código y su ejecución; electrónica pone los errores frecuentes antes del montaje físico.
+
+**Lo que sigue débil**
+- 127 conceptos de Engineering sin ejemplo resuelto, sobre todo de programación (2.3), visión (2.6, 3.6) y navegación (3.5), donde el ejemplo natural es una traza de algoritmo más que un cálculo.
+- Los 98 conceptos Kids tienen un ejemplo breve en el robot, no un ejemplo resuelto. No se forzó el formato de 13 partes en primaria: la matriz los deja en «parcial» y se reporta así.
+- 176 experimentos siguen como borrador del modelo.
+- Los ejemplos y experimentos nuevos los escribió el agente de desarrollo. Están comprobados por pruebas, pero no los ha revisado un docente.

@@ -28,6 +28,7 @@ export const SCIENCE_TEST_FILES = [
   "tests/unit/breadboard.test.ts",
   "tests/unit/vision.test.ts",
   "tests/unit/kids-robot.test.ts",
+  "tests/unit/mechanics-models.test.ts",
 ] as const;
 
 /** Motores interactivos propios y el módulo de simulación que usan (features/lesson-engine). */
