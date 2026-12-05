@@ -33,7 +33,7 @@ import { useRuntime } from "./runtime";
 import styles from "./engine.module.css";
 
 /** Ciclo común: primer cambio = simulador iniciado; «Comprobar» = respuesta evaluada. */
-function useDesign(block: InteractiveBlock) {
+export function useDesign(block: InteractiveBlock) {
   const { respond, stateOf, param, simEvent } = useRuntime();
   const started = useRef(false);
   const [checked, setChecked] = useState<boolean | null>(null);
@@ -61,7 +61,7 @@ function useDesign(block: InteractiveBlock) {
   };
 }
 
-function Meter({
+export function Meter({
   items,
 }: {
   items: { label: string; value: string; over?: boolean }[];
@@ -78,7 +78,7 @@ function Meter({
   );
 }
 
-function Shell({
+export function Shell({
   controls,
   view,
   status,
@@ -98,7 +98,7 @@ function Shell({
   );
 }
 
-function statusText(
+export function statusText(
   checked: boolean | null,
   achieved: boolean,
   ok: string,

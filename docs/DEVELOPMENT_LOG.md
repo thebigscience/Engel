@@ -159,3 +159,24 @@ Dos misiones Kids con interactivos manipulables nuevos (`features/lesson-engine/
 1. El mensaje de error de las ruedas decía «La misión pide que va derecho» (indicativo en lugar de subjuntivo). Como la meta ya se muestra arriba, ahora dice «Esa no es la misión: prueba otra combinación».
 2. El umbral 45 también es válido: el gris lee 45, que no es «más oscuro que 45». La prueba lo fija explícitamente.
 3. El aviso del validador «eng-divisor-de-voltaje competencia sin evidencia vinculada: eng-ohm» se corrigió: el ejercicio de carga en paralelo evidencia también `eng-ohm`.
+
+## 2026-12-04 — Line 7 (control PD) y Maze 7 (navegación) con los modelos de las arenas
+Dos lecciones de Engineering cuyos interactivos ejecutan los mismos simuladores que las arenas (`features/lesson-engine/interactives-arena.tsx`):
+
+| Lección | Unidad | Interactivo | Meta |
+|---|---|---|---|
+| Seguir la línea: del todo o nada al control PD | Line 7 | `line-tuner` (×2) | Completar la curva en S a 0.9 m/s (binario o P); curvas cerradas a 0.9 m/s con desviación media < 0.3 cm (P o PD) |
+| Navegar un laberinto | Maze 7 | `maze-explorer` (×2) | Llegar a la meta de «Isla»; terminar con una segunda pasada igual a la ruta más corta en «Pasillos con atajo» |
+
+- Metas en `lib/lessons/interactive-goals-arena.ts`. Cada meta del sintonizador declara una configuración de referencia; el validador la ejecuta en el modelo y exige que esté en la rejilla de los deslizadores. Así una meta imposible rompe las pruebas.
+- Las pistas de las lecciones se comprobaron contra el modelo: ningún Kp de 0.01 a 0.6 cumple la meta de PD solo con P; con Kp = 0.3, todo Kd de 0.015 a 0.03 la cumple.
+- `MazeView` se extrajo de la Arena Maze a `features/arena/MazeView.tsx` para reutilizarlo; la arena no cambia de comportamiento.
+- Glosario: ganancia, saturación, máquina de estados, búsqueda en profundidad y en anchura.
+
+**Decisiones**
+- **Reproducción en lugar de simulación en vivo en el laberinto.** La ejecución se calcula completa y se reproduce en ≤ 4 s, con «Ver el resultado» y sin animación con movimiento reducido. El veredicto llega al terminar.
+- **El reglamento no se cita.** La lección indica revisar el reglamento oficial vigente sobre la segunda pasada, sin afirmar puntuaciones.
+
+**Hallazgos y correcciones**
+1. La pista del sintonizador dejaba mucho espacio vacío en pistas anchas: el alto del dibujo ahora sigue la proporción de cada pista.
+2. En la e2e, las preguntas de opción múltiple son `fieldset` con nombre accesible, no formularios: la ayuda de pruebas las busca por su enunciado.

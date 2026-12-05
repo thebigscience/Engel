@@ -2150,3 +2150,64 @@ button.lineNo {
     gap: var(--space-2);
   }
 }
+
+/* Interactivos con los simuladores de las arenas (line-tuner, maze-explorer). */
+.trackTape {
+  fill: none;
+  stroke: var(--text);
+  stroke-width: 5;
+  stroke-linejoin: round;
+  opacity: 0.22;
+}
+
+.robotPath {
+  fill: none;
+  stroke: var(--action);
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+
+.crashDot {
+  fill: var(--danger);
+  stroke: var(--surface);
+  stroke-width: 2;
+}
+
+.algoPicker {
+  display: grid;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+
+.algoPicker legend {
+  font-weight: 600;
+  margin-bottom: var(--space-2);
+}
+
+.algoOption {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  padding: var(--space-3);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+}
+
+.algoOption:has(input:checked) {
+  border-color: var(--action);
+  background: var(--accent-soft);
+}
+
+.algoOption input {
+  margin-top: 4px;
+  accent-color: var(--action);
+}
+
+.algoOption > span {
+  display: grid;
+  gap: 2px;
+}

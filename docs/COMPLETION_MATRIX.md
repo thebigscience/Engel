@@ -52,7 +52,7 @@ Una fila `VERIFIED` puede tener aún una revisión de Codex o del coach pendient
 | L4 | 3 | Line 4 · Motores | — | F4-HBRIDGE | NOT_STARTED | — | Prueba de motor y diagnóstico | — | — | — |
 | L5 | 3 | Line 5 · Mecánica | — | F5-MECH | TESTED | content/lessons/eng-engranajes.ts, content/lessons/eng-robot-diferencial.ts | Comparativa de chasis | unit lesson-content-design; e2e design-lessons | Chasis y centro de masa | Pendiente coach |
 | L6 | 3 | Line 6 · Sensores | — | F4-SENSORS | TESTED | content/lessons/eng-ultrasonido.ts | Curva de calibración y ruido | unit lesson-content-design; e2e design-lessons | TCRT5000, RGB, IMU, calibración de reflectancia | Pendiente coach |
-| L7 | 3 | Line 7 · Seguimiento de línea | — | F6-LINE | NOT_STARTED | — | Algoritmo probado con trayectorias | — | — | — |
+| L7 | 3 | Line 7 · Seguimiento de línea | — | F6-LINE | TESTED | content/lessons/eng-control-linea.ts, features/lesson-engine/interactives-arena.tsx | Algoritmo probado con trayectorias | unit lesson-content-arena; e2e arena-lessons | Revisión del coach; término I y ajuste con ruido | Pendiente coach |
 | L8 | 3 | Line 8 · Navegación | — | F6-LINE | NOT_STARTED | — | Escenarios y recuperación | — | — | — |
 | L9 | 3 | Line 9 · Rescate | — | F6-LINE | NOT_STARTED | — | Subsistema y pruebas | — | Reglas oficiales confirmadas por el coach | — |
 | L10 | 3 | Line 10 · Competición | — | F6-LINE | NOT_STARTED | — | Robot integral y portafolio | — | — | — |
@@ -63,7 +63,7 @@ Una fila `VERIFIED` puede tener aún una revisión de Codex o del coach pendient
 | M4 | 3 | Maze 4 · Raspberry Pi | — | — | NOT_STARTED | — | Pipeline básico | — | — | — |
 | M5 | 3 | Maze 5 · Visión | — | F4-VISION | NOT_STARTED | — | Detección en imágenes de prueba | — | — | — |
 | M6 | 3 | Maze 6 · Locomoción | — | F5-DIFF | TESTED | content/lessons/eng-robot-diferencial.ts, content/lessons/eng-engranajes.ts | Robot virtual con telemetría | unit lesson-content-design; e2e design-lessons | Odometría con encoders y control de rumbo | Pendiente coach |
-| M7 | 3 | Maze 7 · Navegación | — | F6-MAZE | NOT_STARTED | — | Laberintos progresivos | — | — | — |
+| M7 | 3 | Maze 7 · Navegación | — | F6-MAZE | TESTED | content/lessons/eng-navegacion-laberinto.ts, features/lesson-engine/interactives-arena.tsx | Laberintos progresivos | unit lesson-content-arena; e2e arena-lessons | Revisión del coach; laberintos generados y error de sensor en la lección | Pendiente coach |
 | M8 | 3 | Maze 8 · Rescate | — | F6-MAZE | NOT_STARTED | — | Detección y acción | — | Reglas oficiales confirmadas por el coach | — |
 | M9 | 3 | Maze 9 · Arquitectura distribuida | — | — | NOT_STARTED | — | Pérdida de comunicación | — | — | — |
 | M10 | 3 | Maze 10 · Competición | — | F6-MAZE | NOT_STARTED | — | Robot integral y bitácora | — | — | — |

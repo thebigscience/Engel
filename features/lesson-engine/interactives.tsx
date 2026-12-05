@@ -23,6 +23,7 @@ import { Battery, LedGlyph } from "./illustrations";
 import { FeedbackLine } from "./feedback";
 import { DiffDriveDesigner, GearDesigner, PwmDesigner, UltrasonicCalibrator } from "./interactives-design";
 import { DividerDesigner, KidsBlocks } from "./interactives-sim";
+import { LineTuner, MazeExplorer } from "./interactives-arena";
 import { KidsLineSensor, KidsWheels } from "./interactives-kids";
 import { usePrefersReducedMotion } from "./useReducedMotion";
 import { useRuntime } from "./runtime";
@@ -52,6 +53,10 @@ export function InteractiveHost({ block }: { block: InteractiveBlock }) {
       return <KidsWheels block={block} />;
     case "kids-line-sensor":
       return <KidsLineSensor block={block} />;
+    case "line-tuner":
+      return <LineTuner block={block} />;
+    case "maze-explorer":
+      return <MazeExplorer block={block} />;
     case "divider-designer":
       return <DividerDesigner block={block} />;
   }

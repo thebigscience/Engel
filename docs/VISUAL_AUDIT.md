@@ -25,3 +25,5 @@ Pendiente: auditoría automática de accesibilidad (axe), revisión del modo osc
 | 2026-12-04 | Mapa de rutas | Unidades con lecciones del motor seguían como «Próximamente» | Estado efectivo `unitStatus`: disponible si hay lecciones | Captura en navegador (Line 3) |
 | 2026-12-04 | Ruedas Kids | El mensaje de error repetía la meta con un verbo mal conjugado | Mensaje corto que remite a la meta ya visible | Navegador y e2e |
 | 2026-12-04 | Ruedas y sensor Kids, móvil | Revisión de botones de rueda, tapete y barra del sensor a 390 px | Sin cambios: objetivos táctiles grandes y sin desplazamiento horizontal | `mobile-chromium-kids-ruedas-curva.png`, `mobile-chromium-kids-sensor-umbral.png` |
+| 2026-12-04 | Sintonizador de línea | La curva en S ocupaba un tercio del alto del dibujo | Alto del SVG según la proporción de la pista (130–260 px) | Navegador |
+| 2026-12-04 | Lecciones Line 7 y Maze 7, móvil | Revisión de laberinto, pista, gráfica de error y medidores a 390 px | Sin cambios: sin desplazamiento horizontal | `mobile-chromium-control-linea-pd.png`, `mobile-chromium-laberinto-isla.png` |

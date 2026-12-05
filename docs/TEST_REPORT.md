@@ -38,4 +38,10 @@ Cada ejecución registra comando, fecha, resultado y entorno. Nunca se anota un 
 | 2026-12-04 | `npm run build` | salida 0 | 11 lecciones SSG; 34 páginas estáticas |
 | 2026-12-04 | `npx tsc --noEmit`, `npx eslint .` | salida 0 | — |
 
+| 2026-12-04 | `npx vitest run` | 243/243 (17 archivos) | Añade `lesson-content-arena.test.ts`: error ponderado, PD con saturación, referencias y pistas del sintonizador contra el modelo, algoritmos de laberinto, probabilidades de error, validador |
+| 2026-12-04 | `playwright test tests/e2e/arena-lessons.spec.ts --repeat-each=3` | 12/12 | Estabilidad de los recorridos nuevos |
+| 2026-12-04 | `PORT=3001 PLAYWRIGHT_CHANNEL=chrome npx playwright test` | 52/52 | Añade `arena-lessons.spec.ts` |
+| 2026-12-04 | `npm run build` | salida 0 | 13 lecciones SSG; 36 páginas estáticas |
+| 2026-12-04 | `npx tsc --noEmit`, `npx eslint .` | salida 0 | Sin avisos |
+
 **Cobertura añadida:** integración de base de datos (RLS) en PGlite; modelos de simulación; retos con solución de referencia; historial con datos corruptos; e2e de las tres arenas.

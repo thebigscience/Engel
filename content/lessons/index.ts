@@ -5,9 +5,11 @@
  */
 import type { Unit, UnitStatus } from "@/content/routes";
 import type { LessonDefinition, RouteId } from "@/lib/lessons/types";
+import { engControlLinea } from "./eng-control-linea";
 import { engDivisorDeVoltaje } from "./eng-divisor-de-voltaje";
 import { engEngranajes } from "./eng-engranajes";
 import { engLeyDeOhm } from "./eng-ley-de-ohm";
+import { engNavegacionLaberinto } from "./eng-navegacion-laberinto";
 import { engPwm } from "./eng-pwm";
 import { engRobotDiferencial } from "./eng-robot-diferencial";
 import { engUltrasonido } from "./eng-ultrasonido";
@@ -29,6 +31,8 @@ export const LESSONS: readonly LessonDefinition[] = [
   engUltrasonido,
   engEngranajes,
   engRobotDiferencial,
+  engControlLinea,
+  engNavegacionLaberinto,
 ];
 
 /** Lecciones de fase 1 que viven fuera del motor y pueden citarse como prerrequisito. */
@@ -76,6 +80,11 @@ export const COMPETENCY_LABELS: Record<string, string> = {
   "eng-transmision": "Diseña un tren de engranes para velocidad y par",
   "eng-traccion": "Verifica si una rueda patina con el par disponible",
   "eng-cinematica": "Relaciona velocidades de rueda con v, ω y radio de giro",
+  "eng-control": "Calcula el error de línea y ajusta un controlador P o PD",
+  "eng-discretizacion": "Implementa un control discreto con periodo fijo y saturación",
+  "eng-navegacion": "Elige y justifica un algoritmo para explorar un laberinto",
+  "eng-fsm": "Programa un comportamiento como máquina de estados",
+  "eng-robustez": "Estima y reduce el efecto de lecturas falsas",
 };
 
 /** Lecciones del motor publicadas en una unidad del mapa curricular. */

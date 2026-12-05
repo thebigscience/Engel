@@ -254,6 +254,41 @@ export const GLOSSARY: Record<string, GlossaryTerm> = {
       "Plataforma con dos ruedas motrices independientes sobre un mismo eje: v = (vR + vL)/2 y ω = (vR − vL)/b, con b la separación entre ruedas. Gira cambiando la diferencia de velocidades.",
     taughtIn: "eng-robot-diferencial",
   },
+  ganancia: {
+    id: "ganancia",
+    term: "Ganancia",
+    kids: "Qué tan fuerte reacciona el robot a un error.",
+    technical: "Constante que multiplica un término del controlador. En u = Kp·e, Kp convierte el error (cm) en corrección (m/s): más ganancia, corrección más fuerte, y con exceso, oscilación.",
+    taughtIn: "eng-control-linea",
+  },
+  saturacion: {
+    id: "saturacion",
+    term: "Saturación",
+    kids: "Cuando el motor ya no puede ir más rápido aunque se lo pidas.",
+    technical: "Recorte de una orden al límite físico del actuador: sat(x) = mín(máx(x, −xmáx), xmáx). Con una rueda saturada, la corrección real es menor que la calculada.",
+    taughtIn: "eng-control-linea",
+  },
+  "maquina-de-estados": {
+    id: "maquina-de-estados",
+    term: "Máquina de estados",
+    kids: "Un plan con pasos con nombre: el robot sabe en qué paso está y cuándo cambiar.",
+    technical: "Modelo de un programa como un conjunto finito de estados y transiciones disparadas por condiciones. En un microcontrolador permite acciones largas sin bloquear el bucle principal.",
+    taughtIn: "eng-navegacion-laberinto",
+  },
+  "busqueda-en-profundidad": {
+    id: "busqueda-en-profundidad",
+    term: "Búsqueda en profundidad (DFS)",
+    kids: "Explorar un camino hasta el final y regresar para probar otro.",
+    technical: "Recorrido de un grafo que avanza a un vecino no visitado mientras exista y retrocede cuando no quedan. Visita todo lo alcanzable, pero no garantiza caminos mínimos.",
+    taughtIn: "eng-navegacion-laberinto",
+  },
+  "busqueda-en-anchura": {
+    id: "busqueda-en-anchura",
+    term: "Búsqueda en anchura (BFS)",
+    kids: "Revisar primero todo lo que está a un paso, luego a dos pasos, y así.",
+    technical: "Recorrido de un grafo por capas de distancia desde el origen con una cola. En un grafo sin pesos, el primer camino que alcanza un nodo es uno de los más cortos.",
+    taughtIn: "eng-navegacion-laberinto",
+  },
 };
 
 export function glossaryTerm(id: string): GlossaryTerm | undefined {
