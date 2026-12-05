@@ -4,8 +4,8 @@
 
 ## Estado actual
 - Avance verificado: ver `node scripts/completion.mjs` (fuente: COMPLETION_MATRIX.md).
-- Commits: `68aa678` (fases 1 y 1.1), `6d960ba` (fase 2), `f49247d` (modelos), `487f414` (arenas), `2b6dba6` (laboratorios), `8c2960e` (lecciones Kids 2 y divisor) `888c73b` (lecciones de diseño), `e527e2a` (Kids 4 y 5), `874bb36` (Line 7 y Maze 7), `27eceae` (contador del inicio), `ca90c9d` (Kids 3, semáforo) `56a4b3a` (reflectancia y osciloscopio) `be8fec4` (biblioteca de componentes), `331d8a4` (laboratorio de puente H), `14304bd` (lección Line 4) y el commit del constructor de robots.
-- Pruebas: 362 unitarias y de integración, y 78 e2e. Build verde.
+- Commits: `68aa678` (fases 1 y 1.1), `6d960ba` (fase 2), `f49247d` (modelos), `487f414` (arenas), `2b6dba6` (laboratorios), `8c2960e` (lecciones Kids 2 y divisor) `888c73b` (lecciones de diseño), `e527e2a` (Kids 4 y 5), `874bb36` (Line 7 y Maze 7), `27eceae` (contador del inicio), `ca90c9d` (Kids 3, semáforo) `56a4b3a` (reflectancia y osciloscopio) `be8fec4` (biblioteca de componentes), `331d8a4` (laboratorio de puente H), `14304bd` (lección Line 4), `6b47751` (constructor de robots) y el commit de la corrección del PWM.
+- Pruebas: 364 unitarias y de integración, y 78 e2e. Build verde.
 
 ## En curso
 Hecho: las tres arenas con retos e historial; cinco laboratorios en `/labs/[id]`; lecciones Kids 2 (bloques) y Line 1 divisor de voltaje con interactivos `kids-blocks` y `divider-designer`.
@@ -24,10 +24,12 @@ Hecho también: lección Line 4 `eng-motores` con el interactivo `hbridge-design
 
 Hecho también: constructor de robots `/robots` (compatibilidad citada, plan de pines del UNO, cableado, materiales con CSV, pruebas por etapas, guardado local).
 
+Hecho también: la lección `eng-pwm` cita pines (pinout) y frecuencias (≈ 977 Hz en D5/D6, ≈ 490 Hz en el resto, calculadas desde wiring.c del núcleo).
+
 Siguiente, en este orden:
-1. Lección `eng-pwm`: los pines PWM del UNO ya están verificados en la biblioteca (D3, D5, D6, D9, D10, D11); las frecuencias (~490/980 Hz) siguen sin fuente leída: citarlas o quitarlas.
-2. Evaluar Pyodide para Python aislado.
-3. Torque y centro de gravedad (F5-TORQUE, F5-COG) o la versión Kids del constructor (K7).
+1. Evaluar Pyodide para Python aislado.
+2. Torque y centro de gravedad (F5-TORQUE, F5-COG) o la versión Kids del constructor (K7).
+3. Para Codex: confirmar con la hoja del ATmega328P las 510 cuentas del modo de fase correcta (no se descargó: supera 10 MB).
 
 ## Decisiones vigentes
 - Lecciones como datos (`content/lessons`), un solo reproductor.

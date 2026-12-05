@@ -149,3 +149,29 @@ describe("Biblioteca: listado interactivo", () => {
     expect(screen.getByText(`3 de ${COMPONENTS.length} fichas`)).toBeInTheDocument();
   });
 });
+
+describe("PWM del UNO: biblioteca y lección dicen lo mismo", () => {
+  const spec = (label: string) => getComponent("arduino-uno-r3")!.specs.find((s) => s.label === label)!;
+
+  it("las frecuencias salen de la configuración del núcleo (16 MHz, divisor 64)", () => {
+    const fast = 16e6 / (64 * 256);
+    expect(fast).toBeCloseTo(976.6, 1);
+    // Fase correcta: el contador sube y baja; el periodo casi se duplica.
+    expect(fast / 2).toBeGreaterThan(480);
+    expect(fast / 2).toBeLessThan(500);
+    expect(spec("Frecuencia del PWM").value).toBe("≈ 977 Hz en D5 y D6; ≈ 490 Hz en D3, D9, D10 y D11");
+    expect(getComponent("arduino-uno-r3")!.notStated.join(" ")).not.toMatch(/PWM/);
+  });
+
+  it("la lección eng-pwm usa los mismos pines y frecuencias y cita sus fuentes", () => {
+    const lesson = LESSONS.find((l) => l.id === "eng-pwm")!;
+    const callout = lesson.steps.flatMap((s) => s.blocks).find((b) => b.id === "co-pines") as { body: string };
+    expect(callout.body).toContain("D3, D5, D6, D9, D10 y D11");
+    expect(callout.body).toContain("≈ 977 Hz");
+    expect(callout.body).toContain("f ≈ 490 Hz");
+    expect(callout.body).not.toContain("980 Hz");
+    const urls = lesson.references.map((r) => r.url).filter(Boolean);
+    expect(urls).toContain("https://github.com/arduino/ArduinoCore-avr/blob/master/cores/arduino/wiring.c");
+    expect(urls).toContain("https://docs.arduino.cc/resources/pinouts/A000066-full-pinout.pdf");
+  });
+});

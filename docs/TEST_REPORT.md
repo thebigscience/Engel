@@ -73,4 +73,7 @@ Cada ejecución registra comando, fecha, resultado y entorno. Nunca se anota un 
 | 2026-12-04 | `npx vitest run` | 362/362 (24 archivos) | Añade `robot-builder.test.ts` (19): citas de cada límite contra la biblioteca, comprobaciones, plan de pines, BOM y CSV, etapas, lectura de datos guardados y almacén |
 | 2026-12-04 | `PORT=3001 PLAYWRIGHT_CHANNEL=chrome npx playwright test` | 78/78 | Añade `robot-builder.spec.ts`: errores que se corrigen, descarga CSV, pestañas con teclado, etapas, recarga, eliminar con confirmación, datos dañados y enlace del menú |
 | 2026-12-04 | `npm run build` | salida 0 | 49 páginas estáticas (`/robots`) |
+| 2026-12-04 | `npx vitest run` | 364/364 (24 archivos) | Añade 2 pruebas: frecuencia del PWM del UNO calculada desde el núcleo y lección `eng-pwm` con los mismos pines, frecuencias y fuentes |
+| 2026-12-04 | `PORT=3001 PLAYWRIGHT_CHANNEL=chrome npx playwright test` | 78/78 | Sin pruebas nuevas; recorrido de PWM y biblioteca siguen verdes |
+| 2026-12-04 | `npm run build` | salida 0 | 49 páginas estáticas |
 | 2026-12-04 | `npx tsc --noEmit`, `npx eslint .` | salida 0 | — |

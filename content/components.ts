@@ -105,6 +105,16 @@ const ARDUINO_UNO_PINOUT: SourceDoc = {
   url: "https://docs.arduino.cc/resources/pinouts/A000066-full-pinout.pdf",
 };
 
+const ARDUINO_CORE_WIRING: SourceDoc = {
+  id: "core-wiring",
+  title: "ArduinoCore-avr — cores/arduino/wiring.c",
+  short: "Núcleo AVR (wiring.c)",
+  publisher: "Arduino",
+  edition: "Rama master, consultada el 4 de diciembre de 2026",
+  url: "https://github.com/arduino/ArduinoCore-avr/blob/master/cores/arduino/wiring.c",
+  note: "Código fuente del núcleo que configura los temporizadores al arrancar.",
+};
+
 const ARDUINO_ANALOGREAD: SourceDoc = {
   id: "analogread",
   title: "analogRead() — Language Reference",
@@ -119,7 +129,7 @@ const ARDUINO_ANALOGWRITE: SourceDoc = {
   title: "analogWrite() — Language Reference",
   short: "analogWrite()",
   publisher: "Arduino",
-  edition: "Página de referencia consultada el 4 de diciembre de 2026",
+  edition: "Última revisión 05/09/2025",
   url: "https://docs.arduino.cc/language-reference/en/functions/analog-io/analogWrite/",
 };
 
@@ -147,6 +157,13 @@ export const COMPONENTS: readonly LibraryComponent[] = [
         where: "2.2 Power Consumption, nota",
       },
       { label: "Pines con PWM", value: "D3, D5, D6, D9, D10 y D11 (marcados con ~)", source: "uno-pinout", where: "Pines digitales; leyenda PWM/Timer" },
+      {
+        label: "Frecuencia del PWM",
+        value: "≈ 977 Hz en D5 y D6; ≈ 490 Hz en D3, D9, D10 y D11",
+        source: "core-wiring",
+        where: "init(): temporizador 0 en PWM rápido; temporizadores 1 y 2 en fase correcta de 8 bits; divisor 64",
+        note: "Calculado, no publicado: 16 MHz / (64 · 256) ≈ 977 Hz en PWM rápido. En fase correcta el contador sube y baja y el periodo casi se duplica. D5 y D6 son los del temporizador 0 porque lo comparten con millis() (nota de analogWrite).",
+      },
       { label: "Bus I²C", value: "SDA en A4 y SCL en A5 (repetidos junto a AREF)", source: "uno-datasheet", where: "5.1 JANALOG; 5.2 JDIGITAL" },
       { label: "Puerto serie (USB)", value: "D0 = RX, D1 = TX", source: "uno-pinout", where: "Pines digitales; leyenda Serial" },
       { label: "Corriente DC por pin de E/S", value: "20 mA", source: "uno-docs", where: "Tech Specs: Power" },
@@ -180,8 +197,8 @@ export const COMPONENTS: readonly LibraryComponent[] = [
       "D0 y D1 los usa el puerto serie del USB: si conectas algo ahí, la carga de programas y el monitor serie pueden fallar.",
       "Si usas I²C, A4 y A5 dejan de estar disponibles como entradas analógicas.",
     ],
-    notStated: ["Frecuencia del PWM en cada pin", "Corriente total máxima de la placa"],
-    sources: [ARDUINO_UNO_SPECS, ARDUINO_UNO_DATASHEET, ARDUINO_UNO_PINOUT, ARDUINO_ANALOGREAD, ARDUINO_ANALOGWRITE],
+    notStated: ["Corriente total máxima de la placa"],
+    sources: [ARDUINO_UNO_SPECS, ARDUINO_UNO_DATASHEET, ARDUINO_UNO_PINOUT, ARDUINO_CORE_WIRING, ARDUINO_ANALOGREAD, ARDUINO_ANALOGWRITE],
     related: [
       { label: "Lección: El semáforo de Chispa", href: "/lecciones/kids-arduino-semaforo" },
       { label: "Lección: PWM", href: "/lecciones/eng-pwm" },

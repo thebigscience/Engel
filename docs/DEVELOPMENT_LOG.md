@@ -264,3 +264,12 @@ La estación «Tu primer Arduino» del mapa Kids era «próximamente». Ahora es
 - **ESP32 sin numeración de pines:** las placas de desarrollo cambian y la biblioteca no verificó los pines de arranque; se informa como «por revisar».
 - **Sin precios ni marcas en los materiales:** no hay fuente verificable; se eligen con el coach.
 - **No revisa reglamentos de competencia:** solo compatibilidad eléctrica, y la página lo dice.
+
+## 2026-12-04 — Corrección: pines y frecuencias PWM en la lección `eng-pwm`
+- El aviso «PWM en un Arduino Uno» afirmaba ~490 Hz y ~980 Hz sin fuente leída. La referencia actual de analogWrite() (revisión 05/09/2025) ya no da frecuencias y la guía «Basics of PWM» solo dice «about 500Hz».
+- Fuente usada: `cores/arduino/wiring.c` del núcleo AVR. En `init()`, el temporizador 0 va en PWM rápido con divisor 64 y 256 cuentas por periodo: 16 MHz / (64 · 256) ≈ 977 Hz. Los temporizadores 1 y 2 van en fase correcta de 8 bits con divisor 64: el contador sube y baja y el periodo casi se duplica (≈ 490 Hz). Que D5 y D6 son los del temporizador 0 lo dice la nota de analogWrite (comparten temporizador con millis()).
+- La lección corrige 980 → 977 Hz, explica de dónde sale cada número y enlaza sus cuatro fuentes. La ficha del UNO suma «Frecuencia del PWM», marcada como calculada, y sale de «no verificado».
+- Una prueba mantiene iguales los pines y las frecuencias de la lección y la biblioteca.
+
+**Decisiones**
+- **Las 510 cuentas exactas del modo de fase correcta no se citan:** la hoja del ATmega328P supera los 10 MB y no se descargó sin permiso. La lección dice «casi se duplica» y «≈ 490 Hz», que vale con cualquier conteo cercano. Queda para la revisión de Codex con la hoja a la mano.

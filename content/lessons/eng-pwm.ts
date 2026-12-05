@@ -26,7 +26,22 @@ export const engPwm: LessonDefinition = {
   practice: "virtual",
   review: { status: "revision-tecnica", notes: "Valores verificados por pruebas automáticas con el modelo. Pendiente de revisión del coach." },
   references: [
-    { label: "Documentación oficial de Arduino: función analogWrite() (resolución de 8 bits, pines con PWM y frecuencias en placas con ATmega328P)" },
+    {
+      label: "Arduino, referencia de analogWrite() (revisión 05/09/2025): valor de 0 a 255 y nota sobre los pines 5 y 6, que comparten temporizador con millis()",
+      url: "https://docs.arduino.cc/language-reference/en/functions/analog-io/analogWrite/",
+    },
+    {
+      label: "Arduino, pinout completo del UNO R3 (A000066, actualizado el 12/11/2026): pines con PWM marcados con ~",
+      url: "https://docs.arduino.cc/resources/pinouts/A000066-full-pinout.pdf",
+    },
+    {
+      label: "Arduino, guía «Basics of PWM» (revisión 12/15/2022): frecuencia de unos 500 Hz",
+      url: "https://docs.arduino.cc/learn/microcontrollers/analog-output/",
+    },
+    {
+      label: "Núcleo ArduinoCore-avr, cores/arduino/wiring.c, función init(): temporizador 0 en PWM rápido y temporizadores 1 y 2 en fase correcta, todos con divisor 64",
+      url: "https://github.com/arduino/ArduinoCore-avr/blob/master/cores/arduino/wiring.c",
+    },
     { label: "Microchip, ATmega328P Datasheet: «Absolute Maximum Ratings» (corriente máxima por pin de E/S)" },
     { label: "Toshiba, TB6612FNG Datasheet: tabla de control (IN1, IN2, PWM, STBY)" },
   ],
@@ -59,7 +74,7 @@ export const engPwm: LessonDefinition = {
           why: "La frecuencia se mantiene fija; lo único que cambia es cuánto dura cada pulso. Así una salida de dos niveles transmite una cantidad continua.",
           how: "Con un osciloscopio se mide t_alto y T. En Arduino Uno, analogWrite(pin, valor) fija D = valor / 255.",
           where: "Velocidad de motores a través de un driver, brillo aparente de LEDs, posición de servos (que usan un pulso de ancho codificado, no el valor medio).",
-          example: "A 490 Hz, T ≈ 2.04 ms. Con D = 0.25, la señal está en alto 0.51 ms y en bajo 1.53 ms en cada periodo.",
+          example: "En el pin 9 de un UNO, a unos 490 Hz, T ≈ 2.04 ms. Con D = 0.25, la señal está en alto 0.51 ms y en bajo 1.53 ms en cada periodo.",
           limitation: "Un servo de modelismo NO interpreta el ciclo de trabajo como voltaje medio: lee el ancho del pulso (típicamente entre 1 y 2 ms) en un periodo de unos 20 ms.",
           connects: "Es la misma idea que el valor medio de cualquier señal periódica.",
         },
@@ -129,7 +144,7 @@ export const engPwm: LessonDefinition = {
           id: "co-pines",
           tone: "fact",
           title: "PWM en un Arduino Uno",
-          body: "analogWrite funciona en los pines 3, 5, 6, 9, 10 y 11. La frecuencia es de unos 490 Hz, excepto en los pines 5 y 6, que trabajan a unos 980 Hz. En ESP32 el PWM lo genera el periférico LEDC y la función depende de la versión del núcleo Arduino-ESP32: revisa su documentación.",
+          body: "analogWrite genera PWM en D3, D5, D6, D9, D10 y D11: los marcados con ~ en el pinout oficial. La frecuencia sale de cómo el núcleo de Arduino configura los temporizadores al arrancar (wiring.c). D5 y D6 comparten el temporizador 0 con millis(), en modo PWM rápido: divisor 64 y 256 cuentas por periodo, así que f = 16 MHz / (64 · 256) ≈ 977 Hz. D3, D9, D10 y D11 usan los temporizadores 1 y 2 en modo de fase correcta: el contador sube y luego baja, el periodo casi se duplica y f ≈ 490 Hz (la guía oficial de PWM lo redondea a «unos 500 Hz»). En ESP32 el PWM lo genera el periférico LEDC y la función depende de la versión del núcleo Arduino-ESP32: revisa su documentación.",
         },
       ],
     },
