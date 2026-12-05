@@ -12,8 +12,8 @@
 | Prerrequisitos tipados | misma matriz | 399/399 conceptos |
 | Ejemplos resueltos de 13 partes | misma matriz | 174 de 301 conceptos de Engineering (Line 110, Maze 55, Spec 9); Kids 0 de 98 (tienen ejemplo breve) |
 | Experimentos | misma matriz | 134 diseñados, 176 borradores del modelo, 89 no pertinentes |
-| Pruebas unitarias e integración | `npx vitest run` | 617 pasan, 1 omitida (compilación real con arduino-cli), 45 archivos |
-| E2E | `PORT=3002 PLAYWRIGHT_CHANNEL=chrome npx playwright test` sobre `npm run build` + `next start` | Ver `TEST_REPORT.md` (corrida completa del cierre de esta sesión) |
+| Pruebas unitarias e integración | `npx vitest run` | 637 pasan, 1 omitida (compilación real con arduino-cli), 46 archivos |
+| E2E | `PORT=3002 PLAYWRIGHT_CHANNEL=chrome npx playwright test` sobre `npm run build` + `next start` | 222 pasan, 1 omitida (223); detalle en `TEST_REPORT.md` |
 
 Las cinco métricas de calidad son independientes a propósito. La validación humana es 0 % porque nadie ha revisado el contenido.
 

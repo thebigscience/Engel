@@ -112,3 +112,16 @@ Cada ejecución registra comando, fecha, resultado y entorno. Nunca se anota un 
 - Que el contenido sea correcto para un especialista: la validación humana está en 0 %.
 - Que la sincronización funcione contra un Supabase real: se probó con un cliente simulado y las políticas RLS en PGlite.
 - Que el C++ compile.
+
+## Segunda reingeniería, cierre (2026-12-05)
+
+Commit de partida `05ec5ca`; build de producción en el puerto 3002.
+
+| Fecha | Comando | Resultado | Notas |
+|---|---|---|---|
+| 2026-12-05 | `npm run build` | salida 0 | — |
+| 2026-12-05 | `npx tsc --noEmit`, `npx eslint .` | salida 0 | — |
+| 2026-12-05 | `npx vitest run` | 637 pasan, 1 omitida (46 archivos) | Añade `mechanics-models.test.ts` (13: vuelco, pendiente, rampa, torque y tracción contra valores calculados a mano). La omitida sigue siendo la compilación real con arduino-cli |
+| 2026-12-05 | `PORT=3002 PLAYWRIGHT_CHANNEL=chrome npx playwright test` | 222 pasan, 1 omitida (223), 1,6 min | Escritorio 1440×900, móvil Pixel 7 y tableta (solo personas). La omitida es el barrido de lecciones en móvil, que por diseño solo corre en escritorio. Sin reintentos |
+
+**Lo que sigue sin demostrarse:** aprendizaje real, corrección por un especialista (validación humana 0 %), sincronización contra un Supabase real y compilación de C++.
