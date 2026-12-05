@@ -2211,3 +2211,218 @@ button.lineNo {
   display: grid;
   gap: 2px;
 }
+
+/* ---------------------------------------------------------------------------
+ * Semáforo Kids (kids-traffic-light). Las luces usan colores fijos: verde, amarillo y
+ * rojo significan lo mismo en ambos temas. Los bloques reusan la Arena Kids.
+ * ------------------------------------------------------------------------- */
+.trafficLab {
+  --k-go: #15803d;
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: var(--space-5);
+  align-items: start;
+  padding: var(--space-4);
+  border: 2px solid var(--border);
+  border-radius: 20px;
+  background: var(--surface);
+}
+
+.trafficLab [data-op="encender"] {
+  --block: #a35f00;
+}
+
+.trafficLab [data-op="apagar"] {
+  --block: #334155;
+}
+
+.trafficLab [data-op="esperar"] {
+  --block: #6d28d9;
+}
+
+.trafficLab [data-op="esperar-boton"] {
+  --block: #0f766e;
+}
+
+.trafficStage {
+  position: sticky;
+  top: var(--space-4);
+}
+
+.trafficStage,
+.trafficEditor {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  min-width: 0;
+}
+
+.trafficSvg {
+  display: block;
+  width: 100%;
+  max-width: 420px;
+  height: auto;
+  margin: 0 auto;
+  border-radius: 18px;
+  background: #e2e8f0;
+}
+
+.trafficBox {
+  fill: #1e293b;
+}
+
+.trafficPole {
+  fill: #64748b;
+}
+
+.trafficPin {
+  fill: #1e293b;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.trafficClock {
+  fill: #1e293b;
+  font-size: 18px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.trafficBtn {
+  fill: #2563eb;
+  stroke: #93c5fd;
+  stroke-width: 3;
+}
+
+.trafficBtnOn {
+  fill: #facc15;
+  stroke: #fff;
+  stroke-width: 3;
+}
+
+.trafficTimeline {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.trafficGap {
+  fill: var(--surface-2);
+  stroke: var(--border-strong);
+  stroke-width: 1;
+  stroke-dasharray: 4 4;
+}
+
+.trafficTick {
+  stroke: var(--surface);
+  stroke-width: 2;
+}
+
+.trafficHead {
+  stroke: var(--text);
+  stroke-width: 3;
+}
+
+.trafficPress {
+  fill: #2563eb;
+}
+
+.trafficAxis {
+  fill: var(--text-2);
+  font-size: 13px;
+}
+
+.trafficSummary,
+.trafficNote,
+.trafficLoop {
+  margin: 0;
+  font-size: 1.0625rem;
+}
+
+.trafficNote,
+.trafficLoop {
+  color: var(--text-2);
+}
+
+.trafficLoop {
+  margin-bottom: var(--space-2);
+  font-weight: 700;
+}
+
+.trafficPick {
+  display: inline-flex;
+  flex: 1;
+  align-items: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 0 8px;
+  border: 2px solid transparent;
+  border-radius: 10px;
+  background: transparent;
+  color: #fff;
+  font-size: 1.0625rem;
+  font-weight: 700;
+  text-align: left;
+  cursor: pointer;
+}
+
+.trafficPick[aria-pressed="true"] {
+  border-color: #fff;
+  background: rgb(255 255 255 / 0.18);
+}
+
+.trafficIcon {
+  flex: none;
+}
+
+.trafficMarker {
+  padding: 6px 12px;
+  border: 2px dashed var(--kids);
+  border-radius: 10px;
+  color: var(--text-2);
+  font-size: 0.9375rem;
+  font-weight: 700;
+}
+
+.trafficLab .circuitStatus[data-outcome="ok"] {
+  background: var(--success-soft);
+}
+
+.trafficLab .circuitStatus[data-outcome="fail"] {
+  background: var(--warning-soft);
+}
+
+.trafficCode {
+  margin: var(--space-2) 0 0;
+  padding: var(--space-3);
+  overflow-x: auto;
+  border-radius: var(--radius-md);
+  background: var(--surface-2);
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+/* En pantallas angostas la paleta pasa a cuadrícula de dos columnas para no alargar la página. */
+@media (max-width: 900px) {
+  .trafficLab {
+    grid-template-columns: minmax(0, 1fr);
+    padding: var(--space-3);
+  }
+
+  .trafficStage {
+    position: static;
+  }
+}
+
+@media (max-width: 560px) {
+  .trafficLab .trafficPalette {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .trafficLab .trafficPalette > button {
+    padding: 6px 10px;
+    font-size: 0.9375rem;
+    text-align: left;
+  }
+}

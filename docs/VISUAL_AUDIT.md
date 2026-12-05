@@ -28,3 +28,6 @@ Pendiente: auditoría automática de accesibilidad (axe), revisión del modo osc
 | 2026-12-04 | Sintonizador de línea | La curva en S ocupaba un tercio del alto del dibujo | Alto del SVG según la proporción de la pista (130–260 px) | Navegador |
 | 2026-12-04 | Lecciones Line 7 y Maze 7, móvil | Revisión de laberinto, pista, gráfica de error y medidores a 390 px | Sin cambios: sin desplazamiento horizontal | `mobile-chromium-control-linea-pd.png`, `mobile-chromium-laberinto-isla.png` |
 | 2026-12-04 | Inicio Line/Maze | «0 de 1 publicada» y misión fija en la lección LED aunque hubiera 8 lecciones | Contador del recorrido completo; la misión retoma la lección a medias | Navegador en escritorio y 375 px; e2e |
+| 2026-12-04 | Semáforo Kids, escritorio | El botón del peatón tapaba la etiqueta «Rojo · pin 4» | Botón movido abajo del rótulo | `desktop-chromium-kids-semaforo-peaton.png` |
+| 2026-12-04 | Semáforo Kids | Marcas de la línea de tiempo de ~7 px | viewBox de 300 unidades: marcas legibles | `*-kids-semaforo-*.png` |
+| 2026-12-04 | Semáforo Kids, móvil | Paleta de un bloque por renglón alargaba la página | Cuadrícula de dos columnas en ≤ 560 px | `mobile-chromium-kids-semaforo-peaton.png` |

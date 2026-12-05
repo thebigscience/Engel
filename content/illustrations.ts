@@ -23,6 +23,7 @@ export const ILLUSTRATION_IDS = [
   "mini-closed",
   "mini-reversed",
   "line-follow",
+  "traffic-light",
 ] as const;
 
 export type IllustrationId = (typeof ILLUSTRATION_IDS)[number];

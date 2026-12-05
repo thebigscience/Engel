@@ -107,3 +107,95 @@ test("Kids 5: medir el tapete y elegir el umbral que separa la línea del piso",
   await shot(page, info.project.name, "kids-sensor-umbral");
   expect(errors).toEqual([]);
 });
+
+/** Agrega bloques de la paleta del semáforo, en orden. */
+async function addBlocks(page: Page, labels: string[]) {
+  const palette = page.getByRole("group", { name: /Bloques disponibles/ });
+  for (const label of labels) await clickCentered(palette.getByRole("button", { name: label, exact: true }));
+}
+
+async function answerChoiceKids(page: Page, prompt: RegExp, option: RegExp) {
+  const form = page.getByRole("group", { name: prompt });
+  await expect(async () => {
+    // En Kids la opción se califica al elegirla: no hay botón «Comprobar».
+    await form.getByRole("radio", { name: option }).check();
+    await expect(form.getByText("¡Logrado!")).toBeVisible({ timeout: 1000 });
+  }).toPass();
+}
+
+test("Kids 3: pines de entrada y salida, y un semáforo con el botón del peatón", async ({ page }, info) => {
+  test.setTimeout(90_000);
+  const errors = trackErrors(page);
+  await page.goto("/lecciones/kids-arduino-semaforo");
+  await expect(page.getByRole("heading", { level: 1, name: "El semáforo de Chispa" })).toBeVisible();
+  await next(page).click();
+  await next(page).click();
+
+  // Pines: unir cada pieza con lo que hace su pin.
+  const pairs: [string, string][] = [
+    ["LED", "Salida: el Arduino lo enciende"],
+    ["Motor", "Salida: el Arduino lo hace girar"],
+    ["Botón", "Entrada: el Arduino lee si está apretado"],
+    ["Sensor", "Entrada: el Arduino lee lo que siente"],
+  ];
+  await expect(async () => {
+    for (const [left, right] of pairs) {
+      await clickCentered(page.getByRole("list", { name: "Elementos" }).getByRole("button", { name: new RegExp(`^${left}`) }));
+      await clickCentered(page.getByRole("list", { name: "Parejas" }).getByRole("button", { name: right }));
+    }
+    await clickCentered(page.getByRole("button", { name: "Comprobar parejas" }));
+    await expect(page.getByText(/Los que hacen algo van en salidas/)).toBeVisible({ timeout: 1000 });
+  }).toPass();
+  await clickCentered(next(page));
+
+  // Semáforo en ciclo: primero un error (dos luces a la vez), luego el programa correcto.
+  await predict(page, "Quedan las dos luces encendidas");
+  await expect(next(page)).toBeDisabled();
+  await expect(async () => {
+    await addBlocks(page, ["Encender verde"]);
+    await expect(page.getByRole("list", { name: /Programa: 1 de 14/ })).toBeVisible({ timeout: 500 });
+  }).toPass();
+  await addBlocks(page, ["Esperar 3 s", "Encender amarillo", "Esperar 1 s", "Apagar verde", "Apagar amarillo", "Encender rojo", "Esperar 3 s", "Apagar rojo"]);
+  await clickCentered(page.getByRole("button", { name: "Probar", exact: true }));
+  await page.getByRole("button", { name: "Ver el resultado" }).click({ timeout: 1000 }).catch(() => undefined);
+  await expect(page.getByText(/^Todavía no: Hubo dos luces encendidas a la vez/)).toBeVisible();
+  await expect(next(page)).toBeDisabled();
+
+  await clickCentered(page.getByRole("button", { name: "Borrar todo" }));
+  await addBlocks(page, ["Encender verde", "Esperar 3 s", "Apagar verde", "Encender amarillo", "Esperar 1 s", "Apagar amarillo", "Encender rojo", "Esperar 3 s", "Apagar rojo"]);
+  await clickCentered(page.getByRole("button", { name: "Probar", exact: true }));
+  await expect(page.getByText("¡Funciona! Verde, amarillo y rojo en orden, cada uno el tiempo justo.")).toBeVisible({ timeout: 8000 });
+  await expect(page.getByText("Una vuelta del programa: Verde 3 s, Amarillo 1 s, Rojo 3 s.")).toBeVisible();
+  await page.getByText("Para curiosos: tus bloques escritos para Arduino").click();
+  await expect(page.getByText(/pinMode\(VERDE, OUTPUT\);/)).toBeVisible();
+  await noHorizontalScroll(page, "semáforo: ciclo");
+  await shot(page, info.project.name, "kids-semaforo-ciclo");
+  await clickCentered(next(page));
+
+  // Peatón: el programa anterior ya está; se cambia «Esperar 3 s» por «Esperar el botón».
+  await expect(page.getByText("Un peatón aprieta el botón a los 5 s.")).toBeVisible();
+  await expect(page.getByRole("list", { name: /Programa: 9 de 14/ })).toBeVisible();
+  await clickCentered(page.getByRole("button", { name: "Probar", exact: true }));
+  await page.getByRole("button", { name: "Ver el resultado" }).click({ timeout: 1000 }).catch(() => undefined);
+  await expect(page.getByText(/^Todavía no: El verde tiene que esperar al botón/)).toBeVisible();
+  await expect(async () => {
+    await clickCentered(page.getByRole("button", { name: "Quitar bloque 2: Esperar 3 s" }));
+    await expect(page.getByRole("list", { name: /Programa: 8 de 14/ })).toBeVisible({ timeout: 500 });
+  }).toPass();
+  await addBlocks(page, ["Esperar el botón"]);
+  await expect(page.getByRole("button", { name: /^Bloque 2: Esperar el botón/ })).toBeVisible();
+  await clickCentered(page.getByRole("button", { name: "Probar", exact: true }));
+  await expect(page.getByText("¡Funciona! El verde esperó al peatón y luego vino el amarillo y el rojo.")).toBeVisible({ timeout: 8000 });
+  await expect(next(page)).toBeEnabled();
+  await noHorizontalScroll(page, "semáforo: peatón");
+  await shot(page, info.project.name, "kids-semaforo-peaton");
+  await clickCentered(next(page));
+
+  await answerChoiceKids(page, /clase de pin enciende/, /^Por un pin de salida/);
+  await answerChoiceKids(page, /Quitas todos los bloques/, /^Cambia tan rápido/);
+  await answerChoiceKids(page, /mientras espera el botón/, /^Lee el pin del botón/);
+  await clickCentered(next(page));
+  await expect(page.getByText("¡Programaste tu primer Arduino!")).toBeVisible();
+  await expect(page.getByText("Con un adulto")).toBeVisible();
+  expect(errors).toEqual([]);
+});

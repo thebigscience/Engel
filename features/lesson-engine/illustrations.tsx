@@ -205,6 +205,27 @@ const ILLUSTRATIONS: Record<IllustrationId, () => ReactElement> = {
         <path d="M10 34l-4 10M34 34l4 10" stroke={ACCENT} strokeWidth={2} strokeDasharray="2 3" />
       </g>
     </svg>
+  ),  "traffic-light": () => (
+    <svg viewBox="0 0 320 160" aria-hidden="true">
+      <rect x="0" y="0" width="320" height="160" rx="12" fill="var(--surface-2)" />
+      {/* Cruce de la maqueta */}
+      <path d="M0 128 H320" stroke="var(--ill-track)" strokeWidth={22} />
+      <path d="M20 128 H300" stroke="var(--surface-2)" strokeWidth={2.5} strokeDasharray="14 10" />
+      {/* Semáforo */}
+      <rect x="62" y="96" width="8" height="22" fill="var(--ill-ink)" />
+      <rect x="44" y="14" width="44" height="86" rx="10" {...S} fill="var(--ill-board)" />
+      <circle cx="66" cy="34" r="9" fill="#dc2626" opacity={0.3} />
+      <circle cx="66" cy="57" r="9" fill="#f59e0b" opacity={0.3} />
+      <circle cx="66" cy="80" r="11" fill="#16a34a" />
+      {/* Cables al Arduino */}
+      <path d="M88 40 H128 M88 60 H128 M88 80 H128" {...S} strokeWidth={2} />
+      <rect x="128" y="26" width="92" height="64" rx="6" {...S} fill="var(--ill-board)" />
+      <rect x="160" y="44" width="30" height="28" rx="3" fill="var(--ill-chip)" />
+      {/* Botón del peatón */}
+      <path d="M220 58 H252" {...S} strokeWidth={2} />
+      <rect x="252" y="42" width="40" height="32" rx="7" {...S} fill="var(--surface)" />
+      <circle cx="272" cy="58" r="8" fill={ACCENT} />
+    </svg>
   ),
 };
 

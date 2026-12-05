@@ -25,6 +25,7 @@ import {
   ultrasonicSolutions,
 } from "./interactive-goals";
 import { lineTunerReferenceWorks, mazeExplorerSolutions, readLineTunerGoal, readMazeExplorerGoal } from "./interactive-goals-arena";
+import { readTrafficGoal, trafficCheck, trafficReference } from "./interactive-goals-traffic";
 import { allBlocks, gateOf, type Block, type InteractiveId, type LessonDefinition } from "./types";
 
 export interface ContentIssue {
@@ -34,7 +35,7 @@ export interface ContentIssue {
   message: string;
 }
 
-export const INTERACTIVE_IDS: readonly InteractiveId[] = ["kids-circuit", "sense-think-act", "ohm-explorer", "led-resistor", "kids-blocks", "divider-designer", "pwm-designer", "ultrasonic-calibrator", "gear-designer", "diff-drive-designer", "kids-wheels", "kids-line-sensor", "line-tuner", "maze-explorer"];
+export const INTERACTIVE_IDS: readonly InteractiveId[] = ["kids-circuit", "sense-think-act", "ohm-explorer", "led-resistor", "kids-blocks", "divider-designer", "pwm-designer", "ultrasonic-calibrator", "gear-designer", "diff-drive-designer", "kids-wheels", "kids-line-sensor", "line-tuner", "maze-explorer", "kids-traffic-light"];
 const KIDS_CIRCUIT_GOALS = new Set(["lit", "toggle", "short"]);
 /** Longitud máxima recomendada de un párrafo Kids (una idea por pantalla). */
 export const KIDS_MAX_PARAGRAPH = 220;
@@ -196,6 +197,11 @@ export function validateLesson(lesson: LessonDefinition, knownLessonIds: Readonl
             const g = readMazeExplorerGoal(block.config);
             if (!g) err(where, "maze-explorer sin laberinto, algoritmos o meta válidos");
             else if (mazeExplorerSolutions(g).length === 0) err(where, "maze-explorer: ningún algoritmo disponible cumple la meta");
+          }
+          if (block.interactive === "kids-traffic-light") {
+            const g = readTrafficGoal(block.config);
+            if (!g) err(where, "kids-traffic-light sin modo válido (ciclo o peaton)");
+            else if (!trafficCheck(g, trafficReference(g)).ok) err(where, "kids-traffic-light: el programa de referencia no cumple la meta");
           }
           if (gateOf(block) === "correct" && !block.goal) err(where, "exige acierto pero no define objetivo");
           break;

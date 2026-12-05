@@ -191,3 +191,17 @@ El inicio decía «0 de 1 publicada» y siempre proponía la lección LED: solo 
 **Decisiones**
 - **La lección LED sigue primero en su unidad**, como hasta ahora, aunque la lección de Ohm del motor esté en la misma unidad. Cambiar ese orden es una decisión de currículo, no de este arreglo.
 - **Las competencias del inicio siguen siendo las de la lección LED.** El encabezado ahora lo dice («De la lección LED y resistencia») en lugar de «Ligadas a la lección actual».
+
+## 2026-12-04 — Kids 3: tu primer Arduino (semáforo con botón)
+La estación «Tu primer Arduino» del mapa Kids era «próximamente». Ahora es la lección `kids-arduino-semaforo`.
+
+- `simulators/traffic-light.ts`: el programa es el `loop()` de un Arduino: bloques encender/apagar (pines de salida 2, 3 y 4), esperar 1 o 3 s y esperar el botón (pin de entrada 7). El tiempo solo avanza al esperar; la salida es una línea de tiempo de tramos con las luces encendidas. `toArduino()` traduce los bloques a C++ de Arduino (`pinMode`, `digitalWrite`, `delay`, `INPUT_PULLUP`).
+- `lib/lessons/interactive-goals-traffic.ts`: la meta la evalúa la línea de tiempo, con 12 motivos de fallo (vacío, sin esperas, atorado, dos luces, apagado, faltan colores, orden, verde/rojo cortos, amarillo fuera de 1–2 s, sin botón, botón fuera del verde). El ciclo se simula 3 vueltas y se juzgan los tramos interiores; el modo peatón, una vuelta con el botón a los 5 s.
+- Interactivo `kids-traffic-light`: paleta de bloques grandes con color, icono y nombre; programa con quitar y punto de inserción (al quitar un bloque, el hueco queda marcado); semáforo SVG con pines rotulados, botón del peatón, reloj y línea de tiempo; resumen en texto; «Para curiosos» con el código generado.
+- Lección: misión, piezas, pines (unir pieza con entrada/salida), predicción de dos luces, semáforo en ciclo, botón del peatón (empieza con el programa del ciclo), 3 preguntas y aplicación real con aviso de supervisión adulta.
+- Glosario: pin, salida digital, entrada digital. Competencias: kids-pines, kids-programa-arduino, kids-entrada.
+
+**Decisiones**
+- **Reglas de la maqueta, no de tránsito:** verde y rojo ≥ 2 s, amarillo de 1 a 2 s. Se dice en la nota del modelo.
+- **El código generado no se compila** y la interfaz lo dice: no hay compilador Arduino aislado (bloqueo vigente).
+- **Sin recompensa de pieza:** ninguna pieza libre de Chispa encaja con un semáforo; se dejó sin recompensa en lugar de forzar una.

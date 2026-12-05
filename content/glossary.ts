@@ -195,6 +195,29 @@ export const GLOSSARY: Record<string, GlossaryTerm> = {
     unit: "N",
     taughtIn: "kids-ruedas",
   },
+  pin: {
+    id: "pin",
+    term: "Pin",
+    kids: "Agujerito con número en el Arduino donde se conecta una pieza, como un LED o un botón.",
+    technical: "Terminal de la placa conectado a una línea de entrada/salida del microcontrolador; el programa lo identifica por su número y lo configura con pinMode().",
+    taughtIn: "kids-arduino-semaforo",
+  },
+  "salida-digital": {
+    id: "salida-digital",
+    term: "Salida digital",
+    kids: "Pin por el que el Arduino manda: lo enciende o lo apaga, por ejemplo para prender un LED.",
+    technical:
+      "Pin configurado con pinMode(pin, OUTPUT) que el programa fija en nivel alto (HIGH, el voltaje de la placa: 5 V en un Arduino Uno) o bajo (LOW, 0 V) con digitalWrite(). Su corriente es limitada: un LED necesita resistencia en serie.",
+    taughtIn: "kids-arduino-semaforo",
+  },
+  "entrada-digital": {
+    id: "entrada-digital",
+    term: "Entrada digital",
+    kids: "Pin por el que el Arduino escucha: lee si un botón está apretado o no.",
+    technical:
+      "Pin configurado como entrada cuyo nivel (HIGH o LOW) se lee con digitalRead(). Con INPUT_PULLUP una resistencia interna lo mantiene en HIGH y un botón conectado a GND lo lleva a LOW al apretarlo.",
+    taughtIn: "kids-arduino-semaforo",
+  },
   umbral: {
     id: "umbral",
     term: "Umbral",

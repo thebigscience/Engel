@@ -27,7 +27,7 @@ test("Kids: mapa de misiones, misión completa, reanudación y recompensa", asyn
 
   await page.goto("/?ruta=kids");
   await expect(page.getByRole("heading", { level: 1, name: "Tu mapa de misiones" })).toBeVisible();
-  await expect(page.getByText("0 de 6 misiones logradas")).toBeVisible();
+  await expect(page.getByText("0 de 7 misiones logradas")).toBeVisible();
   await noHorizontalScroll(page, "mapa kids");
   await shot(page, p, "kids-mapa");
 
@@ -89,7 +89,7 @@ test("Kids: mapa de misiones, misión completa, reanudación y recompensa", asyn
   await shot(page, p, "kids-recompensa");
 
   await page.goto("/?ruta=kids");
-  await expect(page.getByText("1 de 6 misiones logradas")).toBeVisible();
+  await expect(page.getByText("1 de 7 misiones logradas")).toBeVisible();
   expect(errors).toEqual([]);
 });
 

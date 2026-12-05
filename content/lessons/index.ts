@@ -13,6 +13,7 @@ import { engNavegacionLaberinto } from "./eng-navegacion-laberinto";
 import { engPwm } from "./eng-pwm";
 import { engRobotDiferencial } from "./eng-robot-diferencial";
 import { engUltrasonido } from "./eng-ultrasonido";
+import { kidsArduinoSemaforo } from "./kids-arduino-semaforo";
 import { kidsCircuitoCerrado } from "./kids-circuito-cerrado";
 import { kidsProgramaAlRobot } from "./kids-programa-al-robot";
 import { kidsQueEsUnRobot } from "./kids-que-es-un-robot";
@@ -23,6 +24,7 @@ export const LESSONS: readonly LessonDefinition[] = [
   kidsQueEsUnRobot,
   kidsCircuitoCerrado,
   kidsProgramaAlRobot,
+  kidsArduinoSemaforo,
   kidsRuedas,
   kidsSensores,
   engLeyDeOhm,
@@ -64,6 +66,9 @@ export const COMPETENCY_LABELS: Record<string, string> = {
   "kids-polaridad": "Coloca un LED con la polaridad correcta",
   "kids-secuencia": "Ordena instrucciones en una secuencia",
   "kids-bucle": "Usa una repetición para acortar un programa",
+  "kids-pines": "Distingue pines de entrada y de salida",
+  "kids-programa-arduino": "Programa una secuencia temporizada que se repite (loop)",
+  "kids-entrada": "Usa la lectura de un botón para decidir cuándo seguir",
   "kids-ruedas": "Explica cómo las ruedas hacen avanzar, curvar y girar",
   "kids-friccion": "Relaciona engranes y agarre con la fuerza para moverse",
   "kids-sensor-luz": "Usa un umbral para distinguir la línea del piso",

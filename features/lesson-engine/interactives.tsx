@@ -25,6 +25,7 @@ import { DiffDriveDesigner, GearDesigner, PwmDesigner, UltrasonicCalibrator } fr
 import { DividerDesigner, KidsBlocks } from "./interactives-sim";
 import { LineTuner, MazeExplorer } from "./interactives-arena";
 import { KidsLineSensor, KidsWheels } from "./interactives-kids";
+import { KidsTrafficLight } from "./interactives-traffic";
 import { usePrefersReducedMotion } from "./useReducedMotion";
 import { useRuntime } from "./runtime";
 import styles from "./engine.module.css";
@@ -53,6 +54,8 @@ export function InteractiveHost({ block }: { block: InteractiveBlock }) {
       return <KidsWheels block={block} />;
     case "kids-line-sensor":
       return <KidsLineSensor block={block} />;
+    case "kids-traffic-light":
+      return <KidsTrafficLight block={block} />;
     case "line-tuner":
       return <LineTuner block={block} />;
     case "maze-explorer":

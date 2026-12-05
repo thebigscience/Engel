@@ -49,3 +49,8 @@ Cada ejecución registra comando, fecha, resultado y entorno. Nunca se anota un 
 | 2026-12-04 | `npm run build`, `npx tsc --noEmit`, `npx eslint .` | salida 0 | 36 páginas estáticas |
 
 **Cobertura añadida:** integración de base de datos (RLS) en PGlite; modelos de simulación; retos con solución de referencia; historial con datos corruptos; e2e de las tres arenas.
+
+| 2026-12-04 | `npx vitest run` | 281/281 (19 archivos) | Añade `traffic-light.test.ts` (30): línea de tiempo, botón, atorado, cada motivo de fallo, referencias que cumplen, código Arduino, lección válida y estación del mapa |
+| 2026-12-04 | `PORT=3001 PLAYWRIGHT_CHANNEL=chrome npx playwright test` | 56/56 | Añade Kids 3 en `kids-lessons.spec.ts`; mapa Kids con 7 misiones |
+| 2026-12-04 | `npm run build` | salida 0 | 37 páginas estáticas |
+| 2026-12-04 | `npx tsc --noEmit`, `npx eslint .` | salida 0 | — |

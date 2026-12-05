@@ -55,7 +55,7 @@ export const STATIONS: readonly Station[] = [
     reward: { part: "antenna", label: "Antena con LED" },
   },
   engineStation("kids-programa-al-robot", "Ordena bloques y usa repetir para llevar a Chispa a la meta."),
-  { id: "u3", kind: "future", unit: "Unidad 3", title: "Tu primer Arduino", goal: "Un semáforo con LED y botón." },
+  engineStation("kids-arduino-semaforo", "Programa un semáforo con LEDs y el botón del peatón."),
   engineStation("kids-ruedas", "Haz que Chispa vaya derecho, curve y gire sin volante."),
   engineStation("kids-sensores", "Enséñale a Chispa a distinguir la línea negra del piso."),
   { id: "u6", kind: "future", unit: "Unidad 6", title: "Sigue la línea", goal: "Un seguidor de línea con bloques." },

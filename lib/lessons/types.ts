@@ -253,7 +253,7 @@ export interface InteractiveBlock extends Assessed {
   modelNote: string;
 }
 
-export type InteractiveId = "kids-circuit" | "sense-think-act" | "ohm-explorer" | "led-resistor" | "kids-blocks" | "divider-designer" | "pwm-designer" | "ultrasonic-calibrator" | "gear-designer" | "diff-drive-designer" | "kids-wheels" | "kids-line-sensor" | "line-tuner" | "maze-explorer";
+export type InteractiveId = "kids-circuit" | "sense-think-act" | "ohm-explorer" | "led-resistor" | "kids-blocks" | "divider-designer" | "pwm-designer" | "ultrasonic-calibrator" | "gear-designer" | "diff-drive-designer" | "kids-wheels" | "kids-line-sensor" | "line-tuner" | "maze-explorer" | "kids-traffic-light";
 
 export type Block =
   | TextBlock
