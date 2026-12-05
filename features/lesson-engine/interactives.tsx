@@ -26,6 +26,7 @@ import { DividerDesigner, KidsBlocks } from "./interactives-sim";
 import { LineTuner, MazeExplorer } from "./interactives-arena";
 import { KidsLineSensor, KidsWheels } from "./interactives-kids";
 import { KidsTrafficLight } from "./interactives-traffic";
+import { HBridgeDesigner } from "./interactives-hbridge";
 import { usePrefersReducedMotion } from "./useReducedMotion";
 import { useRuntime } from "./runtime";
 import styles from "./engine.module.css";
@@ -62,6 +63,8 @@ export function InteractiveHost({ block }: { block: InteractiveBlock }) {
       return <MazeExplorer block={block} />;
     case "divider-designer":
       return <DividerDesigner block={block} />;
+    case "hbridge-designer":
+      return <HBridgeDesigner block={block} />;
   }
 }
 

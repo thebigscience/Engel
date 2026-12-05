@@ -10,6 +10,7 @@ import { engDivisorDeVoltaje } from "./eng-divisor-de-voltaje";
 import { engEngranajes } from "./eng-engranajes";
 import { engLeyDeOhm } from "./eng-ley-de-ohm";
 import { engNavegacionLaberinto } from "./eng-navegacion-laberinto";
+import { engMotores } from "./eng-motores";
 import { engPwm } from "./eng-pwm";
 import { engRobotDiferencial } from "./eng-robot-diferencial";
 import { engUltrasonido } from "./eng-ultrasonido";
@@ -30,6 +31,7 @@ export const LESSONS: readonly LessonDefinition[] = [
   engLeyDeOhm,
   engDivisorDeVoltaje,
   engPwm,
+  engMotores,
   engUltrasonido,
   engEngranajes,
   engRobotDiferencial,
@@ -80,6 +82,9 @@ export const COMPETENCY_LABELS: Record<string, string> = {
   "eng-divisor": "Deduce y diseña un divisor de voltaje con efecto de carga",
   "eng-adc": "Convierte lecturas del ADC a voltaje",
   "eng-pwm": "Relaciona ciclo de trabajo, valor medio y analogWrite",
+  "eng-puente-h": "Controla sentido, freno y velocidad de un motor con un puente H",
+  "eng-corriente-motor": "Estima la corriente de arranque y la compara con el driver",
+  "eng-diagnostico-motor": "Diagnostica un motor que no gira con una prueba ordenada",
   "eng-tiempo-vuelo": "Calcula distancias por tiempo de vuelo y sus límites",
   "eng-calibracion": "Calibra una constante de conversión y estima su error",
   "eng-transmision": "Diseña un tren de engranes para velocidad y par",

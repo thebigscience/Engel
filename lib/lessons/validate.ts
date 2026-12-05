@@ -3,6 +3,7 @@
  * inexistentes, ejercicios sin respuesta válida y lecciones incompletas ANTES de publicar.
  * Se ejecuta en las pruebas sobre todo el registro; un error rompe el build de pruebas.
  */
+import { hbridgeReference, readHBridgeGoal } from "./interactive-goals-hbridge";
 import { GLOSSARY, termRefs } from "@/content/glossary";
 import { isIllustrationId } from "@/content/illustrations";
 import { ROUTES } from "@/content/routes";
@@ -35,7 +36,7 @@ export interface ContentIssue {
   message: string;
 }
 
-export const INTERACTIVE_IDS: readonly InteractiveId[] = ["kids-circuit", "sense-think-act", "ohm-explorer", "led-resistor", "kids-blocks", "divider-designer", "pwm-designer", "ultrasonic-calibrator", "gear-designer", "diff-drive-designer", "kids-wheels", "kids-line-sensor", "line-tuner", "maze-explorer", "kids-traffic-light"];
+export const INTERACTIVE_IDS: readonly InteractiveId[] = ["kids-circuit", "sense-think-act", "ohm-explorer", "led-resistor", "kids-blocks", "divider-designer", "pwm-designer", "ultrasonic-calibrator", "gear-designer", "diff-drive-designer", "kids-wheels", "kids-line-sensor", "line-tuner", "maze-explorer", "kids-traffic-light", "hbridge-designer"];
 const KIDS_CIRCUIT_GOALS = new Set(["lit", "toggle", "short"]);
 /** Longitud máxima recomendada de un párrafo Kids (una idea por pantalla). */
 export const KIDS_MAX_PARAGRAPH = 220;
@@ -202,6 +203,11 @@ export function validateLesson(lesson: LessonDefinition, knownLessonIds: Readonl
             const g = readTrafficGoal(block.config);
             if (!g) err(where, "kids-traffic-light sin modo válido (ciclo o peaton)");
             else if (!trafficCheck(g, trafficReference(g)).ok) err(where, "kids-traffic-light: el programa de referencia no cumple la meta");
+          }
+          if (block.interactive === "hbridge-designer") {
+            const g = readHBridgeGoal(block.config);
+            if (!g) err(where, "hbridge-designer sin fuente (interruptores o tb6612) u objetivo válido");
+            else if (!hbridgeReference(g)) err(where, "hbridge-designer: ninguna combinación disponible cumple la meta");
           }
           if (gateOf(block) === "correct" && !block.goal) err(where, "exige acierto pero no define objetivo");
           break;

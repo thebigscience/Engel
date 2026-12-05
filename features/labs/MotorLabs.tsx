@@ -199,7 +199,7 @@ export function HBridgeLab() {
 }
 
 /** Dibujo del puente: rieles VM y GND, dos medios puentes y el motor entre OUT1 y OUT2. */
-function BridgeDiagram({ switches, state, vm, unlisted }: { switches: Switches; state: ReturnType<typeof analyzeBridge>; vm: number; unlisted: boolean }) {
+export function BridgeDiagram({ switches, state, vm, unlisted }: { switches: Switches; state: ReturnType<typeof analyzeBridge>; vm: number; unlisted: boolean }) {
   const arrowId = useId().replace(/:/g, "");
   const xA = 100;
   const xB = 260;

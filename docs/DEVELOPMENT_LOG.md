@@ -238,3 +238,14 @@ La estación «Tu primer Arduino» del mapa Kids era «próximamente». Ahora es
 - **La lógica del chip no se copia de la tabla: se escribe desde la hoja y una prueba la contrasta fila por fila con la tabla publicada en la biblioteca.** Así el criterio «contrastada con datasheet» se comprueba en cada ejecución.
 - **IN1 = IN2 = L con PWM = L no está en la hoja:** el laboratorio lo dice y no dibuja salida.
 - **Interruptores ideales:** la resistencia de encendido de 0,5 Ω se cita en los límites pero no se resta; no se modela la inductancia ni la fuerza contraelectromotriz, así que el laboratorio no da corrientes.
+
+## 2026-12-04 — Lección Line 4: motores
+- `content/lessons/eng-motores.ts` (Line 4 y Maze 1, después de PWM): seis pasos. Puente a mano (predicción del corto, girar al revés, frenar), TB6612FNG (tabla de la hoja, fórmula del promedio, meta con −3.7 V), corriente de arranque (fórmula, ejemplo resuelto, ejercicio con error de dividir al revés), prueba de motor y fallas (orden seguro, código de prueba, STBY y reinicio) y comprobación.
+- Interactivo `hbridge-designer`: el alumno cierra interruptores o fija AIN1, AIN2, STBY y PWMA. `hbridgeCheck` (lib/lessons/interactive-goals-hbridge.ts) da el veredicto con `simulators/hbridge.ts`; el validador exige que cada meta tenga una solución de referencia.
+- Glosario: puente H, corriente de arranque, tierra común.
+
+**Decisiones**
+- **Con PWM se juzga el instante en alto y además se exige que la combinación en bajo esté en la hoja:** AIN1 = AIN2 = L con PWM no se acepta como «libre» porque la hoja no dice qué hace con PWM = L.
+- **Los mensajes de error explican la causa física** (corto, standby, sentido contrario, promedio) en lugar de «incorrecto».
+- **La resistencia del motor es de ejemplo** y la lección lo dice; las corrientes límite del driver salen de la hoja («Features»).
+- **Los datos de los ejemplos resueltos ahora pueden partirse en móvil** (`.given .math`): un dato largo ensanchaba la página a 648 px.

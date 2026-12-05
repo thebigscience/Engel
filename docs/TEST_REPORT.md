@@ -67,3 +67,6 @@ Cada ejecución registra comando, fecha, resultado y entorno. Nunca se anota un 
 | 2026-12-04 | `PORT=3001 PLAYWRIGHT_CHANNEL=chrome npx playwright test` | 70/70 | Añade `hbridge-lab.spec.ts`: interruptores, freno, corto, TB6612FNG con fila resaltada, PWM al 25 %, combinación no listada, standby; sin desplazamiento horizontal |
 | 2026-12-04 | `npm run build` | salida 0 | 47 páginas estáticas |
 | 2026-12-04 | `npx tsc --noEmit`, `npx eslint .` | salida 0 | — |
+| 2026-12-04 | `npx vitest run` | 343/343 (23 archivos) | Añade `eng-motores.test.ts` (12): metas de puente H, motivos de error, solución de referencia para cada meta, números de la lección contra el modelo, validador |
+| 2026-12-04 | `PORT=3001 PLAYWRIGHT_CHANNEL=chrome npx playwright test` | 72/72 | Añade `motors-lesson.spec.ts`: recorrido completo con errores guiados (sentido contrario, standby, división al revés); sin desplazamiento horizontal |
+| 2026-12-04 | `npm run build` | salida 0 | 48 páginas estáticas |

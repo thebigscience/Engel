@@ -187,6 +187,31 @@ export const GLOSSARY: Record<string, GlossaryTerm> = {
     technical: "Actuador electromecánico que convierte energía eléctrica en rotación; en robots pequeños suele ser de corriente directa con reductor de engranes.",
     taughtIn: "kids-ruedas",
   },
+  "puente-h": {
+    id: "puente-h",
+    term: "Puente H",
+    kids: "Cuatro interruptores que dejan que la corriente cruce el motor en un sentido o en el otro, para que gire hacia adelante o hacia atrás.",
+    technical:
+      "Circuito de cuatro conmutadores en forma de H con la carga en la barra central. Cerrando una diagonal o la otra se invierte la corriente; cerrando los dos inferiores (o los dos superiores) se frena el motor. Cerrar los dos de un mismo lado es un corto.",
+    taughtIn: "eng-motores",
+  },
+  "corriente-de-arranque": {
+    id: "corriente-de-arranque",
+    term: "Corriente de arranque",
+    kids: "La corriente grande que pide un motor justo cuando empieza a girar.",
+    technical:
+      "Corriente de un motor de CD detenido: sin fuerza contraelectromotriz, solo la limita la resistencia del bobinado, I = V / R. Es la mayor que pide; con el motor atascado se mantiene.",
+    unit: "A",
+    taughtIn: "eng-motores",
+  },
+  "tierra-comun": {
+    id: "tierra-comun",
+    term: "Tierra común",
+    kids: "Unir el cable negativo de todas las pilas y placas para que todas midan desde el mismo cero.",
+    technical:
+      "Conexión entre las referencias (GND) de todas las fuentes y circuitos que intercambian señales. Un nivel lógico es un voltaje medido contra GND: sin referencia compartida, el receptor no puede distinguir H de L.",
+    taughtIn: "eng-motores",
+  },
   friccion: {
     id: "friccion",
     term: "Fricción",

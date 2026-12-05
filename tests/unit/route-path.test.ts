@@ -9,6 +9,7 @@ describe("recorrido publicado de cada ruta", () => {
       "eng-ley-de-ohm",
       "eng-divisor-de-voltaje",
       "eng-pwm",
+      "eng-motores",
       "eng-engranajes",
       "eng-robot-diferencial",
       "eng-ultrasonido",
@@ -19,9 +20,10 @@ describe("recorrido publicado de cada ruta", () => {
   });
   it("Maze incluye las lecciones publicadas con alsoIn y su lección propia de la unidad 7", () => {
     const ids = ROUTE_PATHS.maze.items.map((i) => i.id);
-    expect(ids).toHaveLength(8);
+    expect(ids).toHaveLength(9);
     expect(ids.at(-1)).toBe("eng-navegacion-laberinto");
     expect(ids).toContain("eng-pwm");
+    expect(ids.indexOf("eng-motores")).toBe(ids.indexOf("eng-pwm") + 1);
   });
   it("sin duplicados y cada prerrequisito aparece antes en el recorrido", () => {
     for (const route of ["line", "maze"] as const) {
@@ -39,7 +41,7 @@ describe("recorrido publicado de cada ruta", () => {
   });
   it("la lista de lecciones del motor tiene identidad estable", () => {
     expect(ROUTE_PATHS.line.engineLessons).toBe(ROUTE_PATHS.line.engineLessons);
-    expect(ROUTE_PATHS.line.engineLessons).toHaveLength(7);
+    expect(ROUTE_PATHS.line.engineLessons).toHaveLength(8);
   });
 });
 

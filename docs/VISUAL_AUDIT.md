@@ -39,3 +39,5 @@ Pendiente: auditoría automática de accesibilidad (axe), revisión del modo osc
 | 2026-12-04 | Puente H, diagrama | La punta de flecha escalaba con el trazo; la etiqueta de OUT1 tocaba el motor | Flecha de tamaño fijo en cada tramo; etiquetas fuera de los brazos | `desktop-chromium-lab-puente-h-corto.png` |
 | 2026-12-04 | Puente H, móvil | Los resultados tomaban el ancho mínimo de la tabla (442 px) | `min-width: 0` en la columna de resultados | `mobile-chromium-lab-puente-h-tb6612.png` |
 | 2026-12-04 | Puente H, controles | Los selectores H/L se cortaban en tres columnas; la etiqueta del promedio tapaba un pulso | Opciones cortas con nota; margen derecho para la etiqueta | Navegador 1440 px |
+| 2026-12-04 | Lección de motores, móvil | Un dato del ejemplo resuelto (sin cortes de línea) ensanchaba la página a 648 px y desviaba los clics | Dato largo pasado al contexto y `.given .math` con ajuste de línea | `mobile-chromium-motores-*.png`; e2e |
+| 2026-12-04 | Lección de motores, driver | La meta aparecía dos veces (etiqueta «Objetivo» y línea «Meta») | Se quitó la línea «Meta», igual que en los otros interactivos | `desktop-chromium-motores-driver.png` |
