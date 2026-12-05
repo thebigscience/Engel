@@ -108,3 +108,33 @@ Esto requiere participantes, permisos y datos reales: no se hizo en esta sesión
 | Validación humana | 0 | 0 | Sin cambios |
 
 Datos de componentes usados en estos ejemplos: tabla de verdad del TB6612FNG y memorias del ATmega328P (hojas de datos citadas en el Atlas). La fórmula de ancho de pista es la guía IPC-2221 para capas externas y se presenta como guía de diseño, no como medición. Los tiempos de soldadura, de cambio de módulo y los tamaños de programa son ilustrativos y así se marcan.
+
+### Ejemplos restantes de Engineering (2026-12-05, después de `a9696aa`)
+
+| Indicador | Antes | Después | Qué cambió |
+|---|---|---|---|
+| Ejemplo resuelto de 13 partes | 204 de 301 | 301 de 301 | 97 ejemplos nuevos: visión y autonomía de Line (`line-vision2.ts`, 22), mecánica, sensores, geometría y programación de Maze (`maze-base.ts`, 25), navegación, visión de rescate y autonomía de Maze (`maze-nav.ts`, 37), especializaciones (`spec2.ts`, 13) |
+| Calidad pedagógica revisada (automática) | 113 (28.3 %) | 140 (35.1 %) | Mismo criterio. El límite ahora es el experimento: 176 conceptos siguen con borrador del modelo |
+| Validación humana | 0 | 0 | Sin cambios |
+
+Cómo se calcularon:
+
+- **Imágenes.** Las operaciones de imagen (umbral, Otsu, umbral adaptativo, morfología, componentes conectados, HSV y CIELAB) se ejecutan sobre imágenes de pocos píxeles con las funciones de `simulators/models/vision.ts`, que tienen sus propias pruebas.
+- **Algoritmos de navegación.** La mano derecha e izquierda, BFS, DFS, flood fill, relleno de callejones, fronteras, localización de Markov y log-odds corren sobre laberintos de 3 × 3 a 4 × 4 definidos en el mismo archivo. El texto muestra el recorrido que produjo el código.
+- **Resultados que no fueron los esperados.** Se reportan tal como salieron:
+  - En un laberinto con la meta en una isla, ninguna de las dos reglas llega.
+  - En el pasillo en anillo, dos posiciones empatan durante cuatro lecturas.
+  - Sin probar rotaciones, la U girada empata entre S y U.
+- **Constantes y supuestos.**
+  - Las constantes de materiales y del sonido son las de los laboratorios.
+  - Las sensibilidades del MPU-6050 (16384 LSB/g, 131 LSB/(°/s)) son las del mapa de registros del fabricante.
+  - La fórmula barométrica es la de atmósfera estándar.
+  - El campo de visión de la cámara, la ganancia de los controladores, las corrientes del nodo IoT, los parámetros del enlace Wi-Fi, el número de ciclos de la flash y los tiempos de reparación son ilustrativos y así se marcan.
+  - Las letras, colores y medidas oficiales se remiten a las reglas vigentes.
+- **Revisión.** Antes de registrar cada archivo se revisó el texto generado. Se corrigieron antes del commit:
+  - comprobaciones imprecisas, como porcentajes redondeados que no sumaban 100 % o una desviación que superaba una baldosa entera y no «la mitad»;
+  - tonos escritos a mano que ahora se calculan;
+  - redacciones que no correspondían al resultado calculado.
+- **Kids.** Los 98 conceptos Kids conservan su ejemplo breve en el robot. No se forzó el formato de 13 partes en primaria.
+
+Los ejemplos los escribió el agente de desarrollo. Ningún docente los ha revisado.

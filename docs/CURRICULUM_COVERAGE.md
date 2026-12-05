@@ -123,7 +123,7 @@ Los recursos se integran en el contexto de cada lección; los que existen como e
 | Con simulador o interactivo | 98 % | 97 % |
 | Caracteres promedio de la explicación conceptual | 110 | 156 |
 | Con fórmula explícita | 0 % | 40 % |
-| Con ejemplo resuelto | 0 % | 68 % |
+| Con ejemplo resuelto | 0 % | 100 % |
 | Controles promedio por simulador de modelo | 1.9 | 2.2 |
 | Comprobaciones numéricas con diagnóstico de errores frecuentes | 3 | 127 |
 | Código mostrado por lenguaje | arduino: 14 | cpp: 18, arduino: 24, python: 27, shell: 1 |

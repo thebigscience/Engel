@@ -6,11 +6,11 @@
 
 | Qué | Cómo se obtiene | Valor |
 |---|---|---|
-| Funcionalidades | `node scripts/completion.mjs` (fuente: `COMPLETION_MATRIX.md`) | 111; 36 VERIFIED, 46 TESTED, 3 IMPLEMENTED, 3 BLOCKED, 5 IN_PROGRESS, 18 NOT_STARTED |
+| Funcionalidades | `node scripts/completion.mjs` (fuente: `COMPLETION_MATRIX.md`) | 111; 36 VERIFIED, 46 TESTED, 4 IMPLEMENTED, 3 BLOCKED, 5 IN_PROGRESS, 17 NOT_STARTED |
 | Cobertura curricular | `node scripts/curriculum-coverage.mjs` | 399/399 conceptos en 105 lecciones (120 lecciones en total) |
-| Calidad por concepto | `node scripts/quality-matrix.mjs` → `CURRICULUM_QUALITY_MATRIX.json` | Estructural 100 %, funcional 100 %, científica 28,8 % (115), pedagógica 28,3 % (113), humana 0 % |
+| Calidad por concepto | `node scripts/quality-matrix.mjs` → `CURRICULUM_QUALITY_MATRIX.json` | Estructural 100 %, funcional 100 %, científica 28,8 % (115), pedagógica 35,1 % (140), humana 0 % |
 | Prerrequisitos tipados | misma matriz | 399/399 conceptos |
-| Ejemplos resueltos de 13 partes | misma matriz | 204 de 301 conceptos de Engineering (Line 140, Maze 55, Spec 9); Kids 0 de 98 (tienen ejemplo breve) |
+| Ejemplos resueltos de 13 partes | misma matriz | 301 de 301 conceptos de Engineering; Kids 0 de 98 (tienen ejemplo breve, por decisión) |
 | Experimentos | misma matriz | 134 diseñados, 176 borradores del modelo, 89 no pertinentes |
 | Pruebas unitarias e integración | `npx vitest run` | 673 pasan, 1 omitida (compilación real con arduino-cli), 49 archivos |
 | E2E | `PORT=3002 PLAYWRIGHT_CHANNEL=chrome npx playwright test` sobre `npm run build` + `next start` | 230 pasan, 1 omitida (231); detalle en `TEST_REPORT.md` |
@@ -27,7 +27,8 @@ Las cinco métricas de calidad son independientes a propósito. La validación h
 | `e92cd02` | Mapa Kids con un edificio por estación; «Mi robot» guiado para primaria y taller completo |
 | `4b8390f` | Prerrequisitos para los 399 conceptos; 50 ejemplos resueltos; 35 experimentos diseñados |
 | `05ec5ca`, `c169a0a` | Pruebas de referencia de mecánica, informes sincronizados, recursos corregidos, corrida completa de pruebas |
-| (tanda siguiente) | Exportar, importar y borrar datos locales (F2-RETENTION, parte local); archivos de programa .json/.ino/.py (F4-EXPORT); monitor serie del robot virtual (F4-SERIAL); laboratorio de tracción y chasis (`/labs/traccion`); 30 ejemplos resueltos de Line 2.1, 2.2, 2.3 y 2.5 |
+| `a9696aa` | Exportar, importar y borrar datos locales (F2-RETENTION, parte local); archivos de programa .json/.ino/.py (F4-EXPORT); monitor serie del robot virtual (F4-SERIAL); laboratorio de tracción y chasis (`/labs/traccion`); 30 ejemplos resueltos de Line 2.1, 2.2, 2.3 y 2.5 |
+| (tanda siguiente) | 97 ejemplos resueltos: visión y autonomía de Line (2.6, 2.7), laberinto 3.1–3.7, especializaciones 4.1; manuales del alumno, coach y administración (F8-MANUALS, IMPLEMENTED) |
 
 ## Decisiones vigentes
 
@@ -46,15 +47,15 @@ Las cinco métricas de calidad son independientes a propósito. La validación h
 
 1. **Clave secreta en `.env.example`:** la copia de trabajo tiene una URL de Supabase y una clave `sb_secret_…` en `NEXT_PUBLIC_SUPABASE_ANON_KEY`. No está en ningún commit. Hay que quitarla, usar solo la clave publicable en `.env.local` y rotar la secreta.
 2. **Repositorio remoto:** `origin` apunta a `thebigscience/Test`, que es **público** y solo tiene el commit `55becd6`. No se hace push hasta recibir la URL de un repositorio privado vacío.
-3. **Supabase:** el propietario escribirá `.env.local`. Las migraciones, incluida `20261205000100_event_concepts`, se aplican solo con su confirmación.
+3. **Supabase:** existe un `.env.local` escrito por el propietario (ignorado por git; no se leyó) y la aplicación detecta la configuración. La conexión no se ha verificado y no se ha aplicado ninguna migración: incluida `20261205000100_event_concepts`, se aplican solo con su confirmación.
 4. **Compilación C++:** faltan Docker y arduino-cli; la imagen de `infra/arduino-sandbox` no se ha construido.
 5. **Revisión humana:** coach y especialistas (`content/curriculum/reviews.ts` está vacío).
 
 ## Próxima acción concreta
 
-1. Ejemplos resueltos para los 97 conceptos de Engineering que faltan (2.6 y 3.6 visión, 3.5 navegación, 4.1 especializaciones, 3.4 y 3.7).
-2. Reescribir los 176 experimentos en borrador.
-3. Sin credenciales: manuales del alumno, coach y administración (F8-MANUALS); exportar los programas de la arena Kids de bloques.
+1. Reescribir los 176 experimentos en borrador (es lo que más separa la calidad pedagógica, 35,1 %, del 75,4 % que permitirían los 301 conceptos Engineering).
+2. Exportar los programas de la arena Kids de bloques.
+3. Pedir a un coach que revise los manuales (`docs/manuals/`) y una muestra de ejemplos resueltos; registrar solo revisiones que ocurran.
 
 ## Notas de entorno
 

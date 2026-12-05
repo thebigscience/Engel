@@ -135,3 +135,15 @@ Commit de partida `c169a0a`; build de producción en el puerto 3002.
 | 2026-12-05 | `npx tsc --noEmit`, `npx eslint .`, `npm run build` | salida 0 | — |
 | 2026-12-05 | `npx vitest run` | 673 pasan, 1 omitida (49 archivos) | Nuevos: `local-data.test.ts` (10), `program-tools.test.ts` (15), `chassis.test.ts` (11). La omitida sigue siendo la compilación real con arduino-cli |
 | 2026-12-05 | `PORT=3002 PLAYWRIGHT_CHANNEL=chrome npx playwright test` | 230 pasan, 1 omitida (231), 1,5 min | Nuevos: `local-data.spec.ts` (descargar, borrar e importar; archivo ajeno rechazado), monitor serie y archivos de programa en `code-lab.spec.ts`, tracción y chasis en `labs.spec.ts`. Escritorio y móvil. Sin reintentos |
+
+## Ejemplos restantes y manuales (2026-12-05)
+
+Commit de partida `a9696aa`; build de producción en el puerto 3002.
+
+| Fecha | Comando | Resultado | Notas |
+|---|---|---|---|
+| 2026-12-05 | `npx tsc --noEmit`, `npx eslint .`, `npm run build` | salida 0 | — |
+| 2026-12-05 | `npx vitest run` | 673 pasan, 1 omitida (49 archivos) | Sin archivos de prueba nuevos: las pruebas de ejemplos resueltos recorren el registro, así que los 97 ejemplos nuevos pasan por las mismas comprobaciones (13 partes, pasos, variación, valores) |
+| 2026-12-05 | `PORT=3002 PLAYWRIGHT_CHANNEL=chrome npx playwright test` | 230 pasan, 1 omitida (231), 1,4 min | Mismo conjunto que la tanda anterior; incluye el barrido de lecciones en escritorio, que abre cada lección con los ejemplos nuevos. Sin reintentos |
+
+Los manuales (`docs/manuals/`) se contrastaron con las etiquetas reales de la interfaz; no tienen prueba propia ni revisión de un coach.
