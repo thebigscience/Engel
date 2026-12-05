@@ -840,10 +840,23 @@ export const MAZE_5: CurriculumLessonSpec[] = [
         short: "SLAM",
         q: "¿Cómo se localiza el robot si el mapa todavía no existe?",
         explain: ["SLAM (localización y mapeo simultáneos) estima a la vez la pose del robot y el mapa.", "Es difícil porque cada uno depende del otro: sin pose no hay mapa y sin mapa no hay localización."],
-        science: "Los métodos de SLAM combinan la odometría (predicción), las observaciones (corrección) y los cierres de ciclo (restricciones globales). En un laberinto en cuadrícula, la estructura regular simplifica mucho el problema.",
-        example: "El filtro de histograma localiza con un mapa conocido; SLAM tendría que construir además ese mapa mientras se mueve.",
-        sim: lab("histogram-localization", { show: ["moves", "hit"], text: "Primero, localízate con un mapa conocido: es la mitad del problema de SLAM.", note: "Simulación de localización con mapa conocido. La plataforma no incluye un simulador de SLAM completo." }),
-        experiment: NA_EXPERIMENT_DEF,
+        science: "Los métodos de SLAM combinan la odometría (predicción), las observaciones (corrección) y los cierres de ciclo (restricciones globales). Un filtro de partículas Rao-Blackwellizado (como FastSLAM) mantiene muchas hipótesis de trayectoria, cada una con su propio mapa; pesan más las que explican mejor lo que se ve. En un laberinto en cuadrícula, la estructura regular simplifica mucho el problema.",
+        example: "Con 20 % de deslizamiento, el mapa armado con solo odometría deja paredes en celdas equivocadas; al volver a celdas ya vistas, las partículas cuyo mapa contradice las lecturas pierden peso y el mapa SLAM se corrige.",
+        sim: lab("grid-slam", {
+          params: { particles: 30 },
+          show: ["maze", "slip", "sensorErr", "particles", "seed"],
+          text: "Recorre el ensayo paso a paso: compara el mapa con solo odometría y el de SLAM, y fíjate qué pasa al volver a celdas conocidas.",
+        }),
+        experiment: {
+          prompt: "Con 20 % de deslizamiento, ¿qué mapa quedará mejor al terminar el recorrido?",
+          options: [
+            ["odom", "El de solo odometría"],
+            ["slam1", "SLAM con 1 partícula"],
+            ["slam100", "SLAM con 100 partículas"],
+          ],
+          expected: "slam100",
+          reveal: "Con una sola partícula el filtro adivina los deslizamientos al azar, y suele quedar peor que la odometría. Con muchas conserva hipótesis distintas; al volver a celdas conocidas, las que contradicen lo ya visto pierden peso y se descartan al remuestrear.",
+        },
         check: mc(
           "¿Por qué el cierre de ciclos es clave en SLAM?",
           [
@@ -852,7 +865,18 @@ export const MAZE_5: CurriculumLessonSpec[] = [
           ],
           "a",
         ),
-        challenge: na("La plataforma no incluye un simulador de SLAM; el reto avanzado es implementar en Python un SLAM de cuadrícula sencillo y probarlo con datos del robot."),
+        challenge: task("grid-slam", {
+          params: { slip: 0.2, sensorErr: 0.05, seed: 5 },
+          show: ["particles"],
+          outputs: ["accSlam", "poseErrSlam", "accOdom", "resamples"],
+          text: "En este ensayo la rueda patina en 20 % de los avances. Elige cuántas partículas usar para que el mapa SLAM salga bien.",
+          goal: "Al menos 95 % de paredes correctas y error medio de pose ≤ 0.3 celdas.",
+          when: [
+            ["accSlam", 95, null],
+            ["poseErrSlam", null, 0.3],
+          ],
+          hints: ["Recorre el ensayo y mira en qué paso el mapa SLAM se separa del real: ¿quedaba alguna partícula en la celda correcta?"],
+        }),
         mistakes: [["El mapa se deforma con el tiempo.", "Errores de pose acumulados sin cierre de ciclos.", "Detecta lugares visitados y corrige."]],
         physical: "Registra odometría y lecturas de tu robot en un recorrido para analizarlas en la computadora.",
         code: NA_CODE_CONCEPT,
@@ -877,7 +901,10 @@ export const MAZE_5: CurriculumLessonSpec[] = [
           ["Sistema lineal, ruidos gaussianos independientes, Q y R conocidos."],
         ),
         example: "Con Q = 0.5 y R = 16, K ≈ 0.16 y el error baja de 4.0 (medición sola) a 2.2.",
-        sim: lab("kalman-1d", { show: ["q", "r"], text: "Cambia Q y R; observa la ganancia y el error comparado con usar solo la medición." }),
+        sim: lab("kalman-bench", {
+          show: ["q", "r", "p0", "qTrue", "rTrue", "x0Err", "seed"],
+          text: "Cambia lo que supone el filtro (Q y R) y lo que pasa en el mundo real. Recorre un ensayo paso a paso y compara el error del filtro con el del sensor y el de la odometría.",
+        }),
         experiment: {
           prompt: "Si R crece (sensor más ruidoso), la ganancia K…",
           options: [
@@ -888,13 +915,16 @@ export const MAZE_5: CurriculumLessonSpec[] = [
           reveal: "K = P⁻/(P⁻ + R): con R grande el filtro confía menos en la medición.",
         },
         check: num("P⁻ = 4, R = 12. ¿K?", "", 0.25, "4/(4 + 12) = 0.25.", { miscon: [[0.333, "Dividiste 4 entre 12."]] }),
-        challenge: task("kalman-1d", {
-          params: { r: 1 },
-          show: ["r"],
-          outputs: ["ek", "ez", "K"],
-          text: "Con R = 1 el filtro confía demasiado en un sensor ruidoso. Ajusta R para un error de 2.25 o menos.",
-          goal: "Error del filtro ≤ 2.25.",
-          when: [["ek", null, 2.25]],
+        challenge: task("kalman-bench", {
+          show: ["q", "r"],
+          outputs: ["rmseKf", "rmseZ", "cover", "kFinal"],
+          text: "El filtro supone un sensor casi perfecto (R = 1 cm²), pero el real tiene R = 25 cm². Ajusta Q y R del filtro.",
+          goal: "Error del filtro ≤ 2.7 cm y posición real dentro de ±2σ en al menos 90 % de los pasos.",
+          when: [
+            ["rmseKf", null, 2.7],
+            ["cover", 90, null],
+          ],
+          hints: ["Si la banda ±2σ es muy angosta y la posición real se sale seguido, el filtro confía demasiado: revisa R."],
         }),
         mistakes: [["El filtro sigue cada salto del sensor.", "R subestimada.", "Mide la varianza real del sensor."]],
         physical: "Mide la varianza de tu sensor de distancia con 100 lecturas: ese es R.",

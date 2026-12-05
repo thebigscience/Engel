@@ -13,7 +13,7 @@
  * se cumpla con los valores iniciales y que exista al menos una combinación alcanzable con
  * los controles visibles (búsqueda en rejilla).
  */
-import { clampParam, defaults, type Model, type ModelResult, type OutputValue } from "@/simulators/models";
+import { clampParam, defaults, type Model, type ModelResult, type OutputValue, type ParamSpec } from "@/simulators/models";
 import { getModel } from "./model-registry";
 
 export type GoalCondition = [output: string, min: number | null, max: number | null];
@@ -133,6 +133,79 @@ function samplesOf(model: Model, id: string, n: number): number[] {
  * ~`budget` evaluaciones). Devuelve la primera encontrada o null.
  */
 export function findSolution(cfg: ModelLabConfig, budget = 4000): Record<string, number> | null {
+  return gridSearch(cfg, budget) ?? localSearch(cfg, budget);
+}
+
+/** Cuánto le falta al resultado para cumplir el objetivo (0 = cumple). */
+export function goalViolation(result: ModelResult, goal: readonly GoalCondition[]): number {
+  let v = 0;
+  for (const [id, min, max] of goal) {
+    const o = result.outputs.find((x) => x.id === id);
+    if (!o || !Number.isFinite(o.value)) {
+      v += 10;
+      continue;
+    }
+    const scale = Math.max(Math.abs(min ?? 0), Math.abs(max ?? 0), 1);
+    if (min !== null && o.value < min - 1e-9) v += (min - o.value) / scale;
+    if (max !== null && o.value > max + 1e-9) v += (o.value - max) / scale;
+  }
+  return v;
+}
+
+/**
+ * Respaldo de la rejilla cuando hay muchos controles visibles: descenso por coordenadas sobre
+ * los pasos de cada control, desde los valores iniciales y desde puntos pseudoaleatorios de
+ * semilla fija (el resultado es reproducible).
+ */
+function localSearch(cfg: ModelLabConfig, budget: number): Record<string, number> | null {
+  if (!cfg.goal.length) return null;
+  const specs = cfg.show.map((id) => cfg.model.params.find((p) => p.id === id)!);
+  let seed = 12345;
+  const rand = () => {
+    seed = (seed * 1103515245 + 12345) % 2147483648;
+    return seed / 2147483648;
+  };
+  let evals = 0;
+  const score = (p: Record<string, number>) => {
+    evals++;
+    return goalViolation(cfg.model.compute(p), cfg.goal);
+  };
+  const randomPoint = () => {
+    const p: Record<string, number> = { ...cfg.initial };
+    for (const s of specs) p[s.id] = s.choices ? s.choices[Math.floor(rand() * s.choices.length)]!.value : clampParam(s, s.min + rand() * (s.max - s.min));
+    return p;
+  };
+  const moves = (s: ParamSpec, v: number): number[] => {
+    if (s.choices) return s.choices.map((c) => c.value).filter((c) => c !== v);
+    const span = s.max - s.min;
+    return [s.step, -s.step, 4 * s.step, -4 * s.step, span / 8, -span / 8, span / 3, -span / 3].map((d) => clampParam(s, v + d)).filter((x) => x !== v);
+  };
+  let start: Record<string, number> = { ...cfg.initial };
+  while (evals < budget) {
+    let cur = start;
+    let best = score(cur);
+    let improved = true;
+    while (improved && best > 0 && evals < budget) {
+      improved = false;
+      for (const s of specs) {
+        for (const v of moves(s, cur[s.id]!)) {
+          const cand = { ...cur, [s.id]: v };
+          const sc = score(cand);
+          if (sc < best - 1e-12) {
+            best = sc;
+            cur = cand;
+            improved = true;
+          }
+        }
+      }
+    }
+    if (best === 0 && goalMet(cfg.model.compute(cur), cfg.goal)) return cur;
+    start = randomPoint();
+  }
+  return null;
+}
+
+function gridSearch(cfg: ModelLabConfig, budget: number): Record<string, number> | null {
   if (!cfg.goal.length) return null;
   const d = cfg.show.length;
   const n = Math.max(2, Math.floor(Math.pow(budget, 1 / d)));

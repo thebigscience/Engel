@@ -269,8 +269,8 @@
     {
       "id": "7-009",
       "element": "Reto práctico",
-      "present": 357,
-      "notApplicable": 42,
+      "present": 358,
+      "notApplicable": 41,
       "missing": 0
     },
     {
@@ -498,7 +498,7 @@
       "summary": "Operaciones de imagen reales sobre imágenes de prueba generadas: píxeles, espacios de color, histograma, umbral, máscara y ROI, convolución, gaussiano, morfología, bordes, blobs, Hough, perspectiva, distorsión, balance de blancos, plantillas, marcadores y pipeline completo.",
       "where": [],
       "lessons": 13,
-      "concepts": 47,
+      "concepts": 46,
       "gaps": [
         "Las operaciones están implementadas en TypeScript sobre imágenes sintéticas: no es OpenCV ni Python y no se presenta como tal.",
         "No admite video ni imágenes subidas por el alumno."
@@ -512,7 +512,7 @@
       "summary": "Lazo cerrado con P, I, D, saturación, retardo y estabilidad, con gráficas de la respuesta que cambian al mover cada ganancia.",
       "where": [],
       "lessons": 8,
-      "concepts": 16,
+      "concepts": 15,
       "gaps": []
     },
     {
@@ -911,7 +911,7 @@
       "explainChars": 156,
       "formulaPct": 40,
       "workedPct": 41,
-      "controlsPerSim": 2.1,
+      "controlsPerSim": 2.2,
       "numericWithMisconceptions": 127,
       "codeLanguages": {
         "cpp": 18,
@@ -5155,7 +5155,7 @@
       "notApplicable": [],
       "missing": [],
       "interactives": [
-        "pid-lab"
+        "pid-bench"
       ],
       "codeLanguage": "arduino"
     },
@@ -5959,7 +5959,7 @@
       ],
       "missing": [],
       "interactives": [
-        "img-convolution"
+        "conv-bench"
       ],
       "codeLanguage": null
     },
@@ -8484,14 +8484,13 @@
         "maze"
       ],
       "unit": "maze 7",
-      "present": 12,
+      "present": 13,
       "notApplicable": [
-        "7-009",
         "7-012"
       ],
       "missing": [],
       "interactives": [
-        "histogram-localization"
+        "grid-slam"
       ],
       "codeLanguage": null
     },
@@ -8510,7 +8509,7 @@
       "notApplicable": [],
       "missing": [],
       "interactives": [
-        "kalman-1d"
+        "kalman-bench"
       ],
       "codeLanguage": "python"
     },

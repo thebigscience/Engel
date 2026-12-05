@@ -84,6 +84,11 @@ export interface ExperimentSpec {
   expected: string;
   /** Lo que el experimento muestra y por qué. */
   reveal: string;
+  /**
+   * «borrador»: predicción generada desde el modelo del simulador con scripts/draft-experiments.mjs
+   * (content/curriculum/experiment-drafts.ts) que aún no reescribe un autor. Sin origen: diseñada.
+   */
+  origin?: "borrador";
 }
 
 export interface ConceptUnit {

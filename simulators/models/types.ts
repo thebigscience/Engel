@@ -107,7 +107,14 @@ export interface Model {
   /** Hipótesis y límites del modelo. */
   assumptions: string;
   visual: VisualId;
+  /**
+   * Banco de trabajo dedicado (features/lesson-engine/workbenches). El modelo sigue siendo la
+   * fuente de verdad de los resultados y del objetivo; el banco solo cambia la interfaz.
+   */
+  bench?: BenchId;
 }
+
+export type BenchId = "convolution" | "pid" | "kalman" | "grid-slam";
 
 /** Definición tipada: el compilador conoce los ids de los parámetros dentro de `compute`. */
 export interface ModelDef<K extends string> extends Omit<Model, "params" | "compute"> {

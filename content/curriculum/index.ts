@@ -2,7 +2,7 @@
  * Lecciones compiladas desde las unidades de concepto de la matriz curricular.
  * Cada archivo agrupa las lecciones de una o varias secciones; aquí solo se compilan.
  */
-import { withExperiment } from "@/lib/curriculum/experiments";
+import { applyExperiment } from "@/lib/curriculum/experiments";
 import { getConcept } from "@/lib/curriculum/catalog";
 import { buildGraphEdges, conceptPlaces, connectionsOf } from "@/lib/curriculum/graph";
 import { compileLesson, type ConnectionResolver, type CurriculumLessonSpec } from "@/lib/curriculum/units";
@@ -29,20 +29,22 @@ import { NA_EXPERIMENT_DEF } from "./author";
 import { SPEC_1 } from "./spec-1";
 import { RECOMIENDA, RELACIONA, REQUIERE } from "./prerequisites";
 import { WORKED } from "./worked";
+import { EXPERIMENT_DRAFTS } from "./experiment-drafts";
 
-const AUTHORED: readonly CurriculumLessonSpec[] = [...KIDS_1, ...KIDS_2, ...KIDS_3, ...KIDS_4, ...LINE_1, ...LINE_2, ...LINE_3, ...LINE_4, ...LINE_5, ...LINE_6, ...LINE_7, ...MAZE_1, ...MAZE_2, ...MAZE_3, ...MAZE_4, ...MAZE_5, ...MAZE_6, ...MAZE_7, ...SPEC_1];
+/** Especificaciones tal como las escriben los autores (antes de registros y borradores). */
+export const AUTHORED: readonly CurriculumLessonSpec[] = [...KIDS_1, ...KIDS_2, ...KIDS_3, ...KIDS_4, ...LINE_1, ...LINE_2, ...LINE_3, ...LINE_4, ...LINE_5, ...LINE_6, ...LINE_7, ...MAZE_1, ...MAZE_2, ...MAZE_3, ...MAZE_4, ...MAZE_5, ...MAZE_6, ...MAZE_7, ...SPEC_1];
 
 /**
- * Especificaciones publicadas. Donde una unidad no tiene experimento escrito a mano, se
- * deriva del modelo de su simulador (lib/curriculum/experiments.ts) o se da la razón concreta
- * por la que no aplica.
+ * Especificaciones publicadas: con el ejemplo resuelto del registro y, donde la unidad no
+ * tiene experimento diseñado, su borrador registrado (content/curriculum/experiment-drafts.ts)
+ * o la razón concreta por la que no aplica.
  */
 export const CURRICULUM_SPECS: readonly CurriculumLessonSpec[] = AUTHORED.map((spec) => ({
   ...spec,
   units: spec.units.map((u) => {
     const worked = WORKED[u.id];
     if (worked && u.worked) throw new Error(`${u.id}: ejemplo resuelto duplicado (unidad y registro)`);
-    return withExperiment(worked ? { ...u, worked: worked.block } : u, spec.track === "kids", NA_EXPERIMENT_DEF);
+    return applyExperiment(worked ? { ...u, worked: worked.block } : u, NA_EXPERIMENT_DEF, EXPERIMENT_DRAFTS);
   }),
 }));
 

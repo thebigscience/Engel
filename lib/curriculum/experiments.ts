@@ -1,14 +1,12 @@
 /**
- * Experimentos guiados derivados del propio modelo del concepto (elemento 7-007).
+ * Experimentos de predicción (elemento 7-007).
  *
- * Cuando una unidad no tiene un experimento escrito a mano pero sí un laboratorio de modelo,
- * se arma una predicción verificable: «si cambias X de a a b, ¿Y sube, baja o no cambia?».
- * La respuesta esperada y la revelación salen de evaluar el MISMO modelo que el alumno usa
- * en el simulador, con los mismos valores iniciales: no hay resultados escritos a mano.
- *
- * Si no se puede derivar (sin simulador, traza de programa, interactivo propio o ninguna
- * salida numérica cambia), la unidad conserva «no pertinente» con una razón que describe
- * su caso real, en lugar de una razón genérica.
+ * Los experimentos se DISEÑAN en la unidad (campo `experiment`). `deriveExperiment` es solo
+ * una ayuda de autoría: scripts/draft-experiments.mjs la usa para escribir borradores en
+ * content/curriculum/experiment-drafts.ts («si cambias X de a a b, ¿Y sube o baja?»), con la
+ * respuesta calculada por el MISMO modelo que usa el alumno. La publicación ya no deriva nada:
+ * toma el experimento diseñado, si no el borrador registrado (marcado como «borrador»), y si
+ * no hay ninguno, una razón concreta de por qué no aplica.
  */
 import { getModel } from "@/lib/lessons/model-registry";
 import { clampParam, defaults, type Model, type OutputValue, type ParamSpec } from "@/simulators/models";
@@ -182,16 +180,22 @@ export function experimentNAReason(unit: ConceptUnit): string {
   return "Con los controles que muestra este laboratorio ningún resultado cambia de forma observable: se usa para explorar, y la comprobación evalúa el concepto.";
 }
 
+/** Borrador registrado: el experimento y de qué cambio del modelo salió. */
+export interface ExperimentDraft extends ExperimentSpec {
+  source: DerivedExperiment["source"];
+}
+
 /**
- * Completa el experimento de una unidad: deja el escrito a mano; si es «no pertinente» por
- * defecto, intenta derivarlo del modelo; si no se puede, usa una razón específica.
+ * Completa el experimento de una unidad al publicar: deja el diseñado; si la unidad declara el
+ * «no pertinente» por defecto, usa su borrador registrado; si no hay borrador, una razón
+ * específica.
  */
-export function withExperiment(unit: ConceptUnit, kids: boolean, defaultNA: NA): ConceptUnit {
+export function applyExperiment(unit: ConceptUnit, defaultNA: NA, drafts: Readonly<Record<string, ExperimentDraft>>): ConceptUnit {
   if (!isNA(unit.experiment) || unit.experiment !== defaultNA) return unit;
-  const derived = isNA(unit.sim) ? null : deriveExperiment(unit.sim, kids);
-  if (derived) {
-    const { prompt, options, expected, reveal } = derived;
-    return { ...unit, experiment: { prompt, options, expected, reveal } };
+  const draft = drafts[unit.id];
+  if (draft) {
+    const { prompt, options, expected, reveal } = draft;
+    return { ...unit, experiment: { prompt, options, expected, reveal, origin: "borrador" } };
   }
   return { ...unit, experiment: { na: experimentNAReason(unit) } };
 }

@@ -56,7 +56,7 @@ Un concepto cuenta como cubierto cuando tiene una unidad publicada con los 14 el
 | 7-006 | Simulación interactiva | 387 | 12 | 0 |
 | 7-007 | Experimento guiado | 310 | 89 | 0 |
 | 7-008 | Ejercicios de comprensión | 399 | 0 | 0 |
-| 7-009 | Reto práctico | 357 | 42 | 0 |
+| 7-009 | Reto práctico | 358 | 41 | 0 |
 | 7-010 | Errores frecuentes | 399 | 0 | 0 |
 | 7-011 | Implementación física | 384 | 15 | 0 |
 | 7-012 | Implementación mediante código | 84 | 315 | 0 |
@@ -124,7 +124,7 @@ Los recursos se integran en el contexto de cada lección; los que existen como e
 | Caracteres promedio de la explicación conceptual | 110 | 156 |
 | Con fórmula explícita | 0 % | 40 % |
 | Con ejemplo resuelto | 0 % | 41 % |
-| Controles promedio por simulador de modelo | 1.9 | 2.1 |
+| Controles promedio por simulador de modelo | 1.9 | 2.2 |
 | Comprobaciones numéricas con diagnóstico de errores frecuentes | 3 | 127 |
 | Código mostrado por lenguaje | arduino: 14 | cpp: 18, arduino: 24, python: 27, shell: 1 |
 
@@ -341,7 +341,7 @@ El grafo completo está en `docs/CURRICULUM_COVERAGE.json` (`graph.nodes`, `grap
 | 2.4-013 | Control proporcional | line-control-basico | line | 14/14 | lateral-error, setpoint-error | arduino |
 | 2.4-014 | Acción integral | line-control-pid | line | 13 + 1 no pertinentes | integral-lab | — |
 | 2.4-015 | Acción derivativa | line-control-pid | line | 13 + 1 no pertinentes | derivative-lab | — |
-| 2.4-016 | Control PID | line-control-pid | line | 14/14 | pid-lab | arduino |
+| 2.4-016 | Control PID | line-control-pid | line | 14/14 | pid-bench | arduino |
 | 2.4-017 | Saturación | line-control-pid | line | 14/14 | saturation-lab | arduino |
 | 2.4-018 | Estabilidad | line-control-pid | line | 13 + 1 no pertinentes | stability-lab | — |
 | 2.4-019 | Sintonización de controladores | line-control-pid | line | 13 + 1 no pertinentes | pid-lab | — |
@@ -380,7 +380,7 @@ El grafo completo está en `docs/CURRICULUM_COVERAGE.json` (`graph.nodes`, `grap
 | 2.6-017 | Umbral adaptativo | line-segmentacion | line | 13 + 1 no pertinentes | img-threshold | — |
 | 2.6-018 | Máscaras de segmentación | line-segmentacion | line | 13 + 1 no pertinentes | img-mask-roi | — |
 | 2.6-019 | Región de interés (ROI) | line-segmentacion | line | 13 + 1 no pertinentes | img-mask-roi | — |
-| 2.6-020 | Convolución | line-filtros-y-morfologia | line | 13 + 1 no pertinentes | img-convolution | — |
+| 2.6-020 | Convolución | line-filtros-y-morfologia | line | 13 + 1 no pertinentes | conv-bench | — |
 | 2.6-021 | Filtro gaussiano | line-filtros-y-morfologia | line | 13 + 1 no pertinentes | img-gaussian | — |
 | 2.6-022 | Erosión | line-filtros-y-morfologia | line | 13 + 1 no pertinentes | img-morphology | — |
 | 2.6-023 | Dilatación | line-filtros-y-morfologia | line | 14/14 | img-morphology | python |
@@ -502,8 +502,8 @@ El grafo completo está en `docs/CURRICULUM_COVERAGE.json` (`graph.nodes`, `grap
 | 3.5-022 | Flood Fill | maze-busqueda-en-grafos | maze | 13 + 1 no pertinentes | flood-fill | — |
 | 3.5-023 | Replanificación | maze-caminos-minimos | maze | 13 + 1 no pertinentes | replan | — |
 | 3.5-024 | Cierre de ciclos | maze-odometria-y-localizacion | maze | 13 + 1 no pertinentes | odometry | — |
-| 3.5-025 | SLAM | maze-slam-y-kalman | maze | 12 + 2 no pertinentes | histogram-localization | — |
-| 3.5-026 | Filtro de Kalman | maze-slam-y-kalman | maze | 14/14 | kalman-1d | python |
+| 3.5-025 | SLAM | maze-slam-y-kalman | maze | 13 + 1 no pertinentes | grid-slam | — |
+| 3.5-026 | Filtro de Kalman | maze-slam-y-kalman | maze | 14/14 | kalman-bench | python |
 | 3.6-001 | Detección de regiones visuales | maze-vision-regiones | maze | 13 + 1 no pertinentes | img-threshold | — |
 | 3.6-002 | Clasificación de colores | maze-vision-regiones | maze | 13 + 1 no pertinentes | img-color-classify | — |
 | 3.6-003 | Reconocimiento de símbolos | maze-simbolos | maze | 13 + 1 no pertinentes | img-template | — |

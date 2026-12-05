@@ -14,6 +14,7 @@ import { VISION_MODELS } from "./vision";
 import { MECHANICS_MODELS } from "./mechanics";
 import { SENSOR_MODELS } from "./sensors";
 import { SPATIAL_MODELS } from "./spatial";
+import { WORKBENCH_MODELS } from "./workbench";
 import type { Model } from "./types";
 
 export const ALL_MODELS: readonly Model[] = [
@@ -28,6 +29,7 @@ export const ALL_MODELS: readonly Model[] = [
   ...VISION_MODELS,
   ...PROGRAM_MODELS,
   ...LINE_MODELS,
+  ...WORKBENCH_MODELS,
 ];
 
 export const MODELS: ReadonlyMap<string, Model> = new Map(ALL_MODELS.map((m) => [m.id, m]));

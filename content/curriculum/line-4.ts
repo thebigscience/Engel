@@ -654,8 +654,20 @@ export const LINE_4: CurriculumLessonSpec[] = [
           ["Actuador sin saturar.", "Derivada sobre una medición filtrada."],
         ),
         example: "Kp = 3, Ki = 10, Kd = 0.05 estabilizan el motor en unos 0.2 s con cerca de 2 % de sobrepaso.",
-        sim: lab("pid-lab", { show: ["kp", "ki", "kd", "dist", "delay", "uMax"], text: "Ajusta las tres ganancias; observa sobrepaso, tiempo de establecimiento y error final." }),
-        experiment: NA_EXPERIMENT_DEF,
+        sim: lab("pid-bench", {
+          show: ["kp", "ki", "kd", "tf", "dOnMeas", "antiWindup", "uMax", "noise", "delay", "load"],
+          text: "Ajusta las ganancias y la forma de programar el PID. Guarda un ajuste como referencia y compáralo con el siguiente; mira qué aporta cada término a la acción de control.",
+        }),
+        experiment: {
+          prompt: "Con Kd = 0.1 y la derivada calculada sobre el error, ¿qué hace la parte D justo cuando el setpoint salta de 0 a 40 rad/s?",
+          options: [
+            ["pico", "Da un pico enorme durante un instante"],
+            ["nada", "Casi no cambia"],
+            ["frena", "Se vuelve negativa y frena el arranque"],
+          ],
+          expected: "pico",
+          reveal: "El error salta 40 rad/s en un solo periodo de 5 ms: de/dt ≈ 8000 (rad/s)/s y D = Kd·de/dt satura el motor. Es el «golpe derivativo». Derivar la medición (−dy/dt) lo evita, porque la velocidad real no salta.",
+        },
         check: mc(
           "Tu sistema llega al setpoint pero oscila mucho antes de estabilizarse. ¿Qué ajustas primero?",
           [
@@ -664,18 +676,29 @@ export const LINE_4: CurriculumLessonSpec[] = [
           ],
           "a",
         ),
-        challenge: task("pid-lab", {
-          show: ["kp", "ki", "kd"],
-          outputs: ["overshoot", "settle", "endErr"],
-          text: "Consigue que el motor se establezca en 0.5 s o menos, con sobrepaso ≤ 5 % y sin error final.",
-          goal: "Se establece en ≤ 0.5 s, sobrepaso ≤ 5 %, |error final| ≤ 1.",
+        challenge: task("pid-bench", {
+          params: { noise: 0.3, delay: 0.06 },
+          show: ["kp", "ki", "kd", "tf", "dOnMeas"],
+          outputs: ["overshoot", "settle", "dip", "kick", "uRms"],
+          text: "El encoder tiene 60 ms de retardo y ruido de 0.3 rad/s. Sintoniza el PID y elige cómo programar la derivada para que el motor responda rápido, aguante la carga y no tiemble.",
+          goal: "Sobrepaso ≤ 5 %, establecimiento ≤ 0.3 s, caída por la carga ≤ 3.5 rad/s, golpe derivativo ≤ 25 % y agitación ≤ 4 %.",
           when: [
-            ["settle", 0.01, 0.5],
             ["overshoot", null, 5],
-            ["endErr", -1, 1],
+            ["settle", 0.01, 0.3],
+            ["dip", null, 3.5],
+            ["kick", null, 25],
+            ["uRms", null, 4],
+          ],
+          hints: [
+            "Con solo PI, una Kp alta oscila por el retardo y una baja deja caer mucho la velocidad con la carga: hace falta amortiguar con D.",
+            "Si el golpe derivativo es enorme, deriva la medición en lugar del error.",
+            "Si el motor tiembla con D, filtra la derivada con un Tf de algunas centésimas de segundo.",
           ],
         }),
-        mistakes: [["El PID funciona en la mesa y falla en la pista.", "Se sintonizó sin carga ni perturbaciones.", "Ajusta con el robot en condiciones reales."]],
+        mistakes: [
+          ["El PID funciona en la mesa y falla en la pista.", "Se sintonizó sin carga ni perturbaciones.", "Ajusta con el robot en condiciones reales."],
+          ["El motor da un tirón cada vez que cambias la velocidad deseada.", "La derivada se calcula sobre el error y el setpoint cambia de golpe.", "Deriva la medición: D = −Kd·dy/dt."],
+        ],
         physical: "Implementa un PID de velocidad con encoder y grafica la respuesta a un escalón.",
         code: code("arduino", "PID discreto", "Calcular la acción de control cada Δt.", "float kp = 3, ki = 10, kd = 0.05;\nfloat integ = 0, ePrev = 0;\nconst float DT = 0.01;\n\nfloat pid(float sp, float y) {\n  float e = sp - y;\n  integ += e * DT;\n  float d = (e - ePrev) / DT;\n  ePrev = e;\n  return kp * e + ki * integ + kd * d;\n}", [
           [7, "Integral: suma del error por el periodo."],

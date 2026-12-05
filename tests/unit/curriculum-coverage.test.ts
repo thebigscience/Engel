@@ -1,13 +1,14 @@
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { CURRICULUM_SPECS } from "@/content/curriculum";
+import { AUTHORED, CURRICULUM_SPECS } from "@/content/curriculum";
 import { NA_EXPERIMENT_DEF } from "@/content/curriculum/author";
 import { DIFFERENTIATION_EVIDENCE } from "@/content/curriculum/differentiation";
 import { PLATFORM_RESOURCES } from "@/content/resources";
 import { CONCEPTS, DIFFERENTIATION, RESOURCES, STRUCTURE_ELEMENTS } from "@/lib/curriculum/catalog";
 import { publishedCoverageReport } from "@/lib/curriculum/coverage";
 import { deriveExperiment } from "@/lib/curriculum/experiments";
+import { EXPERIMENT_DRAFTS } from "@/content/curriculum/experiment-drafts";
 import { isNA } from "@/lib/curriculum/units";
 import { getModel } from "@/lib/lessons/model-registry";
 import { INTERACTIVE_IDS } from "@/lib/lessons/validate";
@@ -70,20 +71,31 @@ describe("cobertura de la matriz curricular", () => {
   });
 });
 
-describe("experimentos guiados derivados del modelo", () => {
+describe("experimentos de predicción: diseñados y borradores del modelo", () => {
   const units = CURRICULUM_SPECS.flatMap((s) => s.units.map((u) => ({ u, kids: s.track === "kids" })));
+  const authored = new Map(AUTHORED.flatMap((s) => s.units.map((u) => [u.id, u] as const)));
 
   it("ninguna unidad conserva la razón genérica de «definición» por defecto", () => {
     for (const { u } of units) expect(u.experiment, u.id).not.toBe(NA_EXPERIMENT_DEF);
   });
 
-  it("la respuesta esperada coincide con evaluar el mismo modelo en ambos valores", () => {
+  it("solo hay borradores para unidades sin experimento diseñado, y se publican marcados", () => {
+    for (const id of Object.keys(EXPERIMENT_DRAFTS)) expect(authored.get(id)?.experiment, id).toBe(NA_EXPERIMENT_DEF);
+    const published = units.filter(({ u }) => !isNA(u.experiment) && u.experiment.origin === "borrador").map(({ u }) => u.id);
+    expect(published.sort()).toEqual(Object.keys(EXPERIMENT_DRAFTS).sort());
+    for (const { u } of units) {
+      const a = authored.get(u.id)!;
+      if (!isNA(a.experiment)) expect(u.experiment, u.id).toBe(a.experiment);
+    }
+  });
+
+  it("cada borrador sigue siendo cierto: su respuesta coincide con evaluar el mismo modelo", () => {
     let checked = 0;
-    for (const { u, kids } of units) {
-      if (isNA(u.sim) || isNA(u.experiment)) continue;
-      const d = deriveExperiment(u.sim, kids);
-      if (!d || d.prompt !== u.experiment.prompt) continue;
+    for (const { u } of units) {
+      const d = EXPERIMENT_DRAFTS[u.id];
+      if (!d || isNA(u.sim)) continue;
       const model = getModel(d.source.model)!;
+      expect((u.sim.config as { model?: string }).model, u.id).toBe(d.source.model);
       const cfg = u.sim.config as { params?: Record<string, number>; show?: string[] };
       const base = { ...defaults(model), ...(cfg.params ?? {}) };
       const step = model.params.find((p) => ["step", "wave"].includes(p.id) && (cfg.show ?? []).includes(p.id));
@@ -92,13 +104,24 @@ describe("experimentos guiados derivados del modelo", () => {
         const before = model.compute({ ...s, [d.source.param]: d.source.from }).outputs.find((o) => o.id === d.source.output)!;
         const after = model.compute({ ...s, [d.source.param]: d.source.to }).outputs.find((o) => o.id === d.source.output)!;
         if (d.expected === "despues") return before.text !== after.text && d.options.some(([, label]) => label === after.text);
-        return d.expected === (after.value > before.value ? "sube" : "baja");
+        return Math.abs(after.value - d.source.after) <= 1e-9 * Math.max(1, Math.abs(d.source.after)) && d.expected === (after.value > before.value ? "sube" : "baja");
       });
       expect(ok, u.id).toBe(true);
       expect(d.options.map(([id]) => id)).toContain(d.expected);
       checked++;
     }
     expect(checked).toBeGreaterThan(150);
+  });
+
+  it("el registro de borradores coincide con lo que propone hoy la ayuda de autoría", () => {
+    for (const s of AUTHORED) {
+      for (const a of s.units) {
+        if (a.experiment !== NA_EXPERIMENT_DEF || isNA(a.sim)) continue;
+        const d = deriveExperiment(a.sim, s.track === "kids");
+        expect(Boolean(EXPERIMENT_DRAFTS[a.id]), `${a.id}: vuelve a ejecutar scripts/draft-experiments.mjs`).toBe(Boolean(d));
+        if (d) expect(EXPERIMENT_DRAFTS[a.id]!.expected, a.id).toBe(d.expected);
+      }
+    }
   });
 
   it("solo se deriva de laboratorios de modelo con cantidades, no de clasificaciones, diagramas ni trazas", () => {
