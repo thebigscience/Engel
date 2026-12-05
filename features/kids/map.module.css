@@ -107,8 +107,8 @@
   position: absolute;
   left: var(--x);
   top: var(--y);
-  width: 132px;
-  transform: translate(-50%, -34px);
+  width: 140px;
+  transform: translate(-50%, -54px);
 }
 
 .stationBtn {
@@ -126,27 +126,30 @@
   cursor: pointer;
 }
 
+/* Cada estación es su edificio (PlaceBuilding): sin marco común. El estado se lee en el
+   edificio (color pleno o apagado), en el suelo (mancha del color del lugar) y en el texto. */
 .badge {
   position: relative;
   display: grid;
   place-items: center;
-  width: 68px;
-  height: 68px;
-  border: 3px solid var(--k-ink);
-  border-radius: 22px;
-  background: var(--k-paper);
-  box-shadow: 0 5px 0 var(--k-shadow);
+  width: 96px;
+  height: 80px;
+  border-radius: 18px;
   transition: transform 140ms ease;
 }
 
-.station[data-state="ahead"] .badge {
-  border-style: dashed;
-  box-shadow: none;
+.station[data-state="ahead"] .badge :global(.place-building) {
+  filter: saturate(0.35);
+  opacity: 0.85;
 }
 
-.station[data-state="here"] .badge {
-  outline: 4px solid var(--place);
-  outline-offset: 3px;
+.station[data-state="here"] .badge::before {
+  content: "";
+  position: absolute;
+  inset: auto 4px 0;
+  height: 14px;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--place) 45%, transparent);
 }
 
 .stationBtn:hover .badge {
@@ -154,7 +157,14 @@
 }
 
 .stationBtn[aria-pressed="true"] .badge {
-  background: color-mix(in srgb, var(--place) 22%, var(--k-paper));
+  background: color-mix(in srgb, var(--place) 18%, transparent);
+  box-shadow: 0 0 0 3px var(--k-ink);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .badge {
+    transition: none;
+  }
 }
 
 .stationBtn:focus-visible {

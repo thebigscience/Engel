@@ -2,7 +2,8 @@
 
 /**
  * Misiones Kids: el recorrido dibujado como una pista de seguidor de línea que pasa por nueve
- * estaciones (fábrica de robots, central de energía, taller…). Tu robot espera en la estación
+ * estaciones, cada una con su edificio (fábrica de robots, laboratorio de electricidad, taller de
+ * motores…). Tu robot espera en la estación
  * actual. Al elegir una estación se abren sus misiones; nunca se muestran los 98 conceptos.
  *
  * Accesibilidad: cada estación es un botón con nombre completo y estado; el dibujo de la pista
@@ -12,7 +13,7 @@ import Link from "next/link";
 import { useState, type CSSProperties } from "react";
 import { CHAPTERS, PLACE_COLOR, STATIONS, type StationStatus } from "./missions";
 import { prefersReducedMotion } from "@/features/lesson-engine/core/useLessonController";
-import { PlaceGlyph } from "./places";
+import { PlaceBuilding, PlaceGlyph } from "./places";
 import { useKidsProgress } from "./useKidsProgress";
 import s from "./map.module.css";
 
@@ -153,7 +154,7 @@ export function MissionsMap() {
                     }}
                   >
                     <span className={s.badge}>
-                      <PlaceGlyph kind={c.kind} size={42} />
+                      <PlaceBuilding kind={c.kind} />
                       {complete ? (
                         <span className={s.tick} aria-hidden="true">
                           <svg viewBox="0 0 24 24" width="16" height="16">

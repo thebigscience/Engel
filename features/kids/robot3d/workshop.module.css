@@ -462,3 +462,63 @@
   background: var(--surface);
   font-weight: 500;
 }
+
+/* Modo paso a paso: las etapas del armado, en orden, con la actual marcada. */
+.stageStrip {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+  margin: 0 0 var(--space-4);
+  padding: 0;
+  list-style: none;
+  counter-reset: etapa;
+}
+
+.stageStrip li {
+  counter-increment: etapa;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding-top: 10px;
+  border-top: 5px solid var(--border);
+  color: var(--text-2);
+  font-weight: 600;
+  font-size: 0.95rem;
+  text-align: center;
+}
+
+.stageStrip li::before {
+  content: counter(etapa);
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border: 2px solid var(--border-strong);
+  border-radius: 50%;
+  background: var(--k-paper);
+  font-family: var(--font-display);
+}
+
+.stageStrip li[data-state="done"] {
+  border-top-color: var(--success);
+  color: var(--text);
+}
+
+.stageStrip li[data-state="done"]::before {
+  content: "✓";
+  border-color: var(--success);
+  background: var(--success);
+  color: #fff;
+}
+
+.stageStrip li[data-state="now"] {
+  border-top-color: var(--k-sun);
+  color: var(--text);
+}
+
+.stageStrip li[data-state="now"]::before {
+  border-color: var(--k-ink);
+  background: var(--k-sun);
+  color: var(--k-on-sun);
+}

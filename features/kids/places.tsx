@@ -176,3 +176,142 @@ function SceneProps({ kind, color }: { kind: PlaceKind; color: string }) {
       return <circle cx="236" cy="136" r="12" fill={color} {...line} />;
   }
 }
+
+/**
+ * Edificio de cada estación para el mapa (96×80): cada lugar tiene su silueta, no el mismo marco
+ * con otro icono. Fábrica con techo de sierra y chimenea; laboratorio de electricidad con
+ * pararrayos y batería; taller de programación con pantalla de bloques; laboratorio de
+ * electrónica como un chip; taller de motores con portón y engrane; estación de sensores como
+ * torre con ojos; pista experimental con arco de meta; centro de construcción con grúa; final
+ * con podio. Decorativos: el nombre va en texto debajo.
+ */
+export function PlaceBuilding({ kind }: { kind: PlaceKind }) {
+  const color = PLACE_COLOR[kind];
+  return (
+    <svg viewBox="0 0 96 80" width="96" height="80" aria-hidden="true" focusable="false" className="place-building">
+      <ellipse cx="48" cy="75" rx="40" ry="4.5" fill="var(--k-shadow)" />
+      <Building kind={kind} color={color} />
+    </svg>
+  );
+}
+
+function Building({ kind, color }: { kind: PlaceKind; color: string }) {
+  switch (kind) {
+    case "robots":
+      return (
+        <g>
+          <rect x="66" y="14" width="9" height="26" fill={PAPER} {...line} />
+          <path d="M14 74V36l14-10v10l14-10v10l14-10v10l14-10v48z" fill={color} {...line} />
+          {[22, 38, 54].map((x) => (
+            <rect key={x} x={x} y="46" width="10" height="10" rx="2" fill={PAPER} {...line} />
+          ))}
+          <rect x="70" y="52" width="12" height="22" rx="2" fill={PAPER} {...line} />
+          <circle cx="70.5" cy="8" r="4" fill="var(--k-metal)" opacity="0.8" />
+        </g>
+      );
+    case "energia":
+      return (
+        <g>
+          <path d="M48 6v12" {...line} fill="none" />
+          <path d="M44 6h8" {...line} fill="none" />
+          <path d="M22 74V30l26-14 26 14v44z" fill={color} {...line} />
+          <rect x="34" y="40" width="28" height="22" rx="3" fill={PAPER} {...line} />
+          <rect x="44" y="37" width="8" height="4" rx="1" fill={INK} />
+          <path d="M50 44l-5 8h6l-5 8" {...line} fill="none" />
+          <path d="M10 74V50M6 54h8M6 60h8" {...line} fill="none" />
+          <path d="M86 74V50M82 54h8M82 60h8" {...line} fill="none" />
+        </g>
+      );
+    case "programacion":
+      return (
+        <g>
+          <rect x="14" y="16" width="68" height="46" rx="6" fill={color} {...line} />
+          <rect x="20" y="22" width="56" height="32" rx="3" fill={PAPER} {...line} />
+          <rect x="25" y="27" width="22" height="7" rx="2" fill="var(--k-sun)" />
+          <rect x="31" y="36" width="26" height="7" rx="2" fill={color} />
+          <rect x="31" y="45" width="18" height="5" rx="2" fill="var(--k-electronics)" />
+          <path d="M38 62v8h20v-8" fill={PAPER} {...line} />
+          <path d="M30 74h36" {...line} fill="none" />
+        </g>
+      );
+    case "electronica":
+      return (
+        <g>
+          {[24, 36, 48, 60, 72].map((x) => (
+            <path key={x} d={`M${x} 22v-8`} {...line} fill="none" />
+          ))}
+          <rect x="16" y="22" width="64" height="52" rx="5" fill={color} {...line} />
+          <rect x="30" y="34" width="36" height="24" rx="3" fill="#1f2937" {...line} />
+          <circle cx="24" cy="30" r="2.5" fill={PAPER} />
+          <path d="M22 66h16M58 66h16" stroke="var(--k-copper)" strokeWidth="3" strokeLinecap="round" />
+          <rect x="42" y="60" width="12" height="14" rx="2" fill={PAPER} {...line} />
+        </g>
+      );
+    case "mecanica":
+      return (
+        <g>
+          <path d="M12 74V34l36-18 36 18v40z" fill={color} {...line} />
+          <rect x="24" y="44" width="34" height="30" rx="2" fill={PAPER} {...line} />
+          {[50, 56, 62, 68].map((y) => (
+            <path key={y} d={`M24 ${y}h34`} stroke={INK} strokeWidth="1.5" opacity="0.5" />
+          ))}
+          <g transform="translate(60 36) scale(0.5)">
+            <path
+              d="M24 8l3 4.5 5-1.5 1 5.2 5 2-2.2 4.8 2.2 4.8-5 2-1 5.2-5-1.5L24 40l-3-4.5-5 1.5-1-5.2-5-2 2.2-4.8L10 20.2l5-2 1-5.2 5 1.5z"
+              fill="var(--k-sun)"
+              {...line}
+            />
+            <circle cx="24" cy="24" r="5.5" fill={PAPER} {...line} />
+          </g>
+        </g>
+      );
+    case "sensores":
+      return (
+        <g>
+          <path d="M38 74l4-44h12l4 44z" fill={PAPER} {...line} />
+          <path d="M40 52h16M39 63h18" {...line} fill="none" />
+          <rect x="24" y="10" width="48" height="22" rx="8" fill={color} {...line} />
+          <circle cx="38" cy="21" r="6" fill={PAPER} {...line} />
+          <circle cx="58" cy="21" r="6" fill={INK} {...line} />
+          <path d="M30 38l-8 12M66 38l8 12" stroke={color} strokeWidth="3" strokeDasharray="2 4" strokeLinecap="round" />
+        </g>
+      );
+    case "pista":
+      return (
+        <g>
+          <path d="M4 72c20-8 36-2 48-6s26-10 40-6" fill="none" stroke={PAPER} strokeWidth="12" strokeLinecap="round" />
+          <path d="M4 72c20-8 36-2 48-6s26-10 40-6" fill="none" stroke={INK} strokeWidth="4" strokeLinecap="round" />
+          <path d="M18 66V22M78 60V22" {...line} fill="none" strokeWidth="4" />
+          <rect x="14" y="14" width="68" height="16" rx="4" fill={color} {...line} />
+          {[22, 34, 46, 58, 70].map((x, i) => (
+            <rect key={x} x={x} y={i % 2 ? 22 : 16} width="6" height="6" fill={PAPER} />
+          ))}
+        </g>
+      );
+    case "construccion":
+      return (
+        <g>
+          <path d="M22 74V12" {...line} fill="none" strokeWidth="4" />
+          <path d="M22 12h56" {...line} fill="none" strokeWidth="4" />
+          <path d="M22 26l14-14M36 12l-14 26" {...line} fill="none" />
+          <path d="M66 12v20" {...line} fill="none" />
+          <rect x="58" y="32" width="16" height="10" rx="2" fill={color} {...line} />
+          <rect x="40" y="52" width="40" height="22" rx="3" fill={color} {...line} />
+          <rect x="48" y="58" width="10" height="8" rx="1.5" fill={PAPER} {...line} />
+          <rect x="62" y="58" width="10" height="8" rx="1.5" fill={PAPER} {...line} />
+          <path d="M14 74h22" {...line} fill="none" />
+        </g>
+      );
+    case "final":
+      return (
+        <g>
+          <rect x="34" y="40" width="28" height="34" fill={color} {...line} />
+          <rect x="10" y="52" width="24" height="22" fill={PAPER} {...line} />
+          <rect x="62" y="58" width="24" height="16" fill={PAPER} {...line} />
+          <path d="M48 40V14" {...line} fill="none" />
+          <path d="M48 14h18l-4 5 4 5H48z" fill="var(--k-sun)" {...line} />
+          <circle cx="48" cy="56" r="6" fill="var(--k-sun)" {...line} />
+        </g>
+      );
+  }
+}

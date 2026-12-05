@@ -280,3 +280,44 @@ export function readKidsRobot(x: unknown): KidsRobot | null {
   for (const w of o.wired) if (typeof w === "string" && STAGES.has(w)) r = connect(r, w as WireStage);
   return r;
 }
+
+/* ------------------------------------------------------------- Modo guiado (primaria) */
+
+/** Orden de los cables y de las pruebas en el modo guiado. */
+export const WIRE_ORDER: readonly WireStage[] = ["energia", "motores", "linea"];
+export const BENCH_TESTS: readonly TestId[] = ["equilibrio", "energia", "motores", "sensores", "pista"];
+
+/** Para qué sirve cada grupo de cables, en palabras de primaria. */
+export const WIRE_WHY: Record<WireStage, string> = {
+  energia: "Llevan la energía de las pilas a la placa y al driver.",
+  motores: "Llevan las órdenes de la placa al driver, y del driver a los dos motores.",
+  linea: "Llevan lo que ven los sensores hasta la placa.",
+};
+
+export type GuidedStage =
+  | { stage: "piezas"; part: PartId; step: number; of: number }
+  | { stage: "cables"; wire: WireStage; step: number; of: number }
+  | { stage: "pruebas"; test: TestId; step: number; of: number }
+  | { stage: "listo" };
+
+/**
+ * Etapa del modo guiado: una sola cosa por hacer cada vez. Primero cada pieza en su orden, luego
+ * cada grupo de cables y después cada prueba de mesa (las que ya pasaron se dan por hechas).
+ */
+export function guidedStage(r: KidsRobot, passed: readonly TestId[]): GuidedStage {
+  const part = nextGuided(r);
+  if (part) return { stage: "piezas", part, step: GUIDED_ORDER.indexOf(part) + 1, of: GUIDED_ORDER.length };
+  const wire = WIRE_ORDER.find((w) => !r.wired.includes(w));
+  if (wire) return { stage: "cables", wire, step: WIRE_ORDER.indexOf(wire) + 1, of: WIRE_ORDER.length };
+  const test = BENCH_TESTS.find((t) => !passed.includes(t) || !runTest(r, t).ok);
+  if (test) return { stage: "pruebas", test, step: BENCH_TESTS.indexOf(test) + 1, of: BENCH_TESTS.length };
+  return { stage: "listo" };
+}
+
+/** Pruebas de mesa que ya pasaron en el modo guiado (por alumno; prefijo con alcance de perfil). */
+export const KIDS_BENCH_KEY = "robotics-academy:kids-robot:pruebas:v1";
+
+export function readBenchTests(data: unknown): TestId[] {
+  if (!Array.isArray(data)) return [];
+  return BENCH_TESTS.filter((t) => data.includes(t));
+}

@@ -91,3 +91,42 @@ describe("ensamblaje del robot Kids", () => {
     expect(r.wired).toEqual([]);
   });
 });
+
+describe("modo guiado de Mi robot (primaria): una cosa por vez", () => {
+  it("recorre piezas, luego cables, luego pruebas y termina listo", async () => {
+    const { BENCH_TESTS, EMPTY_ROBOT, GUIDED_ORDER, WIRE_ORDER, connect, guidedStage, place, runTest } = await import("@/lib/robot3d/kids-assembly");
+    let r = EMPTY_ROBOT;
+    const seen: string[] = [];
+    for (let i = 0; i < GUIDED_ORDER.length; i++) {
+      const g = guidedStage(r, []);
+      expect(g.stage).toBe("piezas");
+      if (g.stage !== "piezas") return;
+      expect(g.step).toBe(i + 1);
+      seen.push(g.part);
+      r = place(r, g.part);
+    }
+    expect(seen).toEqual([...GUIDED_ORDER]);
+    for (const w of WIRE_ORDER) {
+      const g = guidedStage(r, []);
+      expect(g).toMatchObject({ stage: "cables", wire: w });
+      r = connect(r, w);
+    }
+    const passed: (typeof BENCH_TESTS)[number][] = [];
+    for (const t of BENCH_TESTS) {
+      expect(guidedStage(r, passed)).toMatchObject({ stage: "pruebas", test: t });
+      expect(runTest(r, t).ok).toBe(true);
+      passed.push(t);
+    }
+    expect(guidedStage(r, passed)).toEqual({ stage: "listo" });
+  });
+
+  it("una prueba que ya pasó vuelve a pedirse si el robot cambió y ya no pasa", async () => {
+    const { BENCH_TESTS, EMPTY_ROBOT, GUIDED_ORDER, WIRE_ORDER, connect, disconnect, guidedStage, place } = await import("@/lib/robot3d/kids-assembly");
+    let r = EMPTY_ROBOT;
+    for (const p of GUIDED_ORDER) r = place(r, p);
+    for (const w of WIRE_ORDER) r = connect(r, w);
+    expect(guidedStage(r, BENCH_TESTS)).toEqual({ stage: "listo" });
+    r = disconnect(r, "linea");
+    expect(guidedStage(r, BENCH_TESTS)).toMatchObject({ stage: "cables", wire: "linea" });
+  });
+});

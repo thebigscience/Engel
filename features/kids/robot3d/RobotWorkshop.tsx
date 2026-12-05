@@ -1,9 +1,12 @@
 "use client";
 /**
- * Mi robot (Kids): taller 3D del robot seguidor de línea. El niño gira la vista, elige piezas y
- * las coloca (modo guiado paso a paso o libre), ve y conecta los cables, corre pruebas de mesa y,
- * cuando el robot está completo, lo lleva a la pista. Todo se controla con botones: la vista 3D
- * es un apoyo visual, nunca el único camino (teclado y lector de pantalla incluidos).
+ * Mi robot (Kids): taller 3D del robot seguidor de línea, en dos modos.
+ * - Paso a paso (primaria, por defecto): una sola cosa por hacer cada vez (una pieza, un grupo de
+ *   cables, una prueba), con la etapa a la vista: Piezas → Cables → Pruebas → Pista. El cerebro es
+ *   el Arduino UNO y la lista de pines queda para el adulto.
+ * - Taller completo (avanzado): elegir placa, colocar piezas en cualquier orden, ver cada cable y
+ *   correr cualquier prueba. El diseño de Ingeniería completo está en /proyectos.
+ * Todo se controla con botones: la vista 3D es un apoyo visual, nunca el único camino.
  */
 import Link from "next/link";
 import { useRef, useState, useSyncExternalStore, type ReactNode } from "react";
@@ -13,7 +16,7 @@ import {
   type ControllerId,
 } from "@/lib/builder/design";
 import {
-  GUIDED_ORDER,
+  BENCH_TESTS,
   PARTS,
   TEST_TITLES,
   WIRE_TITLES,
@@ -22,28 +25,35 @@ import {
   complete,
   connect,
   disconnect,
+  guidedStage,
   isPlaced,
   missingFor,
-  nextGuided,
   partInfo,
   place,
   remove,
   runTest,
   setController,
+  WIRE_ORDER,
+  WIRE_WHY,
   wireMissing,
   wiresOf,
   type PartId,
   type TestId,
   type TestResult,
-  type WireStage,
 } from "@/lib/robot3d/kids-assembly";
 import { AVATAR_COLORS, useAvatarColor } from "../avatar";
 import { RobotScene, type RobotSceneHandle, type ViewName } from "./RobotScene";
-import { useKidsRobot } from "./useKidsRobot";
+import { useBenchTests, useKidsRobot } from "./useKidsRobot";
 import s from "./workshop.module.css";
 
-const STAGES: WireStage[] = ["energia", "motores", "linea"];
-const TESTS: TestId[] = ["equilibrio", "energia", "motores", "sensores", "pista"];
+const STAGES = WIRE_ORDER;
+const TESTS = BENCH_TESTS;
+const GUIDED_STEPS = [
+  ["piezas", "Piezas"],
+  ["cables", "Cables"],
+  ["pruebas", "Pruebas"],
+  ["listo", "Pista"],
+] as const;
 const names = (ids: readonly PartId[]) => ids.map((i) => partInfo(i).name.toLowerCase()).join(", ");
 
 function subscribeMotion(cb: () => void) {
@@ -56,7 +66,8 @@ export function RobotWorkshop({ children }: { children?: ReactNode }) {
   const { robot, save, hydrated } = useKidsRobot();
   const color = useAvatarColor();
   const scene = useRef<RobotSceneHandle>(null);
-  const [mode, setMode] = useState<"guiado" | "libre">("guiado");
+  const [mode, setMode] = useState<"guiado" | "completo">("guiado");
+  const { passed, pass } = useBenchTests();
   const [selected, setSelected] = useState<PartId | null>(null);
   const [results, setResults] = useState<Partial<Record<TestId, TestResult>>>({});
   const [no3d, setNo3d] = useState(false);
@@ -67,7 +78,8 @@ export function RobotWorkshop({ children }: { children?: ReactNode }) {
     () => true,
   );
 
-  const next = nextGuided(robot);
+  const guided = guidedStage(robot, passed);
+  const guidedAt = GUIDED_STEPS.findIndex(([id]) => id === guided.stage);
   const placedCount = robot.placed.length;
   const ready = complete(robot);
 
@@ -110,7 +122,7 @@ export function RobotWorkshop({ children }: { children?: ReactNode }) {
               <RobotScene
                 ref={scene}
                 robot={robot}
-                ghost={mode === "guiado" ? next : null}
+                ghost={mode === "guiado" && guided.stage === "piezas" ? guided.part : null}
                 selected={selected}
                 chassisColor={color.hex}
                 reducedMotion={reducedMotion}
@@ -163,61 +175,127 @@ export function RobotWorkshop({ children }: { children?: ReactNode }) {
             {announce}
           </p>
 
-          <section className={s.block} aria-labelledby="cerebro">
-            <h2 id="cerebro" className={s.h2}>
-              Elige el cerebro
-            </h2>
-            <div role="radiogroup" aria-label="Placa controladora" className={s.choice}>
-              {(Object.keys(CONTROLLERS) as ControllerId[]).map((id) => (
-                <button
-                  key={id}
-                  type="button"
-                  role="radio"
-                  aria-checked={robot.controller === id}
-                  className={s.choiceBtn}
-                  onClick={() => update(setController(robot, id), `Cerebro: ${id === "arduino-uno-r3" ? "Arduino UNO" : "placa con ESP32"}. Los cables se desconectaron.`)}
-                >
-                  <span className={s.choiceTitle}>{id === "arduino-uno-r3" ? "Arduino UNO" : "ESP32"}</span>
-                  <span className={s.muted}>{id === "arduino-uno-r3" ? "5 V, pines con número" : "3,3 V, revisa el esquema de tu placa"}</span>
-                </button>
-              ))}
-            </div>
-          </section>
+          <div role="radiogroup" aria-label="Cómo quieres armar" className={s.modes}>
+            {(["guiado", "completo"] as const).map((m) => (
+              <button key={m} type="button" role="radio" aria-checked={mode === m} onClick={() => setMode(m)}>
+                {m === "guiado" ? "Paso a paso" : "Taller completo"}
+              </button>
+            ))}
+          </div>
 
-          <section className={s.block} aria-labelledby="piezas">
-            <div className={s.blockHead}>
-              <h2 id="piezas" className={s.h2}>
-                Piezas
+          {mode === "guiado" ? (
+            <section className={s.block} aria-labelledby="guia">
+              <h2 id="guia" className={s.srOnly}>
+                Arma tu robot paso a paso
               </h2>
-              <div role="radiogroup" aria-label="Forma de armar" className={s.modes}>
-                {(["guiado", "libre"] as const).map((m) => (
-                  <button key={m} type="button" role="radio" aria-checked={mode === m} onClick={() => setMode(m)}>
-                    {m === "guiado" ? "Paso a paso" : "Libre"}
-                  </button>
+              <ol className={s.stageStrip} aria-label="Etapas">
+                {GUIDED_STEPS.map(([id, title], i) => (
+                  <li key={id} data-state={i < guidedAt ? "done" : i === guidedAt ? "now" : undefined} aria-current={i === guidedAt ? "step" : undefined}>
+                    {title}
+                    {i < guidedAt ? <span className={s.srOnly}> (hecho)</span> : null}
+                  </li>
                 ))}
-              </div>
-            </div>
-
-            {mode === "guiado" ? (
-              next ? (
+              </ol>
+              {guided.stage === "piezas" ? (
                 <div className={s.guide}>
                   <Mascot mood="construccion" size={64} />
                   <div>
                     <p className={s.muted}>
-                      Paso {GUIDED_ORDER.indexOf(next) + 1} de {GUIDED_ORDER.length}
+                      Paso {guided.step} de {guided.of}
                     </p>
-                    <p className={s.guideTitle}>{partInfo(next).name}</p>
-                    <p>{partInfo(next).role}</p>
+                    <p className={s.guideTitle}>{partInfo(guided.part).name}</p>
+                    <p>{partInfo(guided.part).role}</p>
                     <p className={s.muted}>En la vista, la pieza amarilla transparente muestra dónde va.</p>
-                    <button type="button" className={s.primary} onClick={() => doPlace(next)}>
-                      Colocar {partInfo(next).name.toLowerCase()}
+                    <button type="button" className={s.primary} onClick={() => doPlace(guided.part)}>
+                      Colocar {partInfo(guided.part).name.toLowerCase()}
+                    </button>
+                  </div>
+                </div>
+              ) : guided.stage === "cables" ? (
+                <div className={s.guide}>
+                  <Mascot mood="concentracion" size={64} />
+                  <div>
+                    <p className={s.muted}>
+                      Cables {guided.step} de {guided.of}
+                    </p>
+                    <p className={s.guideTitle}>{WIRE_TITLES[guided.wire]}</p>
+                    <p>{WIRE_WHY[guided.wire]}</p>
+                    <p className={s.muted}>Con piezas reales, un adulto revisa cada cable antes de encender.</p>
+                    <button type="button" className={s.primary} onClick={() => update(connect(robot, guided.wire), `${WIRE_TITLES[guided.wire]} conectados.`)}>
+                      Conectar {WIRE_TITLES[guided.wire].toLowerCase()}
+                    </button>
+                  </div>
+                </div>
+              ) : guided.stage === "pruebas" ? (
+                <div className={s.guide}>
+                  <Mascot mood="experimento" size={64} />
+                  <div>
+                    <p className={s.muted}>
+                      Prueba {guided.step} de {guided.of}
+                    </p>
+                    <p className={s.guideTitle}>{TEST_TITLES[guided.test]}</p>
+                    <button
+                      type="button"
+                      className={s.primary}
+                      onClick={() => {
+                        const r = runTest(robot, guided.test);
+                        setResults({ [guided.test]: r });
+                        if (r.ok) pass(guided.test);
+                        setAnnounce(`${r.ok ? "Bien" : "Todavía no"}: ${r.message}`);
+                      }}
+                    >
+                      Probar
                     </button>
                   </div>
                 </div>
               ) : (
-                <p className={s.done}>¡Todas las piezas están puestas! Ahora conecta los cables.</p>
-              )
-            ) : (
+                <div className={s.guide}>
+                  <Mascot mood="celebracion" size={64} />
+                  <div>
+                    <p className={s.guideTitle}>¡Tu robot está listo!</p>
+                    <p>Pasó todas las pruebas de mesa. Ahora veamos cómo sigue la línea.</p>
+                    <Link href="/arena/kids" className={s.primary}>
+                      Llevar mi robot a la pista
+                    </Link>
+                  </div>
+                </div>
+              )}
+              {Object.entries(results).map(([t, r]) =>
+                r ? (
+                  <p key={t} className={s.result} data-ok={r.ok ? "true" : "false"} role="status">
+                    <strong>{r.ok ? "Bien: " : "Todavía no: "}</strong>
+                    {r.message} {r.fix ?? ""}
+                  </p>
+                ) : null,
+              )}
+            </section>
+          ) : (
+            <>
+            <section className={s.block} aria-labelledby="cerebro">
+              <h2 id="cerebro" className={s.h2}>
+                Elige el cerebro
+              </h2>
+              <div role="radiogroup" aria-label="Placa controladora" className={s.choice}>
+                {(Object.keys(CONTROLLERS) as ControllerId[]).map((id) => (
+                  <button
+                    key={id}
+                    type="button"
+                    role="radio"
+                    aria-checked={robot.controller === id}
+                    className={s.choiceBtn}
+                    onClick={() => update(setController(robot, id), `Cerebro: ${id === "arduino-uno-r3" ? "Arduino UNO" : "placa con ESP32"}. Los cables se desconectaron.`)}
+                  >
+                    <span className={s.choiceTitle}>{id === "arduino-uno-r3" ? "Arduino UNO" : "ESP32"}</span>
+                    <span className={s.muted}>{id === "arduino-uno-r3" ? "5 V, pines con número" : "3,3 V, revisa el esquema de tu placa"}</span>
+                  </button>
+                ))}
+              </div>
+            </section>
+
+            <section className={s.block} aria-labelledby="piezas">
+              <h2 id="piezas" className={s.h2}>
+                Piezas
+              </h2>
               <ul className={s.parts}>
                 {PARTS.map((p) => {
                   const on = isPlaced(robot, p.id);
@@ -239,90 +317,91 @@ export function RobotWorkshop({ children }: { children?: ReactNode }) {
                   );
                 })}
               </ul>
-            )}
-          </section>
+            </section>
 
-          <section className={s.block} aria-labelledby="cables">
-            <h2 id="cables" className={s.h2}>
-              Cables
-            </h2>
-            <ul className={s.wires}>
-              {STAGES.map((st) => {
-                const on = robot.wired.includes(st);
-                const miss = wireMissing(robot, st);
-                return (
-                  <li key={st} data-state={on ? "on" : undefined}>
-                    <div className={s.wireRow}>
-                      <span className={s.partName}>{WIRE_TITLES[st]}</span>
-                      {on ? (
-                        <button type="button" className={s.quiet} onClick={() => update(disconnect(robot, st), `${WIRE_TITLES[st]} desconectados.`)}>
-                          Desconectar
-                        </button>
-                      ) : (
-                        <button
-                          type="button"
-                          className={s.secondary}
-                          disabled={miss.length > 0}
-                          onClick={() => update(connect(robot, st), `${WIRE_TITLES[st]} conectados.`)}
-                          aria-describedby={miss.length ? `falta-${st}` : undefined}
-                        >
-                          Conectar
-                        </button>
-                      )}
-                    </div>
-                    {!on && miss.length ? (
-                      <p id={`falta-${st}`} className={s.muted}>
-                        Falta colocar: {names(miss)}.
-                      </p>
-                    ) : null}
-                    <details className={s.wireList}>
-                      <summary>Ver cada cable</summary>
-                      <ul>
-                        {wiresOf(robot, st).map((w, i) => (
-                          <li key={i}>
-                            {w.from} → {w.to}
-                            {w.note ? <span className={s.muted}> ({w.note})</span> : null}
-                          </li>
-                        ))}
-                      </ul>
-                    </details>
-                  </li>
-                );
-              })}
-            </ul>
-          </section>
+            <section className={s.block} aria-labelledby="cables">
+              <h2 id="cables" className={s.h2}>
+                Cables
+              </h2>
+              <ul className={s.wires}>
+                {STAGES.map((st) => {
+                  const on = robot.wired.includes(st);
+                  const miss = wireMissing(robot, st);
+                  return (
+                    <li key={st} data-state={on ? "on" : undefined}>
+                      <div className={s.wireRow}>
+                        <span className={s.partName}>{WIRE_TITLES[st]}</span>
+                        {on ? (
+                          <button type="button" className={s.quiet} onClick={() => update(disconnect(robot, st), `${WIRE_TITLES[st]} desconectados.`)}>
+                            Desconectar
+                          </button>
+                        ) : (
+                          <button
+                            type="button"
+                            className={s.secondary}
+                            disabled={miss.length > 0}
+                            onClick={() => update(connect(robot, st), `${WIRE_TITLES[st]} conectados.`)}
+                            aria-describedby={miss.length ? `falta-${st}` : undefined}
+                          >
+                            Conectar
+                          </button>
+                        )}
+                      </div>
+                      {!on && miss.length ? (
+                        <p id={`falta-${st}`} className={s.muted}>
+                          Falta colocar: {names(miss)}.
+                        </p>
+                      ) : null}
+                      <details className={s.wireList}>
+                        <summary>Ver cada cable</summary>
+                        <ul>
+                          {wiresOf(robot, st).map((w, i) => (
+                            <li key={i}>
+                              {w.from} → {w.to}
+                              {w.note ? <span className={s.muted}> ({w.note})</span> : null}
+                            </li>
+                          ))}
+                        </ul>
+                      </details>
+                    </li>
+                  );
+                })}
+              </ul>
+            </section>
 
-          <section className={s.block} aria-labelledby="pruebas">
-            <h2 id="pruebas" className={s.h2}>
-              Pruebas de mesa
-            </h2>
-            <p className={s.muted}>Revisan que cada pieza y cada cable estén en su lugar. Cómo se mueve el robot lo verás en la pista.</p>
-            <ul className={s.tests}>
-              {TESTS.map((t) => {
-                const r = results[t];
-                return (
-                  <li key={t}>
-                    <button type="button" className={s.testBtn} onClick={() => setResults((x) => ({ ...x, [t]: runTest(robot, t) }))}>
-                      {TEST_TITLES[t]}
-                    </button>
-                    {r ? (
-                      <p className={s.result} data-ok={r.ok ? "true" : "false"} role="status">
-                        <strong>{r.ok ? "Bien: " : "Todavía no: "}</strong>
-                        {r.message} {r.fix ?? ""}
-                      </p>
-                    ) : null}
-                  </li>
-                );
-              })}
-            </ul>
-            {ready ? (
-              <Link href="/arena/kids" className={s.primary}>
-                Llevar mi robot a la pista
-              </Link>
-            ) : (
-              <p className={s.muted}>Cuando tu robot pase «¿Está listo para la pista?», podrás llevarlo a la arena.</p>
-            )}
-          </section>
+            <section className={s.block} aria-labelledby="pruebas">
+              <h2 id="pruebas" className={s.h2}>
+                Pruebas de mesa
+              </h2>
+              <p className={s.muted}>Revisan que cada pieza y cada cable estén en su lugar. Cómo se mueve el robot lo verás en la pista.</p>
+              <ul className={s.tests}>
+                {TESTS.map((t) => {
+                  const r = results[t];
+                  return (
+                    <li key={t}>
+                      <button type="button" className={s.testBtn} onClick={() => setResults((x) => ({ ...x, [t]: runTest(robot, t) }))}>
+                        {TEST_TITLES[t]}
+                      </button>
+                      {r ? (
+                        <p className={s.result} data-ok={r.ok ? "true" : "false"} role="status">
+                          <strong>{r.ok ? "Bien: " : "Todavía no: "}</strong>
+                          {r.message} {r.fix ?? ""}
+                        </p>
+                      ) : null}
+                    </li>
+                  );
+                })}
+              </ul>
+              {ready ? (
+                <Link href="/arena/kids" className={s.primary}>
+                  Llevar mi robot a la pista
+                </Link>
+              ) : (
+                <p className={s.muted}>Cuando tu robot pase «¿Está listo para la pista?», podrás llevarlo a la arena.</p>
+              )}
+            </section>
+            </>
+          )}
 
           <section className={s.block} aria-labelledby="color">
             <h2 id="color" className={s.h2}>

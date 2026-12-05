@@ -44,8 +44,8 @@ export interface Chapter {
 export const LEGACY_LED_ID = LEGACY_PATH_ID;
 
 /**
- * Estaciones del mapa. Cada capítulo es un lugar del mundo Kids (fábrica, central de energía,
- * taller…): el lugar da la ilustración y el color; el título y la pregunta guían el capítulo.
+ * Estaciones del mapa. Cada capítulo es un lugar del mundo Kids (fábrica, laboratorio de
+ * electricidad, taller…): el lugar da la ilustración y el color; el título y la pregunta guían el capítulo.
  * El robot del alumno es «tu robot»; Chispa es la mascota que acompaña, no el robot.
  */
 export type PlaceKind = "robots" | "energia" | "programacion" | "electronica" | "mecanica" | "sensores" | "pista" | "construccion" | "final";
@@ -64,13 +64,13 @@ export const PLACE_COLOR: Record<PlaceKind, string> = {
 
 const CHAPTER_COPY: Record<string, { title: string; question: string; place: string; kind: PlaceKind }> = {
   "0": { title: "¿Qué es un robot?", question: "¿Qué hace que una máquina sea un robot?", place: "Fábrica de robots", kind: "robots" },
-  "1": { title: "Energía para tu robot", question: "¿Cómo llega la energía a cada pieza sin dañarla?", place: "Central de energía", kind: "energia" },
-  "2": { title: "Piensa como robot", question: "¿Cómo se le dan órdenes claras a una máquina?", place: "Taller de órdenes", kind: "programacion" },
+  "1": { title: "Energía para tu robot", question: "¿Cómo llega la energía a cada pieza sin dañarla?", place: "Laboratorio de electricidad", kind: "energia" },
+  "2": { title: "Piensa como robot", question: "¿Cómo se le dan órdenes claras a una máquina?", place: "Taller de programación", kind: "programacion" },
   "3": { title: "El cerebro del robot", question: "¿Cómo decide Arduino qué encender y cuándo?", place: "Laboratorio de electrónica", kind: "electronica" },
-  "4": { title: "Ruedas en marcha", question: "¿Cómo avanza y gira un robot sin volante?", place: "Taller mecánico", kind: "mecanica" },
-  "5": { title: "Ojos para la línea", question: "¿Cómo ve tu robot una línea negra?", place: "Torre de sensores", kind: "sensores" },
-  "6": { title: "Sigue la línea", question: "¿Cómo corrige tu robot su camino solo?", place: "Pista de pruebas", kind: "pista" },
-  "7": { title: "Arma tu robot", question: "¿Cómo se construye un robot que no se desarme?", place: "Zona de construcción", kind: "construccion" },
+  "4": { title: "Ruedas en marcha", question: "¿Cómo avanza y gira un robot sin volante?", place: "Taller de motores", kind: "mecanica" },
+  "5": { title: "Ojos para la línea", question: "¿Cómo ve tu robot una línea negra?", place: "Estación de sensores", kind: "sensores" },
+  "6": { title: "Sigue la línea", question: "¿Cómo corrige tu robot su camino solo?", place: "Pista experimental", kind: "pista" },
+  "7": { title: "Arma tu robot", question: "¿Cómo se construye un robot que no se desarme?", place: "Centro de construcción", kind: "construccion" },
   "8": { title: "Día de pista", question: "¿Cómo se prueba, se mejora y se documenta un robot?", place: "Gran final", kind: "final" },
 };
 
