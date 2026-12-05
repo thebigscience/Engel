@@ -4,6 +4,8 @@
  * Cada evento lleva identificadores, timestamp, versión de contenido y metadatos mínimos.
  * Nunca texto libre del alumno ni datos personales: para respuestas abiertas solo se
  * registra la longitud. Se guardan como máximo MAX_EVENTS; los más antiguos se descartan.
+ * Los cambios de parámetro se limitan por bloque (PARAMETER_THROTTLE_MS) y los duplicados se
+ * descartan (isDuplicate): un evento único por clave o uno idéntico dentro de DUPLICATE_WINDOW_MS.
  * En fase 2 un sincronizador enviará la bandeja al servidor (event_log, DATABASE.md) con
  * claves idempotentes (`id`) y la vaciará al confirmar.
  */
@@ -59,7 +61,46 @@ export const MAX_EVENTS = 500;
 /** Intervalo mínimo entre eventos de cambio de parámetro del mismo bloque. */
 export const PARAMETER_THROTTLE_MS = 2000;
 
+/** Ventana en la que un evento idéntico (mismo tipo, bloque, intento y datos) se considera repetido. */
+export const DUPLICATE_WINDOW_MS = 1000;
+
+/**
+ * Eventos que ocurren una sola vez por clave: si ya están en la bandeja, no se vuelven a
+ * registrar (un efecto que se ejecuta dos veces, una pestaña recargada, un doble clic).
+ */
+const ONCE: Partial<Record<EventType, (c: EventContext) => string>> = {
+  lesson_started: (c) => c.lessonId,
+  lesson_completed: (c) => c.lessonId,
+  exercise_answered: (c) => `${c.lessonId}|${c.blockId ?? ""}`,
+  simulator_experiment_completed: (c) => `${c.lessonId}|${c.blockId ?? ""}|${c.experimentId ?? ""}`,
+};
+
 const lastParameterEvent = new Map<string, number>();
+
+function sameKey(type: EventType, a: Pick<LearningEvent, "lessonId" | "blockId" | "experimentId">, c: EventContext): boolean {
+  const key = ONCE[type];
+  return key ? key({ ...a, contentVersion: "" }) === key(c) : false;
+}
+
+type Signed = Pick<LearningEvent, "type" | "lessonId" | "blockId" | "attemptId" | "experimentId" | "data">;
+
+function signature(e: Signed): string {
+  return JSON.stringify([e.type, e.lessonId, e.blockId ?? "", e.attemptId ?? "", e.experimentId ?? "", e.data ?? null]);
+}
+
+/** true si el evento repite uno que ya está en la bandeja (por clave única o dentro de la ventana). */
+export function isDuplicate(events: readonly LearningEvent[], type: EventType, context: EventContext, data: EventData | undefined, at: number): boolean {
+  if (ONCE[type] && events.some((e) => e.type === type && sameKey(type, e, context))) return true;
+  const sig = signature({
+    type,
+    lessonId: context.lessonId,
+    ...(context.blockId ? { blockId: context.blockId } : {}),
+    ...(context.attemptId ? { attemptId: context.attemptId.slice(0, 64) } : {}),
+    ...(context.experimentId ? { experimentId: context.experimentId.slice(0, 64) } : {}),
+    ...(data ? { data } : {}),
+  });
+  return events.some((e) => at - Date.parse(e.at) < DUPLICATE_WINDOW_MS && signature(e) === sig);
+}
 
 function newId(): string {
   if (typeof crypto !== "undefined" && "randomUUID" in crypto) return crypto.randomUUID();
@@ -108,6 +149,9 @@ export function logEvent(
     if (now() - last < PARAMETER_THROTTLE_MS) return null;
     lastParameterEvent.set(key, now());
   }
+  const clean = sanitize(data);
+  const events = readEvents();
+  if (isDuplicate(events, type, context, clean, now())) return null;
   const event: LearningEvent = {
     id: newId(),
     type,
@@ -118,9 +162,8 @@ export function logEvent(
     ...(context.conceptId && CONCEPT_ID.test(context.conceptId) ? { conceptId: context.conceptId } : {}),
     ...(context.attemptId ? { attemptId: context.attemptId.slice(0, 64) } : {}),
     ...(context.experimentId ? { experimentId: context.experimentId.slice(0, 64) } : {}),
-    ...(data ? { data: sanitize(data) } : {}),
+    ...(clean ? { data: clean } : {}),
   };
-  const events = readEvents();
   events.push(event);
   writeKey(EVENTS_KEY, JSON.stringify(events.slice(-MAX_EVENTS)));
   return event;

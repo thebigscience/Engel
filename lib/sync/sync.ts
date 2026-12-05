@@ -8,7 +8,7 @@ import type { SupabaseClient } from "@supabase/supabase-js";
 import { getLesson, LESSONS } from "@/content/lessons";
 import { readEvents, removeEvents } from "@/lib/lessons/events";
 import { importLessonProgress, parseLessonProgress, readLessonSnapshot } from "@/lib/lessons/progress";
-import { mergeRemote, toEventRows, toProgressRow } from "./mappers";
+import { foldEventIds, mergeRemote, toEventRows, toProgressRow } from "./mappers";
 
 export interface SyncReport {
   pulled: number;
@@ -16,7 +16,11 @@ export interface SyncReport {
   events: number;
   at: string;
   error: string | null;
+  warning?: string;
 }
+
+/** Error de PostgREST cuando la tabla aún no tiene las columnas de concepto, intento o experimento. */
+const MISSING_CONCEPT_COLUMNS = /(concept_id|attempt_id|experiment_id).*(column|schema cache)|column.*(concept_id|attempt_id|experiment_id)/i;
 
 export async function syncAll(client: SupabaseClient, userId: string): Promise<SyncReport> {
   const report: SyncReport = { pulled: 0, pushed: 0, events: 0, at: new Date().toISOString(), error: null };
@@ -48,9 +52,13 @@ export async function syncAll(client: SupabaseClient, userId: string): Promise<S
     const events = readEvents();
     const eventRows = toEventRows(userId, events);
     if (eventRows.length > 0) {
-      const { error } = await client
-        .from("events")
-        .upsert(eventRows, { onConflict: "user_id,idempotency_key", ignoreDuplicates: true });
+      const upsertEvents = (rows: readonly object[]) => client.from("events").upsert(rows, { onConflict: "user_id,idempotency_key", ignoreDuplicates: true });
+      let { error } = await upsertEvents(eventRows);
+      if (error && MISSING_CONCEPT_COLUMNS.test(error.message)) {
+        // Base sin la migración de conceptos: se suben igual, con los ids dentro de `data`.
+        ({ error } = await upsertEvents(eventRows.map(foldEventIds)));
+        if (!error) report.warning = "Falta aplicar la migración 20261205000100_event_concepts: los ids de concepto se guardaron dentro de data.";
+      }
       if (error) throw new Error(error.message);
       removeEvents(eventRows.map((e) => e.idempotency_key));
       report.events = eventRows.length;

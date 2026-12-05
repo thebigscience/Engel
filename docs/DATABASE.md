@@ -31,3 +31,12 @@ RLS por propietario, pertenencia a equipo y rol; negar por defecto. Validar en s
 
 ## Eventos y métricas
 lesson_started, step_completed, exercise_submitted, hint_used, lesson_completed, simulator_started, parameter_changed (agrupado/limitado), simulator_run_completed, project_submitted, review_completed, assignment_completed. Propiedades con versionado y claves idempotentes; documentar significado y fuente. Tiempo activo distinto de tiempo transcurrido. Mostrar intentos, evidencia y competencias, no atribuir aprendizaje solo a tiempo.
+
+## Eventos por concepto (implementado en el cliente; migración pendiente de aplicar)
+
+Cada evento local (`lib/lessons/events.ts`) lleva `conceptId` (formato de la matriz, `2.6-020`), `attemptId` (`lección:bloque:n`) y `experimentId` cuando aplica. Antes se perdían al sincronizar porque `public.events` no tenía columnas para ellos.
+
+- `supabase/migrations/20261205000100_event_concepts.sql` añade `concept_id` (con la misma expresión regular del cliente), `attempt_id` y `experiment_id`, y un índice `(user_id, concept_id)`. **No está aplicada**: no hay credenciales en este entorno y aplicar migraciones requiere confirmación del responsable.
+- Mientras no se aplique, `syncAll` detecta el error de columna inexistente, reintenta con los ids dentro de `data` y devuelve un aviso (`report.warning`). Ningún evento se pierde ni se oculta otro tipo de error.
+- Deduplicación local: `lesson_started`, `lesson_completed`, `exercise_answered` y `simulator_experiment_completed` se registran una vez por clave mientras sigan en la bandeja; un evento idéntico (tipo, bloque, intento, experimento y datos) dentro de 1 s se descarta. Los cambios de parámetro siguen limitados a uno cada 2 s por bloque. Limitación conocida: si el alumno reinicia una lección antes de sincronizar, el segundo `lesson_started` no se registra hasta que la bandeja se vacía.
+- Pruebas: `tests/unit/events-persistence.test.ts` y `tests/unit/sync.test.ts`.

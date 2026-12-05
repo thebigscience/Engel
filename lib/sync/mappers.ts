@@ -23,6 +23,19 @@ export interface EventRow {
   data: Record<string, string | number | boolean | null> | null;
   client_at: string;
   idempotency_key: string;
+  /** Concepto de la matriz, intento y experimento (migración 20261205000100_event_concepts). */
+  concept_id: string | null;
+  attempt_id: string | null;
+  experiment_id: string | null;
+}
+
+/** Fila para una base sin la migración de conceptos: los identificadores viajan dentro de `data`. */
+export type LegacyEventRow = Omit<EventRow, "concept_id" | "attempt_id" | "experiment_id">;
+
+export function foldEventIds(row: EventRow): LegacyEventRow {
+  const { concept_id, attempt_id, experiment_id, ...rest } = row;
+  const ids = { ...(concept_id ? { concept_id } : {}), ...(attempt_id ? { attempt_id } : {}), ...(experiment_id ? { experiment_id } : {}) };
+  return Object.keys(ids).length ? { ...rest, data: { ...(rest.data ?? {}), ...ids } } : rest;
 }
 
 export const REDACTED = "[texto no sincronizado]";
@@ -67,6 +80,9 @@ export function toEventRows(userId: string, events: readonly LearningEvent[]): E
       data: e.data ?? null,
       client_at: e.at,
       idempotency_key: e.id,
+      concept_id: e.conceptId ?? null,
+      attempt_id: e.attemptId ?? null,
+      experiment_id: e.experimentId ?? null,
     }));
 }
 
