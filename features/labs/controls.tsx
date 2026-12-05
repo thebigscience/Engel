@@ -88,3 +88,11 @@ export function LabLayout({ controls, view, results, tryThis }: { controls: Reac
 }
 
 export const fmt = (v: number, d = 2) => (Number.isFinite(v) ? v.toLocaleString("es-MX", { minimumFractionDigits: d, maximumFractionDigits: d }) : "—");
+
+/** Con signo explícito («+1.2», «−0.3», «0.0»): un valor que redondea a cero no muestra «−0.0». */
+export function signed(v: number, d = 1): string {
+  if (!Number.isFinite(v)) return "—";
+  const r = Number(v.toFixed(d));
+  const x = r === 0 ? 0 : r;
+  return `${x > 0 ? "+" : ""}${fmt(x, d)}`;
+}

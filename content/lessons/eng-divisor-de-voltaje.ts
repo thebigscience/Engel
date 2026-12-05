@@ -6,7 +6,7 @@ import type { LessonDefinition } from "@/lib/lessons/types";
  * Se deduce Vout a partir de la ley de Ohm y la conexión en serie (no se da la fórmula
  * sin origen). El alumno diseña con valores comerciales E12, descubre el efecto de carga
  * y aplica el divisor a medir una batería con el ADC. Todos los números se verifican en
- * tests/unit/lesson-content.test.ts con simulators/divider.ts.
+ * tests/unit/lesson-content-sim.test.ts con simulators/divider.ts.
  */
 const MODEL_NOTE =
   "Modelo ideal: fuente sin resistencia interna, resistores con su valor nominal exacto (en la realidad E12 tiene ±10 % o ±5 %) y cables sin resistencia. El veredicto se calcula con Vout = Vin · R2' / (R1 + R2'), donde R2' incluye la carga si la hay.";

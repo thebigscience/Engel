@@ -48,21 +48,21 @@ Una fila `VERIFIED` puede tener aún una revisión de Codex o del coach pendient
 | L0 | 3 | Line 0 · Fundamentos | — | F11-ENGINE | NOT_STARTED | — | Diagnóstico y unidades | — | — | — |
 | L1 | 3 | Line 1 · Circuitos | — | F11-ENGINE | TESTED | content/lessons/eng-ley-de-ohm.ts, content/lessons/eng-divisor-de-voltaje.ts, features/lesson/* | Circuitos y mediciones virtuales | unit lesson-content-sim; e2e sim-lessons | Kirchhoff, diodos, regulación, multímetro | Pendiente coach |
 | L2 | 3 | Line 2 · C++ | — | F4-CPP | NOT_STARTED | — | Programa modular y tests | — | — | — |
-| L3 | 3 | Line 3 · Arduino/ESP32 | — | F4-PWM | NOT_STARTED | — | Lectura de sensor y PWM | — | — | — |
+| L3 | 3 | Line 3 · Arduino/ESP32 | — | F4-PWM | TESTED | content/lessons/eng-pwm.ts | Lectura de sensor y PWM | unit lesson-content-design; e2e design-lessons | Temporización sin bloqueo, UART/I2C/SPI, ADC | Pendiente coach |
 | L4 | 3 | Line 4 · Motores | — | F4-HBRIDGE | NOT_STARTED | — | Prueba de motor y diagnóstico | — | — | — |
-| L5 | 3 | Line 5 · Mecánica | — | F5-MECH | NOT_STARTED | — | Comparativa de chasis | — | — | — |
-| L6 | 3 | Line 6 · Sensores | — | F4-SENSORS | NOT_STARTED | — | Curva de calibración y ruido | — | — | — |
+| L5 | 3 | Line 5 · Mecánica | — | F5-MECH | TESTED | content/lessons/eng-engranajes.ts, content/lessons/eng-robot-diferencial.ts | Comparativa de chasis | unit lesson-content-design; e2e design-lessons | Chasis y centro de masa | Pendiente coach |
+| L6 | 3 | Line 6 · Sensores | — | F4-SENSORS | TESTED | content/lessons/eng-ultrasonido.ts | Curva de calibración y ruido | unit lesson-content-design; e2e design-lessons | TCRT5000, RGB, IMU, calibración de reflectancia | Pendiente coach |
 | L7 | 3 | Line 7 · Seguimiento de línea | — | F6-LINE | NOT_STARTED | — | Algoritmo probado con trayectorias | — | — | — |
 | L8 | 3 | Line 8 · Navegación | — | F6-LINE | NOT_STARTED | — | Escenarios y recuperación | — | — | — |
 | L9 | 3 | Line 9 · Rescate | — | F6-LINE | NOT_STARTED | — | Subsistema y pruebas | — | Reglas oficiales confirmadas por el coach | — |
 | L10 | 3 | Line 10 · Competición | — | F6-LINE | NOT_STARTED | — | Robot integral y portafolio | — | — | — |
 | M0 | 3 | Maze 0 · Arquitectura | — | F11-ENGINE | NOT_STARTED | — | Diagrama de bloques | — | — | — |
-| M1 | 3 | Maze 1 · Integración ESP32 | — | F4-PWM | NOT_STARTED | — | Banco de integración | — | — | — |
-| M2 | 3 | Maze 2 · Sensores | — | F4-SENSORS | NOT_STARTED | — | Mediciones y curvas | — | — | — |
+| M1 | 3 | Maze 1 · Integración ESP32 | — | F4-PWM | TESTED | content/lessons/eng-pwm.ts | Banco de integración | unit lesson-content-design; e2e design-lessons | Drivers, I2C/UART, niveles lógicos | Pendiente coach |
+| M2 | 3 | Maze 2 · Sensores | — | F4-SENSORS | TESTED | content/lessons/eng-ultrasonido.ts | Mediciones y curvas | unit lesson-content-design; e2e design-lessons | TCS34725, IMU | Pendiente coach |
 | M3 | 3 | Maze 3 · Python y Linux | — | F4-PY | NOT_STARTED | — | Programa reproducible | — | — | — |
 | M4 | 3 | Maze 4 · Raspberry Pi | — | — | NOT_STARTED | — | Pipeline básico | — | — | — |
 | M5 | 3 | Maze 5 · Visión | — | F4-VISION | NOT_STARTED | — | Detección en imágenes de prueba | — | — | — |
-| M6 | 3 | Maze 6 · Locomoción | — | F5-DIFF | NOT_STARTED | — | Robot virtual con telemetría | — | — | — |
+| M6 | 3 | Maze 6 · Locomoción | — | F5-DIFF | TESTED | content/lessons/eng-robot-diferencial.ts, content/lessons/eng-engranajes.ts | Robot virtual con telemetría | unit lesson-content-design; e2e design-lessons | Odometría con encoders y control de rumbo | Pendiente coach |
 | M7 | 3 | Maze 7 · Navegación | — | F6-MAZE | NOT_STARTED | — | Laberintos progresivos | — | — | — |
 | M8 | 3 | Maze 8 · Rescate | — | F6-MAZE | NOT_STARTED | — | Detección y acción | — | Reglas oficiales confirmadas por el coach | — |
 | M9 | 3 | Maze 9 · Arquitectura distribuida | — | — | NOT_STARTED | — | Pérdida de comunicación | — | — | — |

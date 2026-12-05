@@ -7,6 +7,7 @@
  */
 import { useCallback, useId, useRef, useState } from "react";
 import { KidsBlocksArena } from "@/features/arena/KidsBlocksArena";
+import { signed } from "@/features/labs/controls";
 import { KIDS_LEVELS } from "@/simulators/blocks";
 import { computeDivider } from "@/simulators/divider";
 import { E12_VALUES, dividerMeetsGoal, readDividerGoal } from "@/lib/lessons/interactive-goals";
@@ -87,8 +88,8 @@ export function DividerDesigner({ block }: { block: InteractiveBlock }) {
   );
 
   return (
-    <div className={styles.dividerLab}>
-      <div className={styles.dividerControls}>
+    <div className={styles.designLab}>
+      <div className={styles.designControls}>
         <p className={styles.muted}>
           Fuente {goal.vin} V · objetivo {goal.target} V ± {Math.round(goal.tolerance * 100)} %{goal.load ? ` · carga conectada de ${formatOhms(goal.load)}` : " · sin carga"}
         </p>
@@ -105,7 +106,7 @@ export function DividerDesigner({ block }: { block: InteractiveBlock }) {
         </div>
         <div>
           <dt>Diferencia con el objetivo</dt>
-          <dd>{Number.isFinite(err) ? `${err >= 0 ? "+" : ""}${(err * 100).toFixed(1)} %` : "—"}</dd>
+          <dd>{Number.isFinite(err) ? `${signed(err * 100, 1)} %` : "—"}</dd>
         </div>
         <div>
           <dt>Corriente de la fuente</dt>

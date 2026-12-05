@@ -1,3 +1,4 @@
+import { unitStatus } from "@/content/lessons";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Icon } from "@/components/icons";
@@ -28,7 +29,7 @@ export default function AcademiaPage() {
       <ul className="route-cards">
         {ROUTE_IDS.map((id) => {
           const route = ROUTES[id];
-          const available = route.units.filter((u) => u.status === "disponible").length;
+          const available = route.units.filter((u) => unitStatus(id, u) === "disponible").length;
           return (
             <li key={id} className="route-card" data-route={id}>
               <div className="route-card__band" aria-hidden="true">
@@ -43,11 +44,11 @@ export default function AcademiaPage() {
                   {route.units.map((u) => (
                     <li
                       key={u.code}
-                      className={`unit-strip__dot ${u.status === "disponible" ? "is-available" : ""}`}
+                      className={`unit-strip__dot ${unitStatus(id, u) === "disponible" ? "is-available" : ""}`}
                       title={`${u.label}: ${u.title}`}
                     >
                       <span className="visually-hidden">
-                        {u.label}: {u.title} — {u.status === "disponible" ? "con lección disponible" : "próximamente"}
+                        {u.label}: {u.title} — {unitStatus(id, u) === "disponible" ? "con lección disponible" : "próximamente"}
                       </span>
                     </li>
                   ))}

@@ -4,14 +4,16 @@
 
 ## Estado actual
 - Avance verificado: ver `node scripts/completion.mjs` (fuente: COMPLETION_MATRIX.md).
-- Commits: `68aa678` (fases 1 y 1.1), `6d960ba` (fase 2), `f49247d` (modelos), `487f414` (arenas), `2b6dba6` (laboratorios) y el commit de lecciones con simuladores.
-- Pruebas: 198 unitarias y de integración, y 36 e2e. Build verde.
+- Commits: `68aa678` (fases 1 y 1.1), `6d960ba` (fase 2), `f49247d` (modelos), `487f414` (arenas), `2b6dba6` (laboratorios), `8c2960e` (lecciones Kids 2 y divisor) y el commit de lecciones de diseño.
+- Pruebas: 217 unitarias y de integración, y 44 e2e. Build verde.
 
 ## En curso
 Hecho: las tres arenas con retos e historial; cinco laboratorios en `/labs/[id]`; lecciones Kids 2 (bloques) y Line 1 divisor de voltaje con interactivos `kids-blocks` y `divider-designer`.
 
+Hecho también: lecciones de PWM, ultrasonido, engranajes y robot diferencial con interactivos de diseño (`pwm-designer`, `ultrasonic-calibrator`, `gear-designer`, `diff-drive-designer`).
+
 Siguiente, en este orden:
-1. Más lecciones con los interactivos existentes (PWM, ultrasonido, engranajes, diferencial) para Line 1–3 y Kids 4–5.
+1. Lecciones Kids 4 (movimiento) y Kids 5 (sensores) con interactivos manipulables; lecciones de Line 7 y Maze 7 con las arenas.
 2. Calibración de reflectancia (F4-SENSORS) y osciloscopio (F4-SCOPE).
 3. Biblioteca de componentes con datasheets citados.
 4. Robot Builder con BOM.

@@ -841,6 +841,24 @@ button:disabled {
   color: var(--text);
 }
 
+/*
+ * Expresiones en bloque: pueden partirse entre términos si no caben (en un teléfono una
+ * línea de 2rem no cabe). pre-wrap conserva los espacios dobles que separan dos ecuaciones.
+ */
+.formulaMain .math,
+.formulaAlt .math,
+.exampleSteps .math,
+.solution .math {
+  white-space: pre-wrap;
+}
+
+@media (max-width: 640px) {
+  .formulaMain {
+    padding: var(--space-4);
+    font-size: 1.5rem;
+  }
+}
+
 .varTable,
 .dataTable {
   width: 100%;
@@ -1877,49 +1895,115 @@ button.lineNo {
 }
 
 
-/* Diseñador de divisor (interactivo de lección). */
-.dividerLab {
+/* Interactivos de diseño (divisor, PWM, ultrasonido, engranajes, diferencial). */
+.designLab {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: var(--space-4);
   align-items: start;
 }
 
-.dividerControls {
+.designControls {
   display: flex;
   flex-direction: column;
   gap: var(--space-3);
   align-items: flex-start;
 }
 
-.dividerControls :global(.select) {
+/* Deslizadores, campos y etapas ocupan todo el ancho; los botones conservan el suyo. */
+.designControls > div,
+.designControls > fieldset,
+.designControls > p {
+  align-self: stretch;
+}
+
+.designView {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  min-width: 0;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9375rem;
+}
+
+.table th,
+.table td {
+  padding: var(--space-2) var(--space-3);
+  border-bottom: 1px solid var(--border);
+  text-align: right;
+  white-space: nowrap;
+}
+
+.table th:first-child,
+.table td:first-child {
+  text-align: left;
+}
+
+.table th {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--text-2);
+  white-space: normal;
+}
+
+/* Si aun así no cabe, la tabla se desplaza dentro de su caja y no la página. */
+.tableScroll {
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+@media (max-width: 640px) {
+  .table th,
+  .table td {
+    padding: var(--space-2);
+  }
+}
+
+.goalZone {
+  fill: color-mix(in srgb, var(--success) 14%, transparent);
+  stroke: var(--success);
+  stroke-width: 2;
+  stroke-dasharray: 5 4;
+}
+
+.goalArrow {
+  fill: color-mix(in srgb, var(--success) 30%, transparent);
+  stroke: var(--success);
+  stroke-width: 2;
+}
+
+.designControls :global(.select) {
   min-width: 0;
   width: 100%;
 }
 
-.dividerLab > p {
+.designLab > p {
   grid-column: 1 / -1;
   margin: 0;
 }
 
 @media (max-width: 640px) {
-  .dividerLab {
+  .designLab {
     grid-template-columns: minmax(0, 1fr);
   }
 
   /* Tres lecturas en fila no caben en un teléfono: una por renglón, etiqueta y valor. */
-  .dividerLab .meter {
+  .designLab .meter {
     grid-template-columns: 1fr;
   }
 
-  .dividerLab .meter > div {
+  .designLab .meter > div {
     display: flex;
     justify-content: space-between;
     align-items: baseline;
     gap: var(--space-3);
   }
 
-  .dividerLab .meter dd {
+  .designLab .meter dd {
     white-space: nowrap;
   }
 }

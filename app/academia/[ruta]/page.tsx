@@ -5,7 +5,7 @@ import { RevealOnChange } from "@/components/academy/RevealOnChange";
 import { Icon } from "@/components/icons";
 import { LessonStatusBadge } from "@/components/progress/LessonProgress";
 import { Breadcrumbs, StatusBadge } from "@/components/ui";
-import { lessonPath, lessonsForUnit } from "@/content/lessons";
+import { lessonPath, lessonsForUnit, unitStatus } from "@/content/lessons";
 import {
   CONTENT_VERSION,
   ROUTES,
@@ -64,7 +64,7 @@ export default async function RoutePage({ params, searchParams }: Props) {
   if (!selected) notFound();
 
   const visible = route.units.filter((u) =>
-    filter === "todas" ? true : filter === "disponibles" ? u.status === "disponible" : u.status === "proximamente",
+    filter === "todas" ? true : filter === "disponibles" ? unitStatus(route.id, u) === "disponible" : unitStatus(route.id, u) === "proximamente",
   );
 
   return (
@@ -99,7 +99,7 @@ export default async function RoutePage({ params, searchParams }: Props) {
             <span className="tabs__count">
               {f.id === "todas"
                 ? route.units.length
-                : route.units.filter((u) => (f.id === "disponibles" ? u.status === "disponible" : u.status === "proximamente")).length}
+                : route.units.filter((u) => (f.id === "disponibles" ? unitStatus(route.id, u) === "disponible" : unitStatus(route.id, u) === "proximamente")).length}
             </span>
           </Link>
         ))}
@@ -114,18 +114,18 @@ export default async function RoutePage({ params, searchParams }: Props) {
                 <Link
                   href={buildHref(route.id, unit.code, filter)}
                   scroll={false}
-                  className={`unit-node ${unit.status === "disponible" ? "is-available" : ""}`}
+                  className={`unit-node ${unitStatus(route.id, unit) === "disponible" ? "is-available" : ""}`}
                   aria-current={isSelected ? "true" : undefined}
                 >
                   <span className="unit-node__marker" aria-hidden="true">
-                    {unit.status === "disponible" ? <Icon name="bolt" size={16} /> : unit.code.toUpperCase()}
+                    {unitStatus(route.id, unit) === "disponible" ? <Icon name="bolt" size={16} /> : unit.code.toUpperCase()}
                   </span>
                   <span className="unit-node__text">
                     <span className="unit-node__label">{unit.label}</span>
                     <span className="unit-node__title">{unit.title}</span>
                   </span>
                   <span className="unit-node__state">
-                    {unit.status === "disponible" ? "Lección disponible" : "Próximamente"}
+                    {unitStatus(route.id, unit) === "disponible" ? "Lección disponible" : "Próximamente"}
                   </span>
                 </Link>
               </li>
@@ -173,7 +173,7 @@ function UnitDetail({ route, unit }: { route: LearningRoute; unit: Unit }) {
       <RevealOnChange targetId="unidad-panel" token={`${route.id}-${unit.code}`} />
       <div className="unit-detail__head">
         <p className="eyebrow">{unit.label}</p>
-        {unit.status === "disponible" ? (
+        {unitStatus(route.id, unit) === "disponible" ? (
           <StatusBadge tone="success" icon="bolt">
             Con lección
           </StatusBadge>

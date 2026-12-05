@@ -115,4 +115,28 @@ Interactivos nuevos: `kids-blocks` y `divider-designer`. Las metas son funciones
 - **La recompensa «Ruedas» pasa de la unidad 4 a la 2.** Programar el movimiento es lo que da sentido a las ruedas. La estación futura de la unidad 4 queda sin recompensa, así que ninguna pieza se promete dos veces.
 - **`KidsBlocksArena` acepta `levels` y `onSolved`.** Así la lección reutiliza la arena sin duplicar la lógica de bloques.
 
-**Hallazgo:** con `dynamicParams = false`, el servidor de desarrollo guardaba los parámetros estáticos de antes y daba 404 a las lecciones nuevas. Se resolvió reiniciándolo; el build de producción no tiene el problema.
+**Hallazgo (antes):** con `dynamicParams = false`, el servidor de desarrollo guardaba los parámetros estáticos de antes y daba 404 a las lecciones nuevas. Se resolvió reiniciándolo; el build de producción no tiene el problema.
+
+
+## 2026-12-04 — Lecciones de diseño: PWM, ultrasonido, engranajes y robot diferencial
+Cuatro lecciones de Engineering, cada una con un interactivo de diseño evaluado por el modelo:
+
+| Lección | Unidad | Interactivo | Meta |
+|---|---|---|---|
+| PWM | Line 3, Maze 1 | `pwm-designer` | analogWrite que da 6 V medios con 7.4 V |
+| Ultrasonido | Line 6, Maze 2 | `ultrasonic-calibrator` | K que mide con error ≤ 0.5 % a 30 °C |
+| Engranajes | Line 5, Maze 6 | `gear-designer` | Tren de 1–2 etapas con 0.3–0.5 m/s y ≥ 0.15 N·m |
+| Robot diferencial | Maze 6, Line 5 | `diff-drive-designer` (×2) | Cuarto de vuelta de 30 cm de radio; giro de 90° en su lugar |
+
+Las metas viven en `lib/lessons/interactive-goals.ts`. El validador exige que cada meta tenga solución con los valores que ofrece la interfaz (pasos del deslizador, engranes del «cajón»).
+
+**Decisiones**
+- **El giro del diferencial se evalúa por giro neto con signo, no por orientación final.** Con solo la orientación, 450° o −270° pasaban como «90°». Lo detectó la exploración del espacio de soluciones.
+- **Unidad «disponible» = la marca el mapa o tiene lecciones del motor** (`unitStatus`). Así las unidades que ganan lecciones dejan de verse como «Próximamente» sin editar `routes.ts` a mano. También corrige Kids 2.
+- **El motor del ejercicio de engranajes se declara hipotético.** No se atribuyen sus valores a un modelo comercial.
+
+**Hallazgos y correcciones**
+1. En móvil, la fórmula del diferencial ensanchaba la página y un párrafo tapaba el botón «Comprobar». Las expresiones en bloque ahora se parten.
+2. La tabla de calibración desbordaba en móvil.
+3. «−0.0 %» en lecturas casi nulas.
+4. En la e2e móvil, la insignia de Next.js (solo en desarrollo) tapa la esquina inferior izquierda. Los clics de prueba centran el botón antes de pulsar.

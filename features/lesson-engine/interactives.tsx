@@ -21,6 +21,7 @@ import { computeOhm, ivLine, OHM_LIMITS } from "@/simulators/ohm";
 import { simulateSenseThinkAct, type Frame, type Outcome, type Rule } from "@/simulators/sense-think-act";
 import { Battery, LedGlyph } from "./illustrations";
 import { FeedbackLine } from "./feedback";
+import { DiffDriveDesigner, GearDesigner, PwmDesigner, UltrasonicCalibrator } from "./interactives-design";
 import { DividerDesigner, KidsBlocks } from "./interactives-sim";
 import { useRuntime } from "./runtime";
 import styles from "./engine.module.css";
@@ -37,6 +38,14 @@ export function InteractiveHost({ block }: { block: InteractiveBlock }) {
       return <LedResistor />;
     case "kids-blocks":
       return <KidsBlocks block={block} />;
+    case "pwm-designer":
+      return <PwmDesigner block={block} />;
+    case "ultrasonic-calibrator":
+      return <UltrasonicCalibrator block={block} />;
+    case "gear-designer":
+      return <GearDesigner block={block} />;
+    case "diff-drive-designer":
+      return <DiffDriveDesigner block={block} />;
     case "divider-designer":
       return <DividerDesigner block={block} />;
   }

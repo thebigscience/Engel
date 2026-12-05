@@ -3,14 +3,29 @@
  * registrarlo aquí; no se crean páginas nuevas. El validador (lib/lessons/validate.ts)
  * se ejecuta en las pruebas sobre todo este registro.
  */
+import type { Unit, UnitStatus } from "@/content/routes";
 import type { LessonDefinition, RouteId } from "@/lib/lessons/types";
 import { engDivisorDeVoltaje } from "./eng-divisor-de-voltaje";
+import { engEngranajes } from "./eng-engranajes";
 import { engLeyDeOhm } from "./eng-ley-de-ohm";
+import { engPwm } from "./eng-pwm";
+import { engRobotDiferencial } from "./eng-robot-diferencial";
+import { engUltrasonido } from "./eng-ultrasonido";
 import { kidsCircuitoCerrado } from "./kids-circuito-cerrado";
 import { kidsProgramaAlRobot } from "./kids-programa-al-robot";
 import { kidsQueEsUnRobot } from "./kids-que-es-un-robot";
 
-export const LESSONS: readonly LessonDefinition[] = [kidsQueEsUnRobot, kidsCircuitoCerrado, kidsProgramaAlRobot, engLeyDeOhm, engDivisorDeVoltaje];
+export const LESSONS: readonly LessonDefinition[] = [
+  kidsQueEsUnRobot,
+  kidsCircuitoCerrado,
+  kidsProgramaAlRobot,
+  engLeyDeOhm,
+  engDivisorDeVoltaje,
+  engPwm,
+  engUltrasonido,
+  engEngranajes,
+  engRobotDiferencial,
+];
 
 /** Lecciones de fase 1 que viven fuera del motor y pueden citarse como prerrequisito. */
 export const LEGACY_LESSON_IDS = ["legacy:led-resistencia"] as const;
@@ -47,6 +62,12 @@ export const COMPETENCY_LABELS: Record<string, string> = {
   "eng-potencia": "Calcula potencia y verifica límites",
   "eng-divisor": "Deduce y diseña un divisor de voltaje con efecto de carga",
   "eng-adc": "Convierte lecturas del ADC a voltaje",
+  "eng-pwm": "Relaciona ciclo de trabajo, valor medio y analogWrite",
+  "eng-tiempo-vuelo": "Calcula distancias por tiempo de vuelo y sus límites",
+  "eng-calibracion": "Calibra una constante de conversión y estima su error",
+  "eng-transmision": "Diseña un tren de engranes para velocidad y par",
+  "eng-traccion": "Verifica si una rueda patina con el par disponible",
+  "eng-cinematica": "Relaciona velocidades de rueda con v, ω y radio de giro",
 };
 
 /** Lecciones del motor publicadas en una unidad del mapa curricular. */
@@ -54,4 +75,13 @@ export function lessonsForUnit(route: RouteId, code: string): LessonDefinition[]
   return LESSONS.filter(
     (l) => (l.unit.route === route && l.unit.code === code) || (l.alsoIn ?? []).some((u) => u.route === route && u.code === code),
   );
+}
+
+/**
+ * Estado efectivo de una unidad: disponible si el mapa curricular ya la marca así o si el
+ * motor publica al menos una lección en ella. Evita que una unidad con lecciones aparezca
+ * como «próximamente».
+ */
+export function unitStatus(route: RouteId, unit: Unit): UnitStatus {
+  return unit.status === "disponible" || lessonsForUnit(route, unit.code).length > 0 ? "disponible" : "proximamente";
 }

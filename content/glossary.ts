@@ -180,6 +180,58 @@ export const GLOSSARY: Record<string, GlossaryTerm> = {
     unit: "V",
     taughtIn: "eng-divisor-de-voltaje",
   },
+  pwm: {
+    id: "pwm",
+    term: "PWM (modulación por ancho de pulso)",
+    kids: "Prender y apagar muy rápido para que un motor o una luz reciban «un poco» de energía.",
+    technical:
+      "Señal digital que alterna entre 0 V y VH con frecuencia fija; la fracción del periodo en alto (ciclo de trabajo D) fija el valor medio D·VH que percibe una carga lenta como un motor.",
+    taughtIn: "eng-pwm",
+  },
+  "ciclo-de-trabajo": {
+    id: "ciclo-de-trabajo",
+    term: "Ciclo de trabajo",
+    kids: "Qué parte del tiempo está prendida la señal.",
+    technical: "Fracción D = t_alto / T del periodo en que una señal PWM está en alto; se expresa de 0 a 1 o de 0 % a 100 %.",
+    taughtIn: "eng-pwm",
+  },
+  "tiempo-de-vuelo": {
+    id: "tiempo-de-vuelo",
+    term: "Tiempo de vuelo",
+    kids: "Cuánto tarda un sonido en ir hasta un objeto y regresar.",
+    technical:
+      "Técnica de medición de distancia: se emite una onda, se mide el tiempo t hasta recibir su eco y se calcula d = c·t/2, con c la velocidad de la onda en el medio.",
+    taughtIn: "eng-ultrasonido",
+  },
+  calibracion: {
+    id: "calibracion",
+    term: "Calibración",
+    kids: "Ajustar un sensor para que mida bien.",
+    technical: "Procedimiento que compara las lecturas de un sensor contra valores de referencia conocidos y ajusta las constantes de conversión para reducir el error sistemático.",
+  },
+  par: {
+    id: "par",
+    term: "Par (torque)",
+    kids: "La fuerza con la que algo hace girar a otra cosa.",
+    technical: "Tendencia de una fuerza a producir rotación alrededor de un eje: τ = F·r. En un motor, el par disponible en el eje determina cuánta fuerza puede empujar la rueda.",
+    unit: "N·m",
+    taughtIn: "eng-engranajes",
+  },
+  "relacion-de-transmision": {
+    id: "relacion-de-transmision",
+    term: "Relación de transmisión",
+    kids: "Cuántas vueltas da el motor por cada vuelta de la rueda.",
+    technical: "Cociente i = N_conducido / N_conductor en una etapa de engranes; divide la velocidad angular y multiplica el par (menos pérdidas). En un tren compuesto, las relaciones se multiplican.",
+    taughtIn: "eng-engranajes",
+  },
+  "robot-diferencial": {
+    id: "robot-diferencial",
+    term: "Robot diferencial",
+    kids: "Robot con dos ruedas que mueve por separado para avanzar y girar.",
+    technical:
+      "Plataforma con dos ruedas motrices independientes sobre un mismo eje: v = (vR + vL)/2 y ω = (vR − vL)/b, con b la separación entre ruedas. Gira cambiando la diferencia de velocidades.",
+    taughtIn: "eng-robot-diferencial",
+  },
 };
 
 export function glossaryTerm(id: string): GlossaryTerm | undefined {

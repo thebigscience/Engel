@@ -1,3 +1,4 @@
+import { unitStatus } from "@/content/lessons";
 import Link from "next/link";
 import { Icon } from "@/components/icons";
 import { RobotBlueprint } from "@/components/illustrations/RobotBlueprint";
@@ -45,7 +46,7 @@ export default async function HomePage({
   const unit = lessonUnit(routeId);
   const lesson = unit?.lesson;
   const publishedLessons = route.units.filter((u) => u.lesson).length;
-  const unitsWithContent = route.units.filter((u) => u.status === "disponible").length;
+  const unitsWithContent = route.units.filter((u) => unitStatus(routeId, u) === "disponible").length;
   const tasks = tasksForRoute(routeId).filter((t) => t.state === "abierta");
 
   return (

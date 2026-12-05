@@ -7,7 +7,19 @@ import { GLOSSARY, termRefs } from "@/content/glossary";
 import { isIllustrationId } from "@/content/illustrations";
 import { ROUTES } from "@/content/routes";
 import { withinRel } from "./grading";
-import { dividerSolutions, isKidsLevel, readDividerGoal } from "./interactive-goals";
+import {
+  diffSolutions,
+  dividerSolutions,
+  gearSolutions,
+  isKidsLevel,
+  pwmSolutions,
+  readDiffGoal,
+  readDividerGoal,
+  readGearGoal,
+  readPwmGoal,
+  readUltrasonicGoal,
+  ultrasonicSolutions,
+} from "./interactive-goals";
 import { allBlocks, gateOf, type Block, type InteractiveId, type LessonDefinition } from "./types";
 
 export interface ContentIssue {
@@ -17,7 +29,7 @@ export interface ContentIssue {
   message: string;
 }
 
-export const INTERACTIVE_IDS: readonly InteractiveId[] = ["kids-circuit", "sense-think-act", "ohm-explorer", "led-resistor", "kids-blocks", "divider-designer"];
+export const INTERACTIVE_IDS: readonly InteractiveId[] = ["kids-circuit", "sense-think-act", "ohm-explorer", "led-resistor", "kids-blocks", "divider-designer", "pwm-designer", "ultrasonic-calibrator", "gear-designer", "diff-drive-designer"];
 const KIDS_CIRCUIT_GOALS = new Set(["lit", "toggle", "short"]);
 /** Longitud máxima recomendada de un párrafo Kids (una idea por pantalla). */
 export const KIDS_MAX_PARAGRAPH = 220;
@@ -147,6 +159,20 @@ export function validateLesson(lesson: LessonDefinition, knownLessonIds: Readonl
             const g = readDividerGoal(block.config);
             if (!(g.target > 0 && g.target < g.vin)) err(where, "divider-designer: el objetivo debe estar entre 0 y Vin");
             else if (dividerSolutions(g).length === 0) err(where, "divider-designer: ningún par E12 alcanza el objetivo");
+          }
+          if (block.interactive === "pwm-designer") {
+            const g = readPwmGoal(block.config);
+            if (!(g.target > 0 && g.target < g.vHigh)) err(where, "pwm-designer: el objetivo debe estar entre 0 y VH");
+            else if (pwmSolutions(g).length === 0) err(where, "pwm-designer: ningún valor de analogWrite alcanza el objetivo");
+          }
+          if (block.interactive === "ultrasonic-calibrator" && ultrasonicSolutions(readUltrasonicGoal(block.config)).length === 0) {
+            err(where, "ultrasonic-calibrator: ninguna K del deslizador cumple la tolerancia");
+          }
+          if (block.interactive === "gear-designer" && gearSolutions(readGearGoal(block.config)).length === 0) {
+            err(where, "gear-designer: ningún tren con los engranes disponibles cumple el objetivo");
+          }
+          if (block.interactive === "diff-drive-designer" && diffSolutions(readDiffGoal(block.config)).length === 0) {
+            err(where, "diff-drive-designer: ninguna combinación de velocidades alcanza la pose");
           }
           if (gateOf(block) === "correct" && !block.goal) err(where, "exige acierto pero no define objetivo");
           break;
