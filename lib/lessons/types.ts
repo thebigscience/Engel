@@ -143,7 +143,7 @@ export interface CodeLine {
 export interface CodeBlock {
   kind: "code";
   id: string;
-  language: "cpp" | "python" | "arduino";
+  language: "cpp" | "python" | "arduino" | "shell";
   title: string;
   purpose: string;
   source: string;

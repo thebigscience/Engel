@@ -130,7 +130,7 @@ const NOT_RUN = "Se carga en una placa real con el IDE de Arduino; esta platafor
 
 /** Fragmento de código con explicación por línea. */
 export function code(
-  language: "arduino" | "cpp" | "python",
+  language: "arduino" | "cpp" | "python" | "shell",
   title: string,
   purpose: string,
   source: string,

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { getLesson, LESSONS, unitStatus } from "@/content/lessons";
+import { getLesson, LESSONS, lessonsForUnit, unitStatus } from "@/content/lessons";
 import { ROUTES } from "@/content/routes";
 import { signed } from "@/features/labs/controls";
 import {
@@ -168,7 +168,14 @@ describe("registro y mapa curricular", () => {
     expect(line3.status).toBe("proximamente");
     expect(unitStatus("line", line3)).toBe("disponible");
     expect(unitStatus("kids", kids2)).toBe("disponible");
-    expect(unitStatus("line", line2)).toBe("proximamente");
+    expect(lessonsForUnit("line", line2.code).length).toBeGreaterThan(0);
+    expect(unitStatus("line", line2)).toBe("disponible");
+    // Una unidad sin lecciones publicadas conserva su estado declarado.
+    for (const route of ["kids", "line", "maze"] as const) {
+      for (const u of ROUTES[route].units) {
+        if (lessonsForUnit(route, u.code).length === 0) expect(unitStatus(route, u), `${route} ${u.code}`).toBe(u.status);
+      }
+    }
   });
   it("el validador rechaza metas imposibles de los interactivos de diseño", () => {
     const base = getLesson("eng-pwm")!;
