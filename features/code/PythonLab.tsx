@@ -3,6 +3,7 @@
  * Python en el navegador con Pyodide dentro de un Web Worker aislado (lib/python/runner.ts).
  * El borrador de cada ejercicio se guarda solo en este navegador.
  */
+import { learnerStorage } from "@/lib/storage";
 import { useEffect, useId, useRef, useState } from "react";
 import { PYTHON_EXERCISES } from "@/content/python-exercises";
 import { PYODIDE_MEGABYTES, PythonRunner, RUN_TIMEOUT_MS, type RunOutput } from "@/lib/python/runner";
@@ -15,7 +16,7 @@ type Engine = { state: "idle" } | { state: "loading" } | { state: "ready"; versi
 
 function readDraft(id: string, fallback: string): string {
   try {
-    const v = window.localStorage.getItem(DRAFT_KEY(id));
+    const v = learnerStorage.getItem(DRAFT_KEY(id));
     return typeof v === "string" && v.length <= 50_000 ? v : fallback;
   } catch {
     return fallback;
@@ -44,7 +45,7 @@ export function PythonLab() {
   function edit(next: string) {
     setCode(next);
     try {
-      window.localStorage.setItem(DRAFT_KEY(exercise.id), next);
+      learnerStorage.setItem(DRAFT_KEY(exercise.id), next);
     } catch {
       /* sin almacenamiento: el borrador vive solo en esta pestaña */
     }

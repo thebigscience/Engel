@@ -30,7 +30,7 @@ export function DemoSwitcher({ current, coach = false, onNavigate }: { current: 
           </li>
         ))}
         <li>
-          <Link href="/coach" aria-current={coach ? "true" : undefined} onClick={onNavigate}>
+          <Link href="/coach/demo" aria-current={coach ? "true" : undefined} onClick={onNavigate}>
             Coach
           </Link>
         </li>

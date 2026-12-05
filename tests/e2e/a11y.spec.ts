@@ -27,6 +27,7 @@ const PAGES = [
   "/proyectos",
   "/robots",
   "/coach",
+  "/coach/demo",
   "/cuenta",
   "/ayuda",
   "/lecciones/kids-que-es-un-robot",

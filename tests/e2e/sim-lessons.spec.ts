@@ -1,4 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
+import { evidence } from "./evidence";
 
 /** Lecciones que incrustan simuladores: Kids con bloques y divisor de voltaje con serie E12. */
 function trackErrors(page: Page): string[] {
@@ -38,7 +39,7 @@ test("Kids: secuencia ordenada y primer programa con bloques dentro de la lecci�
   await main.getByRole("button", { name: "Ir", exact: true }).click();
   await expect(page.getByText("¡Llegaste!")).toBeVisible({ timeout: 10_000 });
   await expect(next(page)).toBeEnabled();
-  await page.screenshot({ scale: "css", fullPage: true, path: `docs/evidencia/${info.project.name}-kids-bloques-leccion.png` });
+  await evidence(page, `docs/evidencia/${info.project.name}-kids-bloques-leccion.png`, { scale: "css", fullPage: true });
   expect(errors).toEqual([]);
 });
 
@@ -64,6 +65,6 @@ test("Ingeniería: diseño de divisor con valores E12 evaluado por el modelo", a
   await page.getByRole("button", { name: "Comprobar diseño" }).click();
   await expect(page.getByText("Diseño correcto.")).toBeVisible();
   await expect(nextEng(page)).toBeEnabled();
-  await page.screenshot({ scale: "css", fullPage: true, path: `docs/evidencia/${info.project.name}-divisor-diseno.png` });
+  await evidence(page, `docs/evidencia/${info.project.name}-divisor-diseno.png`, { scale: "css", fullPage: true });
   expect(errors).toEqual([]);
 });

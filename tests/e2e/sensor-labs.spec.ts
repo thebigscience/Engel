@@ -1,4 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
+import { evidence } from "./evidence";
 
 /** Laboratorios de sensores y señales: calibración de reflectancia y osciloscopio. */
 function trackErrors(page: Page): string[] {
@@ -47,7 +48,7 @@ test("Reflectancia: un umbral único falla con sensores distintos; la calibraci�
   await expect(readout(page, "Sensores que deciden bien")).toHaveText("5 de 5");
   await expect(readout(page, "Cinta estimada (calibrado)")).toHaveText(/cm$/);
   await noHorizontalScroll(page, "reflectancia");
-  await page.screenshot({ scale: "css", fullPage: true, path: `docs/evidencia/${info.project.name}-lab-reflectancia.png` });
+  await evidence(page, `docs/evidencia/${info.project.name}-lab-reflectancia.png`, { scale: "css", fullPage: true });
 
   // Cambiar la luz invalida la calibración.
   await setExact(page, /Luz infrarroja ambiente, valor exacto/, "0.2", /la calibración ya no vale/);
@@ -72,6 +73,6 @@ test("Osciloscopio: disparo, mediciones del PWM y distancia con el eco del HC-SR
   }).toPass();
   await expect(page.getByText(/d = c·t\/2 = (49|50|51)\.\d cm/)).toBeVisible();
   await noHorizontalScroll(page, "osciloscopio");
-  await page.screenshot({ scale: "css", fullPage: true, path: `docs/evidencia/${info.project.name}-lab-osciloscopio.png` });
+  await evidence(page, `docs/evidencia/${info.project.name}-lab-osciloscopio.png`, { scale: "css", fullPage: true });
   expect(errors).toEqual([]);
 });

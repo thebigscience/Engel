@@ -3,6 +3,7 @@
  * Lógica pura con almacenamiento inyectable para probarla; los datos dañados se descartan
  * sin romper la página y se avisa con `damaged`.
  */
+import { learnerStorage } from "@/lib/storage";
 import { DEFAULT_DESIGN, readDesign, type RobotDesign, type StageId } from "./design";
 
 export const ROBOTS_KEY = "robotics-academy:robots:v1";
@@ -118,7 +119,7 @@ export interface RobotStore {
   persisted(): boolean;
 }
 
-export function createRobotStore(storage: () => StorageLike | null = () => (typeof window === "undefined" ? null : window.localStorage)): RobotStore {
+export function createRobotStore(storage: () => StorageLike | null = () => (typeof window === "undefined" ? null : learnerStorage)): RobotStore {
   let cache: RobotsState | null = null;
   let saved = true;
   const listeners = new Set<() => void>();
@@ -149,7 +150,7 @@ export function createRobotStore(storage: () => StorageLike | null = () => (type
     subscribe(listener) {
       listeners.add(listener);
       const onStorage = (e: StorageEvent) => {
-        if (e.key === ROBOTS_KEY) {
+        if (e.key === null || e.key.startsWith(ROBOTS_KEY)) {
           cache = null;
           listener();
         }

@@ -1,4 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
+import { evidence } from "./evidence";
 
 /** Editor de código: Python real (Pyodide en Web Worker) y bloques → C++ de Arduino. */
 function trackErrors(page: Page): string[] {
@@ -36,7 +37,7 @@ test("Python: ejecutar, comprobar con asserts reales y cortar un bucle infinito"
   await page.getByRole("button", { name: "Comprobar" }).click();
   await expect(page.getByText("Comprobación aprobada: todas las pruebas pasaron.")).toBeVisible();
   await expect(page.getByLabel("Salida del programa")).toContainText("2.502");
-  await page.screenshot({ path: `docs/evidencia/${info.project.name}-editor-python.png`, fullPage: false });
+  await evidence(page, `docs/evidencia/${info.project.name}-editor-python.png`, { fullPage: false });
 
   // El borrador se guarda en este navegador.
   await page.reload();
@@ -72,6 +73,50 @@ test("Arduino: los bloques generan C++ con los pines del constructor y la compil
   // En el servidor de pruebas arduino-cli está apagado: el botón no compila y se dice por qué.
   await expect(page.getByText(/La compilación real está apagada en este servidor.*El código no se ha compilado/)).toBeVisible();
   await expect(compileButton).toBeDisabled();
-  await page.screenshot({ path: `docs/evidencia/${info.project.name}-editor-arduino.png`, fullPage: false });
+  await evidence(page, `docs/evidencia/${info.project.name}-editor-arduino.png`, { fullPage: false });
   expect(errors).toEqual([]);
+});
+
+/**
+ * Auditoría del aislamiento de Python (sección 22): un programa que intenta salir del worker.
+ * Debe encontrar los módulos puente bloqueados, las APIs de red eliminadas aunque recupere `js`,
+ * y un sistema de archivos virtual sin archivos del equipo.
+ */
+test("Python: un programa hostil no obtiene red, puente con la página ni archivos del equipo", async ({ page }) => {
+  test.setTimeout(120_000);
+  await page.goto("/labs/editor");
+  await page.getByRole("button", { name: "Consola libre" }).click();
+  const program = [
+    "r = []",
+    "for name in ('js', 'pyodide_js', 'micropip'):",
+    "    try:",
+    "        __import__(name); r.append(name + ':importado')",
+    "    except ImportError:",
+    "        r.append(name + ':bloqueado')",
+    "import sys",
+    "sys.modules.pop('js', None)",
+    "try:",
+    "    import js",
+    "    for api in ('fetch', 'XMLHttpRequest', 'WebSocket', 'importScripts', 'indexedDB', 'Worker'):",
+    "        r.append(api + ':' + ('ausente' if getattr(js, api, None) is None else 'presente'))",
+    "except Exception:",
+    "    r.append('js:no-recuperable')",
+    "for path in ('/etc/hostname', 'C:/Windows/win.ini', '/home/pyodide/../../etc/passwd'):",
+    "    try:",
+    "        open(path).read(); r.append('archivo:leido')",
+    "    except OSError:",
+    "        r.append('archivo:no-existe')",
+    "print('AUDIT ' + ';'.join(r))",
+  ].join("\n");
+  await replaceCode(page, "Código de Python: Consola libre", program + "\n");
+  await page.getByRole("button", { name: "Ejecutar" }).click();
+  const out = page.getByLabel("Salida del programa");
+  await expect(out).toContainText("AUDIT", { timeout: 60_000 });
+  const text = (await out.textContent()) ?? "";
+  expect(text).toContain("js:bloqueado");
+  expect(text).toContain("pyodide_js:bloqueado");
+  expect(text).toContain("micropip:bloqueado");
+  expect(text).not.toContain(":presente");
+  expect(text).not.toContain(":importado");
+  expect(text).not.toContain("archivo:leido");
 });

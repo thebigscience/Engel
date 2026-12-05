@@ -11,33 +11,38 @@ import { clampParam, type ModelResult, type OutputValue, type ParamSpec } from "
 import { describeCondition, goalMet, readModelLab, type ModelLabConfig } from "@/lib/lessons/model-goals";
 import type { InteractiveBlock } from "@/lib/lessons/types";
 import { useRuntime } from "./runtime";
+import { majorVersion } from "@/lib/lessons/types";
+import { LAB_STORE, LAB_STORE_V1, migrateV1, parseLabStore, restoreEntry, withEntry, type LabStore } from "@/lib/lessons/lab-store";
+import { DEFAULT_LEARNER } from "@/lib/learner-scope";
+import { currentOwner, rawRead, rawRemove, readKey, writeKey } from "@/lib/storage";
 import s from "./model-lab.module.css";
 
-const STORE = "ra:model-lab:v1";
-
 const noopSubscribe = () => () => {};
-const readStore = () => {
-  try {
-    return localStorage.getItem(STORE);
-  } catch {
-    return null;
-  }
-};
 
-function savedFor(raw: string | null, key: string): Record<string, number> | null {
-  if (!raw) return null;
+/**
+ * Lee el almacén del alumno actual. La primera vez en el perfil principal incorpora la clave
+ * v1, que era global (lib/lessons/lab-store, SCA-14).
+ */
+function readStore(): LabStore {
+  const store = parseLabStore(readKey(LAB_STORE));
+  if (currentOwner() !== DEFAULT_LEARNER) return store;
+  const v1 = rawRead(LAB_STORE_V1);
+  if (v1 === null) return store;
+  const merged = migrateV1(v1, store);
   try {
-    return (JSON.parse(raw) as Record<string, Record<string, number>>)[key] ?? null;
+    writeKey(LAB_STORE, JSON.stringify(merged));
+    rawRemove(LAB_STORE_V1);
   } catch {
-    return null;
+    /* sin almacenamiento: se migra la próxima vez */
   }
+  return merged;
 }
 
-function save(key: string, values: Record<string, number>) {
+const readRaw = () => readKey(LAB_STORE);
+
+function save(key: string, model: string, major: number, values: Record<string, number>) {
   try {
-    const all = JSON.parse(localStorage.getItem(STORE) ?? "{}") as Record<string, Record<string, number>>;
-    all[key] = values;
-    localStorage.setItem(STORE, JSON.stringify(all));
+    writeKey(LAB_STORE, JSON.stringify(withEntry(readStore(), key, model, major, values)));
   } catch {
     /* almacenamiento no disponible: el laboratorio sigue funcionando sin guardar */
   }
@@ -131,16 +136,18 @@ export function useModelLab(block: InteractiveBlock): { ok: true; lab: ModelLabS
   const read = useMemo(() => readModelLab(block.config), [block.config]);
   const uid = useId();
   const key = `${lesson.id}/${block.id}`;
-  const raw = useSyncExternalStore(noopSubscribe, readStore, () => null);
+  const major = majorVersion(lesson.version);
+  const raw = useSyncExternalStore(noopSubscribe, readRaw, () => null);
   const restored = useMemo(() => {
     if (!read.ok) return {};
     const next = { ...read.config.initial };
-    const saved = savedFor(raw, key);
-    if (saved) for (const spec of read.config.model.params) if (typeof saved[spec.id] === "number") next[spec.id] = clampParam(spec, saved[spec.id]!);
+    const model = read.config.model;
+    const saved = raw === null && rawRead(LAB_STORE_V1) === null ? null : restoreEntry(readStore(), key, model.id, major, model.params.map((p) => p.id));
+    if (saved) for (const spec of model.params) if (typeof saved[spec.id] === "number") next[spec.id] = clampParam(spec, saved[spec.id]!);
     return next;
     // Solo al montar: después manda el estado local.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [read, key]);
+  }, [read, key, major]);
   const [edited, setValues] = useState<Record<string, number> | null>(null);
   const values = edited ?? restored;
   const [checked, setChecked] = useState<boolean | null>(null);
@@ -168,14 +175,14 @@ export function useModelLab(block: InteractiveBlock): { ok: true; lab: ModelLabS
     }
     setValues(next);
     setChecked(null);
-    save(key, next);
+    save(key, model.id, major, next);
     param(block, applied);
   }
 
   function reset() {
     setValues(config.initial);
     setChecked(null);
-    save(key, config.initial);
+    save(key, model.id, major, config.initial);
   }
 
   function check() {

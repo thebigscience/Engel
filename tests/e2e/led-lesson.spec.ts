@@ -1,4 +1,5 @@
 ﻿import { expect, test, type Page } from "@playwright/test";
+import { evidence } from "./evidence";
 
 const KEY_PREFIX = "robotics-academy:progress:v1:";
 
@@ -42,7 +43,7 @@ test.describe("Lección LED + resistencia", () => {
     await sim.getByLabel("Resistencia R (Ω)").fill("220");
     await expect(page.getByTestId("readout-current")).toHaveText("13.64 mA");
     await sim.scrollIntoViewIfNeeded();
-    await page.screenshot({ scale: "css", path: "docs/evidencia/" + test.info().project.name + "-led.png" });
+    await evidence(page, "docs/evidencia/" + test.info().project.name + "-led.png", { scale: "css" });
     await expect(page.getByTestId("overcurrent-warning")).toHaveCount(0);
 
     await sim.getByRole("button", { name: "100 Ω" }).click();

@@ -1,4 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
+import { evidence } from "./evidence";
 
 function trackErrors(page: Page): string[] {
   const errors: string[] = [];
@@ -14,7 +15,7 @@ async function noHorizontalScroll(page: Page, where: string) {
 }
 
 function shot(page: Page, project: string, name: string) {
-  return page.screenshot({ scale: "css", fullPage: true, path: `docs/evidencia/${project}-${name}.png` });
+  return evidence(page, `docs/evidencia/${project}-${name}.png`, { scale: "css", fullPage: true });
 }
 
 const block = (page: Page, name: string) => page.getByRole("group", { name: /Bloques disponibles/ }).getByRole("button", { name, exact: true });

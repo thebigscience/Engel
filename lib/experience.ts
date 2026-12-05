@@ -8,8 +8,9 @@
 import { useSyncExternalStore } from "react";
 import { ROUTE_IDS, isRouteId, type RouteId } from "@/content/routes";
 import { emitStorageChange, readKey, subscribeStorage, writeKey } from "@/lib/storage";
+import { EXPERIENCE_KEY } from "@/lib/experience-init";
 
-export const EXPERIENCE_KEY = "robotics-academy:experience:v1";
+export { EXPERIENCE_KEY };
 export const DEFAULT_ROUTE: RouteId = "line";
 
 export type Experience = "kids" | "engineering";

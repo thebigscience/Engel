@@ -1,4 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
+import { evidence } from "./evidence";
 
 /** Recorridos de las lecciones con interactivos de diseño: se resuelve cada paso bloqueado. */
 function trackErrors(page: Page): string[] {
@@ -23,7 +24,7 @@ async function clickCentered(locator: ReturnType<Page["getByRole"]>) {
   await locator.click({ timeout: 2000 });
 }
 const shot = (page: Page, project: string, name: string) =>
-  page.screenshot({ scale: "css", fullPage: true, path: `docs/evidencia/${project}-${name}.png` });
+  evidence(page, `docs/evidencia/${project}-${name}.png`, { scale: "css", fullPage: true });
 
 /** Escribe en un campo y repite hasta que la interfaz hidratada lo refleje. */
 async function fillStable(page: Page, label: string | RegExp, value: string) {

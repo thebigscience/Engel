@@ -12,6 +12,7 @@
  * - Sustitución futura (Fase 2): este adaptador se reemplaza por un repositorio remoto
  *   autenticado manteniendo el contrato de `useProgress`.
  */
+import { LEARNERS_KEY, ownerOf, parseRegistry, scopeKey } from "@/lib/learner-scope";
 import { useCallback, useSyncExternalStore } from "react";
 
 export const PROGRESS_SCHEMA_VERSION = 1;
@@ -267,11 +268,13 @@ function getBackend(): Backend {
     const probe = "robotics-academy:probe";
     storage.setItem(probe, probe);
     storage.removeItem(probe);
+    // Cada alumno de este navegador tiene su propia copia (lib/learner-scope, SCA-14).
+    const scoped = (key: string) => scopeKey(key, ownerOf(parseRegistry(storage.getItem(LEARNERS_KEY))));
     backend = {
       kind: "local",
-      get: (key) => storage.getItem(key),
-      set: (key, value) => storage.setItem(key, value),
-      remove: (key) => storage.removeItem(key),
+      get: (key) => storage.getItem(scoped(key)),
+      set: (key, value) => storage.setItem(scoped(key), value),
+      remove: (key) => storage.removeItem(scoped(key)),
     };
   } catch {
     backend = memoryBackend;

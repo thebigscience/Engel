@@ -1,4 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
+import { evidence } from "./evidence";
 
 /** Laboratorio del puente H: interruptores, corto y el TB6612FNG contra su tabla. */
 function trackErrors(page: Page): string[] {
@@ -42,7 +43,7 @@ test("Puente H: diagonales, freno y corto con cuatro interruptores", async ({ pa
   await expect(page.getByText("Corto: VM unido a GND")).toBeVisible();
   await expect(page.getByRole("img", { name: /Corto: VM unido a GND/ })).toBeVisible();
   await noHorizontalScroll(page, "puente H, corto");
-  await page.screenshot({ scale: "css", fullPage: true, path: `docs/evidencia/${info.project.name}-lab-puente-h-corto.png` });
+  await evidence(page, `docs/evidencia/${info.project.name}-lab-puente-h-corto.png`, { scale: "css", fullPage: true });
   expect(errors).toEqual([]);
 });
 
@@ -64,7 +65,7 @@ test("Puente H: el TB6612FNG sigue su tabla de verdad y promedia con PWM", async
   await expect(table.locator('tr[aria-current="true"]')).toContainText("Freno corto");
   await expect(page.getByRole("img", { name: /3 periodos de PWM al 25 %/ })).toBeVisible();
   await noHorizontalScroll(page, "puente H, TB6612FNG");
-  await page.screenshot({ scale: "css", fullPage: true, path: `docs/evidencia/${info.project.name}-lab-puente-h-tb6612.png` });
+  await evidence(page, `docs/evidencia/${info.project.name}-lab-puente-h-tb6612.png`, { scale: "css", fullPage: true });
 
   // La combinación que la hoja no lista.
   await page.getByLabel("AIN1").selectOption("L");

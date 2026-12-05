@@ -1,4 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
+import { evidence } from "./evidence";
 
 function trackErrors(page: Page): string[] {
   const errors: string[] = [];
@@ -30,7 +31,7 @@ test("Laboratorios interactivos calculan con el modelo", async ({ page }, info) 
   await page.getByLabel("Conectar una carga RL en paralelo con R2").check();
   await expect(page.getByText(/La carga bajó Vout/)).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth)).toBe(true);
-  await page.screenshot({ scale: "css", fullPage: true, path: `docs/evidencia/${p}-lab-divisor.png` });
+  await evidence(page, `docs/evidencia/${p}-lab-divisor.png`, { scale: "css", fullPage: true });
 
   await page.goto("/labs/pwm");
   await setExact(page, /Ciclo de trabajo, valor exacto/, "25", /^1\.250 V$/);
@@ -48,6 +49,6 @@ test("Laboratorios interactivos calculan con el modelo", async ({ page }, info) 
 
   await page.goto("/labs/diferencial");
   await setExact(page, /Rueda izquierda vL, valor exacto/, "0.3", /Recta \(infinito\)/);
-  await page.screenshot({ scale: "css", fullPage: true, path: `docs/evidencia/${p}-lab-diferencial.png` });
+  await evidence(page, `docs/evidencia/${p}-lab-diferencial.png`, { scale: "css", fullPage: true });
   expect(errors).toEqual([]);
 });

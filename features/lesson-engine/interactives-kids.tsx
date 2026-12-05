@@ -1,10 +1,9 @@
 "use client";
 /**
  * Interactivos Kids manipulables (unidades 4 y 5):
- * - kids-wheels: elegir cómo gira cada rueda y ver la trayectoria. El tipo de movimiento lo
- *   decide la cinemática diferencial (simulators/diff-drive.ts), no la interfaz.
- * - kids-line-sensor: pasear un sensor sobre el tapete, leer su «oscuridad» y elegir el
- *   umbral que separa la línea negra del piso (mezcla por cobertura de simulators/line-follower.ts).
+ * - kids-wheels: elegir cómo gira cada rueda y ver la trayectoria.
+ * - kids-line-sensor: pasear un sensor sobre el tapete, leer su «oscuridad» y elegir el umbral.
+ * Toda la física está en simulators/kids-robot.ts (SCA-33); aquí solo se dibuja.
  */
 import { useEffect, useId, useRef, useState } from "react";
 import {
@@ -19,6 +18,7 @@ import {
   readKidsWheelsGoal,
   type KidsMotion,
 } from "@/lib/lessons/interactive-goals";
+import { kidsSurfaceAt } from "@/simulators/kids-robot";
 import type { InteractiveBlock } from "@/lib/lessons/types";
 import { useRuntime } from "./runtime";
 import { usePrefersReducedMotion } from "./useReducedMotion";
@@ -264,8 +264,8 @@ export function KidsLineSensor({ block }: { block: InteractiveBlock }) {
 
 const SURFACE_NAMES: Record<string, string> = { blanco: "Piso blanco", gris: "Mancha gris", negro: "Cinta negra" };
 
+const SURFACE_PHRASE = { blanco: "el piso blanco", gris: "la mancha gris", negro: "la cinta negra" } as const;
+
 function surfaceAt(x: number): string {
-  if (Math.abs(x - KIDS_MAT.tapeCenter) <= KIDS_MAT.tapeWidth / 2) return "la cinta negra";
-  if (x >= KIDS_MAT.gray[0] && x <= KIDS_MAT.gray[1]) return "la mancha gris";
-  return "el piso blanco";
+  return SURFACE_PHRASE[kidsSurfaceAt(x)];
 }

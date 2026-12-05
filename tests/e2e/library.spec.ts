@@ -1,4 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
+import { evidence } from "./evidence";
 
 /** Atlas de componentes: navegación, búsqueda, capa educativa y fichas con citas. */
 function trackErrors(page: Page): string[] {
@@ -20,7 +21,7 @@ test("Atlas: buscar por señal, abrir la ficha y ver de dónde sale cada dato", 
   await expect(page.getByRole("heading", { level: 1, name: "Componentes con su hoja de datos" })).toBeVisible();
   await expect(page.getByText("6 fichas")).toBeVisible();
   await noHorizontalScroll(page, "listado");
-  await page.screenshot({ scale: "css", fullPage: true, path: `docs/evidencia/${info.project.name}-biblioteca.png` });
+  await evidence(page, `docs/evidencia/${info.project.name}-biblioteca.png`, { scale: "css", fullPage: true });
 
   // Espera la hidratación: la búsqueda filtra al escribir.
   await expect(async () => {
@@ -64,7 +65,7 @@ test("Atlas: el TB6612FNG muestra su tabla de verdad y precauciones", async ({ p
   await expect(page).toHaveURL(/\/labs\/pwm$/);
   await page.goto("/biblioteca/tb6612fng");
   await noHorizontalScroll(page, "ficha TB6612FNG");
-  await page.screenshot({ scale: "css", fullPage: true, path: `docs/evidencia/${info.project.name}-biblioteca-tb6612.png` });
+  await evidence(page, `docs/evidencia/${info.project.name}-biblioteca-tb6612.png`, { scale: "css", fullPage: true });
   expect(errors).toEqual([]);
 });
 

@@ -1,4 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
+import { evidence } from "./evidence";
 
 /** Line 4 · Motores: puente H a mano, TB6612FNG, corriente de arranque y diagnóstico. */
 function trackErrors(page: Page): string[] {
@@ -96,7 +97,7 @@ test("Line 4: puente H, TB6612FNG, corriente de arranque y prueba de motor", asy
   await expect(freno.getByRole("status")).toHaveText("Puente correcto.");
   await expect(next(page)).toBeEnabled();
   await noHorizontalScroll(page, "motores: puente");
-  await page.screenshot({ scale: "css", fullPage: true, path: `docs/evidencia/${info.project.name}-motores-puente.png` });
+  await evidence(page, `docs/evidencia/${info.project.name}-motores-puente.png`, { scale: "css", fullPage: true });
   await clickCentered(next(page));
 
   // Tabla del driver y meta con promedio.
@@ -125,7 +126,7 @@ test("Line 4: puente H, TB6612FNG, corriente de arranque y prueba de motor", asy
   await expect(driver.getByRole("status")).toHaveText("Puente correcto.");
   await expect(driver.getByText("Promedio en el motor: -3.7 V.", { exact: false })).toBeVisible();
   await noHorizontalScroll(page, "motores: driver");
-  await page.screenshot({ scale: "css", fullPage: true, path: `docs/evidencia/${info.project.name}-motores-driver.png` });
+  await evidence(page, `docs/evidencia/${info.project.name}-motores-driver.png`, { scale: "css", fullPage: true });
   await clickCentered(next(page));
 
   // Corriente de arranque: primero el error de dividir al revés.

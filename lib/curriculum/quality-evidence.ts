@@ -27,6 +27,7 @@ export const SCIENCE_TEST_FILES = [
   "tests/unit/sensor-labs.test.ts",
   "tests/unit/breadboard.test.ts",
   "tests/unit/vision.test.ts",
+  "tests/unit/kids-robot.test.ts",
 ] as const;
 
 /** Motores interactivos propios y el módulo de simulación que usan (features/lesson-engine). */
@@ -47,7 +48,9 @@ export const ENGINE_MODULES: Readonly<Record<string, string>> = {
   // Bancos de trabajo: sus pruebas importan el motor en vez de nombrar el id del modelo.
   "conv-bench": "@/simulators/workbench/convolution",
   "kalman-bench": "@/simulators/workbench/kalman",
-  // kids-wheels y kids-line-sensor calculan dentro del componente: no hay módulo que probar.
+  // Modelos Kids extraídos de la interfaz (SCA-33).
+  "kids-wheels": "@/simulators/kids-robot",
+  "kids-line-sensor": "@/simulators/kids-robot",
 };
 
 export const A11Y_RESULTS = "docs/evidencia/a11y-lecciones.json";

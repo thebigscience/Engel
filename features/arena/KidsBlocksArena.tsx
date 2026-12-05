@@ -6,6 +6,7 @@
  * reproduce paso a paso, resaltando el bloque que se ejecuta. El robot hace exactamente
  * lo que dice el programa, incluso chocar.
  */
+import { learnerStorage } from "@/lib/storage";
 import { useEffect, useMemo, useState, type ReactNode } from "react";
 import {
   KIDS_LEVELS,
@@ -88,7 +89,7 @@ function loadSolved(): string[] {
     const raw =
       typeof window === "undefined"
         ? null
-        : window.localStorage.getItem(STORAGE);
+        : learnerStorage.getItem(STORAGE);
     const v: unknown = raw ? JSON.parse(raw) : [];
     return Array.isArray(v)
       ? v.filter((x): x is string => typeof x === "string")
@@ -146,7 +147,7 @@ export function KidsBlocksArena({
         if (prev.includes(level.id)) return prev;
         const next = [...prev, level.id];
         try {
-          window.localStorage.setItem(STORAGE, JSON.stringify(next));
+          learnerStorage.setItem(STORAGE, JSON.stringify(next));
         } catch {
           /* sin almacenamiento: queda en esta visita */
         }

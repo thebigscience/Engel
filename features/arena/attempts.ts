@@ -3,6 +3,8 @@
  * Lógica pura + un adaptador de almacenamiento inyectable para poder probarlo.
  * Cada arena tiene su propia clave y un máximo de intentos para no crecer sin límite.
  */
+import { learnerStorage } from "@/lib/storage";
+
 export const MAX_ATTEMPTS = 30;
 
 export interface StorageLike {
@@ -23,7 +25,7 @@ export interface AttemptStore<T> {
 export function createAttemptStore<T extends { id: string }>(
   key: string,
   isValid: (x: unknown) => x is T,
-  storage: () => StorageLike | null = () => (typeof window === "undefined" ? null : window.localStorage),
+  storage: () => StorageLike | null = () => (typeof window === "undefined" ? null : learnerStorage),
 ): AttemptStore<T> {
   function load(): T[] {
     const s = storage();
@@ -71,7 +73,7 @@ export function createAttemptStore<T extends { id: string }>(
       listeners.add(listener);
       // Otra pestaña modificó el historial.
       const onStorage = (e: StorageEvent) => {
-        if (e.key === key) {
+        if (e.key === null || e.key.startsWith(key)) {
           cache = null;
           listener();
         }

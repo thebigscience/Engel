@@ -1,4 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
+import { evidence } from "./evidence";
 import { readFile } from "node:fs/promises";
 
 /** Constructor de robots: revisión con citas, materiales, cableado, pruebas por etapas y guardado local. */
@@ -64,7 +65,7 @@ test("constructor: compatibilidad con citas, materiales, cableado, pruebas y gua
   await ohms.fill("8");
   await expect(verdict(page)).toHaveText("Listo para armar");
   await noHorizontalScroll(page, "constructor: revisión");
-  await page.screenshot({ scale: "css", fullPage: true, path: `docs/evidencia/${info.project.name}-robots-esp32.png` });
+  await evidence(page, `docs/evidencia/${info.project.name}-robots-esp32.png`, { scale: "css", fullPage: true });
 
   // Vuelve al UNO con color: sin adaptar el módulo es un error.
   await page.getByLabel("Placa", { exact: true }).selectOption("arduino-uno-r3");
@@ -102,7 +103,7 @@ test("constructor: compatibilidad con citas, materiales, cableado, pruebas y gua
   await expect(outputs.getByText("1 de 6")).toBeVisible();
   await expect(outputs.getByText("El ID vale 0x44")).toBeVisible();
   await noHorizontalScroll(page, "constructor: pruebas");
-  await page.screenshot({ scale: "css", fullPage: true, path: `docs/evidencia/${info.project.name}-robots-pruebas.png` });
+  await evidence(page, `docs/evidencia/${info.project.name}-robots-pruebas.png`, { scale: "css", fullPage: true });
 
   // Un error bloquea marcar etapas.
   await page.getByLabel("Driver de motores").selectOption("ninguno");

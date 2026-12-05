@@ -2,20 +2,22 @@
  * Compilación real con arduino-cli, solo en el servidor y solo si se habilita explícitamente.
  *
  * Requisitos para que esté disponible:
- * - variable de entorno ARDUINO_CLI_ENABLE=1 (apagada por defecto, también en producción);
- * - arduino-cli instalado (en el PATH o en ARDUINO_CLI_PATH) con el núcleo arduino:avr
- *   (`arduino-cli core install arduino:avr`, lo instala la persona que administra el equipo).
+ * - ARDUINO_CLI_ENABLE=1 (apagada por defecto, también en producción);
+ * - un modo de aislamiento (lib/codegen/compile-sandbox.ts): `ARDUINO_SANDBOX=docker` con la
+ *   imagen fijada por digest, que es el único modo para alumnos, o `local-trusted` para que quien
+ *   administra pruebe en su máquina (rechazado con NODE_ENV=production).
  *
- * Medidas: el sketch pasa antes por checkSketch (lista blanca del preprocesador); se compila en
- * una carpeta temporal propia que se borra al terminar; un solo trabajo a la vez; límite de tiempo;
- * sin shell; entorno mínimo; solo la placa arduino:avr:uno; la salida se limpia de rutas.
- * Solo se compila: nunca se sube nada a una placa ni se ejecuta el binario.
+ * Medidas comunes: el sketch pasa antes por checkSketch (lista blanca del preprocesador); se
+ * compila en una carpeta temporal propia que se borra al terminar; un solo trabajo a la vez;
+ * límite de tiempo; sin shell; entorno mínimo; solo la placa arduino:avr:uno; salida acotada y
+ * limpia de rutas. Solo se compila: nunca se sube nada a una placa ni se ejecuta el binario.
  */
 import { spawn, spawnSync } from "node:child_process";
 import { mkdtemp, rm, writeFile, mkdir } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { checkSketch, sanitizeCompilerOutput } from "./sketch-guard";
+import { createOutputCollector, dockerClientEnv, dockerRunArgs, jobName, sandboxDecision } from "./compile-sandbox";
 
 export const ALLOWED_FQBN = ["arduino:avr:uno"] as const;
 export const COMPILE_TIMEOUT_MS = 120_000;
@@ -48,13 +50,18 @@ function minimalEnv(): NodeJS.ProcessEnv {
 let cached: { at: number; value: Availability } | null = null;
 
 export function compilerAvailability(): Availability {
-  if (process.env.ARDUINO_CLI_ENABLE !== "1") {
-    return { available: false, reason: "La compilación real está apagada en este servidor (ARDUINO_CLI_ENABLE no vale 1)." };
-  }
+  const decision = sandboxDecision(process.env);
+  if (!decision.allowed) return { available: false, reason: decision.reason };
   if (cached && Date.now() - cached.at < 60_000) return cached.value;
-  const r = spawnSync(cliPath(), ["version"], { encoding: "utf8", timeout: 15_000, shell: false, env: minimalEnv() });
-  const value: Availability =
-    r.status === 0 && r.stdout ? { available: true, version: r.stdout.trim().split("\n")[0]! } : { available: false, reason: "arduino-cli no está instalado o no se encontró en este servidor." };
+  let value: Availability;
+  if (decision.mode === "docker") {
+    const image = process.env.ARDUINO_SANDBOX_IMAGE!;
+    const r = spawnSync("docker", ["image", "inspect", "--format", "{{.Id}}", image], { encoding: "utf8", timeout: 15_000, shell: false, env: dockerClientEnv(process.env) });
+    value = r.status === 0 ? { available: true, version: `contenedor aislado ${image.split("@")[0]}` } : { available: false, reason: "Docker o la imagen del compilador aislado no están disponibles en este servidor." };
+  } else {
+    const r = spawnSync(/*turbopackIgnore: true*/ cliPath(), ["version"], { encoding: "utf8", timeout: 15_000, shell: false, env: minimalEnv() });
+    value = r.status === 0 && r.stdout ? { available: true, version: r.stdout.trim().split(/\r?\n/)[0]! } : { available: false, reason: "arduino-cli no está instalado o no se encontró en este servidor." };
+  }
   cached = { at: Date.now(), value };
   return value;
 }
@@ -85,21 +92,25 @@ export async function compileSketch(code: string, fqbn: string): Promise<Compile
     const dir = join(root, "sketch");
     await mkdir(dir);
     await writeFile(join(dir, "sketch.ino"), code, "utf8");
+    const docker = sandboxDecision(process.env).mode === "docker";
+    const name = jobName();
+    const [cmd, args, env] = docker
+      ? ["docker", dockerRunArgs({ image: process.env.ARDUINO_SANDBOX_IMAGE!, hostSketchDir: dir, fqbn, name }), dockerClientEnv(process.env)]
+      : [cliPath(), ["compile", "--fqbn", fqbn, "--no-color", dir], minimalEnv()];
     const { status, text } = await new Promise<{ status: number | null; text: string }>((resolve) => {
-      const child = spawn(cliPath(), ["compile", "--fqbn", fqbn, "--no-color", dir], { shell: false, env: minimalEnv(), windowsHide: true });
-      let text = "";
-      const add = (b: Buffer) => {
-        if (text.length < 200_000) text += b.toString("utf8");
-      };
-      child.stdout.on("data", add);
-      child.stderr.on("data", add);
+      const child = spawn(cmd, args, { shell: false, env, windowsHide: true });
+      const out = createOutputCollector();
+      child.stdout.on("data", out.add);
+      child.stderr.on("data", out.add);
       const timer = setTimeout(() => {
         child.kill();
-        text += "\n[compilación detenida: superó el tiempo límite]";
+        // Matar el cliente no detiene el contenedor: se mata por nombre.
+        if (docker) spawn("docker", ["kill", name], { shell: false, env: dockerClientEnv(process.env), windowsHide: true }).on("error", () => {});
+        out.add(`\n[compilación detenida: superó el tiempo límite]`);
       }, COMPILE_TIMEOUT_MS);
       child.on("close", (status) => {
         clearTimeout(timer);
-        resolve({ status, text });
+        resolve({ status, text: out.text() });
       });
       child.on("error", (e) => {
         clearTimeout(timer);

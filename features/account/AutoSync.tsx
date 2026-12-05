@@ -7,6 +7,7 @@
 import { useEffect } from "react";
 import { getSupabase, useSession } from "@/lib/supabase/client";
 import { subscribeStorage } from "@/lib/storage";
+import { setAccount } from "@/lib/learners";
 import { setSyncState } from "./sync-store";
 
 let inFlight = false;
@@ -31,8 +32,14 @@ export async function runSync(): Promise<void> {
 }
 
 export function AutoSync() {
-  const { session } = useSession();
+  const { ready, session } = useSession();
   const userId = session?.user.id ?? null;
+  // Cada cuenta guarda en su propio espacio (SCA-14). Al iniciar o cerrar sesión cambia el
+  // dueño de los datos; se recarga para que ninguna pantalla conserve los del anterior.
+  useEffect(() => {
+    if (!ready) return;
+    if (setAccount(userId)) window.location.reload();
+  }, [ready, userId]);
   useEffect(() => {
     if (!userId) return;
     void runSync();

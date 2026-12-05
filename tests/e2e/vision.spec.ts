@@ -1,4 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
+import { evidence } from "./evidence";
 
 /** Vision Studio con OpenCV.js real cargado en el navegador. */
 function trackErrors(page: Page): string[] {
@@ -31,6 +32,6 @@ test("Vision Studio: OpenCV.js resuelve la sombra con umbral adaptativo y detect
   await expect(page.getByRole("tabpanel")).toContainText("NO se ejecuta en esta página");
   await expect(page.getByRole("tabpanel")).toContainText("cv2.inRange(hsv");
   await page.getByRole("region", { name: "Etapas del pipeline" }).scrollIntoViewIfNeeded();
-  await page.screenshot({ path: `docs/evidencia/${info.project.name}-vision-studio.png`, fullPage: false });
+  await evidence(page, `docs/evidencia/${info.project.name}-vision-studio.png`, { fullPage: false });
   expect(errors).toEqual([]);
 });

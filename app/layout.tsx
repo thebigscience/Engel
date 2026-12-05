@@ -4,6 +4,7 @@ import { Fredoka, IBM_Plex_Mono, IBM_Plex_Sans, Lexend } from "next/font/google"
 import { AppShell } from "@/components/shell/AppShell";
 import { THEME_INIT_SCRIPT } from "@/components/shell/theme";
 import { PREFS_INIT_SCRIPT } from "@/lib/preferences-init";
+import { EXPERIENCE_INIT_SCRIPT } from "@/lib/experience-init";
 import "./globals.css";
 
 // Tipografía (licencia SIL OFL; next/font las aloja con el sitio, sin peticiones a terceros
@@ -41,7 +42,7 @@ export default function RootLayout({ children }: Readonly<{ children: ReactNode 
   return (
     <html lang="es" suppressHydrationWarning className={`${fredoka.variable} ${lexend.variable} ${plexSans.variable} ${plexMono.variable}`}>
       <head>
-        <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT + PREFS_INIT_SCRIPT }} />
+        <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT + PREFS_INIT_SCRIPT + EXPERIENCE_INIT_SCRIPT }} />
       </head>
       <body>
         <AppShell>{children}</AppShell>

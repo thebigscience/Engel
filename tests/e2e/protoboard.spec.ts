@@ -1,4 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
+import { evidence } from "./evidence";
 
 /** Protoboard: montaje con teclado, lecturas del multímetro y avisos del modelo nodal. */
 function trackErrors(page: Page): string[] {
@@ -59,7 +60,7 @@ test("Protoboard: medir, detectar un LED sin resistencia y montar un circuito co
   await expect(ledRow).toContainText("13.60 mA");
   await meter.getByLabel("Amperímetro en serie con").selectOption("LED1");
   await expect(display).toHaveText("13.60 mA");
-  await page.screenshot({ path: `docs/evidencia/${info.project.name}-lab-protoboard.png`, fullPage: false });
+  await evidence(page, `docs/evidencia/${info.project.name}-lab-protoboard.png`, { fullPage: false });
 
   // Óhmetro: con la fuente encendida se niega a medir; apagada, mide.
   await meter.getByRole("radio", { name: "Resistencia (Ω)" }).click();

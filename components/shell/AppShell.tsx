@@ -44,23 +44,52 @@ function pathActive(pathname: string, href: string): boolean {
 
 const DESKTOP_QUERY = "(min-width: 1024px)";
 
+/**
+ * Shell del layout. El inicio («/») no lo usa: su ruta llega en `?ruta=` y solo la página la
+ * conoce en el servidor, así que la propia página dibuja su shell con `HomeShell` (SCA-34). Si
+ * el layout lo dibujara, el servidor no vería la consulta, pintaría Engineering y al hidratar
+ * cambiaría a Kids.
+ */
 export function AppShell({ children }: { children: ReactNode }) {
   const pathname = usePathname();
+  if (pathname === "/") return <>{children}</>;
+  return <RoutedShell pathname={pathname}>{children}</RoutedShell>;
+}
+
+/** Shell del inicio con la ruta que la página leyó de la URL en el servidor. */
+export function HomeShell({ route, children }: { route: RouteId; children: ReactNode }) {
+  return (
+    <ShellFrame pathname="/" route={route}>
+      {children}
+    </ShellFrame>
+  );
+}
+
+function RoutedShell({ pathname, children }: { pathname: string; children: ReactNode }) {
+  const stored = useStoredRoute();
+  const search = useLocationSearch();
+  const route = routeForPath(pathname, search, stored);
+  const isCoach = pathname === "/coach" || pathname.startsWith("/coach/");
+
+  // Las páginas propias de una ruta la recuerdan para las páginas compartidas (cuenta, ayuda).
+  // En «/» lo hace la propia página (RememberRoute), que conoce la ruta elegida en la URL.
+  useEffect(() => {
+    if (!isCoach && route !== stored) rememberRoute(route);
+  }, [isCoach, route, stored]);
+
+  return (
+    <ShellFrame pathname={pathname} route={route}>
+      {children}
+    </ShellFrame>
+  );
+}
+
+function ShellFrame({ pathname, route, children }: { pathname: string; route: RouteId; children: ReactNode }) {
   const isCoach = pathname === "/coach" || pathname.startsWith("/coach/");
   const [open, setOpen] = useState(false);
   const closeRef = useRef<HTMLButtonElement>(null);
   const menuRef = useRef<HTMLButtonElement>(null);
-  const stored = useStoredRoute();
-  const search = useLocationSearch();
-  const route = routeForPath(pathname, search, stored);
   const kids = experienceOf(route) === "kids";
-
-  // Las páginas propias de una ruta la recuerdan para las páginas compartidas (cuenta, ayuda).
-  // En «/» lo hace la propia página (RememberRoute), que conoce la ruta elegida en la URL: si
-  // el shell lo hiciera aquí podría sobrescribir esa elección con la ruta anterior.
-  useEffect(() => {
-    if (!isCoach && pathname !== "/" && route !== stored) rememberRoute(route);
-  }, [isCoach, pathname, route, stored]);
 
   const nav = isCoach ? COACH_NAV : engineeringNav(route);
   const home = isCoach ? "/coach" : `/?ruta=${route}`;

@@ -1,4 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
+import { evidence } from "./evidence";
 
 /** Recoge errores de consola y de página (incluye errores de hidratación de React). */
 function trackErrors(page: Page): string[] {
@@ -15,7 +16,7 @@ async function noHorizontalScroll(page: Page, where: string) {
 }
 
 function shot(page: Page, project: string, name: string) {
-  return page.screenshot({ scale: "css", fullPage: true, path: `docs/evidencia/${project}-${name}.png` });
+  return evidence(page, `docs/evidencia/${project}-${name}.png`, { scale: "css", fullPage: true });
 }
 
 const next = (page: Page) => page.getByRole("button", { name: "Siguiente", exact: true });

@@ -2,6 +2,7 @@ import { ROUTE_PATHS } from "@/content/lessons/route-path";
 import Link from "next/link";
 import { RobotBlueprint } from "@/components/illustrations/RobotBlueprint";
 import { NextMissionCard, RouteProgressSummary } from "@/components/progress/LessonProgress";
+import { HomeShell } from "@/components/shell/AppShell";
 import { RememberRoute } from "@/components/shell/RememberRoute";
 import { EmptyState } from "@/components/ui";
 import { KidsHome } from "@/features/kids/KidsHome";
@@ -22,10 +23,10 @@ export default async function HomePage({
   if (routeId === "kids") {
     // Kids no recibe un tablero: la siguiente misión, su objetivo y un botón (plan §7.2).
     return (
-      <>
+      <HomeShell route="kids">
         {remember}
         <KidsHome />
-      </>
+      </HomeShell>
     );
   }
 
@@ -35,6 +36,7 @@ export default async function HomePage({
   // Una acción principal (la siguiente lección) y el progreso discreto; el resto vive en
   // Aprender, Laboratorio y Mis proyectos.
   return (
+    <HomeShell route={routeId}>
     <div className="page page--home" data-route={routeId}>
       {remember}
       <section className="hero" aria-labelledby="hero-title">
@@ -62,5 +64,6 @@ export default async function HomePage({
         <figcaption>Plano ilustrativo del robot de la ruta.</figcaption>
       </figure>
     </div>
+    </HomeShell>
   );
 }

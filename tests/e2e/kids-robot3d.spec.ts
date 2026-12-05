@@ -1,4 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
+import { evidence } from "./evidence";
 
 /**
  * Mi robot 3D: armado guiado completo con botones (sin depender del ratón sobre la vista 3D),
@@ -47,7 +48,7 @@ test("Mi robot: armar paso a paso, conectar, probar y llevarlo a la pista", asyn
   }
   await page.getByRole("button", { name: "¿Está listo para la pista?" }).click();
   await expect(page.getByText(/Bien: Tu robot está completo y conectado/)).toBeVisible();
-  await page.screenshot({ scale: "css", path: `docs/evidencia/${info.project.name}-kids-mi-robot-3d.png` });
+  await evidence(page, `docs/evidencia/${info.project.name}-kids-mi-robot-3d.png`, { scale: "css" });
 
   // Se guarda: al recargar sigue armado.
   await page.reload();

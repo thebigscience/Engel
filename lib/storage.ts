@@ -5,6 +5,8 @@
  * Fase 2: los repositorios remotos autenticados sustituyen este adaptador.
  */
 
+import { LEARNERS_KEY, logicalKey, ownerOf, parseRegistry, scopeKey } from "@/lib/learner-scope";
+
 export type StorageKind = "local" | "memory";
 
 interface Backend {
@@ -50,7 +52,68 @@ export function storageKind(): StorageKind {
   return resolve().kind;
 }
 
+/**
+ * Dueño actual de los datos del alumno (lib/learner-scope). Se lee en cada acceso: cambiar de
+ * alumno no deja datos del anterior en una caché.
+ */
+export function currentOwner(): string {
+  try {
+    return ownerOf(parseRegistry(resolve().get(LEARNERS_KEY)));
+  } catch {
+    return ownerOf(parseRegistry(null));
+  }
+}
+
 export function readKey(key: string): string | null {
+  try {
+    return resolve().get(scopeKey(key, currentOwner()));
+  } catch {
+    return null;
+  }
+}
+
+export function writeKey(key: string, value: string): void {
+  const physical = scopeKey(key, currentOwner());
+  try {
+    resolve().set(physical, value);
+  } catch {
+    backend = memoryBackend;
+    memoryBackend.set(physical, value);
+  }
+}
+
+export function removeKey(key: string): void {
+  const physical = scopeKey(key, currentOwner());
+  try {
+    resolve().remove(physical);
+  } catch {
+    memoryBackend.remove(physical);
+  }
+}
+
+/** Claves lógicas del alumno actual que empiezan por `prefix`. */
+export function listKeys(prefix: string): string[] {
+  try {
+    const owner = currentOwner();
+    return resolve()
+      .keys()
+      .map((k) => logicalKey(k, owner))
+      .filter((k): k is string => k !== null && k.startsWith(prefix));
+  } catch {
+    return [];
+  }
+}
+
+/** Claves físicas sin alcance (solo para administrar perfiles). */
+export function rawKeys(): string[] {
+  try {
+    return resolve().keys();
+  } catch {
+    return [];
+  }
+}
+
+export function rawRead(key: string): string | null {
   try {
     return resolve().get(key);
   } catch {
@@ -58,16 +121,15 @@ export function readKey(key: string): string | null {
   }
 }
 
-export function writeKey(key: string, value: string): void {
+export function rawWrite(key: string, value: string): void {
   try {
     resolve().set(key, value);
   } catch {
-    backend = memoryBackend;
     memoryBackend.set(key, value);
   }
 }
 
-export function removeKey(key: string): void {
+export function rawRemove(key: string): void {
   try {
     resolve().remove(key);
   } catch {
@@ -75,15 +137,15 @@ export function removeKey(key: string): void {
   }
 }
 
-export function listKeys(prefix: string): string[] {
-  try {
-    return resolve()
-      .keys()
-      .filter((k) => k.startsWith(prefix));
-  } catch {
-    return [];
-  }
-}
+/** Almacenamiento con el alcance del alumno actual, con la forma de `localStorage`. */
+export const learnerStorage = {
+  getItem: (key: string) => readKey(key),
+  setItem: (key: string, value: string) => {
+    // Igual que localStorage, falla si no se puede guardar: quien llama decide cómo avisar.
+    resolve().set(scopeKey(key, currentOwner()), value);
+  },
+  removeItem: (key: string) => removeKey(key),
+};
 
 const listeners = new Set<() => void>();
 

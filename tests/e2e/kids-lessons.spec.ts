@@ -1,4 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
+import { evidence } from "./evidence";
 
 /** Kids 4 (ruedas) y Kids 5 (sensor de línea): interactivos manipulables evaluados por el modelo. */
 function trackErrors(page: Page): string[] {
@@ -16,7 +17,7 @@ async function noHorizontalScroll(page: Page, where: string) {
 
 const next = (page: Page) => page.getByRole("button", { name: "Siguiente", exact: true });
 const shot = (page: Page, project: string, name: string) =>
-  page.screenshot({ scale: "css", fullPage: true, path: `docs/evidencia/${project}-${name}.png` });
+  evidence(page, `docs/evidencia/${project}-${name}.png`, { scale: "css", fullPage: true });
 
 /** En el servidor de desarrollo la insignia de Next.js tapa la esquina inferior izquierda en móvil. */
 async function clickCentered(locator: ReturnType<Page["getByRole"]>) {

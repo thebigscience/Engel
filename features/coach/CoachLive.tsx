@@ -28,9 +28,28 @@ interface Assignment {
 const ROUTE_LABEL: Record<Route, string> = { kids: "RoboLine Kids", line: "Rescue Line", maze: "Rescue Maze" };
 const STATUS_LABEL = { completada: "Completada", "en-curso": "En curso", nueva: "Sin empezar" } as const;
 
+/**
+ * Tres estados (SCA-16): sin cuenta en línea configurada, sin sesión y con sesión. Solo el
+ * último muestra equipos, y son los reales. El ejemplo con datos inventados está en /coach/demo
+ * y aquí solo se enlaza cuando no hay sesión.
+ */
 export function CoachLive() {
   const { configured, ready, session } = useSession();
-  if (!ready || !configured) return null;
+  if (!ready) return <p className={styles.muted}>Comprobando la sesión…</p>;
+  if (!configured) {
+    return (
+      <section className={styles.panel} aria-labelledby="coach-off">
+        <h2 id="coach-off" className={styles.h2}>
+          La cuenta en línea todavía no está activada
+        </h2>
+        <p>Sin cuentas no hay equipos reales que mostrar: el avance de cada alumno vive solo en su navegador.</p>
+        <p className={styles.muted}>Para la administración: los pasos para activarla están en <code>docs/SUPABASE_SETUP.md</code>.</p>
+        <Link href="/coach/demo" className="btn btn--secondary">
+          Ver el panel con datos de demostración
+        </Link>
+      </section>
+    );
+  }
   if (!session) {
     return (
       <section className={styles.panel} aria-labelledby="coach-login">
@@ -38,9 +57,14 @@ export function CoachLive() {
           Tus equipos reales
         </h2>
         <p>Inicia sesión con tu cuenta de coach para ver y gestionar tus equipos.</p>
-        <Link href="/cuenta" className="btn btn--primary">
-          Iniciar sesión
-        </Link>
+        <div className={styles.actions}>
+          <Link href="/cuenta" className="btn btn--primary">
+            Iniciar sesión
+          </Link>
+          <Link href="/coach/demo" className="btn btn--secondary">
+            Ver el panel con datos de demostración
+          </Link>
+        </div>
       </section>
     );
   }

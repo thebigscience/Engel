@@ -1,4 +1,5 @@
 import { expect, test, type Page, type TestInfo } from "@playwright/test";
+import { evidence } from "./evidence";
 
 /**
  * Recorridos de usabilidad por persona (sección 25 del encargo). Cada recorrido sigue lo que
@@ -23,7 +24,7 @@ async function shot(page: Page, info: TestInfo, name: string) {
   // El menú lateral de móvil y tableta se cierra con una transición: la captura espera a que termine.
   await expect(page.locator(".shell")).toHaveAttribute("data-drawer", "closed");
   await page.waitForFunction(() => document.getAnimations().every((a) => a.playState !== "running"));
-  await page.screenshot({ scale: "css", fullPage: false, path: `docs/evidencia/personas/${info.project.name}-${name}.png` });
+  await evidence(page, `docs/evidencia/personas/${info.project.name}-${name}.png`, { scale: "css", fullPage: false });
 }
 
 async function fits(page: Page, where: string) {
@@ -35,14 +36,8 @@ const sidebar = (page: Page) => page.getByRole("complementary", { name: "Navegac
 
 /** Kids usa su propio shell: pestañas arriba (o abajo en teléfono) en lugar del menú lateral. */
 async function isKids(page: Page): Promise<boolean> {
-  const shell = page.locator('.shell[data-experience="kids"]');
-  // «/» es estático: la ruta de la URL se lee al hidratar y hasta entonces se ve el shell general.
-  // Si la URL pide Kids, se espera a que aparezca su shell en vez de decidir antes de hidratar.
-  if (new URL(page.url()).searchParams.get("ruta") === "kids") {
-    await expect(shell).toBeVisible();
-    return true;
-  }
-  return (await shell.count()) > 0;
+  // El servidor ya envía el shell de la experiencia (SCA-34, shell-ssr.spec).
+  return (await page.locator('.shell[data-experience="kids"]').count()) > 0;
 }
 
 async function kidsNav(page: Page) {
@@ -292,7 +287,7 @@ test("Persona 7 · coach: panel del equipo, vista de tabla y ayuda", async ({ pa
   await page.goto("/?ruta=line");
   // El alumno ya no ve el enlace al panel; en modo demostración se llega desde el selector.
   await goDemo(page, "Coach");
-  await expect(page).toHaveURL(/\/coach$/);
+  await expect(page).toHaveURL(/\/coach\/demo$/);
   await expect(page.getByLabel("Equipo", { exact: true })).toBeVisible();
   await fits(page, "coach");
   await shot(page, info, "p7-coach");

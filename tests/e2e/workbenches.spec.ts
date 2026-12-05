@@ -1,4 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
+import { evidence } from "./evidence";
 
 /** Bancos de trabajo de las lecciones prioritarias: convolución y SLAM de cuadrícula. */
 function trackErrors(page: Page): string[] {
@@ -11,7 +12,7 @@ function trackErrors(page: Page): string[] {
 }
 
 async function shot(page: Page, info: { project: { name: string } }, name: string) {
-  await page.screenshot({ path: `docs/evidencia/${info.project.name}-${name}.png`, fullPage: false });
+  await evidence(page, `docs/evidencia/${info.project.name}-${name}.png`, { fullPage: false });
 }
 
 test("Convolución: Sobel x en uint8 borra el borde izquierdo y el reto se cumple con un kernel de bordes", async ({ page }, info) => {
