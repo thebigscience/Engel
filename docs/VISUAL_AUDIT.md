@@ -31,3 +31,6 @@ Pendiente: auditoría automática de accesibilidad (axe), revisión del modo osc
 | 2026-12-04 | Semáforo Kids, escritorio | El botón del peatón tapaba la etiqueta «Rojo · pin 4» | Botón movido abajo del rótulo | `desktop-chromium-kids-semaforo-peaton.png` |
 | 2026-12-04 | Semáforo Kids | Marcas de la línea de tiempo de ~7 px | viewBox de 300 unidades: marcas legibles | `*-kids-semaforo-*.png` |
 | 2026-12-04 | Semáforo Kids, móvil | Paleta de un bloque por renglón alargaba la página | Cuadrícula de dos columnas en ≤ 560 px | `mobile-chromium-kids-semaforo-peaton.png` |
+| 2026-12-04 | Laboratorio de reflectancia, móvil | La tabla de 7 columnas ensanchaba la página a 596 px | Contenedor con `max-width: 100%` y desplazamiento propio | `mobile-chromium-lab-reflectancia.png` |
+| 2026-12-04 | Laboratorio de reflectancia | El texto del cableado se cortaba en la columna de parámetros | Opciones cortas: «Negro lee alto (R a Vcc)» | Navegador 1440 px |
+| 2026-12-04 | Osciloscopio | La leyenda bajo la pantalla quedaba recortada | viewBox más alto | `desktop-chromium-lab-osciloscopio.png` |

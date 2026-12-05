@@ -205,3 +205,14 @@ La estación «Tu primer Arduino» del mapa Kids era «próximamente». Ahora es
 - **Reglas de la maqueta, no de tránsito:** verde y rojo ≥ 2 s, amarillo de 1 a 2 s. Se dice en la nota del modelo.
 - **El código generado no se compila** y la interfaz lo dice: no hay compilador Arduino aislado (bloqueo vigente).
 - **Sin recompensa de pieza:** ninguna pieza libre de Chispa encaja con un semáforo; se dejó sin recompensa en lugar de forzar una.
+
+## 2026-12-04 — Laboratorios de reflectancia y osciloscopio
+- `simulators/reflectance.ts`: barra de 5 sensores IR. Luz en el detector = s·(k·ρ + ambiente), saturada; s es la sensibilidad propia de cada sensor (variación con semilla). ADC de 10 bits con ruido. Dos cableados: con la resistencia a Vcc el negro lee alto; a GND, el blanco. Calibración por sensor (promedio de 20 lecturas en piso y cinta), lectura normalizada, decisión y posición estimada de la línea.
+- `/labs/reflectancia`: umbral único (con el sentido de la comparación) contra calibración por sensor; barras por sensor con su decisión y la verdad del modelo; tabla de lecturas; aviso cuando la calibración deja de valer (cambió el cableado, la luz, el ruido o los sensores).
+- `simulators/scope.ts`: PWM, PWM filtrado por RC (solución exacta en régimen permanente), senoidal y eco del HC-SR04 (modelo de tiempo de vuelo del laboratorio de ultrasonido). Disparo por nivel y flanco (búsqueda gruesa y bisección); sin cruce, la imagen depende del instante de adquisición. Mediciones sobre las muestras en pantalla con histéresis del 10 % de Vpp.
+- `/labs/osciloscopio`: escalas 1-2-5, posición de 0 V, nivel y flanco de disparo, «Correr» (oculto con movimiento reducido) y «Adquirir otra vez»; mediciones automáticas, teoría del RC y distancia a partir del eco medido.
+
+**Decisiones**
+- **Reflectancias de ejemplo, no de un sensor comercial:** piso 0.85, cinta 0.08 y acoplamiento k = 0.9 están declarados en la ficha; el TCRT5000 se menciona como tipo de sensor, sin atribuirle curvas.
+- **El juego de sensores inicial (semilla 3) es uno donde, con luz 0.5 y 50 % de variación, ningún umbral único funciona;** una prueba unitaria lo comprueba para que la sugerencia «Prueba esto» siga siendo cierta.
+- **El disparo busca en la señal sin ruido:** no se muestra el temblor del disparo real; está en los límites del modelo.

@@ -59,6 +59,50 @@ export const LAB_PAGES: LabPage[] = [
     source: "simulators/ultrasonic.ts",
   },
   {
+    id: "reflectancia",
+    title: "Sensores de reflectancia y calibración",
+    lead: "Una barra de sensores infrarrojos ve el piso y la cinta. Descubre por qué un solo umbral falla y cómo la calibración de cada sensor lo arregla.",
+    formula: "n = (lectura − blanco) / (negro − blanco);  línea si n > 0.5;  e = Σ nᵢ·yᵢ / Σ nᵢ",
+    origin:
+      "Cada sensor responde distinto (sensibilidad, luz ambiente, cableado). Medir el piso (blanco) y la cinta (negro) de cada sensor y reescalar entre esos dos valores da 0 en el piso y 1 en la cinta para todos, sin importar si el negro lee alto o bajo. El promedio ponderado por las lecturas normalizadas estima dónde está la línea.",
+    variables: [
+      { symbol: "lectura", meaning: "Valor del ADC de 10 bits (analogRead)", unit: "0–1023" },
+      { symbol: "blanco, negro", meaning: "Promedio de 20 lecturas de ese sensor sobre el piso y sobre la cinta", unit: "cuentas" },
+      { symbol: "n", meaning: "Lectura normalizada: 0 piso, 1 cinta", unit: "0–1" },
+      { symbol: "yᵢ", meaning: "Posición lateral del sensor i en la barra", unit: "cm" },
+      { symbol: "e", meaning: "Posición estimada de la línea respecto al centro de la barra", unit: "cm" },
+    ],
+    limits: [
+      "Respuesta lineal hasta saturar; la sensibilidad de cada sensor es fija (variación con semilla).",
+      "Reflectancias de ejemplo (piso 0.85, cinta 0.08) y acoplamiento k = 0.9 a altura constante: cada pista y cada sensor real se miden.",
+      "No reproduce la curva de ningún sensor comercial; el TCRT5000 se menciona como ejemplo del tipo de sensor.",
+      "La calibración guardada deja de valer si cambian el cableado, la luz ambiente o los sensores.",
+    ],
+    source: "simulators/reflectance.ts",
+  },
+  {
+    id: "osciloscopio",
+    title: "Osciloscopio didáctico",
+    lead: "Mira señales reales de un robot en el tiempo: PWM, PWM filtrado, una senoidal y el eco del sensor ultrasónico. Ajusta escalas y disparo y mide.",
+    formula: "PWM filtrado: Vmáx = Valto·(1 − e^(−D·T/τ)) / (1 − e^(−T/τ));  Vmín = Vmáx·e^(−(1−D)·T/τ);  τ = R·C",
+    origin:
+      "El capacitor de un filtro RC se carga hacia Valto mientras el pulso está alto y se descarga hacia 0 cuando está bajo, siempre con la exponencial de constante τ = R·C. En régimen permanente el voltaje al final de cada tramo se repite periodo tras periodo, y de ahí salen Vmáx y Vmín.",
+    variables: [
+      { symbol: "D", meaning: "Ciclo de trabajo del PWM", unit: "0–1" },
+      { symbol: "T", meaning: "Periodo del PWM (1/f)", unit: "s" },
+      { symbol: "τ", meaning: "Constante de tiempo del filtro", unit: "s" },
+      { symbol: "Vpp", meaning: "Voltaje pico a pico (Vmáx − Vmín) en pantalla", unit: "V" },
+      { symbol: "t/div, V/div", meaning: "Escalas horizontal y vertical de la cuadrícula", unit: "s, V" },
+    ],
+    limits: [
+      "Fuentes ideales: flancos instantáneos; sin ancho de banda de la punta ni del osciloscopio.",
+      "El disparo se busca en la señal sin ruido, así que no muestra el temblor (jitter) del disparo real.",
+      "El eco del HC-SR04 usa el modelo de tiempo de vuelo del laboratorio de ultrasonido y se repite cada 60 ms; no modela el retardo de las ráfagas de 40 kHz.",
+      "Las mediciones automáticas usan solo lo que se ve en pantalla, como en un osciloscopio real.",
+    ],
+    source: "simulators/scope.ts",
+  },
+  {
     id: "engranajes",
     title: "Engranajes y transmisión",
     lead: "Cambiar el tamaño de los engranes cambia velocidad por fuerza. Arma un tren de hasta tres etapas y mide lo que llega a la rueda.",

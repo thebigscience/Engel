@@ -3,11 +3,14 @@
 import type { ComponentType } from "react";
 import { DividerLab, PwmLab, UltrasonicLab } from "./ElectronicsLabs";
 import { DiffDriveLab, GearsLab } from "./MechanicsLabs";
+import { ReflectanceLab, ScopeLab } from "./SensorLabs";
 
 const LAB_COMPONENTS: Record<string, ComponentType> = {
   "ohm-divisor": DividerLab,
   pwm: PwmLab,
   ultrasonido: UltrasonicLab,
+  reflectancia: ReflectanceLab,
+  osciloscopio: ScopeLab,
   engranajes: GearsLab,
   diferencial: DiffDriveLab,
 };

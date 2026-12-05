@@ -4,8 +4,8 @@
 
 ## Estado actual
 - Avance verificado: ver `node scripts/completion.mjs` (fuente: COMPLETION_MATRIX.md).
-- Commits: `68aa678` (fases 1 y 1.1), `6d960ba` (fase 2), `f49247d` (modelos), `487f414` (arenas), `2b6dba6` (laboratorios), `8c2960e` (lecciones Kids 2 y divisor) `888c73b` (lecciones de diseño), `e527e2a` (Kids 4 y 5), `874bb36` (Line 7 y Maze 7), `27eceae` (contador del inicio) y el commit de Kids 3 (semáforo).
-- Pruebas: 281 unitarias y de integración, y 56 e2e. Build verde.
+- Commits: `68aa678` (fases 1 y 1.1), `6d960ba` (fase 2), `f49247d` (modelos), `487f414` (arenas), `2b6dba6` (laboratorios), `8c2960e` (lecciones Kids 2 y divisor) `888c73b` (lecciones de diseño), `e527e2a` (Kids 4 y 5), `874bb36` (Line 7 y Maze 7), `27eceae` (contador del inicio), `ca90c9d` (Kids 3, semáforo) y el commit de los laboratorios de reflectancia y osciloscopio.
+- Pruebas: 303 unitarias y de integración, y 60 e2e. Build verde.
 
 ## En curso
 Hecho: las tres arenas con retos e historial; cinco laboratorios en `/labs/[id]`; lecciones Kids 2 (bloques) y Line 1 divisor de voltaje con interactivos `kids-blocks` y `divider-designer`.
@@ -14,11 +14,12 @@ Hecho también: lecciones Line 7 (control PD, `line-tuner`) y Maze 7 (navegació
 
 Hecho también: Kids 3 (`kids-arduino-semaforo`, interactivo `kids-traffic-light`): las seis unidades Kids 0–5 tienen lección.
 
+Hecho también: laboratorios `/labs/reflectancia` (calibración por sensor) y `/labs/osciloscopio` (PWM, RC, senoidal, eco del HC-SR04).
+
 Siguiente, en este orden:
-1. Calibración de reflectancia (F4-SENSORS) y osciloscopio (F4-SCOPE).
-2. Biblioteca de componentes con datasheets citados.
-3. Robot Builder con BOM.
-4. Evaluar Pyodide para Python aislado.
+1. Biblioteca de componentes con datasheets citados.
+2. Robot Builder con BOM.
+3. Evaluar Pyodide para Python aislado.
 
 ## Decisiones vigentes
 - Lecciones como datos (`content/lessons`), un solo reproductor.

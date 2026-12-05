@@ -251,3 +251,87 @@
       "try";
   }
 }
+
+/* Calibración de reflectancia: el piso y la cinta son superficies físicas (colores fijos). */
+.floor {
+  fill: #f8fafc;
+  stroke: #cbd5e1;
+}
+
+.tape {
+  fill: #111827;
+}
+
+.spot {
+  fill: color-mix(in srgb, #dc2626 35%, transparent);
+  stroke: #dc2626;
+  stroke-width: 1.5;
+}
+
+.barTrack {
+  fill: var(--surface-2);
+  stroke: var(--border);
+}
+
+.barOk {
+  fill: var(--action);
+}
+
+.barBad {
+  fill: var(--danger);
+}
+
+.labelBad {
+  fill: var(--danger);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.thresholdLine {
+  stroke: var(--text);
+  stroke-width: 2;
+  stroke-dasharray: 5 3;
+}
+
+.tableWrap {
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+/* Osciloscopio: pantalla oscura fija en ambos temas, como el instrumento. */
+.svgScope {
+  display: block;
+  width: 100%;
+  max-height: 420px;
+}
+
+.scopeScreen {
+  fill: #0b1220;
+  stroke: #334155;
+  stroke-width: 2;
+}
+
+.scopeGrid {
+  stroke: #1e293b;
+  stroke-width: 1;
+}
+
+.scopeAxis {
+  stroke: #334155;
+  stroke-width: 1.5;
+}
+
+.scopeTrace {
+  fill: none;
+  stroke: #facc15;
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+
+.scopeMarker {
+  fill: #facc15;
+}
+
+.scopeTrig {
+  fill: var(--action);
+}
