@@ -1,17 +1,21 @@
 "use client";
 /**
- * Selector de experiencias para demostraciones. Un alumno con sesión y ruta asignada no lo ve:
+ * Selector de experiencias para demostraciones. Con acceso controlado no existe (el coach decide
+ * la ruta y el proxy la hace cumplir). Un alumno con sesión y ruta asignada no lo ve:
  * cambiar de ruta competitiva no es una decisión del alumno. Sin cuenta en línea (modo demo)
  * aparece de forma discreta, fuera de la navegación principal, para que un adulto pueda
  * recorrer Kids, Line, Maze y el panel del coach.
  */
 import Link from "next/link";
 import { ROUTE_IDS, ROUTES, type RouteId } from "@/content/routes";
+import { useAccessMode } from "@/lib/access/use-access-mode";
 import { useSession } from "@/lib/supabase/client";
 
+/** Demo: el servidor no controla el acceso (sin cuentas) y no hay sesión abierta. */
 export function useDemoMode(): boolean {
   const { session } = useSession();
-  return session === null;
+  const mode = useAccessMode();
+  return mode === "demo" && session === null;
 }
 
 export function DemoSwitcher({ current, coach = false, onNavigate }: { current: RouteId | null; coach?: boolean; onNavigate?: () => void }) {

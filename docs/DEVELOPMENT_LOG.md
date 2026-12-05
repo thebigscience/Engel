@@ -315,3 +315,24 @@ Encargo: cubrir la matriz curricular (`content/curriculum/matriz.json`, 399 conc
 - Personajes a 192 px como máximo: el kit es de 384 px y agrandarlo no recupera detalle.
 - Animaciones del kit recodificadas a 256 px; se detienen solas y nunca se descargan con movimiento reducido. No hay animación esquelética.
 - Colores científicos (cables, sintaxis, bloques, pistas) no cambian con la identidad.
+
+## 2026-12-05 · Seguridad de credenciales y cuentas administradas por el coach (requisito 32)
+
+- **Clave secreta expuesta.** Una clave `sb_secret_…` estaba en la copia de trabajo de `.env.example` y en el caché `.next/dev` (incluido un fragmento servido al navegador). No llegó a ningún commit. Se vació `.env.example`, se borró el caché, se reconstruyó y se añadió detección de secretos (`scripts/check-secrets.mjs`: gancho `pre-commit`, `postbuild` y `npm run check:secrets`, sin imprimir valores). `lib/supabase/keys.ts` rechaza claves secretas en variables públicas. **La rotación la hace el propietario.**
+- **Sin registro público.** Coach con correo autorizado (`coach_allowlist`) y verificado; estudiante creado por su coach, con usuario y contraseña, sin correo (identificador técnico en un dominio `.invalid`). Se retiraron el registro de alumnos y el código de equipo.
+- **Acceso por ruta en tres barreras:** `proxy.ts` (URL, con decodificación y `..` resueltos), `/api/coach` (coach y propiedad del estudiante o equipo) y RLS (`can_access_lesson`, cuentas activas, aislamiento entre coaches).
+- **Panel del coach:** «Mis estudiantes» (alta individual y por CSV con revisión, fichas con QR sin credenciales, estado, contraseña, rutas, contenido adicional, progreso, eliminación definitiva) y «Equipos».
+- **Ingreso:** `/ingresar` con «Soy estudiante» (usuario, contraseña, Entrar) y «Soy coach» (entrar, recuperar, activar). Límite de intentos y mensaje único que no revela si el usuario existe. `/elegir-ruta` para quien tiene varias rutas.
+- **Modo demostración explícito:** `ROBOTICS_ACCESS=demo` (pruebas e2e y demostraciones). Con `.env.local` y sin esa variable, la aplicación exige sesión.
+
+**Errores encontrados y corregidos**
+- El disparador que concede el rol de coach corría antes que el que crea el perfil: no concedía nada. Lo detectó la prueba RLS.
+- Escapes de expresiones regulares dañados al editar con scripts (`policy.ts`, `redirect.ts`): se reescribieron con el editor.
+- La ficha de acceso partía la contraseña en un guion y luego la encimaba con el QR.
+
+**Decisiones**
+- Los límites de intentos viven en memoria; para varias instancias hará falta un almacén compartido.
+- El registro de Auth puede quedar activado: el disparador rechaza cualquier alta que no sea de un correo autorizado o creada por el servidor, y la activación del coach lo necesita.
+- Estado en la matriz: TESTED, nunca VERIFIED, hasta probar con el proyecto real.
+
+**Bloqueos (requieren al propietario):** rotar la clave expuesta; autorizar las migraciones `20261206000100` y `20261206000200`; configurar `SUPABASE_SECRET_KEY` solo en el servidor; autorizar el primer correo de coach.

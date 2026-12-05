@@ -1,5 +1,6 @@
 "use client";
-import { createClient, type Session, type SupabaseClient } from "@supabase/supabase-js";
+import { createBrowserClient } from "@supabase/ssr";
+import type { Session, SupabaseClient } from "@supabase/supabase-js";
 import { useSyncExternalStore } from "react";
 import { readSupabaseEnv } from "./env";
 
@@ -9,9 +10,8 @@ let client: SupabaseClient | null | undefined;
 export function getSupabase(): SupabaseClient | null {
   if (client !== undefined) return client;
   const env = readSupabaseEnv();
-  client = env
-    ? createClient(env.url, env.anonKey, { auth: { persistSession: true, autoRefreshToken: true, storageKey: "robotics-academy:auth" } })
-    : null;
+  // La sesión vive en cookies (las lee también el proxy del servidor), no en localStorage.
+  client = env ? createBrowserClient(env.url, env.anonKey) : null;
   if (client) {
     client.auth.onAuthStateChange((_event, s) => {
       session = s;

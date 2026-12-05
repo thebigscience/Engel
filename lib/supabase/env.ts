@@ -1,3 +1,5 @@
+import { isBrowserSafeKey } from "./keys";
+
 /**
  * Configuración pública de Supabase. La clave anon es pública por diseño (la protección es
  * RLS); la service role NUNCA se usa en el cliente ni se lee aquí.
@@ -20,5 +22,11 @@ export function readSupabaseEnv(
     return null;
   }
   if (anonKey.length < 20) return null;
+  // Defensa en profundidad: una clave secreta o de service role en una variable pública no se
+  // usa nunca (se avisa sin mostrar la clave). scripts/check-secrets.mjs la detecta antes.
+  if (!isBrowserSafeKey(anonKey)) {
+    console.error("NEXT_PUBLIC_SUPABASE_ANON_KEY no es una clave publicable o anon: no se usará. Rota la clave y usa la publicable.");
+    return null;
+  }
   return { url, anonKey };
 }

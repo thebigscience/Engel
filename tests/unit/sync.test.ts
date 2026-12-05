@@ -1,4 +1,4 @@
-import { beforeEach, describe, expect, it } from "vitest";
+import { beforeEach, describe, expect, it, vi } from "vitest";
 import { getLesson } from "@/content/lessons";
 import { logEvent, readEvents, resetEventThrottleForTests } from "@/lib/lessons/events";
 import { initialProgress, readLessonSnapshot, resetLessonStoreForTests, updateLesson, withResponse, withStarted } from "@/lib/lessons/progress";
@@ -57,8 +57,18 @@ describe("configuración de Supabase", () => {
     expect(readSupabaseEnv(undefined, undefined)).toBeNull();
     expect(readSupabaseEnv("http://ejemplo.supabase.co", "x".repeat(40))).toBeNull();
     expect(readSupabaseEnv("https://ejemplo.supabase.co", "corta")).toBeNull();
-    expect(readSupabaseEnv("https://ejemplo.supabase.co", "x".repeat(40))).not.toBeNull();
-    expect(readSupabaseEnv("http://127.0.0.1:54321", "x".repeat(40))).not.toBeNull();
+    // Solo claves publicables o JWT anon llegan al navegador (antes bastaba cualquier cadena larga).
+    const publishable = "sb_publishable_" + "x".repeat(30);
+    const jwt = (role: string) => ["eyJhbGciOiJIUzI1NiJ9", Buffer.from(JSON.stringify({ role })).toString("base64url"), "firma"].join(".");
+    expect(readSupabaseEnv("https://ejemplo.supabase.co", publishable)).not.toBeNull();
+    expect(readSupabaseEnv("http://127.0.0.1:54321", jwt("anon"))).not.toBeNull();
+    const err = vi.spyOn(console, "error").mockImplementation(() => {});
+    expect(readSupabaseEnv("https://ejemplo.supabase.co", "x".repeat(40))).toBeNull();
+    expect(readSupabaseEnv("https://ejemplo.supabase.co", "sb_secret_" + "x".repeat(30))).toBeNull();
+    expect(readSupabaseEnv("https://ejemplo.supabase.co", jwt("service_role"))).toBeNull();
+    // El aviso nunca incluye la clave.
+    for (const call of err.mock.calls) expect(String(call[0])).not.toMatch(/sb_secret_x|eyJ/);
+    err.mockRestore();
   });
 });
 

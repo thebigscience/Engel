@@ -106,12 +106,15 @@ Prueba: `tests/e2e/local-data.spec.ts`.
 
 ### Con cuenta
 
-Solo si la administración la activó.
+Solo si la administración la activó. Tu coach crea tu cuenta y te da una ficha con tu usuario y tu contraseña. No necesitas correo.
 
-1. En **Mi cuenta**, pulsa **Iniciar sesión**, o **No tengo cuenta: crear una**. La cuenta se crea con el correo de un adulto responsable.
-2. En **Código de equipo**, escribe el código que te dio tu coach y pulsa **Unirme**.
-3. El avance se sincroniza solo. Para forzarlo, usa **Sincronizar ahora**.
-4. **Borrar mi cuenta y mis datos** elimina tu perfil, avance, intentos y evidencias. No se puede deshacer.
+1. Abre **Ingresar → Soy estudiante** (o escanea el QR de tu ficha).
+2. Escribe tu **usuario** y tu **contraseña** y pulsa **Entrar**. Llegas directo a tu ruta; si tienes varias, eliges una.
+3. El avance se sincroniza solo. Para forzarlo, usa **Sincronizar ahora** en **Mi cuenta**.
+4. Si olvidas tu contraseña, pídele a tu coach que la restablezca.
+5. Para salir, pulsa **Salir**.
+
+Tu coach decide tus rutas y tu equipo. Si hay que borrar tu cuenta, lo hace tu coach desde su panel.
 
 Las respuestas abiertas que escribes no salen del dispositivo.
 
@@ -129,7 +132,8 @@ Prueba: `tests/e2e/a11y.spec.ts`.
 | Qué pasa | Qué hacer |
 |---|---|
 | No aparece mi avance | Revisa que estés en tu perfil, en **Mi cuenta → ¿Quién está aprendiendo?** |
-| «Ese código no existe» al unirme a un equipo | Pide el código otra vez a tu coach y revisa que esté completo. |
+| «Usuario o contraseña incorrectos» | Revisa tu ficha. Si sigue sin entrar, pide a tu coach que restablezca tu contraseña. |
+| «Esta cuenta no está activa en este momento» | Habla con tu coach. Tu avance no se perdió. |
 | El monitor serie dice que se detuvo | Tu programa llegó al límite de líneas o de pasos, o tiene un ciclo sin espera. Agrega una espera dentro del ciclo. |
 | La importación se rechaza | El archivo no fue exportado por la academia o se modificó. Usa el archivo original. |
 | «No se abrió…» en la Arena Kids | El archivo no es un programa guardado por la Arena Kids o se modificó. El aviso dice qué falló; usa el archivo original. |

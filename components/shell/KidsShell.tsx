@@ -12,6 +12,7 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Icon, type IconName } from "@/components/icons";
 import { ThemeToggle } from "@/components/shell/ThemeToggle";
 import { DemoSwitcher } from "@/components/shell/DemoSwitcher";
+import { SignOutButton } from "@/features/auth/SignOutButton";
 import { AutoSync } from "@/features/account/AutoSync";
 import s from "./kids-shell.module.css";
 
@@ -133,6 +134,9 @@ export function KidsShell({ pathname, immersive, children }: { pathname: string;
                 </li>
                 <li>
                   <ThemeToggle />
+                </li>
+                <li>
+                  <SignOutButton className="kids-signout" />
                 </li>
               </ul>
               <DemoSwitcher current="kids" onNavigate={close} />

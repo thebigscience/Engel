@@ -880,9 +880,26 @@ table {
   text-decoration: none;
 }
 
-a.nav-link:hover {
+a.nav-link:hover,
+button.nav-link:hover {
   background: var(--surface-2);
   color: var(--text);
+}
+
+button.nav-link {
+  width: 100%;
+  border: 0;
+  background: transparent;
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.kids-signout {
+  border: 0;
+  background: transparent;
+  font-family: inherit;
+  cursor: pointer;
 }
 
 .nav-link[aria-current="page"] {

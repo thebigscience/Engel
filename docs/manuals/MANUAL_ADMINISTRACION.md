@@ -57,20 +57,25 @@ Requiere la autorización del responsable de la academia: es un servicio externo
    - Elige una región cercana.
    - Deja solo el acceso por correo, con confirmación.
    - Agrega la URL del sitio.
-2. **Aplicar las migraciones** de `supabase/migrations/` en orden.
+2. **Aplicar las migraciones** de `supabase/migrations/` en orden. Incluye `20261206000100_coach_managed_accounts.sql` (cuentas administradas por el coach, sin registro público) y `20261206000200_lesson_catalog.sql`.
 3. **Crear `.env.local`** con:
    - `NEXT_PUBLIC_SUPABASE_URL`;
    - `NEXT_PUBLIC_SUPABASE_ANON_KEY`, con la clave **publicable** (anon).
 
-   Nunca pongas en la aplicación web la clave secreta ni la *service role key*. Las variables `NEXT_PUBLIC_*` se envían al navegador.
+   Y, solo en el servidor, `SUPABASE_SECRET_KEY` (sin prefijo `NEXT_PUBLIC_`): la usa el servidor para crear las cuentas de estudiantes después de comprobar que quien llama es coach.
+
+   Nunca pongas la clave secreta en una variable `NEXT_PUBLIC_*`: esas se envían al navegador. `npm run check:secrets` lo revisa sin imprimir valores.
 4. **Reconstruir** con `npm.cmd run build`. Las variables públicas se fijan al compilar.
-5. **Nombrar coaches.**
-   - El registro crea siempre un alumno.
-   - Para nombrar un coach, ejecuta como propietario del proyecto: `update public.profiles set role = 'coach' where id = '<uuid>';`
-6. **Verificar en el proyecto real**:
-   - cada alumno ve solo su equipo;
-   - un coach no ve otros equipos;
-   - un alumno no puede cambiar su rol.
+5. **Autorizar coaches.**
+   - No hay registro público. Solo un correo de `public.coach_allowlist` puede crear cuenta, y recibe el rol de coach al verificar su correo.
+   - Como propietario del proyecto: `insert into public.coach_allowlist (email, note) values ('coach@tu-dominio.org', 'Coach');`
+   - Los estudiantes los crea cada coach desde **Mis estudiantes**; no tienen correo.
+6. **Verificar en el proyecto real** con cuentas sintéticas (lista completa en `docs/SUPABASE_SETUP.md`, sección 5):
+   - un correo no autorizado no puede crear cuenta;
+   - un estudiante entra con usuario y contraseña y solo abre sus rutas;
+   - una cuenta suspendida no entra;
+   - un coach no ve estudiantes ni equipos de otro coach;
+   - un estudiante no puede cambiar su rol, rutas ni equipo.
 
    Registra el resultado en `docs/TEST_REPORT.md`. Solo entonces F2-AUTH pasa a VERIFIED.
 
@@ -84,14 +89,14 @@ Requiere la autorización del responsable de la academia: es un servicio externo
 
 - **Qué se guarda.**
   - En modo local: avance, intentos, bitácora y ajustes, en el navegador de cada equipo, separados por perfil.
-  - Con cuenta: nombre visible, banda de edad opcional y avance.
+  - Con cuenta: nombre, apellidos opcionales, usuario, nivel educativo, rutas, equipo y avance. Sin correo ni fecha de nacimiento.
   - Las respuestas abiertas no salen del dispositivo.
-- **Cuentas de menores.** Se crean con el correo de un adulto responsable. La política de consentimiento y retención la define la academia antes de usar cuentas reales.
+- **Cuentas de menores.** Las crea el coach sin correo. Las contraseñas no se guardan en texto plano ni se pueden volver a ver. Los intentos de ingreso están limitados y el mensaje de error no dice si el usuario existe. La política de consentimiento de las familias y la de retención las define la academia antes de usar cuentas reales.
 - **Portabilidad y borrado en modo local.**
   - Cada alumno puede descargar, importar y borrar sus datos en **Mi cuenta**.
   - El archivo exportado tiene formato `robotics-academy/datos-del-alumno`, versión 1.
   - Al importar se rechazan las claves de otros perfiles o desconocidas, y los archivos de más de 4 MB o de más de 2000 registros.
-- **Borrado con cuenta.** **Borrar mi cuenta y mis datos** elimina perfil, avance, intentos y evidencias.
+- **Borrado con cuenta.** El coach puede suspender, archivar o **eliminar definitivamente** una cuenta de estudiante (borra perfil, avance, intentos, proyectos y evidencias). Un coach puede borrar su propia cuenta en **Mi cuenta**. Las acciones del coach quedan en `public.admin_audit`.
 - **CSV del coach.** Contiene nombres visibles. Trátalo como dato personal.
 - **No ejecutar código de alumnos en el servidor.**
   - Los programas de bloques se simulan en el navegador, con límites de pasos y de líneas.

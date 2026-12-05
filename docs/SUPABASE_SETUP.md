@@ -1,36 +1,87 @@
 # Configuración de Supabase
 
-Estado: **migraciones y políticas probadas en Postgres embebido (PGlite) con un entorno Supabase simulado. Sin verificar todavía en un proyecto Supabase real.** Crear el proyecto requiere la autorización del responsable (recurso externo, datos de menores).
+## Estado comprobado (2026-12-05)
 
-## 1. Crear el proyecto
-1. Crea un proyecto en Supabase. Usa una región cercana a los alumnos.
-2. En *Authentication → Providers* deja activo solo *Email*, con confirmación de correo.
-3. En *Authentication → URL configuration* agrega la URL del sitio.
+Sondeo de solo lectura con la clave publicable de `.env.local`. No se imprimieron claves ni la URL.
 
-## 2. Aplicar migraciones
-Con la CLI de Supabase:
-```
-supabase link --project-ref <ref>
-supabase db push
-```
-Si no usas la CLI, ejecuta en orden en el editor SQL los archivos de `supabase/migrations/`.
+| Comprobación | Resultado |
+|---|---|
+| Auth del proyecto (`/auth/v1/health`) | Responde 200 |
+| Esquema base (`profiles`, `lesson_progress`) | Existe. `anon` recibe 401 `42501` (permiso denegado), como debe ser |
+| Migración `20261206000100_coach_managed_accounts` (`student_routes`, `my_access`) | **No aplicada**: `PGRST205` y `PGRST202` (no existen) |
+| Migración `20261206000200_lesson_catalog` (`lesson_catalog`) | **No aplicada** |
+| `SUPABASE_SECRET_KEY` en el servidor | **No configurada**. Las rutas `/api/coach` responden 503 |
+| Registro público en Auth (`disable_signup`) | Activado en el panel. La migración nueva lo neutraliza: el disparador rechaza cualquier alta que no sea de un correo autorizado o creada por el servidor |
+
+**Consecuencia:** con `.env.local` presente, la aplicación arranca en acceso controlado. Mientras no se apliquen las dos migraciones nuevas y no se configure la clave secreta, nadie puede iniciar sesión: el proxy no puede leer `my_access`. Las pruebas e2e y la demostración usan `ROBOTICS_ACCESS=demo` (ver `scripts/serve.mjs`).
+
+No se aplicó ninguna migración ni se cambió ninguna opción del proyecto: requiere autorización del responsable.
+
+## Modelo de acceso (requisito 32)
+
+- **No hay registro público.** Solo existen dos tipos de cuenta:
+  - **Coach:** correo y contraseña. Solo los correos de `public.coach_allowlist` pueden crear cuenta, y el rol `coach` se concede cuando el correo está verificado (disparador `on_auth_user_role_sync`). El cliente nunca asigna roles.
+  - **Estudiante:** la crea su coach desde «Mis estudiantes». No tiene correo: Auth recibe un identificador técnico `<usuario>@alumnos.robotics-academy.invalid` (dominio reservado, sin buzón) que nunca se muestra. El estudiante entra con usuario y contraseña.
+- **Rutas:** `public.student_routes` dice qué rutas tiene cada estudiante. Contenido adicional (unidades, especializaciones o lecciones) en `public.content_grants`, por estudiante o por equipo.
+- **Dónde se aplica:**
+  1. `proxy.ts` decide antes de servir cualquier página o API (`lib/access/policy.ts`).
+  2. Cada ruta de `/api/coach` vuelve a comprobar en el servidor que quien llama es coach y que el estudiante o el equipo es suyo (`lib/coach`).
+  3. RLS en la base de datos: progreso, intentos y eventos solo de lecciones autorizadas (`can_access_lesson`), aislamiento entre coaches y cuentas suspendidas sin acceso (políticas restrictivas `active_only`).
+
+## 1. Opciones del proyecto
+
+1. *Authentication → Providers*: solo *Email*, con *Confirm email* activado (lo necesita la verificación del coach).
+2. *Authentication → URL configuration*: la URL del sitio y `https://<sitio>/api/auth/callback` como URL de redirección.
+3. *Authentication → Rate limits*: deja los límites por omisión o más estrictos. La aplicación además limita los intentos por usuario y por dirección (`lib/auth/rate-limit.ts`).
+4. Registro público (*Allow new users to sign up*): puede quedar activado porque el disparador rechaza altas no autorizadas, y lo necesita la activación de cuentas de coach. Si prefieres desactivarlo, crea los coaches con *Invite user* desde el panel.
+
+## 2. Aplicar migraciones (con autorización)
+
+En orden, con la CLI (`supabase link --project-ref <ref>` y `supabase db push`) o pegando en el editor SQL los archivos de `supabase/migrations/`:
+
+1. `20261204000100_core_schema.sql`, `20261204000200_evidence_storage.sql`, `20261205000100_event_concepts.sql` (las dos primeras ya están aplicadas en el proyecto actual).
+2. `20261206000100_coach_managed_accounts.sql`
+3. `20261206000200_lesson_catalog.sql` (generada desde el contenido; si cambian las lecciones, se regenera con `UPDATE_CATALOG=1 npx vitest run tests/unit/lesson-catalog.test.ts` y se vuelve a aplicar).
+
+**Antes de aplicar la migración de cuentas**, revisa si ya hay usuarios en *Authentication → Users*. Las cuentas existentes conservan su perfil; las de alumno creadas con el registro antiguo no tienen usuario ni rutas, así que no podrán entrar hasta que su coach las vuelva a crear desde «Mis estudiantes».
 
 ## 3. Variables de entorno
-Copia `.env.example` a `.env.local` y completa `NEXT_PUBLIC_SUPABASE_URL` y `NEXT_PUBLIC_SUPABASE_ANON_KEY`. No uses la *service role key* en la aplicación web.
 
-## 4. Primer administrador y coaches
-El registro crea siempre un perfil de alumno; el cliente no puede cambiar su rol. Para nombrar a un coach o administrador, ejecuta en el editor SQL, como propietario del proyecto:
-```
-update public.profiles set role = 'coach' where id = '<uuid del usuario>';
-```
+| Variable | Dónde | Valor |
+|---|---|---|
+| `NEXT_PUBLIC_SUPABASE_URL` | `.env.local` y proveedor | URL del proyecto |
+| `NEXT_PUBLIC_SUPABASE_ANON_KEY` | `.env.local` y proveedor | Clave **publicable** (`sb_publishable_…`) o la `anon` JWT. La aplicación rechaza claves secretas en esta variable |
+| `SUPABASE_SECRET_KEY` | Solo servidor | Clave secreta (`sb_secret_…`). Sin prefijo `NEXT_PUBLIC_`. Solo la usa `lib/supabase/admin.ts` después de comprobar que quien llama es coach |
+| `ROBOTICS_ACCESS` | Opcional | `demo` solo para demostraciones y pruebas e2e. Nunca en un despliegue con estudiantes |
 
-## 5. Verificar
-1. Ejecuta `npx vitest run tests/integration`. Comprueba lo mismo que se verificará en el proyecto real.
-2. En el proyecto real, crea un coach y dos alumnos en equipos distintos y comprueba:
-   - cada alumno ve solo su equipo;
-   - el coach no ve alumnos de otros equipos;
-   - un alumno no puede cambiar su rol.
-3. Registra el resultado en `docs/TEST_REPORT.md` y cambia F2-AUTH a VERIFIED en la matriz.
+`npm run check:secrets` revisa el repositorio, el build y `.env.local` sin imprimir valores.
 
-## Modelo de cuentas para menores
-Las cuentas se crean con el correo de un adulto responsable (familia o coach). Solo se guarda un nombre visible, la banda de edad opcional y el avance. El texto de las respuestas abiertas no sale del dispositivo. La política de consentimiento y retención la define el responsable antes de usar la plataforma con alumnos reales.
+**Clave filtrada:** el 2026-12-05 una clave `sb_secret_…` apareció en la copia de trabajo de `.env.example` y en el caché de desarrollo `.next/dev`, incluido un fragmento servido al navegador. Nunca llegó a un commit, pero debe **rotarse** en *Project Settings → API keys* antes de usar el proyecto con estudiantes. La rotación la hace el propietario.
+
+## 4. Primer coach
+
+1. En el editor SQL, como propietario:
+   ```sql
+   insert into public.coach_allowlist (email, note) values ('coach@tu-dominio.org', 'Coach principal');
+   ```
+2. El coach abre `/ingresar/coach`, elige «Activar una cuenta autorizada», escribe ese correo y una contraseña, y abre el enlace de verificación.
+3. Para un administrador: `update public.profiles set role = 'admin' where id = '<uuid>';`
+
+## 5. Verificar en el proyecto real (pendiente)
+
+Con dos coaches y estudiantes sintéticos (nombres inventados, nunca datos de menores reales):
+
+1. Un correo no autorizado no puede crear cuenta.
+2. El coach crea estudiantes individuales y por CSV; imprime las fichas.
+3. Un estudiante entra con usuario y contraseña y llega a su ruta; no abre otras rutas, el panel del coach ni `/api/coach`, aunque escriba la URL.
+4. El coach quita una ruta: el estudiante deja de abrirla y su progreso se conserva.
+5. El coach suspende la cuenta: el estudiante no puede entrar; al reactivarla, todo sigue ahí.
+6. El coach restablece la contraseña; la anterior deja de servir.
+7. Un coach no ve ni edita estudiantes de otro coach.
+8. Repetir las pruebas de `tests/integration/db/rls.test.ts` contra el proyecto (hoy pasan en PGlite).
+
+Registrar el resultado en `docs/TEST_REPORT.md`. Solo entonces F2-AUTH puede pasar a «Verificado».
+
+## Datos de menores
+
+Solo se guarda nombre, apellidos opcionales, usuario, nivel educativo, rutas, equipo y el avance. Sin correo, sin fecha de nacimiento, sin perfiles públicos. El texto de las respuestas abiertas no sale del dispositivo. El coach puede suspender, archivar o eliminar definitivamente una cuenta (borra avance, intentos, proyectos y evidencias). **Antes de usar la plataforma con estudiantes reales** el responsable del programa debe aprobar el consentimiento de las familias y la política de retención; la aplicación no lo sustituye.

@@ -27,3 +27,23 @@ Lint, typecheck, tests unitarios y de integración, build producción, e2e para 
 | Ruta | `app/lecciones/[id]/page.tsx` | SSG con `generateStaticParams`; `dynamicParams = false` |
 
 El progreso se lee con `useSyncExternalStore` desde un snapshot en caché. La UI nunca escribe en `localStorage` directamente. En fase 2 el adaptador de almacenamiento y el buzón de eventos se sustituyen por repositorios autenticados. La calificación de evaluaciones sumativas debe pasar al servidor, porque hoy las respuestas viajan con el contenido. El validador se ejecuta en las pruebas sobre todo el registro: un error de contenido rompe `npm test`.
+
+## Acceso controlado por el coach (requisito 32)
+
+| Capa | Archivos | Responsabilidad |
+|---|---|---|
+| Modo | `lib/access/mode.ts` | `controlled` por omisión con Supabase configurado; `demo` solo con `ROBOTICS_ACCESS=demo` o sin Supabase. Se lee en el servidor en tiempo de ejecución |
+| Regla de acceso | `lib/access/policy.ts`, `lib/access/catalog.ts` | Función pura `decide(ruta, usuario)`: qué pide cada página o API (sesión, coach, ruta o lección). Normaliza la URL. Misma regla que `can_access_lesson()` en SQL |
+| Proxy | `proxy.ts` | Antes de servir: sesión con `getClaims()`, `my_access()` y `decide()`. Redirige a `/ingresar`, al aviso de cuenta suspendida, al panel del coach o a la ruta del estudiante; las API reciben 401/403 |
+| Clientes de Supabase | `lib/supabase/client.ts` (navegador, cookies), `server.ts` (servidor con la sesión del usuario), `admin.ts` (clave secreta, solo servidor), `keys.ts` (clasifica claves) | La clave secreta nunca se importa en código de cliente (`server-only`) |
+| Acceso | `app/api/auth/*`, `features/auth/*`, `app/ingresar/*`, `app/elegir-ruta` | Inicio de sesión de estudiante (usuario y contraseña) y de coach (correo), recuperar y activar cuenta de coach, salir |
+| Panel del coach | `lib/coach/service.ts`, `lib/coach/http.ts`, `app/api/coach/*`, `features/coach/students/*`, `app/coach/estudiantes`, `app/coach/equipos` | Alta individual y por CSV con revisión, fichas imprimibles con QR, edición, rutas, contenido adicional, estado, contraseña, progreso, equipos y eliminación. Cada ruta comprueba coach y propiedad antes de usar la clave secreta |
+| Reglas puras de cuentas | `lib/auth/accounts.ts`, `lib/auth/rate-limit.ts`, `lib/auth/redirect.ts` | Usuarios, contraseñas generadas, validación, CSV, límite de intentos, redirecciones internas |
+
+Tres barreras independientes: el proxy (URL), la API (servidor) y RLS (base de datos). Ninguna depende de la interfaz: ocultar un botón no es control de acceso.
+
+Decisiones:
+- **Correo técnico `.invalid`** en vez de un proveedor de usuarios propio: Supabase Auth exige un correo; un dominio reservado (RFC 2606) no tiene buzón, no se muestra y permite usar las sesiones, el hash de contraseñas y los límites de Auth sin construir un sistema propio.
+- **Contraseñas legibles** (`palabra-palabra-palabra-NN`, unos 27 bits) para que un niño de primaria pueda copiarlas. El riesgo de fuerza bruta se cubre con el límite de intentos de la aplicación y de Supabase; el coach puede escribir otra más larga.
+- **Límite de intentos en memoria**: suficiente para una instancia; con varias, cada una cuenta aparte. Una tienda compartida (Redis o una tabla) se añade si se despliega en varias instancias.
+- **Catálogo de lecciones en SQL** generado del contenido para que RLS no dependa del cliente; una prueba lo mantiene sincronizado.

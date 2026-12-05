@@ -16,7 +16,6 @@ interface Team {
   id: string;
   name: string;
   route: Route;
-  join_code: string;
 }
 interface Assignment {
   id: string;
@@ -83,7 +82,7 @@ function CoachTeams({ userId }: { userId: string }) {
   const load = useCallback(async () => {
     const [p, t] = await Promise.all([
       client.from("profiles").select("role").eq("id", userId).single(),
-      client.from("teams").select("id, name, route, join_code").order("created_at"),
+      client.from("teams").select("id, name, route").order("created_at"),
     ]);
     setRole((p.data as { role: string } | null)?.role ?? null);
     const list = (t.data ?? []) as Team[];
@@ -141,11 +140,9 @@ function CoachTeams({ userId }: { userId: string }) {
             </select>
           </div>
         ) : null}
-        {team ? (
-          <p>
-            Código para unirse: <span className={styles.code}>{team.join_code}</span>
-          </p>
-        ) : null}
+        <p className={styles.muted}>
+          Los estudiantes se crean y se asignan a un equipo desde <Link href="/coach/estudiantes">Mis estudiantes</Link>; ya no se unen con un código.
+        </p>
         <form className={styles.inline} onSubmit={create}>
           <div className="field">
             <label htmlFor="team-name">Nombre del nuevo equipo</label>
@@ -252,7 +249,9 @@ function TeamDetail({ team, userId }: { team: Team; userId: string }) {
         </h2>
         {error ? <p role="alert">No se pudo cargar: {error}</p> : null}
         {members.length === 0 ? (
-          <p className={styles.muted}>Aún no hay alumnos. Comparte el código {team.join_code} para que se unan desde «Mi cuenta».</p>
+          <p className={styles.muted}>
+            Aún no hay estudiantes en este equipo. Asígnalos desde <Link href="/coach/equipos">Equipos</Link>.
+          </p>
         ) : (
           <div style={{ overflowX: "auto", width: "100%" }}>
             <table className={styles.table}>

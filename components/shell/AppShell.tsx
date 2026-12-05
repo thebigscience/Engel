@@ -7,6 +7,8 @@ import { BrandMark, Icon, type IconName } from "@/components/icons";
 import { AutoSync } from "@/features/account/AutoSync";
 import { ThemeToggle } from "@/components/shell/ThemeToggle";
 import { DemoSwitcher } from "@/components/shell/DemoSwitcher";
+import { SignOutButton } from "@/features/auth/SignOutButton";
+import { useAccessMode } from "@/lib/access/use-access-mode";
 import { KidsShell } from "@/components/shell/KidsShell";
 import { ROUTES, type RouteId } from "@/content/routes";
 import { experienceOf, rememberRoute, routeForPath, useLocationSearch, useStoredRoute } from "@/lib/experience";
@@ -29,11 +31,16 @@ function engineeringNav(route: RouteId): NavLink[] {
   ];
 }
 
-const COACH_NAV: NavLink[] = [{ href: "/coach", label: "Equipos y evidencias", icon: "coach" }];
+const COACH_NAV: NavLink[] = [
+  { href: "/coach", label: "Equipos y evidencias", icon: "coach" },
+  { href: "/coach/estudiantes", label: "Mis estudiantes", icon: "table" },
+  { href: "/coach/equipos", label: "Equipos", icon: "grid" },
+];
 
 function isActive(pathname: string, item: NavLink): boolean {
   const base = item.href.split("?")[0]!;
   if (base === "/") return pathname === "/";
+  if (base === "/coach") return pathname === "/coach" || pathname === "/coach/demo";
   if (pathname === base || pathname.startsWith(`${base}/`)) return true;
   return (item.also ?? []).some((p) => (p.endsWith("/") || p.endsWith("-") ? pathname.startsWith(p) : pathname === p || pathname.startsWith(`${p}/`)));
 }
@@ -52,7 +59,8 @@ const DESKTOP_QUERY = "(min-width: 1024px)";
  */
 export function AppShell({ children }: { children: ReactNode }) {
   const pathname = usePathname();
-  if (pathname === "/") return <>{children}</>;
+  // El inicio dibuja su propio shell; el acceso y la elección de ruta no tienen navegación.
+  if (pathname === "/" || pathname === "/ingresar" || pathname.startsWith("/ingresar/") || pathname === "/elegir-ruta") return <>{children}</>;
   return <RoutedShell pathname={pathname}>{children}</RoutedShell>;
 }
 
@@ -90,6 +98,7 @@ function ShellFrame({ pathname, route, children }: { pathname: string; route: Ro
   const closeRef = useRef<HTMLButtonElement>(null);
   const menuRef = useRef<HTMLButtonElement>(null);
   const kids = experienceOf(route) === "kids";
+  const mode = useAccessMode();
 
   const nav = isCoach ? COACH_NAV : engineeringNav(route);
   const home = isCoach ? "/coach" : `/?ruta=${route}`;
@@ -138,7 +147,7 @@ function ShellFrame({ pathname, route, children }: { pathname: string; route: Ro
           <BrandMark size={26} />
           <span className="brand__name">Robotics Academy</span>
         </Link>
-        <span className="badge badge--demo">Demo</span>
+        {mode === "demo" ? <span className="badge badge--demo">Demo</span> : null}
         <button
           ref={menuRef}
           type="button"
@@ -211,6 +220,7 @@ function ShellFrame({ pathname, route, children }: { pathname: string; route: Ro
           </Link>
           <ThemeToggle />
           <DemoSwitcher current={isCoach ? null : route} coach={isCoach} onNavigate={close} />
+          <SignOutButton />
           <AutoSync />
         </div>
       </aside>

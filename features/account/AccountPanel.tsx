@@ -2,14 +2,17 @@
 /**
  * Cuenta del alumno o coach. Tres estados honestos:
  * 1. Supabase no configurado → explica que el progreso vive solo en este navegador.
- * 2. Configurado sin sesión → iniciar sesión o crear cuenta (la crea un adulto responsable).
- * 3. Con sesión → perfil, equipos, unirse con código, sincronización y borrado de datos.
+ * 2. Configurado sin sesión → enlaces al acceso (no hay registro público: el coach crea las
+ *    cuentas de estudiante).
+ * 3. Con sesión → perfil, equipos, sincronización y, para el coach, borrado de su cuenta. Un
+ *    estudiante no cambia su nombre, rutas ni equipo, ni se une a equipos con códigos.
  */
 import Link from "next/link";
 import { useCallback, useEffect, useState, type FormEvent } from "react";
 import { Icon } from "@/components/icons";
 import { StatusBadge } from "@/components/ui";
 import { getSupabase, useSession } from "@/lib/supabase/client";
+import { postJson } from "@/features/auth/post";
 import { runSync } from "./AutoSync";
 import { useSyncState } from "./sync-store";
 import styles from "./account.module.css";
@@ -17,6 +20,7 @@ import styles from "./account.module.css";
 interface Profile {
   id: string;
   display_name: string;
+  username: string | null;
   role: "student" | "coach" | "admin";
   age_band: "primaria" | "secundaria" | "preparatoria" | null;
 }
@@ -59,83 +63,34 @@ function NotConfigured() {
   );
 }
 
+/**
+ * Sin sesión: no hay registro público (32.1). Las cuentas de alumno las crea su coach y las de
+ * coach solo se activan para correos autorizados; aquí solo se enlaza al acceso.
+ */
 function SignIn() {
-  const [mode, setMode] = useState<"entrar" | "crear">("entrar");
-  const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
-  const [busy, setBusy] = useState(false);
-  const [message, setMessage] = useState<{ tone: "success" | "danger"; text: string } | null>(null);
-
-  async function submit(e: FormEvent) {
-    e.preventDefault();
-    const client = getSupabase();
-    if (!client) return;
-    setBusy(true);
-    setMessage(null);
-    const { data, error } =
-      mode === "entrar"
-        ? await client.auth.signInWithPassword({ email, password })
-        : await client.auth.signUp({ email, password });
-    setBusy(false);
-    if (error) {
-      setMessage({ tone: "danger", text: translateAuthError(error.message) });
-      return;
-    }
-    if (mode === "crear" && !data.session) {
-      setMessage({ tone: "success", text: "Cuenta creada. Abre el correo de confirmación y después inicia sesión." });
-      setMode("entrar");
-    }
-  }
-
   return (
     <section className={styles.panel} aria-labelledby="signin-title">
       <h2 id="signin-title" className={styles.h2}>
-        {mode === "entrar" ? "Iniciar sesión" : "Crear una cuenta"}
+        Inicia sesión
       </h2>
-      {mode === "crear" ? (
-        <p className={styles.muted}>
-          Si el alumno es menor de edad, la cuenta la crea su madre, padre, tutor o coach con un correo
-          de un adulto responsable. Solo guardamos un nombre visible y el avance de aprendizaje.
-        </p>
-      ) : null}
-      <form className={styles.form} onSubmit={submit}>
-        <div className="field">
-          <label htmlFor="acc-email">Correo</label>
-          <input id="acc-email" className={styles.input} type="email" autoComplete="email" required value={email} onChange={(e) => setEmail(e.target.value)} />
-        </div>
-        <div className="field">
-          <label htmlFor="acc-pass">Contraseña</label>
-          <input
-            id="acc-pass"
-            className={styles.input}
-            type="password"
-            autoComplete={mode === "entrar" ? "current-password" : "new-password"}
-            minLength={8}
-            required
-            value={password}
-            onChange={(e) => setPassword(e.target.value)}
-          />
-        </div>
-        <button type="submit" className="btn btn--primary" disabled={busy}>
-          {busy ? "Enviando…" : mode === "entrar" ? "Iniciar sesión" : "Crear cuenta"}
-        </button>
-      </form>
-      <div role="status" aria-live="polite">
-        {message ? <StatusBadge tone={message.tone}>{message.text}</StatusBadge> : null}
+      <p className={styles.muted}>Las cuentas de estudiante las crea su coach. No hace falta correo.</p>
+      <div className={styles.actions}>
+        <Link href="/ingresar/estudiante" className="btn btn--primary">
+          Soy estudiante
+        </Link>
+        <Link href="/ingresar/coach" className="btn btn--secondary">
+          Soy coach
+        </Link>
       </div>
-      <button type="button" className="btn btn--ghost" onClick={() => setMode(mode === "entrar" ? "crear" : "entrar")}>
-        {mode === "entrar" ? "No tengo cuenta: crear una" : "Ya tengo cuenta: iniciar sesión"}
-      </button>
     </section>
   );
 }
 
-function translateAuthError(msg: string): string {
-  if (/invalid login/i.test(msg)) return "Correo o contraseña incorrectos.";
-  if (/already registered/i.test(msg)) return "Ese correo ya tiene cuenta. Inicia sesión.";
-  if (/password/i.test(msg)) return "La contraseña debe tener al menos 8 caracteres.";
-  if (/rate limit/i.test(msg)) return "Demasiados intentos. Espera unos minutos.";
-  return `No se pudo completar: ${msg}`;
+async function signOut() {
+  await postJson("/api/auth/salir", {});
+  // Navegación completa a propósito: el proxy vuelve a leer las cookies de sesión.
+  // eslint-disable-next-line @next/next/no-location-assign-relative-destination
+  window.location.assign("/ingresar");
 }
 
 function SignedIn({ userId, email }: { userId: string; email: string }) {
@@ -144,14 +99,13 @@ function SignedIn({ userId, email }: { userId: string; email: string }) {
   const [teams, setTeams] = useState<TeamRow[]>([]);
   const [error, setError] = useState<string | null>(null);
   const [name, setName] = useState("");
-  const [code, setCode] = useState("");
   const [notice, setNotice] = useState<{ tone: "success" | "danger"; text: string } | null>(null);
   const [confirmDelete, setConfirmDelete] = useState(false);
   const sync = useSyncState();
 
   const load = useCallback(async () => {
     const [p, t] = await Promise.all([
-      client.from("profiles").select("id, display_name, role, age_band").eq("id", userId).single(),
+      client.from("profiles").select("id, display_name, username, role, age_band").eq("id", userId).single(),
       client.from("teams").select("id, name, route").order("created_at"),
     ]);
     if (p.error) setError(p.error.message);
@@ -183,17 +137,6 @@ function SignedIn({ userId, email }: { userId: string; email: string }) {
     if (!err) void load();
   }
 
-  async function join(e: FormEvent) {
-    e.preventDefault();
-    const { error: err } = await client.rpc("join_team", { code });
-    if (err) setNotice({ tone: "danger", text: /no válido/.test(err.message) ? "Ese código no existe. Revísalo con tu coach." : err.message });
-    else {
-      setNotice({ tone: "success", text: "Te uniste al equipo." });
-      setCode("");
-      void load();
-    }
-  }
-
   async function deleteAll() {
     // Primero los archivos propios del bucket privado (la política permite borrar solo los tuyos).
     const files = await client.storage.from("evidence").list(userId, { limit: 1000 });
@@ -205,8 +148,10 @@ function SignedIn({ userId, email }: { userId: string; email: string }) {
       setNotice({ tone: "danger", text: `No se borró: ${err.message}` });
       return;
     }
-    await client.auth.signOut();
+    await signOut();
   }
+
+  const student = profile?.role === "student";
 
   if (error) return <p role="alert">No se pudo cargar tu perfil: {error}</p>;
   if (!profile) return <p className={styles.muted}>Cargando tu perfil…</p>;
@@ -218,8 +163,12 @@ function SignedIn({ userId, email }: { userId: string; email: string }) {
           Perfil
         </h2>
         <p className={styles.muted}>
-          {email} · {ROLE_LABEL[profile.role]}
+          {/* El correo técnico de un estudiante nunca se muestra: su identidad es el usuario. */}
+          {student ? `Usuario: ${profile.username ?? "—"}` : email} · {ROLE_LABEL[profile.role]}
         </p>
+        {student ? (
+          <p className={styles.muted}>Tu nombre, tus rutas y tu equipo los administra tu coach.</p>
+        ) : (
         <form className={styles.inline} onSubmit={saveName}>
           <div className="field">
             <label htmlFor="acc-name">Nombre visible para tu equipo</label>
@@ -229,6 +178,7 @@ function SignedIn({ userId, email }: { userId: string; email: string }) {
             Guardar nombre
           </button>
         </form>
+        )}
         <div role="status" aria-live="polite">
           {notice ? <StatusBadge tone={notice.tone}>{notice.text}</StatusBadge> : null}
         </div>
@@ -249,25 +199,7 @@ function SignedIn({ userId, email }: { userId: string; email: string }) {
             ))}
           </ul>
         )}
-        {profile.role === "student" ? (
-          <form className={styles.inline} onSubmit={join}>
-            <div className="field">
-              <label htmlFor="acc-code">Código de equipo</label>
-              <input
-                id="acc-code"
-                className={styles.input}
-                required
-                maxLength={8}
-                autoCapitalize="characters"
-                value={code}
-                onChange={(e) => setCode(e.target.value.toUpperCase())}
-              />
-            </div>
-            <button type="submit" className="btn btn--secondary">
-              Unirme
-            </button>
-          </form>
-        ) : (
+        {student ? null : (
           <Link href="/coach" className="btn btn--secondary">
             Gestionar equipos
           </Link>
@@ -301,10 +233,12 @@ function SignedIn({ userId, email }: { userId: string; email: string }) {
           Tus datos
         </h2>
         <div className={styles.actions}>
-          <button type="button" className="btn btn--secondary" onClick={() => void client.auth.signOut()}>
+          <button type="button" className="btn btn--secondary" onClick={() => void signOut()}>
             Cerrar sesión
           </button>
-          {confirmDelete ? (
+          {student ? (
+            <p className={styles.muted}>Para borrar tu cuenta y tus datos, habla con tu coach: la cuenta pertenece a tu academia.</p>
+          ) : confirmDelete ? (
             <span role="group" aria-label="Confirmar borrado" className={styles.confirm}>
               <span>Se borrarán tu perfil, avance, intentos y evidencias. No se puede deshacer.</span>
               <button type="button" className="btn btn--danger" onClick={() => void deleteAll()}>

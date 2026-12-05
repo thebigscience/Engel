@@ -40,3 +40,41 @@ Cada evento local (`lib/lessons/events.ts`) lleva `conceptId` (formato de la mat
 - Mientras no se aplique, `syncAll` detecta el error de columna inexistente, reintenta con los ids dentro de `data` y devuelve un aviso (`report.warning`). Ningún evento se pierde ni se oculta otro tipo de error.
 - Deduplicación local: `lesson_started`, `lesson_completed`, `exercise_answered` y `simulator_experiment_completed` se registran una vez por clave mientras sigan en la bandeja; un evento idéntico (tipo, bloque, intento, experimento y datos) dentro de 1 s se descarta. Los cambios de parámetro siguen limitados a uno cada 2 s por bloque. Limitación conocida: si el alumno reinicia una lección antes de sincronizar, el segundo `lesson_started` no se registra hasta que la bandeja se vacía.
 - Pruebas: `tests/unit/events-persistence.test.ts` y `tests/unit/sync.test.ts`.
+
+## Cuentas controladas por el coach (requisito 32; migraciones escritas y probadas, sin aplicar)
+
+`supabase/migrations/20261206000100_coach_managed_accounts.sql` y `20261206000200_lesson_catalog.sql`. Probadas en PGlite (`tests/integration/db/rls.test.ts`, 34 pruebas). **No aplicadas al proyecto real** (sondeo del 2026-12-05 en `docs/SUPABASE_SETUP.md`): requieren autorización del propietario.
+
+| Objeto | Qué guarda o hace |
+|---|---|
+| `profiles` (+ columnas) | `username` (único, `^[a-z0-9][a-z0-9._-]{2,31}$`), `family_name` opcional, `status` (`active`, `suspended`, `archived`), `managed_by` (coach responsable). Sin correo del estudiante |
+| `coach_allowlist` | Correos autorizados para ser coach. Sin acceso para `anon` ni `authenticated`: solo el propietario o el servidor |
+| `student_routes` | `(student_id, route)`: rutas habilitadas. Solo las escribe el servidor |
+| `content_grants` | Contenido adicional para un estudiante **o** un equipo: `lesson` `<id>`, `unit` `<ruta>:<código>`, `specialization` `<ruta>:<código>` |
+| `lesson_catalog` | Copia del catálogo de lecciones por ruta y unidad, generada del contenido (`lib/access/catalog.ts`). Una prueba falla si se desincroniza |
+| `admin_audit` | Quién hizo qué sobre quién (crear, editar, rutas, equipo, suspender, restablecer, eliminar). Sin contraseñas ni datos personales. Cada coach lee solo lo suyo |
+| `teams.archived_at` | Archivar sin borrar |
+| `handle_new_user()` | Alta de estudiante solo con `app_metadata.account = 'student'` (lo escribe el servidor); alta de coach solo para correos autorizados; cualquier otra alta se rechaza |
+| `sync_coach_role()` | Concede `coach` cuando el correo autorizado está verificado. Disparador `on_auth_user_role_sync` (va después de `on_auth_user_created` por orden alfabético; se comprobó en prueba) |
+| `can_access_lesson(id)` | Rutas del estudiante, especializaciones con permiso, permisos de unidad o lección (propios o de su equipo). Coach y admin: todo |
+| `my_access()` | Rol, estado, usuario, nombre, rutas y permisos del usuario actual en una llamada (lo usa `proxy.ts`) |
+| `manages_student(id)`, `account_active()` | Coach responsable (creó al estudiante o lo tiene en un equipo suyo); cuenta activa |
+
+Políticas:
+- Progreso, intentos y eventos se insertan solo para lecciones autorizadas. Lo ya guardado se sigue leyendo aunque el coach quite la ruta.
+- Cada coach lee el progreso, los intentos, los proyectos y las evidencias de sus estudiantes, nunca los de otro coach.
+- Políticas restrictivas `active_only` en todas las tablas protegidas y en las evidencias de Storage: una cuenta suspendida o archivada no lee ni escribe nada aunque conserve un token.
+- El estudiante no puede cambiar ninguna columna de su perfil; el coach solo su nombre visible.
+- `join_team` deja de estar disponible para el cliente; los equipos los gestiona el servidor.
+- `delete_my_data()` rechaza a estudiantes administrados: la eliminación la decide el coach desde su panel.
+
+Persistencia por modo:
+
+| Dato | Modo demostración (`ROBOTICS_ACCESS=demo` o sin Supabase) | Acceso controlado (Supabase) |
+|---|---|---|
+| Cuentas, roles, rutas, equipos | No existen | `auth.users`, `profiles`, `student_routes`, `teams`, `team_members` |
+| Progreso, intentos, eventos | `localStorage` del navegador, por perfil local | Navegador + sincronización a `lesson_progress`, `attempts`, `events` |
+| Proyectos y evidencias | Navegador | `projects`, `evidence`, Storage privado |
+| Preferencias (tema, movimiento) | Navegador | Navegador |
+| Respuestas abiertas (texto) | Navegador | Solo navegador (no se sincroniza el texto) |
+| Contraseñas iniciales | — | Ningún lado: solo en la respuesta de creación o restablecimiento |

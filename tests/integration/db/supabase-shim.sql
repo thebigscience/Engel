@@ -5,7 +5,10 @@ create role anon nologin;
 create role authenticated nologin;
 create role service_role nologin bypassrls;
 create schema auth;
-create table auth.users (id uuid primary key, email text);
+-- Columnas de auth.users que usan las migraciones (mismos nombres que en Supabase).
+create table auth.users (id uuid primary key, email text, email_confirmed_at timestamptz,
+  raw_app_meta_data jsonb not null default '{}'::jsonb, raw_user_meta_data jsonb not null default '{}'::jsonb,
+  banned_until timestamptz);
 create function auth.uid() returns uuid language sql stable as $$
   select nullif(coalesce(current_setting('request.jwt.claim.sub', true),
     (nullif(current_setting('request.jwt.claims', true), '')::jsonb ->> 'sub')), '')::uuid

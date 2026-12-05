@@ -173,3 +173,18 @@ Commit de partida `ce806dc`; build de producción en el puerto 3002.
 | 2026-12-05 | `npx vitest run` | 865 pasan, 1 omitida (52 archivos) | Nuevo: `mascot-registry.test.ts` (8). La primera corrida falló en `kids-experience-views.test.tsx` porque `usePrefersReducedMotion` llamaba a `matchMedia`, que jsdom no tiene. Se corrigió el hook (asume «no reducir» si no existe `matchMedia`); la prueba no cambió |
 | 2026-12-05 | `PORT=3002 PLAYWRIGHT_CHANNEL=chrome npx playwright test` | 232 pasan, 1 omitida (233), 1,5 min | La primera corrida tras el cambio de paleta falló en el barrido axe de lecciones: 14 lecciones de Engineering con `color-contrast` en las palabras clave del código (3,83 : 1). Se corrigió el color, no la prueba. En `personas.spec.ts` se actualizó el nombre de la estación «Taller de programación» → «Centro de programación», que cambió en el contenido. Sin reintentos |
 
+## Cuentas administradas por el coach y acceso por ruta (2026-12-05)
+
+Commit de partida `7d9d177`; build de producción en el puerto 3002 con `ROBOTICS_ACCESS=demo` (`scripts/serve.mjs --demo`).
+
+| Fecha | Comando | Resultado | Notas |
+|---|---|---|---|
+| 2026-12-05 | `npx tsc --noEmit`, `npx eslint .`, `npm run build` | salida 0 | El `postbuild` revisa secretos en archivos versionados y en `.next/`: ninguno |
+| 2026-12-05 | `npx vitest run` | 940 pasan, 1 omitida (58 archivos) | Nuevos: `access-policy` (15), `accounts` (13), `auth-routes` (11, cliente de Supabase simulado), `coach-service` (14, cliente administrador simulado), `lesson-catalog` (5), `secrets`. `tests/integration/db/rls.test.ts` se reescribió (34): el flujo anterior usaba el registro público y el código de equipo, que el requisito 32 prohíbe; se conservó la cobertura previa (asignaciones, evidencias, almacenamiento, revisiones, publicación, borrado) y se añadieron cuentas administradas, rutas, permisos, suspensión y aislamiento entre coaches. Esta prueba encontró un error real: el disparador del rol de coach corría antes de crear el perfil (Postgres ordena los disparadores por nombre); se renombró a `on_auth_user_role_sync` |
+| 2026-12-05 | `playwright test tests/e2e/access.spec.ts` | 12 pasan (6 × 2 dispositivos) | API de `/api` simulada con datos sintéticos. Capturas en `docs/evidencia/acceso/`. En la primera versión la contraseña de la ficha se partía en un guion; al impedirlo se encimaba con el QR. Se reorganizó la ficha y se revisó la captura en escritorio y móvil |
+| 2026-12-05 | `PORT=3002 PLAYWRIGHT_CHANNEL=chrome npx playwright test` | 244 pasan, 1 omitida (245), 1,6 min | Sin reintentos |
+
+**Lo que no se ha probado:**
+- Nada de esto corrió contra el proyecto Supabase real: faltan aplicar `20261206000100` y `20261206000200` y configurar `SUPABASE_SECRET_KEY` (requieren autorización). Las 20 pruebas obligatorias del requisito 32.12 están cubiertas con Postgres embebido y clientes simulados, no con Auth real.
+- La impresión de las fichas se revisó en pantalla, no en papel.
+- Los límites de intentos viven en la memoria del proceso: con varias instancias del servidor no se comparten.

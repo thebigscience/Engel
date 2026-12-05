@@ -63,7 +63,8 @@ En la mitad de la reingeniería, Inicio, Misiones, Academia y Coach transferían
 
 - Presupuesto automático en CI que falle si una ruta crece más de un umbral (hoy solo protege la prueba de importaciones).
 - Medición en un teléfono Android de gama baja con red limitada (Lighthouse móvil o WebPageTest), y tiempos de interacción (INP) en los laboratorios.
-- Parpadeo del shell en `/` (SCA-34): la página es estática y lee `?ruta=kids` al hidratar. Es un problema de experiencia, no de peso.
+
+Resuelto y retirado de esta lista (corrección del 2026-12-05: el informe lo seguía mostrando como pendiente): el parpadeo del shell en `/` (SCA-34). Desde `7a10520` el servidor dibuja el shell según `?ruta=` y la prueba `tests/e2e/shell-ssr.spec.ts` lo comprueba leyendo el HTML sin JavaScript.
 
 ## Recursos de Engel y Axel (2026-12-05)
 

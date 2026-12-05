@@ -1,0 +1,285 @@
+/*
+ * Acceso. Pantalla institucional y sobria: una sola columna de lectura, la marca arriba y la
+ * acción principal sin competencia. Las mascotas solo aparecen donde el alumno ya está en su
+ * ruta (elegir ruta); el acceso no adivina la edad de quien entra.
+ */
+.page {
+  display: grid;
+  min-height: 100dvh;
+  grid-template-rows: auto 1fr auto;
+  background: var(--bg);
+  color: var(--text);
+}
+
+.top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  padding: var(--space-4) clamp(var(--space-4), 4vw, var(--space-7));
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--text);
+  font-weight: 650;
+  text-decoration: none;
+}
+
+.main {
+  display: grid;
+  align-content: start;
+  justify-items: center;
+  padding: clamp(var(--space-5), 6vh, var(--space-8)) var(--space-4) var(--space-7);
+}
+
+.column {
+  display: grid;
+  gap: var(--space-5);
+  width: min(100%, 440px);
+}
+
+.columnWide {
+  width: min(100%, 720px);
+}
+
+.title {
+  margin: 0;
+  font-size: clamp(1.625rem, 1.2rem + 1.6vw, 2.125rem);
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+}
+
+.lead {
+  margin: 0;
+  color: var(--text-2);
+  font-size: 1rem;
+  line-height: 1.55;
+}
+
+/* Elección inicial: dos puertas, misma jerarquía. */
+.doors {
+  display: grid;
+  gap: var(--space-3);
+  grid-template-columns: 1fr;
+}
+
+@media (min-width: 640px) {
+  .doors {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.door {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  grid-template-rows: auto auto;
+  column-gap: var(--space-3);
+  row-gap: var(--space-1);
+  align-items: center;
+  padding: var(--space-5);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  color: var(--text);
+  text-decoration: none;
+  transition: border-color 120ms ease, box-shadow 120ms ease;
+}
+
+.door:hover {
+  border-color: var(--action);
+  box-shadow: 0 0 0 1px var(--action);
+}
+
+.doorIcon {
+  display: grid;
+  place-items: center;
+  grid-row: span 2;
+  width: 48px;
+  height: 48px;
+  border-radius: var(--radius-md);
+  background: var(--surface-2);
+  color: var(--action);
+}
+
+.doorTitle {
+  font-size: 1.125rem;
+  font-weight: 650;
+}
+
+.doorText {
+  color: var(--text-2);
+  font-size: 0.9rem;
+  line-height: 1.45;
+}
+
+/* Formularios */
+.form {
+  display: grid;
+  gap: var(--space-4);
+  padding: var(--space-5);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+}
+
+.field {
+  display: grid;
+  gap: 6px;
+}
+
+.label {
+  color: var(--text);
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+
+.hint {
+  color: var(--text-3);
+  font-size: 0.8125rem;
+}
+
+.input {
+  min-height: 48px;
+  width: 100%;
+  padding: 0 var(--space-3);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-size: 1.0625rem;
+}
+
+.input:focus-visible {
+  outline: 3px solid var(--focus, var(--action));
+  outline-offset: 1px;
+}
+
+.password {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: var(--space-2);
+}
+
+.submit {
+  width: 100%;
+  min-height: 48px;
+  font-size: 1rem;
+}
+
+.error {
+  margin: 0;
+  padding: var(--space-3);
+  border-radius: var(--radius-md);
+  background: var(--danger-soft);
+  color: var(--text);
+  font-size: 0.9375rem;
+  line-height: 1.45;
+}
+
+.ok {
+  margin: 0;
+  padding: var(--space-3);
+  border-radius: var(--radius-md);
+  background: var(--success-soft);
+  color: var(--text);
+  font-size: 0.9375rem;
+  line-height: 1.45;
+}
+
+.notice {
+  margin: 0;
+  padding: var(--space-3) var(--space-4);
+  border-left: 3px solid var(--warning);
+  background: var(--warning-soft);
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-5);
+  font-size: 0.9375rem;
+}
+
+.links button,
+.linkButton {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--link);
+  font: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.back {
+  color: var(--text-2);
+  font-size: 0.9375rem;
+}
+
+.foot {
+  padding: var(--space-4) clamp(var(--space-4), 4vw, var(--space-7));
+  color: var(--text-3);
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  text-align: center;
+}
+
+/* Elegir ruta */
+.routes {
+  display: grid;
+  gap: var(--space-3);
+}
+
+@media (min-width: 640px) {
+  .routes {
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  }
+}
+
+.route {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-2);
+  padding: var(--space-5) var(--space-4);
+  border: 1px solid var(--border-strong);
+  border-top: 4px solid var(--route-mark);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  color: var(--text);
+  text-align: center;
+  text-decoration: none;
+}
+
+.route:hover {
+  border-color: var(--action);
+  border-top-color: var(--route-mark);
+}
+
+.route[data-route="kids"] {
+  --route-mark: var(--kids, #6d28d9);
+}
+
+.route[data-route="line"] {
+  --route-mark: var(--line, #3c57e7);
+}
+
+.route[data-route="maze"] {
+  --route-mark: var(--maze, #01868b);
+}
+
+.routeName {
+  font-size: 1.125rem;
+  font-weight: 650;
+}
+
+.routeText {
+  color: var(--text-2);
+  font-size: 0.875rem;
+}

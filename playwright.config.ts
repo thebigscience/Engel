@@ -25,6 +25,8 @@ export default defineConfig({
     url: baseURL,
     reuseExistingServer: !process.env.CI,
     timeout: 120_000,
+    // Las pruebas recorren la demostración sin cuentas; el acceso controlado se prueba aparte.
+    env: { ROBOTICS_ACCESS: "demo" },
   },
 });
 

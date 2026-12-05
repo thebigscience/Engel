@@ -5,8 +5,8 @@
 | Fecha | 2026-12-05 |
 | Versión de la aplicación | 0.1.0 (rama `main`, después del commit `a9696aa`) |
 | Alcance | Preparar equipos, dar seguimiento al avance y usar la plataforma en clase. |
-| Evidencia | Las políticas de equipos y roles se prueban con `tests/integration/db` sobre Postgres embebido. El panel de demostración se prueba con `tests/e2e/personas.spec.ts`. |
-| Limitaciones | El panel con equipos reales no se ha verificado contra un proyecto Supabase real (F2-AUTH no está en VERIFIED). Comentar evidencias de alumnos no está disponible. El nivel de dominio del panel de demostración es una propuesta. |
+| Evidencia | Las políticas de cuentas, equipos, rutas y roles se prueban con `tests/integration/db/rls.test.ts` sobre Postgres embebido. «Mis estudiantes» y «Equipos» se prueban con `tests/unit/coach-service.test.ts` y `tests/e2e/access.spec.ts` (API simulada). El panel de demostración se prueba con `tests/e2e/personas.spec.ts`. |
+| Limitaciones | Las cuentas y los equipos reales no se han verificado contra un proyecto Supabase real: faltan aplicar dos migraciones y configurar la clave secreta del servidor (F2-AUTH no está en VERIFIED). Comentar evidencias de alumnos no está disponible. El nivel de dominio del panel de demostración es una propuesta. |
 
 ## 1. Dos modos de trabajo
 
@@ -18,8 +18,9 @@
 
 **Con cuenta en línea**
 
-- La administración activa Supabase y te asigna el rol de coach (ver el manual de administración).
-- Hasta que tengas ese rol, el panel dice «Esta cuenta es de alumno».
+- La administración autoriza tu correo (ver el manual de administración). Nadie más puede volverse coach, y el rol no se elige desde la aplicación.
+- Activa tu cuenta en `/ingresar/coach` → **Activar una cuenta autorizada**: escribe tu correo y una contraseña, y abre el enlace de verificación que llega a tu correo.
+- Después entras en **Ingresar → Soy coach** con correo y contraseña. Si la olvidas, usa **Olvidé mi contraseña**.
 
 ## 2. Preparar el aula en modo local
 
@@ -32,14 +33,37 @@
    2. En la nueva, usa **Importar desde un archivo** en su perfil.
 4. **Al final del ciclo**, cada alumno puede usar **Borrar mis datos** en su perfil. Así no quedan datos en computadoras compartidas.
 
-## 3. Equipos con cuenta en línea
+## 3. Estudiantes y equipos con cuenta en línea
 
-### Crear un equipo y sumar alumnos
+Los estudiantes no se registran solos ni necesitan correo. Tú creas sus cuentas.
 
-1. Inicia sesión en **Mi cuenta** y abre **Panel del coach**.
-2. Escribe el **Nombre del nuevo equipo**, elige la **Ruta** y pulsa **Crear equipo**.
-3. El panel muestra el **Código para unirse**. Compártelo con los alumnos.
-4. Cada alumno lo escribe en **Mi cuenta → Código de equipo** y pulsa **Unirme**.
+### Crear estudiantes
+
+En **Mis estudiantes** (`/coach/estudiantes`):
+
+- **Uno por uno:** **Agregar estudiante**. Escribe nombre y apellidos, el nivel educativo, el equipo (opcional) y las rutas: RoboLine Kids, Rescue Line o Rescue Maze. El usuario se sugiere solo (`nombre.apellido`); la contraseña la escribes tú o se genera (`palabra-palabra-palabra-NN`).
+- **Varios a la vez:** **Importar lista**. Pega una tabla o sube un CSV con las columnas `nombre`, `apellidos`, `usuario`, `nivel` y `rutas` (solo `nombre` es obligatoria; **Descargar plantilla** te da el formato). Elige rutas y equipo comunes, revisa la tabla y confirma. La revisión marca usuarios repetidos y posibles duplicados antes de crear nada; al terminar ves qué cuentas se crearon y cuáles no.
+- Al crear, aparecen las **fichas de acceso** con nombre, ruta, usuario, contraseña inicial, la dirección de ingreso y un QR que abre la página de ingreso (el QR no contiene la contraseña). **Imprímelas o guárdalas como PDF en ese momento**: las contraseñas no se guardan y no se pueden volver a ver.
+
+### Administrar una cuenta
+
+Abre a un estudiante en la tabla:
+
+- **Datos:** nombre, apellidos, nivel y equipo.
+- **Acceso:** rutas, **Restablecer contraseña** (muestra una ficha nueva), **Suspender**, **Reactivar** y **Archivar**. Suspender bloquea el ingreso sin borrar nada.
+- **Contenido:** habilita unidades, especializaciones o lecciones fuera de sus rutas.
+- **Progreso:** lecciones, aciertos e intentos.
+- **Eliminar definitivamente** borra la cuenta con su avance, intentos, proyectos y evidencias. Pide escribir el usuario para confirmar y no se puede deshacer.
+
+Si cambias las rutas, el avance anterior se conserva: vuelve a estar disponible si devuelves la ruta.
+
+### Equipos
+
+En **Equipos** (`/coach/equipos`): crea un equipo con nombre, categoría y temporada; agrega estudiantes en bloque y habilita contenido adicional para todo el equipo. Solo ves y editas tus equipos y tus estudiantes.
+
+### Cómo entra el estudiante
+
+En **Ingresar → Soy estudiante** escribe su usuario y su contraseña y pulsa **Entrar**. Llega directo a su ruta (Kids con Engel; Line y Maze con Axel). Si tiene varias rutas, elige entre ellas. Si olvida la contraseña, restablécela tú.
 
 ### Asignar lecciones
 

@@ -1,19 +1,19 @@
 # Traspaso de sesión
 
-**Actualizado:** 2026-12-05 (segunda reingeniería y rediseño Engel y Axel) · **Agente:** Claude Code · **Rama:** `main`, commits locales. Nada se ha subido (push) ni desplegado.
+**Actualizado:** 2026-12-05 (cuentas administradas por el coach y seguridad de credenciales) · **Agente:** Claude Code · **Rama:** `main`, commits locales. Nada se ha subido (push) ni desplegado.
 
 ## Estado verificable hoy
 
 | Qué | Cómo se obtiene | Valor |
 |---|---|---|
-| Funcionalidades | `node scripts/completion.mjs` (fuente: `COMPLETION_MATRIX.md`) | 111; 36 VERIFIED, 46 TESTED, 4 IMPLEMENTED, 3 BLOCKED, 5 IN_PROGRESS, 17 NOT_STARTED |
+| Funcionalidades | `node scripts/completion.mjs` (fuente: `COMPLETION_MATRIX.md`) | 113; 36 VERIFIED, 53 TESTED, 4 IMPLEMENTED, 3 BLOCKED, 4 IN_PROGRESS, 13 NOT_STARTED |
 | Cobertura curricular | `node scripts/curriculum-coverage.mjs` | 399/399 conceptos en 105 lecciones (120 lecciones en total) |
 | Calidad por concepto | `node scripts/quality-matrix.mjs` → `CURRICULUM_QUALITY_MATRIX.json` | Estructural 100 %, funcional 100 %, científica 28,8 % (115), pedagógica 75,4 % (301), humana 0 % |
 | Prerrequisitos tipados | misma matriz | 399/399 conceptos |
 | Ejemplos resueltos de 13 partes | misma matriz | 301 de 301 conceptos de Engineering; Kids 0 de 98 (tienen ejemplo breve, por decisión) |
 | Experimentos | misma matriz | 310 diseñados (176 con evidencia recalculada por prueba), 0 borradores, 89 no pertinentes |
-| Pruebas unitarias e integración | `npx vitest run` | 865 pasan, 1 omitida (compilación real con arduino-cli), 52 archivos |
-| E2E | `PORT=3002 PLAYWRIGHT_CHANNEL=chrome npx playwright test` sobre `npm run build` + `next start` | 232 pasan, 1 omitida (233); detalle en `TEST_REPORT.md` |
+| Pruebas unitarias e integración | `npx vitest run` | 940 pasan, 1 omitida (compilación real con arduino-cli), 58 archivos |
+| E2E | `PORT=3002 PLAYWRIGHT_CHANNEL=chrome npx playwright test` sobre `npm run build` + `next start` | 244 pasan, 1 omitida (245), con `ROBOTICS_ACCESS=demo`; detalle en `TEST_REPORT.md` |
 
 Las cinco métricas de calidad son independientes a propósito. La validación humana es 0 % porque nadie ha revisado el contenido.
 
@@ -31,9 +31,13 @@ Las cinco métricas de calidad son independientes a propósito. La validación h
 | `784b996` | 97 ejemplos resueltos: visión y autonomía de Line (2.6, 2.7), laberinto 3.1–3.7, especializaciones 4.1; manuales del alumno, coach y administración (F8-MANUALS, IMPLEMENTED) |
 | `ce806dc` | Los 176 borradores de experimento reescritos como experimentos diseñados con evidencia recalculable (`content/curriculum/experiments/`, `experiment-evidence.test.ts`); guardar y abrir programas de la Arena Kids (F4-EXPORT) |
 
-| (este commit) | Rediseño Engel y Axel: identidades Kids y Engineering con tokens propios, recursos del kit preparados y registrados, `LearningMascot`, Inicio Kids con Engel, mapa y lección con Engel por escena, Laboratorio como banco de instrumentos, Axel en pistas, Inicio, Laboratorio y Mis proyectos; mascota provisional retirada. Ver `docs/BRAND_IDENTITY.md` y `docs/MASCOT_INTEGRATION.md` |
+| `7d9d177` | Rediseño Engel y Axel: identidades Kids y Engineering con tokens propios, recursos del kit preparados y registrados, `LearningMascot`, Inicio Kids con Engel, mapa y lección con Engel por escena, Laboratorio como banco de instrumentos, Axel en pistas, Inicio, Laboratorio y Mis proyectos; mascota provisional retirada. Ver `docs/BRAND_IDENTITY.md` y `docs/MASCOT_INTEGRATION.md` |
+| (este commit) | Requisito 32: sin registro público; coach con correo autorizado; estudiantes creados por su coach con usuario y contraseña; «Mis estudiantes», «Equipos», fichas con QR; acceso por ruta en proxy, API y RLS; detección de secretos; `.env.example` vacío. Ver `docs/SUPABASE_SETUP.md` y `docs/SECURITY_AUDIT.md` |
 
 ## Decisiones vigentes
+
+- **Acceso:** sin `ROBOTICS_ACCESS=demo` y con Supabase configurado, toda página pide sesión (`proxy.ts`, `lib/access/policy.ts`). Las pruebas e2e y la demostración usan `node scripts/serve.mjs --demo`. Nunca usar el modo demo con estudiantes.
+- La clave secreta de Supabase solo la lee `lib/supabase/admin.ts` (marcado `server-only`), después de comprobar que quien llama es coach. `npm run check:secrets` corre en el gancho `pre-commit` (`git config core.hooksPath .githooks`) y después de cada build.
 
 - Engel es el personaje de Kids y Axel el de Engineering; el coach no tiene personaje. Los recursos salen solo de `public/mascotas/` a través de `lib/mascot/registry.ts`; para regenerarlos desde el kit: `node scripts/mascot-assets.mjs "<ruta>/Engel_Kit_Plataforma"`. Nunca se usa `referencias/alternativa_rosa_secundaria/` ni las láminas.
 - Los colores de ruta (`--kids`, `--line`, `--maze`) son marcas, nunca texto; para texto se usan las tintas `-ink` de cada identidad.
@@ -51,15 +55,16 @@ Las cinco métricas de calidad son independientes a propósito. La validación h
 
 ## Bloqueos (requieren al propietario)
 
-1. **Clave secreta en `.env.example`:** la copia de trabajo tiene una URL de Supabase y una clave `sb_secret_…` en `NEXT_PUBLIC_SUPABASE_ANON_KEY`. No está en ningún commit. Hay que quitarla, usar solo la clave publicable en `.env.local` y rotar la secreta.
+1. **Clave secreta expuesta:** una clave `sb_secret_…` estuvo en la copia de trabajo de `.env.example` y en el caché de desarrollo servido al navegador. Ya se quitó y no llegó a ningún commit, pero **hay que rotarla** en el panel de Supabase.
 2. **Repositorio remoto:** `origin` apunta a `thebigscience/Test`, que es **público** y solo tiene el commit `55becd6`. No se hace push hasta recibir la URL de un repositorio privado vacío.
-3. **Supabase:** existe un `.env.local` escrito por el propietario (ignorado por git; no se leyó) y la aplicación detecta la configuración. La conexión no se ha verificado y no se ha aplicado ninguna migración: incluida `20261205000100_event_concepts`, se aplican solo con su confirmación.
+3. **Supabase:** `.env.local` tiene la URL y una clave publicable. Sondeo de solo lectura: Auth responde y el esquema base está aplicado; `20261205000100`, `20261206000100` y `20261206000200` no. Falta `SUPABASE_SECRET_KEY` en el servidor. Hasta entonces, en modo controlado nadie puede entrar. Las migraciones se aplican solo con autorización; después, recorrer la lista de `docs/SUPABASE_SETUP.md` §5.
 4. **Compilación C++:** faltan Docker y arduino-cli; la imagen de `infra/arduino-sandbox` no se ha construido.
 5. **Revisión humana:** coach y especialistas (`content/curriculum/reviews.ts` está vacío).
 6. **Aprobación de marca:** la dirección de arte de Engel y Axel, los tokens y la voz son criterio de Claude Code. Faltan la aprobación del propietario y la revisión humana de los 100 recursos publicados. Si existen versiones de mayor resolución del kit, conviene recibirlas: el de hoy es de 384 px y con halo de recorte.
 
 ## Próxima acción concreta
 
+0. Rotar la clave expuesta; autorizar las migraciones y la clave secreta del servidor; registrar el primer correo de coach; verificar §5 de `SUPABASE_SETUP.md` con cuentas sintéticas.
 1. Revisar con el propietario las capturas de `docs/evidencia/engel-axel/despues/` frente a `antes/` y aprobar o ajustar la dirección de arte.
 2. Pedir a un coach que revise los manuales (`docs/manuals/`) y una muestra de experimentos y ejemplos resueltos; registrar solo revisiones que ocurran.
 3. Declarar `evidence` en los 134 experimentos diseñados antes, para que su respuesta también se recalcule.
