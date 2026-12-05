@@ -82,7 +82,9 @@ export function traceModel<const K extends string>(def: TraceDef<K>) {
           },
           out("steps", "Pasos totales del programa", "", all.length - 1, 0),
           flag("done", "Estado", finished, "Terminó", "Ejecutándose"),
-          ...(finished ? def.results(st, all) : []),
+          // Los resultados existen siempre (así un objetivo puede nombrarlos), pero solo tienen
+          // valor cuando el programa terminó.
+          ...(finished ? def.results(st, all) : def.results(all[all.length - 1]!, all).map((o) => ({ ...o, value: Number.NaN, text: "al terminar" }))),
         ],
         draw: {
           code: def.code.join("\n"),

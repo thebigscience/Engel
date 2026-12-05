@@ -33,6 +33,8 @@ interface FollowOpts {
   wheelBase?: number;
   /** Aceleración lateral máxima antes de derrapar (m/s²). */
   maxLatAcc?: number;
+  /** Constante de tiempo de los motores (s); 0 = respuesta instantánea. */
+  motorTau?: number;
 }
 
 export interface FollowResult {
@@ -56,6 +58,9 @@ export function follow(o: FollowOpts): FollowResult {
   const path: Point[] = [{ x, y }];
   const dt = 0.01;
   let stillFor = 0;
+  // Respuesta del motor de primer orden: la rueda tarda ~motorTau en alcanzar la orden.
+  let wl = 0;
+  let wr = 0;
   for (let t = 0; t < o.maxTime; t += dt) {
     mem.t = t;
     const cx = x + ahead * Math.cos(theta);
@@ -76,8 +81,16 @@ export function follow(o: FollowOpts): FollowResult {
       mem.lostFor = 0;
     } else mem.lostFor += dt;
     const [kl, kr] = o.decide(black, analog, mem);
-    const vl = kl * o.speed;
-    const vr = kr * o.speed;
+    if (o.motorTau) {
+      const a = Math.min(1, dt / o.motorTau);
+      wl += (kl - wl) * a;
+      wr += (kr - wr) * a;
+    } else {
+      wl = kl;
+      wr = kr;
+    }
+    const vl = wl * o.speed;
+    const vr = wr * o.speed;
     const v = (vl + vr) / 2;
     const w = (vr - vl) / L;
     x += v * Math.cos(theta) * dt;
@@ -349,6 +362,9 @@ export const openClosed = defineModel({
   },
 });
 
+/** Constante de tiempo de un motorreductor TT con rueda (orden de 0.1 s). */
+const TRIALS_MOTOR_TAU = 0.1;
+
 export const trials = defineModel({
   id: "trials",
   title: "Pruebas experimentales: repetir y medir",
@@ -385,11 +401,13 @@ export const trials = defineModel({
     },
   ],
   formula: ["tasa de éxito = vueltas completas / repeticiones", "una sola prueba no basta: el ruido cambia cada intento"],
-  assumptions: "Seguidor de 3 sensores con reglas fijas en la pista de curvas cerradas; cada repetición usa otra semilla de ruido. Simula lo que pasaría al repetir con el robot real.",
+  assumptions: "Seguidor de 3 sensores con reglas fijas en la pista de curvas cerradas y motores que tardan unos 0.1 s en responder; cada repetición usa otra semilla de ruido de los sensores, por eso los tiempos cambian. No modela derrapes ni baterías que se descargan.",
   compute: ({ runs, v, noise }) => {
     const pts: Point[] = [];
     let ok = 0;
     let tSum = 0;
+    let tMin = Infinity;
+    let tMax = 0;
     for (let k = 0; k < runs; k++) {
       const track = TRACKS["curvas-cerradas"]();
       const r = follow({
@@ -399,12 +417,15 @@ export const trials = defineModel({
         maxTime: 40,
         noise: noise / 100,
         seed: 100 + k,
+        motorTau: TRIALS_MOTOR_TAU,
         decide: (b, _a, mem) => wheelsFor(b[0] ? 1 : b[2] ? 2 : b[1] ? 0 : 3, mem),
       });
       const done = r.outcome === "vuelta completa";
       if (done) {
         ok += 1;
         tSum += r.time;
+        tMin = Math.min(tMin, r.time);
+        tMax = Math.max(tMax, r.time);
       }
       pts.push({ x: k + 1, y: done ? r.time : 0 });
     }
@@ -415,6 +436,7 @@ export const trials = defineModel({
         }),
         out("ok", "Vueltas completas", "", ok, 0),
         out("mean", "Tiempo medio de las exitosas", "s", ok ? tSum / ok : 0, 1),
+        out("spread", "Diferencia entre la vuelta más lenta y la más rápida", "s", ok ? tMax - tMin : 0, 2, { kids: "Diferencia entre intentos" }),
       ],
       series: [
         {
