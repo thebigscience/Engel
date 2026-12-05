@@ -206,6 +206,29 @@ export const LAB_PAGES: LabPage[] = [
     source: "simulators/gears.ts",
   },
   {
+    id: "traccion",
+    title: "Tracción y chasis",
+    lead: "Dónde pones la batería decide si tu robot sube la rampa, patina o se voltea. Cambia el chasis y mira cómo se reparte el peso entre las ruedas.",
+    formula: "N_del = m·[g·(x·cos θ − h·sen θ) − a·h] / L;  N_tras = m·g·cos θ − N_del;  F = m·(g·sen θ + a) + Crr·m·g·cos θ;  patina si F > μ·N_tras",
+    origin:
+      "Momentos respecto del apoyo trasero: el peso empuja la rueda loca contra el suelo con su brazo x·cos θ y la levanta con h·sen θ; acelerar levanta además m·a·h. Solo las ruedas motrices empujan, así que el agarre depende del peso que cargan. La fuerza necesaria y el torque por motor salen del modelo torque-sizing; el vuelco estático, de tip-over (arctan(x/h)).",
+    variables: [
+      { symbol: "m", meaning: "Masa del robot", unit: "kg" },
+      { symbol: "L", meaning: "Distancia entre el eje motriz y la rueda loca", unit: "cm" },
+      { symbol: "x, h", meaning: "Posición del centro de masa: distancia al eje trasero y altura", unit: "cm" },
+      { symbol: "θ, a", meaning: "Pendiente de la rampa y aceleración", unit: "°, m/s²" },
+      { symbol: "μ, Crr", meaning: "Fricción rueda–pista y resistencia a la rodadura (0.02)", unit: "—" },
+      { symbol: "N_tras, N_del", meaning: "Peso perpendicular a la rampa sobre cada apoyo", unit: "N" },
+    ],
+    limits: [
+      "Robot rígido sin suspensión, subiendo de frente con el eje motriz abajo de la pendiente; la rueda loca no empuja ni frena.",
+      "μ y Crr son ilustrativos, no medidos: cambian con el material de la rueda, el polvo y la pista.",
+      "El motor entrega el torque indicado a cualquier velocidad; no se modela la curva par–velocidad ni la caída de la batería.",
+      "Vuelco y agarre son estáticos o con aceleración constante; no hay golpes, escalones ni rebotes.",
+    ],
+    source: "simulators/chassis.ts",
+  },
+  {
     id: "diferencial",
     title: "Robot diferencial",
     lead: "Dos ruedas con velocidades independientes bastan para ir recto, girar o rotar sobre el propio eje. Dibuja la trayectoria.",

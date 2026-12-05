@@ -1,7 +1,8 @@
 "use client";
-/** Laboratorios de mecánica: tren de engranajes y cinemática diferencial (modelos probados). */
-import { useMemo, useState } from "react";
+/** Laboratorios de mecánica: engranajes, cinemática diferencial y tracción y chasis (modelos probados). */
+import { useId, useMemo, useState } from "react";
 import { StatusBadge } from "@/components/ui";
+import { analyzeChassis, type ChassisVerdict } from "@/simulators/chassis";
 import { bodyVelocity, integrate, turningRadius, type Pose } from "@/simulators/diff-drive";
 import { tractionForce, transmit, wheelSpeed, type GearStage } from "@/simulators/gears";
 import { LabLayout, Readout, Slider, fmt } from "./controls";
@@ -170,6 +171,131 @@ export function DiffDriveLab() {
         "Iguala vL y vR: ¿qué trayectoria sale y cuánto vale ω?",
         "Pon vL = −vR: el robot gira sobre su centro. ¿Cuál es el radio de giro?",
         "Con las mismas velocidades, aumenta b. ¿Gira más o menos? Revisa ω = (vR − vL)/b.",
+      ]}
+    />
+  );
+}
+
+const VERDICT: Record<ChassisVerdict, { tone: "success" | "warning" | "danger"; text: string }> = {
+  sube: { tone: "success", text: "Sube" },
+  patina: { tone: "warning", text: "Las ruedas patinan" },
+  "sin-torque": { tone: "danger", text: "Los motores no alcanzan" },
+  vuelca: { tone: "danger", text: "Se levanta la rueda loca y vuelca" },
+};
+
+/**
+ * Tracción y chasis: un robot de tracción trasera con rueda loca adelante en una rampa
+ * (simulators/chassis.ts). Une el reparto del peso, el agarre y el torque en una sola decisión.
+ */
+export function TractionLab() {
+  const uid = useId().replace(/:/g, "");
+  const [m, setM] = useState(1);
+  const [L, setL] = useState(12);
+  const [x, setX] = useState(5);
+  const [h, setH] = useState(5);
+  const [r, setR] = useState(3);
+  const [mu, setMu] = useState(0.6);
+  const [avail, setAvail] = useState(20);
+  const [angle, setAngle] = useState(15);
+  const [a, setA] = useState(0.2);
+  const xc = Math.min(x, L);
+  const res = analyzeChassis({ m, L, x: xc, h, r, n: 2, mu, avail, angle, a });
+  const v = VERDICT[res.verdict];
+
+  // Vista lateral: 1 cm = 14 px; el robot gira con la rampa alrededor del apoyo trasero.
+  const S = 14;
+  const th = (angle * Math.PI) / 180;
+  const ox = 70;
+  const oy = 200;
+  const world = (u: number, up: number) => ({ X: ox + u * Math.cos(th) - up * Math.sin(th), Y: oy - u * Math.sin(th) - up * Math.cos(th) });
+  const cg = world(xc * S, h * S);
+  const arrow = (N: number) => Math.min(80, Math.max(0, N) * 9);
+  return (
+    <LabLayout
+      controls={
+        <>
+          <fieldset className={s.stage}>
+            <legend>Chasis</legend>
+            <Slider id="m" label="Masa del robot" unit="kg" min={0.3} max={3} step={0.1} value={m} onChange={setM} />
+            <Slider id="L" label="Distancia entre eje motriz y rueda loca" unit="cm" min={8} max={20} step={0.5} value={L} onChange={setL} />
+            <Slider id="x" label="Centro de masa: distancia al eje trasero" unit="cm" min={0.5} max={L} step={0.5} value={xc} onChange={setX} />
+            <Slider id="h" label="Centro de masa: altura" unit="cm" min={2} max={12} step={0.5} value={h} onChange={setH} />
+          </fieldset>
+          <fieldset className={s.stage}>
+            <legend>Ruedas y motores (2 motrices atrás)</legend>
+            <Slider id="r" label="Radio de rueda" unit="cm" min={1.5} max={5} step={0.25} value={r} onChange={setR} />
+            <Slider id="mu" label="Fricción rueda–pista μ" min={0.2} max={1.2} step={0.05} value={mu} onChange={setMu} />
+            <Slider id="avail" label="Torque disponible por motor" unit="N·cm" min={5} max={100} step={1} value={avail} onChange={setAvail} />
+          </fieldset>
+          <fieldset className={s.stage}>
+            <legend>Prueba</legend>
+            <Slider id="angle" label="Pendiente de la rampa" unit="°" min={0} max={40} step={1} value={angle} onChange={setAngle} />
+            <Slider id="a" label="Aceleración al arrancar" unit="m/s²" min={0} max={1.5} step={0.05} value={a} onChange={setA} />
+          </fieldset>
+        </>
+      }
+      view={
+        <svg
+          viewBox="0 0 420 300"
+          className={s.svg}
+          role="img"
+          aria-label={`Robot en una rampa de ${angle}°: ${v.text.toLowerCase()}. Peso sobre las ruedas motrices ${fmt(res.rearN, 2)} N, sobre la rueda loca ${fmt(res.frontN, 2)} N.`}
+        >
+          <defs>
+            <marker id={`${uid}-tip`} viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M0 0 L10 5 L0 10 Z" className={s.arrowHead} />
+            </marker>
+          </defs>
+          <line x1="0" y1={oy} x2="420" y2={oy} className={s.axis} />
+          <line x1={world(-30, 0).X} y1={world(-30, 0).Y} x2={world(360, 0).X} y2={world(360, 0).Y} className={s.wire} />
+          <g transform={`translate(${ox} ${oy}) rotate(${-angle})`}>
+            <rect x={-14} y={-r * S - 8} width={L * S + 22} height={10} rx={3} className={s.part} />
+            <circle cx={0} cy={-r * S} r={r * S} className={s.partAccent} />
+            <circle cx={0} cy={-r * S} r={3} className={s.node} />
+            <circle cx={L * S} cy={-6} r={6} className={s.part} />
+            <line x1={L * S} y1={-12} x2={L * S} y2={-r * S + 2} className={s.wire} />
+            {/* El suelo empuja cada apoyo hacia arriba, perpendicular a la rampa; largo ∝ carga. */}
+            {res.rearN > 0 ? <line x1={0} y1={arrow(res.rearN) + 2} x2={0} y2={2} className={s.force} markerEnd={`url(#${uid}-tip)`} /> : null}
+            {res.frontN > 0 ? <line x1={L * S} y1={arrow(res.frontN) + 2} x2={L * S} y2={2} className={s.force} markerEnd={`url(#${uid}-tip)`} /> : null}
+          </g>
+          {/* Vertical del centro de masa: si cae detrás del apoyo trasero, el robot vuelca. */}
+          <line x1={cg.X} y1={cg.Y} x2={cg.X} y2={oy + 20} className={s.rangeLine} />
+          <circle cx={cg.X} cy={cg.Y} r={6} className={s.dot} />
+          <text x={cg.X + 9} y={cg.Y - 6} className={s.tick}>
+            CM
+          </text>
+          <text x={8} y={18} className={s.labelStrong}>
+            {v.text}
+          </text>
+          <text x={412} y={294} textAnchor="end" className={s.tick}>
+            1 cm = {S} px · flechas: carga en cada apoyo
+          </text>
+        </svg>
+      }
+      results={
+        <>
+          <StatusBadge tone={v.tone}>{v.text}</StatusBadge>
+          <Readout
+            items={[
+              { label: "Peso sobre las ruedas motrices", value: `${fmt(res.rearN, 2)} N (${fmt(res.rearShare * 100, 0)} %)`, strong: true },
+              { label: "Peso sobre la rueda loca", value: res.frontN >= 0 ? `${fmt(res.frontN, 2)} N` : "0 N: se despega" },
+              { label: "Fuerza necesaria para subir", value: `${fmt(res.needF, 2)} N` },
+              { label: "Agarre máximo de las ruedas motrices", value: `${fmt(res.gripF, 2)} N` },
+              { label: "Torque necesario por motor", value: `${fmt(res.needTau, 1)} de ${fmt(avail, 0)} N·cm` },
+              { label: "Pendiente máxima por agarre (sin acelerar)", value: `${fmt(res.gripAngle, 1)}°` },
+              { label: "Pendiente de vuelco (sin acelerar)", value: `${fmt(res.tipAngle, 1)}°` },
+            ]}
+          />
+          <p className={s.note}>
+            μ y Crr = 0.02 son ilustrativos: mide la fricción de tus ruedas en tu pista inclinando una tabla hasta que el robot apagado resbale (μ = tan θ).
+          </p>
+        </>
+      }
+      tryThis={[
+        "Mueve el centro de masa hacia el eje trasero: gana agarre porque las ruedas motrices cargan más peso. ¿Qué pasa con la pendiente de vuelco?",
+        "Sube el centro de masa con la rampa en 20°: ¿cuál límite llega primero, patinar o volcar?",
+        "Duplica el torque disponible en una rampa donde patina. ¿Sube? Explica por qué más torque no arregla el patinaje.",
+        "Con el centro de masa alto, aumenta la aceleración al arrancar en plano hasta que la rueda loca se despegue.",
       ]}
     />
   );

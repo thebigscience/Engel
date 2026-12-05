@@ -24,6 +24,7 @@ const LAB_COMPONENTS: Record<string, ComponentType> = {
   reflectancia: dynamic(() => import("./SensorLabs").then((m) => m.ReflectanceLab), { loading: Loading }),
   osciloscopio: dynamic(() => import("./SensorLabs").then((m) => m.ScopeLab), { loading: Loading }),
   engranajes: dynamic(() => import("./MechanicsLabs").then((m) => m.GearsLab), { loading: Loading }),
+  traccion: dynamic(() => import("./MechanicsLabs").then((m) => m.TractionLab), { loading: Loading }),
   diferencial: dynamic(() => import("./MechanicsLabs").then((m) => m.DiffDriveLab), { loading: Loading }),
   vision: dynamic(() => import("./VisionStudio").then((m) => m.VisionStudio), { loading: Loading }),
   // Solo en el cliente: CodeMirror y el worker de Python no funcionan en el servidor, y un

@@ -78,6 +78,62 @@ test("Arduino: los bloques generan C++ con los pines del constructor y la compil
 });
 
 /**
+ * F4-SERIAL y F4-EXPORT: el monitor serie muestra lo que escribe el programa en el robot virtual;
+ * los bloques sobreviven a la recarga, se descargan y se vuelven a abrir; un archivo ajeno se rechaza.
+ */
+test("Arduino: monitor serie del robot virtual y archivos de programa", async ({ page }, info) => {
+  const errors = trackErrors(page);
+  await page.goto("/labs/editor");
+  await page.getByRole("tab", { name: "Arduino C++ con bloques" }).click();
+  await page.getByRole("button", { name: "Leer sensores para calibrar" }).click();
+
+  const monitor = page.getByRole("region", { name: "Monitor serie del robot virtual" });
+  await monitor.getByLabel("Sensor 3 (A2)").fill("731");
+  await monitor.getByLabel("Duración").selectOption({ label: "1 s" });
+  await monitor.getByRole("button", { name: "Ejecutar en el robot virtual" }).click();
+  const out = monitor.getByTestId("serial-output");
+  await expect(out).toContainText("00:00:00.000 -> Lecturas del sensor 3 (centro)");
+  await expect(out).toContainText("00:00:00.800 -> 731");
+  await expect(monitor.getByRole("status")).toContainText("Se ejecutaron 1 s del robot");
+
+  // Un loop sin esperas se detiene y se explica.
+  await page.getByRole("button", { name: "Quitar bloque 2" }).click();
+  await expect(monitor.getByText("Cambiaste los bloques después de ejecutar")).toBeVisible();
+  await monitor.getByRole("button", { name: "Ejecutar en el robot virtual" }).click();
+  await expect(monitor.getByRole("status")).toContainText("loop() no tiene ninguna espera");
+  await evidence(page, `docs/evidencia/${info.project.name}-monitor-serie.png`, { fullPage: false });
+
+  // El borrador sobrevive a la recarga.
+  await page.reload();
+  await page.getByRole("tab", { name: "Arduino C++ con bloques" }).click();
+  await expect(page.getByLabel("Nombre del programa")).toHaveValue("Leer sensores para calibrar");
+  await expect(page.getByRole("button", { name: "Quitar bloque 2" })).toHaveCount(0);
+
+  // Descargar .ino y .json; abrir el .json en otra sesión limpia.
+  const [ino] = await Promise.all([page.waitForEvent("download"), page.getByRole("button", { name: "Descargar .ino" }).click()]);
+  expect(ino.suggestedFilename()).toBe("leer_sensores_para_calibrar.ino");
+  const [json] = await Promise.all([page.waitForEvent("download"), page.getByRole("button", { name: "Descargar bloques (.json)" }).click()]);
+  const saved = await json.path();
+  await page.evaluate(() => localStorage.clear());
+  await page.reload();
+  await page.getByRole("tab", { name: "Arduino C++ con bloques" }).click();
+  await expect(page.getByLabel("Nombre del programa")).toHaveValue("Seguidor de línea con dos sensores");
+  await page.getByLabel("Archivo de bloques").setInputFiles(saved);
+  await expect(page.getByLabel("Nombre del programa")).toHaveValue("Leer sensores para calibrar");
+  const cpp = page.getByRole("textbox", { name: "Código C++ generado a partir de los bloques" });
+  await expect(cpp).toContainText("Serial.println(leerLinea(3));");
+
+  await page.getByLabel("Archivo de bloques").setInputFiles({
+    name: "malo.json",
+    mimeType: "application/json",
+    buffer: Buffer.from(JSON.stringify({ format: "robotics-academy/programa-bloques", version: 1, program: { setup: [], loop: [{ op: "system", cmd: "rm" }] } })),
+  });
+  await expect(page.getByText(/No se abrió malo\.json: Bloque desconocido/)).toBeVisible();
+  await expect(page.getByLabel("Nombre del programa")).toHaveValue("Leer sensores para calibrar");
+  expect(errors).toEqual([]);
+});
+
+/**
  * Auditoría del aislamiento de Python (sección 22): un programa que intenta salir del worker.
  * Debe encontrar los módulos puente bloqueados, las APIs de red eliminadas aunque recupere `js`,
  * y un sistema de archivos virtual sin archivos del equipo.

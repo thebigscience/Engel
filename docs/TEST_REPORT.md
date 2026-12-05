@@ -125,3 +125,13 @@ Commit de partida `05ec5ca`; build de producción en el puerto 3002.
 | 2026-12-05 | `PORT=3002 PLAYWRIGHT_CHANNEL=chrome npx playwright test` | 222 pasan, 1 omitida (223), 1,6 min | Escritorio 1440×900, móvil Pixel 7 y tableta (solo personas). La omitida es el barrido de lecciones en móvil, que por diseño solo corre en escritorio. Sin reintentos |
 
 **Lo que sigue sin demostrarse:** aprendizaje real, corrección por un especialista (validación humana 0 %), sincronización contra un Supabase real y compilación de C++.
+
+## Tanda siguiente: datos locales, archivos de programa, monitor serie, tracción y 30 ejemplos (2026-12-05)
+
+Commit de partida `c169a0a`; build de producción en el puerto 3002.
+
+| Fecha | Comando | Resultado | Notas |
+|---|---|---|---|
+| 2026-12-05 | `npx tsc --noEmit`, `npx eslint .`, `npm run build` | salida 0 | — |
+| 2026-12-05 | `npx vitest run` | 673 pasan, 1 omitida (49 archivos) | Nuevos: `local-data.test.ts` (10), `program-tools.test.ts` (15), `chassis.test.ts` (11). La omitida sigue siendo la compilación real con arduino-cli |
+| 2026-12-05 | `PORT=3002 PLAYWRIGHT_CHANNEL=chrome npx playwright test` | 230 pasan, 1 omitida (231), 1,5 min | Nuevos: `local-data.spec.ts` (descargar, borrar e importar; archivo ajeno rechazado), monitor serie y archivos de programa en `code-lab.spec.ts`, tracción y chasis en `labs.spec.ts`. Escritorio y móvil. Sin reintentos |

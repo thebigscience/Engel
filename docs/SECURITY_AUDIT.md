@@ -3,7 +3,7 @@
 | Campo | Valor |
 |---|---|
 | Fecha | 2026-12-05 |
-| Commit auditado | `4b8390f` (rama `main`, sin desplegar) |
+| Commit auditado | `4b8390f`; filas de exportación, importación y monitor serie revisadas sobre `c169a0a` + cambios de esta tanda (rama `main`, sin desplegar) |
 | Versión de la aplicación | 0.1.0 (`package.json`) |
 | Alcance | Código del repositorio: cliente Next.js, ruta `app/api/compilar`, ejecutor de Python en el navegador, almacenamiento local, migraciones de Supabase (sin aplicar) |
 | Fuera de alcance | Infraestructura de despliegue (no existe), proyecto Supabase real (no conectado), dependencias de terceros más allá de `npm audit` |
@@ -36,6 +36,9 @@ El filtro de texto del sketch (`lib/codegen/sketch-guard.ts`) es una capa adicio
 | Tutor IA | No existe | Sin clave configurada; no se simula |
 | Enlaces externos | OK | Hojas de datos con `target="_blank"` y `rel="noopener noreferrer"`; Pyodide y OpenCV.js se sirven desde `public/vendor`, sin CDN |
 | Constructor de robots | OK | Diseños solo en localStorage, validados al leer; el CSV se genera en el navegador con `Blob` |
+| Exportar, importar y borrar datos locales (F2-RETENTION, parte local) | OK | El archivo importado es entrada no confiable: `lib/local-data.ts` acepta solo claves con los prefijos de datos del alumno (nunca preferencias, la lista de perfiles ni claves de otro perfil), valores de texto, 2 000 entradas y 4 MB como máximo; si no cabe, restaura lo anterior. Borrar elimina solo las claves del perfil activo. `tests/unit/local-data.test.ts` (10), `tests/e2e/local-data.spec.ts`. La exportación lleva solo el alias, nunca nombres |
+| Abrir programas de bloques desde archivo (F4-EXPORT) | OK | `lib/codegen/program-file.ts` reconstruye cada bloque campo por campo (sin copiar propiedades desconocidas), rechaza operaciones, tipos y rangos fuera del editor, limita 80 bloques, 4 niveles y 200 KB, y aplica `validateProgram`. El C++ sale siempre del generador, nunca del archivo. `tests/unit/program-tools.test.ts`, e2e `code-lab.spec.ts` (archivo con un bloque «system» rechazado) |
+| Monitor serie del robot virtual (F4-SERIAL) | OK | Intérprete de bloques en el navegador, sin `eval`; topes de 300 líneas, 50 vueltas sin espera y 200 000 bloques ejecutados por corrida |
 
 ## Limitaciones
 

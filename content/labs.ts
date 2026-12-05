@@ -127,9 +127,9 @@ export const LABS: LabResource[] = [
     id: "traccion",
     area: "mecanica",
     name: "Tracción y chasis",
-    model: "Masa, fricción, ruedas, geometría y centro de masa.",
-    validation: "Casos límite con supuestos explícitos",
-    status: { kind: "planificado", phase: 5 },
+    model: "Reparto del peso entre ejes en rampa y al acelerar, agarre de Coulomb, torque por motor y vuelco; tracción trasera con rueda loca.",
+    validation: "Rampa de 20°: 3.49 N adelante y 5.73 N atrás; pendiente máxima por agarre 15.43° con μ = 0.5; la rueda loca queda sin peso en el mismo ángulo que da el modelo de vuelco",
+    status: { kind: "disponible", where: "su laboratorio", href: "/labs/traccion" },
   },
   {
     id: "diferencial",

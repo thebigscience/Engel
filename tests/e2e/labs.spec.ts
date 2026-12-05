@@ -52,3 +52,28 @@ test("Laboratorios interactivos calculan con el modelo", async ({ page }, info) 
   await evidence(page, `docs/evidencia/${p}-lab-diferencial.png`, { scale: "css", fullPage: true });
   expect(errors).toEqual([]);
 });
+
+/**
+ * Tracción y chasis: el veredicto cambia con la física (agarre, torque y vuelco), no con un texto
+ * fijo. Valores de referencia en tests/unit/chassis.test.ts.
+ */
+test("Tracción y chasis: sube, patina o vuelca según el chasis", async ({ page }, info) => {
+  const errors = trackErrors(page);
+  await page.goto("/labs");
+  await page.locator('a[href="/labs/traccion"]').first().click();
+  await expect(page).toHaveURL(/\/labs\/traccion$/);
+  const verdict = page.getByRole("region", { name: "Resultados" }).locator(".badge");
+
+  await setExact(page, /Pendiente de la rampa, valor exacto/, "5", /^Sube$/);
+  // Pista resbalosa: el motor alcanza, el agarre no.
+  await setExact(page, /Fricción rueda–pista μ, valor exacto/, "0.2", /^Las ruedas patinan$/);
+  await setExact(page, /Fricción rueda–pista μ, valor exacto/, "1", /^Sube$/);
+  // Centro de masa alto y atrás: arctan(1/12) = 4.76°, menor que 5°.
+  await setExact(page, /Centro de masa: distancia al eje trasero, valor exacto/, "1", /^Sube$|^Se levanta/);
+  await setExact(page, /Centro de masa: altura, valor exacto/, "12", /^Se levanta la rueda loca y vuelca$/);
+  await expect(verdict).toHaveText(/vuelca/);
+  await expect(page.getByText("0 N: se despega")).toBeVisible();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth)).toBe(true);
+  await evidence(page, `docs/evidencia/${info.project.name}-lab-traccion.png`, { scale: "css", fullPage: false });
+  expect(errors).toEqual([]);
+});

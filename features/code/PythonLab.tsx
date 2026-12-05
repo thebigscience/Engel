@@ -6,6 +6,8 @@
 import { learnerStorage } from "@/lib/storage";
 import { useEffect, useId, useRef, useState } from "react";
 import { PYTHON_EXERCISES } from "@/content/python-exercises";
+import { programSlug } from "@/lib/codegen/program-file";
+import { downloadText } from "@/lib/download";
 import { PYODIDE_MEGABYTES, PythonRunner, RUN_TIMEOUT_MS, type RunOutput } from "@/lib/python/runner";
 import { CodeEditor } from "./CodeEditor";
 import s from "./code.module.css";
@@ -121,6 +123,9 @@ export function PythonLab() {
           ) : null}
           <button type="button" className="btn btn--ghost" onClick={() => edit(exercise.starter)} disabled={running}>
             Restablecer código
+          </button>
+          <button type="button" className="btn btn--ghost" onClick={() => downloadText(`${programSlug(exercise.title)}.py`, code, "text/x-python")}>
+            Descargar .py
           </button>
         </div>
       </section>

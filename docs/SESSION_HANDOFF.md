@@ -6,14 +6,14 @@
 
 | Qué | Cómo se obtiene | Valor |
 |---|---|---|
-| Funcionalidades | `node scripts/completion.mjs` (fuente: `COMPLETION_MATRIX.md`) | 111; 36 VERIFIED, 44 TESTED, 3 IMPLEMENTED, 3 BLOCKED, 4 IN_PROGRESS, 21 NOT_STARTED |
+| Funcionalidades | `node scripts/completion.mjs` (fuente: `COMPLETION_MATRIX.md`) | 111; 36 VERIFIED, 46 TESTED, 3 IMPLEMENTED, 3 BLOCKED, 5 IN_PROGRESS, 18 NOT_STARTED |
 | Cobertura curricular | `node scripts/curriculum-coverage.mjs` | 399/399 conceptos en 105 lecciones (120 lecciones en total) |
-| Calidad por concepto | `node scripts/quality-matrix.mjs` → `CURRICULUM_QUALITY_MATRIX.json` | Estructural 100 %, funcional 100 %, científica 28,8 % (115), pedagógica 21,8 % (87), humana 0 % |
+| Calidad por concepto | `node scripts/quality-matrix.mjs` → `CURRICULUM_QUALITY_MATRIX.json` | Estructural 100 %, funcional 100 %, científica 28,8 % (115), pedagógica 28,3 % (113), humana 0 % |
 | Prerrequisitos tipados | misma matriz | 399/399 conceptos |
-| Ejemplos resueltos de 13 partes | misma matriz | 174 de 301 conceptos de Engineering (Line 110, Maze 55, Spec 9); Kids 0 de 98 (tienen ejemplo breve) |
+| Ejemplos resueltos de 13 partes | misma matriz | 204 de 301 conceptos de Engineering (Line 140, Maze 55, Spec 9); Kids 0 de 98 (tienen ejemplo breve) |
 | Experimentos | misma matriz | 134 diseñados, 176 borradores del modelo, 89 no pertinentes |
-| Pruebas unitarias e integración | `npx vitest run` | 637 pasan, 1 omitida (compilación real con arduino-cli), 46 archivos |
-| E2E | `PORT=3002 PLAYWRIGHT_CHANNEL=chrome npx playwright test` sobre `npm run build` + `next start` | 222 pasan, 1 omitida (223); detalle en `TEST_REPORT.md` |
+| Pruebas unitarias e integración | `npx vitest run` | 673 pasan, 1 omitida (compilación real con arduino-cli), 49 archivos |
+| E2E | `PORT=3002 PLAYWRIGHT_CHANNEL=chrome npx playwright test` sobre `npm run build` + `next start` | 230 pasan, 1 omitida (231); detalle en `TEST_REPORT.md` |
 
 Las cinco métricas de calidad son independientes a propósito. La validación humana es 0 % porque nadie ha revisado el contenido.
 
@@ -26,12 +26,15 @@ Las cinco métricas de calidad son independientes a propósito. La validación h
 | `64e4329` | SCA-05: Engineering como libro de ciencia; ocho disciplinas con composición propia; índice con la sección en lectura |
 | `e92cd02` | Mapa Kids con un edificio por estación; «Mi robot» guiado para primaria y taller completo |
 | `4b8390f` | Prerrequisitos para los 399 conceptos; 50 ejemplos resueltos; 35 experimentos diseñados |
-| (cierre) | Pruebas de referencia de mecánica, informes sincronizados, recursos corregidos, pruebas completas |
+| `05ec5ca`, `c169a0a` | Pruebas de referencia de mecánica, informes sincronizados, recursos corregidos, corrida completa de pruebas |
+| (tanda siguiente) | Exportar, importar y borrar datos locales (F2-RETENTION, parte local); archivos de programa .json/.ino/.py (F4-EXPORT); monitor serie del robot virtual (F4-SERIAL); laboratorio de tracción y chasis (`/labs/traccion`); 30 ejemplos resueltos de Line 2.1, 2.2, 2.3 y 2.5 |
 
 ## Decisiones vigentes
 
 - Lecciones como datos y un solo motor. Kids compone sus pantallas por tipo de experiencia (`lib/curriculum/kids-compose.ts`); Engineering, por disciplina (`features/lesson-engine/engineering/layouts.ts`).
 - Las páginas ligeras usan `content/lessons/outlines.json`, nunca el catálogo completo.
+- Todo archivo que el alumno abre (datos exportados, programas de bloques) es entrada no confiable: se reconstruye campo por campo con lista blanca (`lib/local-data.ts`, `lib/codegen/program-file.ts`).
+- El monitor serie interpreta los bloques, no el C++; la interfaz lo dice antes de ejecutar.
 - Los archivos generados (`CURRICULUM_COVERAGE.*`, `CURRICULUM_QUALITY_MATRIX.json`, `outlines.json`, `experiment-drafts.ts`) tienen prueba de sincronía. Después de cambiar contenido: `node scripts/draft-experiments.mjs`, `node scripts/lesson-outlines.mjs`, `node scripts/curriculum-coverage.mjs`, `node scripts/quality-matrix.mjs`.
 - Un concepto cuenta como científicamente verificado solo si una prueba de `SCIENCE_TEST_FILES` nombra su modelo o importa su motor.
 - Un experimento escrito en la unidad cuenta como diseñado; el borrador del modelo, no.
@@ -49,9 +52,9 @@ Las cinco métricas de calidad son independientes a propósito. La validación h
 
 ## Próxima acción concreta
 
-1. Ejemplos resueltos para los 127 conceptos de Engineering que faltan (2.3 programación, 2.6 y 3.6 visión, 3.5 navegación: trazas de algoritmo).
+1. Ejemplos resueltos para los 97 conceptos de Engineering que faltan (2.6 y 3.6 visión, 3.5 navegación, 4.1 especializaciones, 3.4 y 3.7).
 2. Reescribir los 176 experimentos en borrador.
-3. Funcionalidades sin credenciales que siguen en NOT_STARTED: exportar programas (F4-EXPORT), monitor serial del robot virtual (F4-SERIAL), exportación y borrado local de datos (parte local de F2-RETENTION), manuales (F8-MANUALS), laboratorio de tracción y chasis en `/labs`.
+3. Sin credenciales: manuales del alumno, coach y administración (F8-MANUALS); exportar los programas de la arena Kids de bloques.
 
 ## Notas de entorno
 

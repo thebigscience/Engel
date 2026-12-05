@@ -94,7 +94,17 @@ Esto requiere participantes, permisos y datos reales: no se hizo en esta sesión
 **Composición.** Las lecciones Kids ya no comparten una plantilla: cada concepto tiene uno de diez tipos de experiencia con su propia secuencia de pantallas (por ejemplo, diagnóstico: «Algo falla → Investiga → Arregla → Comprueba»; mecanismo: «Mira cómo se mueve → Mueve las partes → ¿Qué hace cada parte? → En tu robot»). Engineering se compone por disciplina: matemáticas va de la intuición a la derivación; programación, del problema al código y su ejecución; electrónica pone los errores frecuentes antes del montaje físico.
 
 **Lo que sigue débil**
-- 127 conceptos de Engineering sin ejemplo resuelto, sobre todo de programación (2.3), visión (2.6, 3.6) y navegación (3.5), donde el ejemplo natural es una traza de algoritmo más que un cálculo.
+- ~~127 conceptos de Engineering sin ejemplo resuelto~~ Quedan 97 tras la tanda siguiente (ver abajo), sobre todo de visión (2.6, 3.6), navegación (3.5) y especializaciones (4.1).
 - Los 98 conceptos Kids tienen un ejemplo breve en el robot, no un ejemplo resuelto. No se forzó el formato de 13 partes en primaria: la matriz los deja en «parcial» y se reporta así.
 - 176 experimentos siguen como borrador del modelo.
 - Los ejemplos y experimentos nuevos los escribió el agente de desarrollo. Están comprobados por pruebas, pero no los ha revisado un docente.
+
+### Tanda posterior (2026-12-05, después de `c169a0a`)
+
+| Indicador | Antes | Después | Qué cambió |
+|---|---|---|---|
+| Ejemplo resuelto de 13 partes | 174 | 204 de 301 (Line 140, Maze 55, Spec 9) | 30 ejemplos nuevos en `content/curriculum/worked/line-base.ts`: diseño (2.1), hardware (2.2), programación (2.3) y estrategias de pista (2.5). En programación el ejemplo es una traza calculada ejecutando el mismo algoritmo (máquina de estados, checksum, contador static, depuración de un índice fuera de rango, búsqueda binaria de git bisect) |
+| Calidad pedagógica revisada (automática) | 87 | 113 (28.3 %) | Mismo criterio: ejemplo completo, experimento diseñado o no pertinente con razón, y evaluación significativa |
+| Validación humana | 0 | 0 | Sin cambios |
+
+Datos de componentes usados en estos ejemplos: tabla de verdad del TB6612FNG y memorias del ATmega328P (hojas de datos citadas en el Atlas). La fórmula de ancho de pista es la guía IPC-2221 para capas externas y se presenta como guía de diseño, no como medición. Los tiempos de soldadura, de cambio de módulo y los tamaños de programa son ilustrativos y así se marcan.

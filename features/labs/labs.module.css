@@ -427,3 +427,13 @@
   width: 100%;
   max-width: 480px;
 }
+
+/* Tracción y chasis: fuerzas del suelo sobre cada apoyo. */
+.force {
+  stroke: var(--action);
+  stroke-width: 3;
+}
+
+.arrowHead {
+  fill: var(--action);
+}

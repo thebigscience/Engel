@@ -2,12 +2,37 @@
 /**
  * Bloques → C++ de Arduino. El código se genera con lib/codegen/arduino.ts y solo se declara
  * «compilado» si arduino-cli lo compiló en el servidor (/api/compilar). Si el servidor no tiene el
- * compilador, la interfaz lo dice y ofrece copiar el código para el Arduino IDE.
+ * compilador, la interfaz lo dice y ofrece copiar o descargar el código para el Arduino IDE.
+ *
+ * F4-EXPORT: los bloques se guardan en este navegador, se descargan como .json y se abren desde un
+ * archivo (validado en lib/codegen/program-file.ts); el C++ se descarga como .ino.
+ * F4-SERIAL: el monitor serie ejecuta los bloques en un robot virtual (lib/codegen/virtual-run.ts).
+ *
+ * Este componente solo se monta en el cliente (pestaña que no es la inicial de CodeLab), por eso
+ * lee el borrador al crear el estado.
  */
-import { useEffect, useId, useMemo, useState } from "react";
+import { useEffect, useId, useMemo, useRef, useState } from "react";
 import { BLOCK_LABELS, EXAMPLE_PROGRAMS, LINE_SENSORS, generateSketch, validateProgram, type ArduinoBlock, type ArduinoOp, type ArduinoProgram } from "@/lib/codegen/arduino";
+import { MAX_PROGRAM_BYTES, parseProgramFile, programSlug, programToFile } from "@/lib/codegen/program-file";
+import { downloadText, readTextFile } from "@/lib/download";
+import { learnerStorage } from "@/lib/storage";
 import { CodeEditor } from "./CodeEditor";
+import { SerialMonitor } from "./SerialMonitor";
 import s from "./code.module.css";
+
+const DRAFT_KEY = "robotics-academy:editor:ino:v1";
+const DEFAULT_EXAMPLE = EXAMPLE_PROGRAMS[1]!;
+
+function readDraft(): { program: ArduinoProgram; name: string } {
+  try {
+    const raw = learnerStorage.getItem(DRAFT_KEY);
+    const parsed = raw ? parseProgramFile(raw) : null;
+    if (parsed?.ok) return { program: parsed.program, name: parsed.name || "Mi programa" };
+  } catch {
+    /* sin almacenamiento o borrador dañado: se usa el ejemplo */
+  }
+  return { program: clone(DEFAULT_EXAMPLE.program), name: DEFAULT_EXAMPLE.label };
+}
 
 type Slot = "setup" | "loop" | "entonces" | "sino" | "cuerpo";
 /** Camino a una lista: ["loop"] o ["loop", 2, "entonces"], etc. */
@@ -57,7 +82,11 @@ type CompileResult = { ok: boolean; output: string; summary: string | null } | {
 
 export function ArduinoLab() {
   const uid = useId();
-  const [program, setProgram] = useState<ArduinoProgram>(() => clone(EXAMPLE_PROGRAMS[1]!.program));
+  const [initial] = useState(readDraft);
+  const [program, setProgram] = useState<ArduinoProgram>(initial.program);
+  const [name, setName] = useState(initial.name);
+  const [fileMessage, setFileMessage] = useState<{ tone: "ok" | "error"; text: string } | null>(null);
+  const fileRef = useRef<HTMLInputElement>(null);
   const [compiler, setCompiler] = useState<Compiler>({ state: "checking" });
   const [compiling, setCompiling] = useState(false);
   const [compiled, setCompiled] = useState<{ code: string; result: CompileResult } | null>(null);
@@ -65,6 +94,27 @@ export function ArduinoLab() {
 
   const problems = useMemo(() => validateProgram(program), [program]);
   const sketch = useMemo(() => generateSketch(program), [program]);
+
+  // Cada cambio de los bloques se guarda en el espacio del alumno.
+  useEffect(() => {
+    try {
+      learnerStorage.setItem(DRAFT_KEY, programToFile(program, name));
+    } catch {
+      /* sin almacenamiento: el programa vive solo en esta pestaña */
+    }
+  }, [program, name]);
+
+  async function openFile(file: File | undefined) {
+    setFileMessage(null);
+    if (!file) return;
+    const read = await readTextFile(file, MAX_PROGRAM_BYTES);
+    if (!read.ok) return setFileMessage({ tone: "error", text: read.error });
+    const parsed = parseProgramFile(read.text);
+    if (!parsed.ok) return setFileMessage({ tone: "error", text: `No se abrió ${file.name}: ${parsed.error}` });
+    setProgram(parsed.program);
+    setName(parsed.name || file.name.replace(/\.json$/i, ""));
+    setFileMessage({ tone: "ok", text: `Abierto: ${file.name}.` });
+  }
 
   useEffect(() => {
     let alive = true;
@@ -109,7 +159,16 @@ export function ArduinoLab() {
         </h2>
         <div className={s.chips} role="group" aria-label="Programas de ejemplo">
           {EXAMPLE_PROGRAMS.map((e) => (
-            <button key={e.id} type="button" className={s.chip} onClick={() => setProgram(clone(e.program))}>
+            <button
+              key={e.id}
+              type="button"
+              className={s.chip}
+              onClick={() => {
+                setProgram(clone(e.program));
+                setName(e.label);
+                setFileMessage(null);
+              }}
+            >
               {e.label}
             </button>
           ))}
@@ -127,6 +186,36 @@ export function ArduinoLab() {
               <li key={p}>{p}</li>
             ))}
           </ul>
+        ) : null}
+        <label className={s.nameField}>
+          Nombre del programa
+          <input type="text" maxLength={60} value={name} onChange={(e) => setName(e.target.value)} />
+        </label>
+        <div className={s.actions}>
+          <button type="button" className="btn btn--secondary" onClick={() => downloadText(`${programSlug(name)}.json`, programToFile(program, name), "application/json")}>
+            Descargar bloques (.json)
+          </button>
+          <button type="button" className="btn btn--ghost" onClick={() => fileRef.current?.click()}>
+            Abrir bloques
+          </button>
+          <input
+            ref={fileRef}
+            type="file"
+            accept="application/json,.json"
+            className="visually-hidden"
+            aria-label="Archivo de bloques"
+            tabIndex={-1}
+            onChange={(e) => {
+              void openFile(e.target.files?.[0]);
+              e.target.value = "";
+            }}
+          />
+        </div>
+        <p className={s.note}>Los bloques se guardan solos en este navegador. Descárgalos para llevarlos a otra computadora.</p>
+        {fileMessage ? (
+          <p className={s.status} data-tone={fileMessage.tone} role="status">
+            {fileMessage.text}
+          </p>
         ) : null}
       </section>
 
@@ -154,7 +243,18 @@ export function ArduinoLab() {
           >
             {copied ? "Copiado" : "Copiar código"}
           </button>
+          <button
+            type="button"
+            className="btn btn--ghost"
+            disabled={problems.length > 0}
+            onClick={() => downloadText(`${programSlug(name)}.ino`, sketch, "text/plain")}
+          >
+            Descargar .ino
+          </button>
         </div>
+        <p className={s.note}>
+          El Arduino IDE abre un .ino solo si está dentro de una carpeta con el mismo nombre: guarda {programSlug(name)}.ino en una carpeta {programSlug(name)}.
+        </p>
         <p className={s.status} data-tone={compiler.state === "available" ? "ok" : compiler.state === "checking" ? undefined : "warn"} role="status">
           {compiler.state === "checking"
             ? "Consultando si este servidor puede compilar…"
@@ -189,6 +289,8 @@ export function ArduinoLab() {
           )
         ) : null}
       </section>
+
+      <SerialMonitor program={program} disabled={problems.length > 0} />
     </div>
   );
 }

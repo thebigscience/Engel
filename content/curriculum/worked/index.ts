@@ -4,6 +4,7 @@
  * ejemplo aquí no debe tener otro escrito dentro de su unidad.
  */
 import type { WorkedEntry } from "./kit";
+import { WORKED_LINE_BASE } from "./line-base";
 import { WORKED_LINE_CONTROL } from "./line-control";
 import { WORKED_LINE_ELECTRONICA } from "./line-electronica";
 import { WORKED_LINE_MECANICA } from "./line-mecanica";
@@ -17,6 +18,7 @@ import { WORKED_SPEC } from "./spec";
 export type { WorkedEntry } from "./kit";
 
 export const WORKED: Readonly<Record<string, WorkedEntry>> = {
+  ...WORKED_LINE_BASE,
   ...WORKED_LINE_MECANICA,
   ...WORKED_LINE_ELECTRONICA,
   ...WORKED_LINE_CONTROL,
