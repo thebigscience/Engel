@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { getLesson } from "@/content/lessons";
-import { LEGACY_PATH_ID, ROUTE_PATHS, pathProgress } from "@/content/lessons/route-path";
+import { LEGACY_PATH_ID, ROUTE_PATHS, SPECIALIZATION_PATHS, pathProgress } from "@/content/lessons/route-path";
 
 describe("recorrido publicado de cada ruta", () => {
   it("Line: la lección de fase 1 primero y después las del motor por unidad", () => {
@@ -42,6 +42,30 @@ describe("recorrido publicado de cada ruta", () => {
   it("la lista de lecciones del motor tiene identidad estable", () => {
     expect(ROUTE_PATHS.line.engineLessons).toBe(ROUTE_PATHS.line.engineLessons);
     expect(ROUTE_PATHS.line.engineLessons).toHaveLength(ROUTE_PATHS.line.items.length - 1);
+  });
+});
+
+describe("especializaciones (sección 4.1)", () => {
+  const SPEC = ["spec-brazos-roboticos", "spec-mecanismos", "spec-perifericos", "spec-conectividad", "spec-aprendizaje", "spec-sistemas"];
+  it("Line y Maze comparten las mismas especializaciones, fuera del recorrido principal", () => {
+    for (const route of ["line", "maze"] as const) {
+      expect(SPECIALIZATION_PATHS[route].items.map((i) => i.id)).toEqual(SPEC);
+      const main = ROUTE_PATHS[route].items.map((i) => i.id);
+      for (const id of SPEC) expect(main, `${route}: ${id}`).not.toContain(id);
+    }
+    expect(SPECIALIZATION_PATHS.kids.items).toHaveLength(0);
+  });
+  it("cada prerrequisito está en el recorrido principal o antes entre las especializaciones", () => {
+    for (const route of ["line", "maze"] as const) {
+      const main = new Set(ROUTE_PATHS[route].items.map((i) => i.id));
+      const spec = SPECIALIZATION_PATHS[route].items.map((i) => i.id);
+      spec.forEach((id, i) => {
+        for (const pre of getLesson(id)!.prerequisites) {
+          const ok = main.has(pre) || (spec.indexOf(pre) >= 0 && spec.indexOf(pre) < i);
+          expect(ok, `${route}: ${pre} antes de ${id}`).toBe(true);
+        }
+      });
+    }
   });
 });
 

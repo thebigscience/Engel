@@ -36,6 +36,11 @@ export interface Unit {
   prerequisites: UnitRef[];
   status: UnitStatus;
   lesson?: UnitLesson;
+  /**
+   * Unidad optativa de especialización (sección 4.1 de la matriz): no forma parte del recorrido
+   * principal ni del contador, y la interfaz la oculta a quien está empezando.
+   */
+  specialization?: true;
 }
 
 export interface Competency {
@@ -303,6 +308,16 @@ export const ROUTES: Record<RouteId, LearningRoute> = {
         prerequisites: ref("line", "9"),
         status: upcoming,
       },
+      {
+        code: "E",
+        label: "Especialización",
+        title: "Especializaciones",
+        topics: ["Brazos y mecanismos", "Periféricos", "Conectividad e IoT", "Aprendizaje automático", "Sistemas, ética y sostenibilidad"],
+        evidence: "Proyecto de especialización documentado",
+        prerequisites: ref("line", "8", "9"),
+        status: upcoming,
+        specialization: true,
+      },
     ],
     projects: [
       "Banco de motor",
@@ -451,6 +466,16 @@ export const ROUTES: Record<RouteId, LearningRoute> = {
         evidence: "Robot integral y bitácora",
         prerequisites: ref("maze", "7", "8", "9"),
         status: upcoming,
+      },
+      {
+        code: "E",
+        label: "Especialización",
+        title: "Especializaciones",
+        topics: ["Brazos y mecanismos", "Periféricos", "Conectividad e IoT", "Aprendizaje automático", "Sistemas, ética y sostenibilidad"],
+        evidence: "Proyecto de especialización documentado",
+        prerequisites: ref("maze", "7", "8"),
+        status: upcoming,
+        specialization: true,
       },
     ],
     projects: [

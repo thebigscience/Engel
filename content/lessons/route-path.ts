@@ -5,7 +5,8 @@
  *
  * Orden: unidades en el orden del mapa curricular; dentro de una unidad, primero la lección
  * de fase 1 y después las del motor en el orden del registro (que ya respeta los
- * prerrequisitos). Lo usan el contador y la «siguiente misión» del inicio.
+ * prerrequisitos). Lo usan el contador y la «siguiente misión» del inicio. Las unidades de
+ * especialización se recorren aparte (SPECIALIZATION_PATHS).
  */
 import { ROUTE_IDS, ROUTES, lessonHref, type RouteId } from "@/content/routes";
 import type { LessonDefinition } from "@/lib/lessons/types";
@@ -36,11 +37,12 @@ const PRACTICE: Record<LessonDefinition["practice"], string> = {
   "virtual-y-fisica": "Simulación y robot físico",
 };
 
-function buildPath(route: RouteId): RoutePath {
+function buildPath(route: RouteId, specialization = false): RoutePath {
   const items: PathItem[] = [];
   const engineLessons: LessonDefinition[] = [];
   const seen = new Set<string>();
   for (const unit of ROUTES[route].units) {
+    if (Boolean(unit.specialization) !== specialization) continue;
     const unitLabel = `${unit.label} · ${unit.title}`;
     if (unit.lesson && !seen.has(LEGACY_PATH_ID)) {
       seen.add(LEGACY_PATH_ID);
@@ -76,6 +78,12 @@ function buildPath(route: RouteId): RoutePath {
 
 /** Un recorrido por ruta, calculado una vez: las listas tienen identidad estable. */
 export const ROUTE_PATHS: Record<RouteId, RoutePath> = Object.fromEntries(ROUTE_IDS.map((r) => [r, buildPath(r)])) as Record<RouteId, RoutePath>;
+
+/**
+ * Especializaciones optativas de cada ruta (unidades marcadas `specialization`): quedan fuera
+ * del recorrido principal, del contador y de la «siguiente misión».
+ */
+export const SPECIALIZATION_PATHS: Record<RouteId, RoutePath> = Object.fromEntries(ROUTE_IDS.map((r) => [r, buildPath(r, true)])) as Record<RouteId, RoutePath>;
 
 export type PathStatus = "completada" | "en-curso" | "nueva";
 

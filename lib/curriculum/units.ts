@@ -123,6 +123,8 @@ export interface CurriculumLessonSpec {
   track: Track;
   pathway: Pathway;
   unit: { route: RouteId; code: string };
+  /** Otras unidades donde también se publica (p. ej. especializaciones compartidas por Line y Maze). */
+  alsoIn?: { route: RouteId; code: string }[];
   minutes: number;
   prerequisites: string[];
   /** Kids: misión inicial de la lección. */
@@ -344,8 +346,9 @@ export function compileLesson(spec: CurriculumLessonSpec): LessonDefinition {
     id: spec.id,
     version: "1.0.0",
     track: spec.track,
-    routes: [spec.unit.route],
+    routes: [spec.unit.route, ...(spec.alsoIn ?? []).map((u) => u.route).filter((r) => r !== spec.unit.route)],
     unit: spec.unit,
+    ...(spec.alsoIn ? { alsoIn: spec.alsoIn } : {}),
     title: spec.title,
     subtitle: spec.subtitle,
     minutes: spec.minutes,
