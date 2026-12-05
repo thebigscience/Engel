@@ -28,6 +28,7 @@ import type {
   Track,
   WorkedExampleBlock,
 } from "@/lib/lessons/types";
+import { isGraded } from "@/lib/lessons/types";
 import { getConcept, sectionOf, type Pathway } from "./catalog";
 
 /** Elemento que no aplica a un concepto, con su justificación. */
@@ -259,7 +260,7 @@ function discoverScene(unit: ConceptUnit): string {
   return isNA(unit.experiment) ? "explorar" : "experimentar";
 }
 
-function kidsSteps(spec: CurriculumLessonSpec, unit: ConceptUnit, index: number, isLast: boolean): LessonStep[] {
+function kidsSteps(spec: CurriculumLessonSpec, unit: ConceptUnit, index: number, isLast: boolean, neighbours?: LessonNeighbours): LessonStep[] {
   const s = slug(unit.id);
   const name = conceptName(unit);
   const discover: Block[] = [];
@@ -293,9 +294,15 @@ function kidsSteps(spec: CurriculumLessonSpec, unit: ConceptUnit, index: number,
   });
   const more: string[] = [...mistakesText(unit)];
   if (!isNA(unit.code)) more.push(`Así se escribe en código: ${unit.code.purpose}`);
-  if (links.after.length) more.push(`Esto te servirá para: ${linkNames(links.after)}.`);
   check.push({ kind: "more", id: `${s}-mistakes`, title: "Si algo sale mal", body: more });
   if (!isNA(unit.code)) check.push({ kind: "code", id: `${s}-code`, ...unit.code });
+  // De dónde viene y a dónde va: el concepto anterior o la misión previa, y el siguiente o la misión que lo usa.
+  const relations: string[] = [];
+  if (links.before.length) relations.push(`Antes viste: ${linkNames(links.before)}.`);
+  else if (neighbours?.previous.length) relations.push(`Viene de la misión: ${neighbours.previous.join(", ")}.`);
+  if (links.after.length) relations.push(`Esto te servirá para: ${linkNames(links.after)}.`);
+  else if (neighbours?.next.length) relations.push(`Lo usarás en la misión: ${neighbours.next.join(", ")}.`);
+  if (relations.length) check.push({ kind: "more", id: `${s}-links`, title: "De dónde viene y a dónde va", body: relations });
 
   return [
     { id: `${s}-descubre`, title: name, label: "Descubre", concept: unit.id, scene: discoverScene(unit), blocks: discover },
@@ -349,7 +356,13 @@ function engineeringStep(spec: CurriculumLessonSpec, unit: ConceptUnit, index: n
   return { id: `${s}-paso`, title: matrix?.concepto ?? conceptName(unit), label: conceptName(unit), concept: unit.id, blocks };
 }
 
-export function compileLesson(spec: CurriculumLessonSpec, connect?: ConnectionResolver): LessonDefinition {
+/** Títulos de las lecciones que preceden a esta (sus prerrequisitos) y de las que la usan como prerrequisito. */
+export interface LessonNeighbours {
+  previous: string[];
+  next: string[];
+}
+
+export function compileLesson(spec: CurriculumLessonSpec, connect?: ConnectionResolver, neighbours?: LessonNeighbours): LessonDefinition {
   const kids = spec.track === "kids";
   const steps: LessonStep[] = [];
   if (kids) {
@@ -361,7 +374,7 @@ export function compileLesson(spec: CurriculumLessonSpec, connect?: ConnectionRe
       scene: "mision",
       blocks: [{ kind: "mission", id: "mision", question: m.question, illustration: m.illustration, ...(m.companionLine ? { companionLine: m.companionLine } : {}) }],
     });
-    spec.units.forEach((u, i) => steps.push(...kidsSteps(spec, u, i, i === spec.units.length - 1)));
+    spec.units.forEach((u, i) => steps.push(...kidsSteps(spec, u, i, i === spec.units.length - 1, neighbours)));
   } else {
     spec.units.forEach((u, i) => steps.push(engineeringStep(spec, u, i, connect)));
   }
@@ -387,8 +400,78 @@ export function compileLesson(spec: CurriculumLessonSpec, connect?: ConnectionRe
   };
 }
 
-/** Elementos de la sección 7 presentes (true), justificados como no pertinentes (texto) o ausentes (false). */
-export function unitElements(unit: ConceptUnit): Record<string, true | string | false> {
+/** Longitud mínima de una retroalimentación que explica por qué una opción es incorrecta. */
+const DIAGNOSTIC_MIN = 10;
+
+/**
+ * Motivos por los que la comprobación de un concepto no es un ejercicio de comprensión
+ * significativo (7-008). Vacío: lo es. Se pide una respuesta verificable y retroalimentación
+ * que diagnostique el error: en opción múltiple, cada opción incorrecta explica por qué lo es,
+ * y una pregunta de dos opciones (50 % al azar) solo cuenta si el concepto también se evalúa
+ * con un objetivo en el simulador.
+ */
+export function assessmentIssues(unit: ConceptUnit, steps: readonly LessonStep[]): string[] {
+  const c = unit.check;
+  const issues: string[] = [];
+  const blocks = steps.flatMap((st) => st.blocks);
+  const hasGoal = blocks.some((b) => b.kind === "interactive" && typeof b.goal === "string" && b.goal.trim().length >= 10);
+  switch (c.kind) {
+    case "mc": {
+      const ids = new Set(c.options.map(([id]) => id));
+      if (c.options.length < 2) issues.push("menos de dos opciones");
+      if (!c.correct.length || !c.correct.every((id) => ids.has(id))) issues.push("respuesta correcta inexistente");
+      if (c.correct.length >= c.options.length) issues.push("todas las opciones son correctas");
+      const weak = c.options.filter(([id, , explain]) => !c.correct.includes(id) && explain.trim().length < DIAGNOSTIC_MIN);
+      if (weak.length) issues.push(`opción incorrecta sin explicación: ${weak.map(([id]) => id).join(", ")}`);
+      if (c.options.length < 3 && !hasGoal) issues.push("dos opciones (50 % al azar) y ningún objetivo en el simulador");
+      break;
+    }
+    case "num":
+      if (!Number.isFinite(c.answer)) issues.push("respuesta no numérica");
+      if (!(c.tol > 0 && c.tol <= 0.2)) issues.push(`tolerancia fuera de (0, 20 %]: ${c.tol}`);
+      if (!c.solution.trim()) issues.push("sin solución explicada");
+      if (!c.incorrect.trim()) issues.push("sin retroalimentación para el error");
+      break;
+    case "order":
+      if (c.items.length < 3) issues.push("menos de tres elementos que ordenar");
+      break;
+    case "match":
+      if (c.pairs.length < 3) issues.push("menos de tres parejas");
+      if (new Set(c.pairs.map(([, r]) => r)).size !== c.pairs.length) issues.push("parejas con la misma respuesta");
+      break;
+    case "sim":
+      if (c.sim.goal.trim().length < 10) issues.push("objetivo del simulador sin describir");
+      break;
+  }
+  return issues;
+}
+
+/** 7-013: la lección muestra con qué otros conceptos se conecta (anteriores, posteriores o del grafo tipado). */
+export function shownConnections(steps: readonly LessonStep[]): number {
+  let n = 0;
+  for (const b of steps.flatMap((st) => st.blocks)) {
+    if (b.kind === "connections") n += b.items.length;
+    else if (b.kind === "concept" && b.connects) n += 1;
+    else if ((b.kind === "text" || b.kind === "more") && b.id.endsWith("-links")) n += b.body.length;
+  }
+  return n;
+}
+
+/**
+ * 7-014: el concepto guarda interacciones, respuestas, intentos y resultados. Se cumple si sus
+ * pantallas llevan el id del concepto (los eventos de lib/lessons/events.ts lo registran) y al
+ * menos un bloque calificable, cuya respuesta e intentos se guardan en el progreso.
+ */
+export function recordsLearning(unitId: string, steps: readonly LessonStep[]): boolean {
+  return steps.length > 0 && steps.every((st) => st.concept === unitId) && steps.some((st) => st.blocks.some(isGraded));
+}
+
+/**
+ * Elementos de la sección 7 presentes (true), justificados como no pertinentes (texto) o ausentes
+ * (false). `steps` son las pantallas compiladas del concepto: 7-008, 7-013 y 7-014 se comprueban
+ * sobre lo que de verdad ve y guarda el alumno, no se suponen.
+ */
+export function unitElements(unit: ConceptUnit, steps: readonly LessonStep[]): Record<string, true | string | false> {
   const opt = (v: unknown): true | string | false => (isNA(v) ? (v.na.trim().length >= 15 ? v.na : false) : v ? true : false);
   return {
     "7-001": unit.q.trim().length > 0,
@@ -398,12 +481,12 @@ export function unitElements(unit: ConceptUnit): Record<string, true | string | 
     "7-005": unit.example.trim().length > 0,
     "7-006": opt(unit.sim),
     "7-007": opt(unit.experiment),
-    "7-008": true,
+    "7-008": assessmentIssues(unit, steps).length === 0,
     "7-009": opt(unit.challenge),
     "7-010": unit.mistakes.length > 0,
     "7-011": opt(unit.physical),
     "7-012": opt(unit.code),
-    "7-013": true,
-    "7-014": true,
+    "7-013": shownConnections(steps) > 0,
+    "7-014": recordsLearning(unit.id, steps),
   };
 }

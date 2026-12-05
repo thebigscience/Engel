@@ -416,6 +416,7 @@ export const MAZE_6: CurriculumLessonSpec[] = [
           [
             ["a", "Cuando se toman desde casi la misma posición y con la misma luz", "Correcto: repiten el mismo error."],
             ["b", "Cuando se toman en momentos distintos", "El momento no basta si nada más cambia."],
+            ["c", "Cuando las dos ven el mismo objeto", "Ver el mismo objeto es justo lo que se quiere; dejan de ser independientes si comparten la misma fuente de error."],
           ],
           "a",
         ),

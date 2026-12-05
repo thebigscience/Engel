@@ -95,6 +95,7 @@ export const MAZE_4: CurriculumLessonSpec[] = [
           [
             ["a", "(2, 3)", "Correcto: una tupla es inmutable."],
             ["b", "[2, 3]", "Una lista es mutable y no puede ser clave."],
+            ["c", "{2: 3}", "Un diccionario también es mutable: Python lanza TypeError: unhashable type."],
           ],
           "a",
         ),
@@ -486,6 +487,7 @@ export const MAZE_4: CurriculumLessonSpec[] = [
           [
             ["a", "La flash tiene ciclos de escritura limitados y escribir es lento", "Correcto."],
             ["b", "Porque la flash se borra al apagar", "La flash conserva los datos."],
+            ["c", "Porque el ESP32 no tiene memoria flash", "Sí tiene: ahí guarda el programa y, con LittleFS o Preferences, tus datos."],
           ],
           "a",
         ),

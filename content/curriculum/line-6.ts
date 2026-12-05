@@ -470,6 +470,7 @@ export const LINE_6: CurriculumLessonSpec[] = [
           [
             ["a", "Verde", "Correcto: el orden es B, G, R."],
             ["b", "Azul", "El primer valor es B, pero el mayor es G."],
+            ["c", "Rojo", "Eso supone el orden R, G, B; OpenCV guarda B, G, R, así que 30 es el rojo y es bajo."],
           ],
           "a",
         ),
@@ -537,6 +538,7 @@ export const LINE_6: CurriculumLessonSpec[] = [
           [
             ["a", "Un verde amarillento", "Correcto: a* negativo es verde y b* positivo, amarillo."],
             ["b", "Un rojo", "El rojo tiene a* positivo."],
+            ["c", "Un azul violáceo", "El azul tiene b* negativo; aquí b* = 30 es positivo, hacia el amarillo."],
           ],
           "a",
         ),
@@ -1197,6 +1199,7 @@ export const LINE_6: CurriculumLessonSpec[] = [
           [
             ["a", "Que la parte superior está más lejos de la cámara", "Correcto."],
             ["b", "Que la línea es más angosta en esa zona", "Es el mismo ancho real visto desde más lejos."],
+            ["c", "Que la cámara tiene distorsión de barril", "La distorsión curva las rectas cerca de los bordes; el ancho que baja con la altura en la imagen es perspectiva."],
           ],
           "a",
         ),
@@ -1268,6 +1271,7 @@ export const LINE_6: CurriculumLessonSpec[] = [
           [
             ["a", "Es muy lento comparado con las funciones vectorizadas de OpenCV y NumPy", "Correcto."],
             ["b", "Python no permite recorrer arreglos", "Sí lo permite, pero lento."],
+            ["c", "Porque el for modifica la imagen original", "Leer píxeles no modifica nada; el problema es el tiempo: cada iteración pasa por el intérprete."],
           ],
           "a",
         ),
@@ -1302,6 +1306,7 @@ export const LINE_6: CurriculumLessonSpec[] = [
           [
             ["a", "Un arreglo de NumPy con el cuadro", "Correcto: se pasa directo a OpenCV."],
             ["b", "Un archivo JPEG en disco", "Eso es capture_file()."],
+            ["c", "Una lista de Python con los valores de cada píxel", "Es un arreglo de NumPy (alto × ancho × canales), no una lista; por eso OpenCV lo usa sin convertir."],
           ],
           "a",
         ),
@@ -1380,8 +1385,8 @@ export const LINE_6: CurriculumLessonSpec[] = [
           "El robot oscila con la cámara. ¿Qué NO ayuda?",
           [
             ["a", "Subir la ganancia del control", "Correcto: con retardo, más ganancia empeora la oscilación."],
-            ["b", "Reducir la latencia", "Sí ayuda."],
-            ["c", "Bajar la velocidad", "Sí ayuda."],
+            ["b", "Reducir la latencia", "Sí ayuda: con menos retardo, la corrección llega cuando el error todavía es el que se midió."],
+            ["c", "Bajar la velocidad", "Sí ayuda: a menor velocidad, el robot se desvía menos durante el retardo de la cámara."],
           ],
           "a",
         ),

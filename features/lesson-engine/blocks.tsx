@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { createContext, useContext, useId, useState, type FormEvent, type ReactNode } from "react";
+import { createContext, useContext, useId, useMemo, useState, type FormEvent, type ReactNode } from "react";
 import { GLOSSARY, parseRich } from "@/content/glossary";
 import {
   gradeChoice,
@@ -648,6 +648,22 @@ function RobotLinkView({ block }: { block: RobotLinkBlock }) {
 // Evaluables
 // ---------------------------------------------------------------------------
 
+/**
+ * Orden en que se muestran las opciones: barajado y estable (igual en servidor y cliente), o
+ * natural (A, B, C… o de menor a mayor) cuando las etiquetas son solo letras o números, donde
+ * otro orden se vería descuidado. En ninguno de los dos casos el orden depende de cuál escribió
+ * primero el autor.
+ */
+export function displayOrder(block: Pick<MultipleChoiceBlock, "id" | "options">): MultipleChoiceBlock["options"] {
+  const labels = block.options.map((o) => o.label.trim());
+  if (labels.every((l) => /^-?\d+(?:[.,]\d+)?$/.test(l))) {
+    return [...block.options].sort((a, b) => Number(a.label.replace(",", ".")) - Number(b.label.replace(",", ".")));
+  }
+  if (labels.every((l) => /^[A-Za-z]$/.test(l))) return [...block.options].sort((a, b) => a.label.localeCompare(b.label));
+  const byId = new Map(block.options.map((o) => [o.id, o]));
+  return seededShuffle([...byId.keys()], block.id).map((id) => byId.get(id)!);
+}
+
 function MultipleChoiceView({ block }: { block: MultipleChoiceBlock }) {
   const { stateOf, respond, track } = useRuntime();
   const saved = stateOf(block.id)?.last;
@@ -659,6 +675,8 @@ function MultipleChoiceView({ block }: { block: MultipleChoiceBlock }) {
   // Tarjetas grandes para Kids (texto) y para la selección visual (ilustración + texto).
   const visual = block.variant === "visual" || block.variant === "cards";
   const instant = track === "kids" && !multi;
+  // El autor suele escribir primero la respuesta correcta: mostrarla siempre arriba permitiría acertar sin entender.
+  const options = useMemo(() => displayOrder(block), [block]);
 
   function check(choice: string[]) {
     const v = gradeChoice(block, choice);
@@ -679,7 +697,7 @@ function MultipleChoiceView({ block }: { block: MultipleChoiceBlock }) {
       </legend>
       {multi ? <p className={styles.muted}>Puedes elegir varias opciones.</p> : null}
       <div className={visual ? styles.visualOptions : styles.options}>
-        {block.options.map((o) => {
+        {options.map((o) => {
           const isSel = selected.includes(o.id);
           return (
             <label key={o.id} className={visual ? styles.visualOption : styles.option} data-selected={isSel ? "true" : undefined}>

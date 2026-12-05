@@ -326,6 +326,7 @@ export const LINE_3: CurriculumLessonSpec[] = [
           [
             ["a", "Las declaraciones de las funciones que otros módulos pueden usar", "Correcto: es la interfaz del módulo."],
             ["b", "Todo el programa del robot", "Eso deshace la modularidad."],
+            ["c", "Las definiciones completas de las funciones, con su código", "El código va en motores.cpp; si lo pones en el .h y dos archivos lo incluyen, el enlazador encuentra la función definida dos veces."],
           ],
           "a",
         ),
@@ -352,6 +353,7 @@ export const LINE_3: CurriculumLessonSpec[] = [
           [
             ["a", "Que sea compatible con tu placa, tenga licencia de uso y ejemplos que funcionen", "Correcto."],
             ["b", "Que tenga el nombre más corto", "El nombre no dice nada de su calidad."],
+            ["c", "Que sea la más descargada, sin importar la placa", "Muchas descargas no garantizan que funcione en tu placa: una librería escrita para AVR puede no compilar en un ESP32."],
           ],
           "a",
         ),

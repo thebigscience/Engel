@@ -38,6 +38,7 @@ export const MAZE_5: CurriculumLessonSpec[] = [
           [
             ["a", "Unos 15–20 cm", "Correcto: lejos de ambos casos."],
             ["b", "9 cm", "Muchas lecturas con pared superan 9 cm."],
+            ["c", "Unos 34 cm", "Quedaría pegado a las lecturas sin pared: con un poco de ruido, una celda abierta se leería como pared."],
           ],
           "a",
         ),
@@ -99,6 +100,7 @@ export const MAZE_5: CurriculumLessonSpec[] = [
           [
             ["a", "Un pasillo", "Correcto."],
             ["b", "Una esquina", "En una esquina el frente está cerrado."],
+            ["c", "Un callejón sin salida", "En un callejón también está cerrado el frente: solo queda volver."],
           ],
           "a",
         ),
@@ -143,6 +145,7 @@ export const MAZE_5: CurriculumLessonSpec[] = [
           [
             ["a", "Para no volver a entrar y ahorrar movimientos", "Correcto."],
             ["b", "Porque puede haber una salida oculta", "Las paredes no cambian durante la ronda."],
+            ["c", "Para recorrerlo otra vez y confirmar la lectura", "Volver a entrar gasta movimientos sin información nueva; si dudas del sensor, repite la lectura sin moverte."],
           ],
           "a",
         ),
@@ -384,6 +387,7 @@ export const MAZE_5: CurriculumLessonSpec[] = [
           [
             ["a", "Muchas celdas tienen la misma configuración de paredes", "Correcto: el movimiento desambigua."],
             ["b", "Porque el sensor no funciona quieto", "Funciona, pero la lectura es ambigua."],
+            ["c", "Porque el mapa tiene errores", "Aun con un mapa perfecto, varias celdas pueden verse iguales; el error del mapa es otro problema."],
           ],
           "a",
         ),
@@ -509,6 +513,7 @@ export const MAZE_5: CurriculumLessonSpec[] = [
           [
             ["a", "Desconocida (por ejemplo, 50 %)", "Correcto."],
             ["b", "Libre", "No hay evidencia para decir que está libre."],
+            ["c", "Ocupada", "Tampoco hay evidencia de un obstáculo; suponerlo ocupado bloquearía rutas que quizá existen."],
           ],
           "a",
         ),

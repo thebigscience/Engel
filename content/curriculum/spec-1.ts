@@ -71,6 +71,7 @@ export const SPEC_1: CurriculumLessonSpec[] = [
           [
             ["a", "6", "Correcto: 3 de posición y 3 de orientación."],
             ["b", "3", "Con 3 solo controlas la posición."],
+            ["c", "2", "Con 2 solo alcanzas puntos de un plano; ni siquiera fijas la posición en el espacio."],
           ],
           "a",
         ),
@@ -146,6 +147,7 @@ export const SPEC_1: CurriculumLessonSpec[] = [
           [
             ["a", "El codo puede doblarse hacia un lado o hacia el otro y llegar al mismo punto", "Correcto."],
             ["b", "Porque el brazo tiene dos motores", "El número de motores no da las soluciones."],
+            ["c", "Porque el cálculo tiene errores de redondeo", "El redondeo cambia los decimales, no crea otra postura: las dos soluciones existen en la geometría."],
           ],
           "a",
         ),
@@ -517,6 +519,7 @@ export const SPEC_1: CurriculumLessonSpec[] = [
           [
             ["a", "Cada ejemplo de entrenamiento tiene su respuesta correcta", "Correcto."],
             ["b", "El modelo aprende por recompensas", "Ese es el aprendizaje por refuerzo."],
+            ["c", "El modelo agrupa los datos sin respuestas", "Ese es el aprendizaje no supervisado (por ejemplo, agrupamiento)."],
           ],
           "a",
         ),
@@ -671,6 +674,7 @@ export const SPEC_1: CurriculumLessonSpec[] = [
           [
             ["a", "Avisar que graba, guardar solo lo necesario y borrar el resto", "Correcto: transparencia y mínimo de datos."],
             ["b", "Guardar todo por si acaso", "Guardar datos de personas sin necesidad afecta su privacidad."],
+            ["c", "Grabar sin avisar para que la gente actúe normal", "Grabar a personas sin avisarles viola su privacidad y la confianza de la escuela."],
           ],
           "a",
         ),

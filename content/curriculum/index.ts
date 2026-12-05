@@ -5,8 +5,8 @@
 import { applyExperiment } from "@/lib/curriculum/experiments";
 import { getConcept } from "@/lib/curriculum/catalog";
 import { buildGraphEdges, conceptPlaces, connectionsOf } from "@/lib/curriculum/graph";
-import { compileLesson, type ConnectionResolver, type CurriculumLessonSpec } from "@/lib/curriculum/units";
-import type { LessonDefinition } from "@/lib/lessons/types";
+import { compileLesson, type ConnectionResolver, type CurriculumLessonSpec, type LessonNeighbours } from "@/lib/curriculum/units";
+import type { LessonDefinition, LessonStep } from "@/lib/lessons/types";
 import { KIDS_1 } from "./kids-1";
 import { KIDS_2 } from "./kids-2";
 import { KIDS_3 } from "./kids-3";
@@ -65,4 +65,21 @@ function resolverFor(spec: CurriculumLessonSpec): ConnectionResolver {
     }));
 }
 
-export const CURRICULUM_LESSONS: readonly LessonDefinition[] = CURRICULUM_SPECS.map((spec) => compileLesson(spec, resolverFor(spec)));
+const TITLES = new Map(CURRICULUM_SPECS.map((s) => [s.id, s.title]));
+
+/** Misiones previas (prerrequisitos) y las que la usan, en la misma ruta, para conectar los conceptos de Kids. */
+function neighboursOf(spec: CurriculumLessonSpec): LessonNeighbours {
+  return {
+    previous: spec.prerequisites.flatMap((id) => (TITLES.has(id) ? [TITLES.get(id)!] : [])),
+    next: CURRICULUM_SPECS.filter((s) => s.track === spec.track && s.prerequisites.includes(spec.id)).map((s) => s.title),
+  };
+}
+
+export const CURRICULUM_LESSONS: readonly LessonDefinition[] = CURRICULUM_SPECS.map((spec) => compileLesson(spec, resolverFor(spec), neighboursOf(spec)));
+
+/** Pantallas compiladas de cada concepto: lo que ve y guarda el alumno (auditoría de la sección 7). */
+export const CONCEPT_STEPS: ReadonlyMap<string, readonly LessonStep[]> = (() => {
+  const m = new Map<string, LessonStep[]>();
+  for (const l of CURRICULUM_LESSONS) for (const st of l.steps) if (st.concept) m.set(st.concept, [...(m.get(st.concept) ?? []), st]);
+  return m;
+})();

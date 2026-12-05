@@ -6,7 +6,7 @@
  * escribe el resultado en docs/CURRICULUM_COVERAGE.json y .md, y una prueba comprueba que
  * esos archivos coinciden con el contenido actual.
  */
-import { CURRICULUM_SPECS } from "@/content/curriculum";
+import { CONCEPT_STEPS, CURRICULUM_SPECS } from "@/content/curriculum";
 import { LESSONS } from "@/content/lessons";
 import { DIFFERENTIATION_EVIDENCE } from "@/content/curriculum/differentiation";
 import { PLATFORM_RESOURCES, type ResourceStatus } from "@/content/resources";
@@ -59,7 +59,7 @@ export function conceptCoverage(): ConceptCoverage[] {
       const section = SECTION_BY_CONCEPT.get(u.id);
       const concept = section?.concepts.find((c) => c.id === u.id);
       if (!section || !concept) continue;
-      const elements = unitElements(u);
+      const elements = unitElements(u, CONCEPT_STEPS.get(u.id) ?? []);
       const code = isNA(u.code) ? null : u.code.language;
       rows.set(u.id, {
         id: u.id,
@@ -125,7 +125,7 @@ export interface ElementCoverage {
 export function elementCoverage(): ElementCoverage[] {
   const units = CURRICULUM_SPECS.flatMap((s) => s.units);
   return STRUCTURE_ELEMENTS.map((e) => {
-    const values = units.map((u) => unitElements(u)[e.id]);
+    const values = units.map((u) => unitElements(u, CONCEPT_STEPS.get(u.id) ?? [])[e.id]);
     return {
       id: e.id,
       element: e.elemento,
