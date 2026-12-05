@@ -298,3 +298,20 @@ Encargo: cubrir la matriz curricular (`content/curriculum/matriz.json`, 399 conc
 - **Ninguna cifra de cobertura se escribe a mano.** Todo sale de `publishedCoverageReport()`.
 - **El grafo solo tiene aristas de secuencia dentro de cada lección (294) y prerrequisitos entre lecciones (98 lecciones).** Faltan aristas explícitas entre conceptos de lecciones distintas; queda como pendiente.
 - **Superar los recorridos automáticos no demuestra eficacia pedagógica.** Ver `docs/PEDAGOGICAL_AUDIT.md`.
+
+## 2026-12-05 · Rediseño Engel y Axel
+
+- **Personajes del propietario integrados.** `scripts/mascot-assets.mjs` publica 100 recursos del kit `Engel_Kit_Plataforma` (solo primaria y secundaria; nunca la alternativa rosa ni las láminas), con limpieza de halo, fragmentos de lámina quitados, recorte común por grupo, duplicados exactos resueltos y 5 recursos excluidos con su motivo. Registro semántico en `lib/mascot/registry.ts`; componente `LearningMascot`. Detalle en `docs/MASCOT_INTEGRATION.md`.
+- **Dos identidades con tokens propios.** `[data-experience="kids"]` (Engel, «Taller de descubrimiento») y `[data-experience="engineering"]` (Axel, «Banco de ingeniería»), con tema oscuro y contrastes calculados. El coach conserva los tokens neutros.
+- **Pantallas.** Inicio Kids con Engel como anfitriona; mapa con piso lavanda y estaciones renombradas (Mundo de los robots, Estación de energía, Centro de programación, Laboratorio electrónico, Taller de motores, Estación de sensores, Pista de entrenamiento, Taller de construcción, Gran final); Engel por escena en la lección; Laboratorio como banco de instrumentos; Axel en pistas, Inicio, Laboratorio y Mis proyectos.
+- **Se retiró la mascota provisional** (`features/mascot/Mascot.tsx`, `content/mascot.ts`). «Chispa» queda solo como el robot del alumno.
+
+**Errores encontrados y corregidos**
+- Dos Engel a la vez en la pantalla de misión; Engel empujaba el botón principal fuera de la vista en teléfono; halo del recorte visible en tema oscuro; colina de la escena demasiado brillante en oscuro.
+- El cambio de paleta dejó las palabras clave del código en 3,83 : 1 en 14 lecciones (el barrido axe lo detectó): usaban un color de ruta como texto.
+- `usePrefersReducedMotion` fallaba sin `matchMedia` (jsdom, vistas incrustadas antiguas): ahora asume que no se pidió reducir.
+
+**Decisiones**
+- Personajes a 192 px como máximo: el kit es de 384 px y agrandarlo no recupera detalle.
+- Animaciones del kit recodificadas a 256 px; se detienen solas y nunca se descargan con movimiento reducido. No hay animación esquelética.
+- Colores científicos (cables, sintaxis, bloques, pistas) no cambian con la identidad.

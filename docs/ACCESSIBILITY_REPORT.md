@@ -40,3 +40,16 @@ axe detecta una parte de los problemas: contraste, nombres, ARIA y estructura. Q
 6. **Prueba con alumnos reales**, incluidos alumnos con discapacidad, con consentimiento de sus tutores (fuera del alcance de este repositorio).
 
 En la matriz de calidad (`docs/CURRICULUM_QUALITY_MATRIX.json`) el estado de accesibilidad de los 399 conceptos es **parcial**: la evidencia automática existe y la revisión manual no.
+
+## Rediseño Engel y Axel (2026-12-05)
+
+| Revisión | Resultado |
+|---|---|
+| Contraste de los tokens nuevos | Calculado con la fórmula WCAG para cada par texto/fondo usado: todos ≥ 4,5 : 1. Las tablas están en `docs/ENGEL_DESIGN_SYSTEM.md` y `docs/AXEL_DESIGN_SYSTEM.md`. Rosa, cian y amarillo de marca no se usan como texto sobre blanco |
+| Barrido axe de las 105 lecciones | La primera corrida tras el cambio de paleta encontró 14 lecciones de Engineering con `color-contrast`: las palabras clave del código usaban `--maze` (color de ruta, pensado como marca) y quedaban en 3,83 : 1 sobre `--surface-2`. Ahora usan `--brand-secondary-ink` (5,84 : 1). Las series 2 y 3 de las gráficas, que también usaban colores de ruta, pasan a tintas de texto. Segunda corrida: 0 violaciones |
+| Personajes | Decorativos (`alt=""`) salvo que se pase `label`; el mensaje del globo es texto real. Ninguna expresión es la única señal de acierto o error: la retroalimentación siempre tiene texto |
+| Movimiento | Las animaciones de Engel y Axel no se descargan con movimiento reducido (sistema o Mi cuenta); se detienen solas en 1 o 2 ciclos y tienen botón «Detener la animación de …» mientras corren (WCAG 2.2.2). La prueba e2e de movimiento reducido sigue pasando |
+| Teclado | El botón de pausa es un `<button>` con nombre y foco visible; el personaje no agrega paradas de tabulación cuando no se mueve |
+| Tema oscuro | Placa clara detrás del personaje (`--mascot-plate`) para que el halo del recorte del kit no reduzca la legibilidad del contorno |
+
+**Sin revisar:** lector de pantalla real (NVDA, VoiceOver) sobre las pantallas nuevas, `forced-colors` y revisión por personas con discapacidad.

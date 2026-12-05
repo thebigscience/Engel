@@ -8,7 +8,11 @@ import { usePreferences } from "@/lib/preferences";
 
 const REDUCED_QUERY = "(prefers-reduced-motion: reduce)";
 
+/** Navegadores o vistas incrustadas sin matchMedia: se asume que no se pidió reducir. */
+const hasMatchMedia = () => typeof window.matchMedia === "function";
+
 function subscribeReduced(cb: () => void): () => void {
+  if (!hasMatchMedia()) return () => {};
   const m = window.matchMedia(REDUCED_QUERY);
   m.addEventListener("change", cb);
   return () => m.removeEventListener("change", cb);
@@ -18,7 +22,7 @@ export function usePrefersReducedMotion(): boolean {
   const prefs = usePreferences();
   const system = useSyncExternalStore(
     subscribeReduced,
-    () => window.matchMedia(REDUCED_QUERY).matches,
+    () => hasMatchMedia() && window.matchMedia(REDUCED_QUERY).matches,
     () => false,
   );
   return system || prefs.motion === "reducido";

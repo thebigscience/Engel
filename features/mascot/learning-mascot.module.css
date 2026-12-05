@@ -1,0 +1,162 @@
+/* Engel y Axel: recuadro de tamaño fijo, globo opcional. Los colores salen de los tokens de la
+   experiencia (--mascot-*), definidos en app/globals.css para Kids y Engineering. */
+.root {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-width: 0;
+}
+
+.root[data-layout="column"] {
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.root[data-layout="stack"] {
+  flex-direction: column-reverse;
+  align-items: center;
+}
+
+/* auto: globo al lado en pantallas angostas y medianas; encima a partir de 1100 px. */
+@media (min-width: 1100px) {
+  .root[data-layout="auto"] {
+    flex-direction: column-reverse;
+    align-items: center;
+  }
+}
+
+/* El tamaño llega en --mascot-px (prop size). Quien lo use puede reducirlo en pantallas
+   pequeñas con --mascot-size en su propia clase, sin tocar este módulo. */
+.frame {
+  position: relative;
+  flex: none;
+  width: var(--mascot-size, var(--mascot-px));
+  height: var(--mascot-size, var(--mascot-px));
+  /* Solo el tema oscuro define --mascot-plate: una placa clara que oculta el halo del recorte. */
+  border-radius: 22%;
+  background: var(--mascot-plate, transparent);
+}
+
+.img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  animation: mascot-in var(--motion-medium, 240ms) var(--ease-out, ease-out) both;
+}
+
+@keyframes mascot-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.fallback {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: var(--mascot-soft, var(--surface-2));
+  color: var(--mascot-ink, var(--text));
+  font-family: var(--font-display);
+  font-size: 1.4em;
+  font-weight: 700;
+}
+
+.pause {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 1px solid var(--border-strong);
+  border-radius: 50%;
+  background: var(--surface);
+  color: var(--text);
+  cursor: pointer;
+}
+
+.pause:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.bubble {
+  position: relative;
+  min-width: 0;
+  max-width: 40ch;
+  padding: var(--space-2) var(--space-4) var(--space-3);
+  border: 2px solid var(--mascot-border, var(--border));
+  border-radius: var(--radius-bubble, 16px);
+  background: var(--mascot-bubble, var(--surface-2));
+  color: var(--text);
+}
+
+/* Cola del globo hacia el personaje: a la izquierda en fila, abajo cuando habla desde arriba. */
+.bubble::before {
+  content: "";
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  border: inherit;
+  border-width: 0 0 2px 2px;
+  background: inherit;
+}
+
+.root[data-layout="row"] .bubble::before,
+.root[data-layout="auto"] .bubble::before {
+  left: -8px;
+  top: 50%;
+  transform: translateY(-50%) rotate(45deg);
+}
+
+.root[data-layout="stack"] .bubble::before {
+  left: 50%;
+  bottom: -8px;
+  transform: translateX(-50%) rotate(-45deg);
+}
+
+@media (min-width: 1100px) {
+  .root[data-layout="auto"] .bubble::before {
+    left: 50%;
+    top: auto;
+    bottom: -8px;
+    transform: translateX(-50%) rotate(-45deg);
+  }
+}
+
+.root[data-layout="column"] .bubble::before {
+  display: none;
+}
+
+.name {
+  display: block;
+  color: var(--mascot-ink, var(--text-2));
+  font-family: var(--font-display);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.message {
+  margin: 0;
+  line-height: 1.45;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .img {
+    animation: none;
+  }
+}
+
+:global(:root[data-motion="reduce"]) .img {
+  animation: none;
+}

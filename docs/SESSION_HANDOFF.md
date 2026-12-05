@@ -1,6 +1,6 @@
 # Traspaso de sesión
 
-**Actualizado:** 2026-12-05 (segunda reingeniería) · **Agente:** Claude Code · **Rama:** `main`, commits locales. Nada se ha subido (push) ni desplegado.
+**Actualizado:** 2026-12-05 (segunda reingeniería y rediseño Engel y Axel) · **Agente:** Claude Code · **Rama:** `main`, commits locales. Nada se ha subido (push) ni desplegado.
 
 ## Estado verificable hoy
 
@@ -12,7 +12,7 @@
 | Prerrequisitos tipados | misma matriz | 399/399 conceptos |
 | Ejemplos resueltos de 13 partes | misma matriz | 301 de 301 conceptos de Engineering; Kids 0 de 98 (tienen ejemplo breve, por decisión) |
 | Experimentos | misma matriz | 310 diseñados (176 con evidencia recalculada por prueba), 0 borradores, 89 no pertinentes |
-| Pruebas unitarias e integración | `npx vitest run` | 857 pasan, 1 omitida (compilación real con arduino-cli), 51 archivos |
+| Pruebas unitarias e integración | `npx vitest run` | 865 pasan, 1 omitida (compilación real con arduino-cli), 52 archivos |
 | E2E | `PORT=3002 PLAYWRIGHT_CHANNEL=chrome npx playwright test` sobre `npm run build` + `next start` | 232 pasan, 1 omitida (233); detalle en `TEST_REPORT.md` |
 
 Las cinco métricas de calidad son independientes a propósito. La validación humana es 0 % porque nadie ha revisado el contenido.
@@ -29,9 +29,14 @@ Las cinco métricas de calidad son independientes a propósito. La validación h
 | `05ec5ca`, `c169a0a` | Pruebas de referencia de mecánica, informes sincronizados, recursos corregidos, corrida completa de pruebas |
 | `a9696aa` | Exportar, importar y borrar datos locales (F2-RETENTION, parte local); archivos de programa .json/.ino/.py (F4-EXPORT); monitor serie del robot virtual (F4-SERIAL); laboratorio de tracción y chasis (`/labs/traccion`); 30 ejemplos resueltos de Line 2.1, 2.2, 2.3 y 2.5 |
 | `784b996` | 97 ejemplos resueltos: visión y autonomía de Line (2.6, 2.7), laberinto 3.1–3.7, especializaciones 4.1; manuales del alumno, coach y administración (F8-MANUALS, IMPLEMENTED) |
-| (tanda siguiente) | Los 176 borradores de experimento reescritos como experimentos diseñados con evidencia recalculable (`content/curriculum/experiments/`, `experiment-evidence.test.ts`); guardar y abrir programas de la Arena Kids (F4-EXPORT) |
+| `ce806dc` | Los 176 borradores de experimento reescritos como experimentos diseñados con evidencia recalculable (`content/curriculum/experiments/`, `experiment-evidence.test.ts`); guardar y abrir programas de la Arena Kids (F4-EXPORT) |
+
+| (este commit) | Rediseño Engel y Axel: identidades Kids y Engineering con tokens propios, recursos del kit preparados y registrados, `LearningMascot`, Inicio Kids con Engel, mapa y lección con Engel por escena, Laboratorio como banco de instrumentos, Axel en pistas, Inicio, Laboratorio y Mis proyectos; mascota provisional retirada. Ver `docs/BRAND_IDENTITY.md` y `docs/MASCOT_INTEGRATION.md` |
 
 ## Decisiones vigentes
+
+- Engel es el personaje de Kids y Axel el de Engineering; el coach no tiene personaje. Los recursos salen solo de `public/mascotas/` a través de `lib/mascot/registry.ts`; para regenerarlos desde el kit: `node scripts/mascot-assets.mjs "<ruta>/Engel_Kit_Plataforma"`. Nunca se usa `referencias/alternativa_rosa_secundaria/` ni las láminas.
+- Los colores de ruta (`--kids`, `--line`, `--maze`) son marcas, nunca texto; para texto se usan las tintas `-ink` de cada identidad.
 
 - Lecciones como datos y un solo motor. Kids compone sus pantallas por tipo de experiencia (`lib/curriculum/kids-compose.ts`); Engineering, por disciplina (`features/lesson-engine/engineering/layouts.ts`).
 - Las páginas ligeras usan `content/lessons/outlines.json`, nunca el catálogo completo.
@@ -51,12 +56,14 @@ Las cinco métricas de calidad son independientes a propósito. La validación h
 3. **Supabase:** existe un `.env.local` escrito por el propietario (ignorado por git; no se leyó) y la aplicación detecta la configuración. La conexión no se ha verificado y no se ha aplicado ninguna migración: incluida `20261205000100_event_concepts`, se aplican solo con su confirmación.
 4. **Compilación C++:** faltan Docker y arduino-cli; la imagen de `infra/arduino-sandbox` no se ha construido.
 5. **Revisión humana:** coach y especialistas (`content/curriculum/reviews.ts` está vacío).
+6. **Aprobación de marca:** la dirección de arte de Engel y Axel, los tokens y la voz son criterio de Claude Code. Faltan la aprobación del propietario y la revisión humana de los 100 recursos publicados. Si existen versiones de mayor resolución del kit, conviene recibirlas: el de hoy es de 384 px y con halo de recorte.
 
 ## Próxima acción concreta
 
-1. Pedir a un coach que revise los manuales (`docs/manuals/`) y una muestra de experimentos y ejemplos resueltos; registrar solo revisiones que ocurran.
-2. Declarar `evidence` en los 134 experimentos diseñados antes, para que su respuesta también se recalcule.
-3. Con autorización: repositorio privado, Supabase y Docker + arduino-cli (ver bloqueos).
+1. Revisar con el propietario las capturas de `docs/evidencia/engel-axel/despues/` frente a `antes/` y aprobar o ajustar la dirección de arte.
+2. Pedir a un coach que revise los manuales (`docs/manuals/`) y una muestra de experimentos y ejemplos resueltos; registrar solo revisiones que ocurran.
+3. Declarar `evidence` en los 134 experimentos diseñados antes, para que su respuesta también se recalcule.
+4. Con autorización: repositorio privado, Supabase y Docker + arduino-cli (ver bloqueos).
 
 ## Notas de entorno
 

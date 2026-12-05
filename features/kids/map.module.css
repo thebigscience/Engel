@@ -52,7 +52,7 @@
   border-radius: var(--k-radius);
   background:
     radial-gradient(circle at 1px 1px, color-mix(in srgb, var(--k-ink) 10%, transparent) 1px, transparent 1.5px) 0 0 / 22px 22px,
-    color-mix(in srgb, var(--k-grass) 55%, var(--surface));
+    var(--k-sky);
   box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--k-ink) 14%, transparent);
 }
 

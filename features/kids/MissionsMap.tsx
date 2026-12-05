@@ -10,6 +10,7 @@
  * es decorativo. El panel del capítulo se anuncia con aria-live discreto.
  */
 import Link from "next/link";
+import { LearningMascot } from "@/features/mascot/LearningMascot";
 import { useState, type CSSProperties } from "react";
 import { CHAPTERS, PLACE_COLOR, STATIONS, type StationStatus } from "./missions";
 import { prefersReducedMotion } from "@/features/lesson-engine/core/useLessonController";
@@ -191,7 +192,8 @@ export function MissionsMap() {
               </h2>
             </div>
           </div>
-          <p className={s.question}>{chapter.question}</p>
+          {/* Engel plantea la pregunta de la estación; el texto es el mismo que antes. */}
+          <LearningMascot character="engel" state="curious" size={72} message={chapter.question} className={s.question} />
           <ol className={s.missions} aria-label={`Misiones de ${chapter.place}`}>
             {chapter.stations.map((m, i) => {
               const status = statusOf(m.id);

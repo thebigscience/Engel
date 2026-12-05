@@ -99,9 +99,11 @@
   --demo: #6d28d9;
   --demo-soft: #f1eafe;
 
-  --kids: #ea580c;
-  --line: #0d9488;
-  --maze: #7c3aed;
+  /* Identidad de ruta (marcas, nunca texto; contraste ≥ 3:1 como elemento gráfico): Kids violeta
+     de Engel, Line azul y Maze turquesa de Axel. En el panel del coach distinguen los equipos. */
+  --kids: #6d28d9;
+  --line: #3c57e7;
+  --maze: #01868b;
 
   --shadow-sm: 0 1px 2px rgb(15 23 42 / 0.06);
   --shadow-md: 0 1px 2px rgb(15 23 42 / 0.05), 0 8px 24px -12px rgb(15 23 42 / 0.18);
@@ -160,9 +162,9 @@
     --danger-soft: #2f1515;
     --demo: #c4b5fd;
     --demo-soft: #221a3d;
-    --kids: #fb923c;
-    --line: #2dd4bf;
-    --maze: #a78bfa;
+    --kids: #c4a6ff;
+    --line: #8294ff;
+    --maze: #2dd4bf;
     --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.4);
     --shadow-md: 0 1px 2px rgb(0 0 0 / 0.4), 0 12px 32px -16px rgb(0 0 0 / 0.7);
     --ill-grid-minor: rgb(138 180 255 / 0.06);
@@ -213,9 +215,9 @@
   --danger-soft: #2f1515;
   --demo: #c4b5fd;
   --demo-soft: #221a3d;
-  --kids: #fb923c;
-  --line: #2dd4bf;
-  --maze: #a78bfa;
+  --kids: #c4a6ff;
+  --line: #8294ff;
+  --maze: #2dd4bf;
   --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.4);
   --shadow-md: 0 1px 2px rgb(0 0 0 / 0.4), 0 12px 32px -16px rgb(0 0 0 / 0.7);
   --ill-grid-minor: rgb(138 180 255 / 0.06);
@@ -241,113 +243,345 @@
 }
 
 /* ==========================================================================
-   Experiencia Kids — «Taller de exploración»
-   Cielo tranquilo de fondo, papel cálido en las superficies y tinta azul marino. El color
-   fuerte se reserva para la acción principal y para la identidad de cada estación del mapa.
-   Tipografía redonda (Fredoka) en títulos y Lexend para leer.
+   Tokens compartidos de movimiento y forma (las dos experiencias)
+   ========================================================================== */
+:root {
+  --motion-fast: 140ms;
+  --motion-medium: 240ms;
+  --motion-slow: 420ms;
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-emphasis: cubic-bezier(0.3, 1.25, 0.4, 1);
+  --focus-ring: 0 0 0 3px var(--surface), 0 0 0 6px var(--focus);
+  --disabled-opacity: 0.55;
+  --info: #1d4ed8;
+  --info-soft: #e8efff;
+}
+
+/* ==========================================================================
+   Experiencia Kids — Engel, «Taller de descubrimiento»
+   Papel lavanda tranquilo de base; violeta como hilo conductor (acción, títulos, contornos);
+   rosa de Engel para lo que él presenta y para descubrir; cian para lo que es tecnología e
+   interacción; amarillo solo para logros. Rosa, cian y amarillo nunca son color de texto sobre
+   claro: tienen su versión «-ink» con contraste AA. Fredoka en títulos y Lexend para leer.
    ========================================================================== */
 [data-experience="kids"] {
   --font-sans: var(--font-kids-body, ui-rounded), system-ui, "Segoe UI", Roboto, sans-serif;
   --font-display: var(--font-kids-display, ui-rounded), var(--font-kids-body), system-ui, sans-serif;
 
-  --bg: #e3f2f6;
-  --surface: #fffdf8;
-  --surface-2: #f4f1e8;
-  --surface-3: #ebe6d8;
-  --border: #d9d3c2;
-  --border-strong: #b9b09a;
-  --text: #1c2a48;
-  --text-2: #445274;
-  --text-3: #55627f;
-  --action: #c4411d;
-  --action-hover: #a83515;
+  /* Marca (lámina oficial de Engel) */
+  --brand-primary: #6d28d9;
+  --brand-primary-deep: #542b7d;
+  --brand-secondary: #f769c1;
+  --brand-secondary-ink: #a3166f;
+  --brand-secondary-soft: #fce1f3;
+  --brand-accent: #02edf9;
+  --brand-accent-ink: #006b73;
+  --brand-accent-soft: #d9fbfd;
+  --brand-highlight: #fcba13;
+  --brand-highlight-soft: #fff1c9;
+  --heading: #391787;
+
+  --bg: #faf7fe;
+  --surface: #ffffff;
+  --surface-2: #f0e7fc;
+  --surface-3: #e6dbf7;
+  --border: #e6dcef;
+  --border-strong: #c9b8de;
+  --text: #291a40;
+  --text-2: #635375;
+  --text-3: #635375;
+  --action: #6d28d9;
+  --action-hover: #542b7d;
   --on-action: #ffffff;
-  --link: #1d5fa8;
-  --accent-soft: #fff1c9;
-  --focus: #1d5fa8;
+  --link: #6d28d9;
+  --accent-soft: #ede3ff;
+  --focus: #6d28d9;
   --success: #1f7a43;
   --success-soft: #e2f4e8;
   --warning: #8a4b00;
   --warning-soft: #fff0d6;
+  --danger: #b42318;
+  --danger-soft: #fdeaea;
+  --info: #5b21b6;
+  --info-soft: #ede3ff;
 
-  /* Estaciones del mapa y familias de objetos */
-  --k-robots: #2b8fb3;
-  --k-mechanics: #d9822b;
+  /* Estaciones del mapa (marcas y fondos tintados, nunca texto) */
+  --k-robots: #6d28d9;
+  --k-mechanics: #d9468f;
   --k-energy: #e9a90c;
-  --k-electronics: #2e9e5b;
-  --k-sensors: #7a5af8;
-  --k-code: #5b4bd6;
-  --k-track: #3d4b66;
-  --k-build: #c4411d;
+  --k-electronics: #0891a6;
+  --k-sensors: #a855f7;
+  --k-code: #4c1d95;
+  --k-track: #3b2e5a;
+  --k-build: #e0559f;
   --k-final: #e9a90c;
 
   /* Ilustración Kids */
-  --k-ink: #1c2a48;
-  --k-paper: #fffdf8;
-  --k-sun: #ffc23d;
+  --k-ink: #391787;
+  --k-paper: #ffffff;
+  --k-sun: #fcba13;
   /* Tinta sobre --k-sun: no cambia en el tema oscuro (texto claro sobre amarillo no llega a AA). */
-  --k-on-sun: #1c2a48;
-  --k-sky: #bfe3ee;
-  --k-grass: #a7d46f;
-  --k-metal: #c9d3df;
+  --k-on-sun: #291a40;
+  --k-sky: #ece4fb;
+  --k-grass: #b9e3a0;
+  --k-metal: #d3cde0;
   --k-pcb: #2e9e5b;
   --k-copper: #d08a3a;
-  --k-shadow: rgb(28 42 72 / 0.12);
+  --k-shadow: rgb(57 23 135 / 0.14);
   --k-radius: 22px;
+
+  /* Engel */
+  --mascot-ink: #a3166f;
+  --mascot-border: #f7b6dd;
+  --mascot-bubble: #fff7fc;
+  --mascot-soft: #fce1f3;
+  --radius-bubble: 18px 18px 18px 6px;
+
+  /* Gráficas y visualización (Kids: pocas series, colores con nombre) */
+  --chart-1: #6d28d9;
+  --chart-2: #e0559f;
+  --chart-3: #0891a6;
+  --chart-4: #c48a00;
 }
 
 :root[data-theme="dark"] [data-experience="kids"] {
-  --bg: #12203a;
-  --surface: #1b2a48;
-  --surface-2: #22345a;
-  --surface-3: #2a3e69;
-  --border: #33497a;
-  --border-strong: #4a63a0;
-  --text: #f4f1e8;
-  --text-2: #c9d2e6;
-  --text-3: #aab5cf;
-  --action: #ff7a52;
-  --action-hover: #ff906e;
-  --on-action: #1c1206;
-  --link: #9cc9ff;
-  --accent-soft: #3a3320;
-  --focus: #9cc9ff;
+  --heading: #e3d4ff;
+  --bg: #1a1030;
+  --surface: #241640;
+  --surface-2: #2e1d52;
+  --surface-3: #3a2665;
+  --border: #45307a;
+  --border-strong: #6249a3;
+  --text: #f7f2ff;
+  --text-2: #c9bce0;
+  --text-3: #c9bce0;
+  --action: #c4a6ff;
+  --action-hover: #d6c1ff;
+  --on-action: #1a1030;
+  --link: #c4a6ff;
+  --accent-soft: #33215c;
+  --focus: #c4a6ff;
   --success: #6fd69a;
   --success-soft: #173826;
   --warning: #ffcf70;
   --warning-soft: #3a2c12;
-  --k-ink: #f4f1e8;
-  --k-paper: #1b2a48;
-  --k-sky: #22345a;
+  --danger: #ff9a8f;
+  --danger-soft: #3d1717;
+  --info: #c4a6ff;
+  --info-soft: #33215c;
+  --brand-secondary-ink: #ff8fd3;
+  --brand-secondary-soft: #3d1d4a;
+  --brand-accent-ink: #7ff6fb;
+  --brand-accent-soft: #123a45;
+  --brand-highlight-soft: #3a3320;
+  --k-ink: #e3d4ff;
+  --k-paper: #241640;
+  --k-sky: #2e1d52;
+  --k-grass: #3f6b4a;
+  /* Placa clara detrás de Engel: el recorte del kit deja un halo claro que en fondo oscuro se nota. */
+  --mascot-plate: #efe6ff;
   --k-shadow: rgb(0 0 0 / 0.35);
+  --mascot-ink: #ff8fd3;
+  --mascot-border: #6b3a73;
+  --mascot-bubble: #2e1d40;
+  --mascot-soft: #3d1d4a;
 }
 
 @media (prefers-color-scheme: dark) {
   :root:where(:not([data-theme="light"])) [data-experience="kids"] {
-    --bg: #12203a;
-    --surface: #1b2a48;
-    --surface-2: #22345a;
-    --surface-3: #2a3e69;
-    --border: #33497a;
-    --border-strong: #4a63a0;
-    --text: #f4f1e8;
-    --text-2: #c9d2e6;
-    --text-3: #aab5cf;
-    --action: #ff7a52;
-    --action-hover: #ff906e;
-    --on-action: #1c1206;
-    --link: #9cc9ff;
-    --accent-soft: #3a3320;
-    --focus: #9cc9ff;
+    --heading: #e3d4ff;
+    --bg: #1a1030;
+    --surface: #241640;
+    --surface-2: #2e1d52;
+    --surface-3: #3a2665;
+    --border: #45307a;
+    --border-strong: #6249a3;
+    --text: #f7f2ff;
+    --text-2: #c9bce0;
+    --text-3: #c9bce0;
+    --action: #c4a6ff;
+    --action-hover: #d6c1ff;
+    --on-action: #1a1030;
+    --link: #c4a6ff;
+    --accent-soft: #33215c;
+    --focus: #c4a6ff;
     --success: #6fd69a;
     --success-soft: #173826;
     --warning: #ffcf70;
     --warning-soft: #3a2c12;
-    --k-ink: #f4f1e8;
-    --k-paper: #1b2a48;
-    --k-sky: #22345a;
+    --danger: #ff9a8f;
+    --danger-soft: #3d1717;
+    --info: #c4a6ff;
+    --info-soft: #33215c;
+    --brand-secondary-ink: #ff8fd3;
+    --brand-secondary-soft: #3d1d4a;
+    --brand-accent-ink: #7ff6fb;
+    --brand-accent-soft: #123a45;
+    --brand-highlight-soft: #3a3320;
+    --k-ink: #e3d4ff;
+    --k-paper: #241640;
+    --k-sky: #2e1d52;
+    --k-grass: #3f6b4a;
+    --mascot-plate: #efe6ff;
     --k-shadow: rgb(0 0 0 / 0.35);
+    --mascot-ink: #ff8fd3;
+    --mascot-border: #6b3a73;
+    --mascot-bubble: #2e1d40;
+    --mascot-soft: #3d1d4a;
   }
+}
+
+/* ==========================================================================
+   Experiencia Engineering — Axel, «Banco de ingeniería»
+   Blanco frío y azul profundo para leer y concentrarse; azul eléctrico para la acción; violeta
+   para teoría y conceptos; turquesa para lo que está vivo (instrumentos, señales). El cian solo
+   aparece como acento sobre superficies oscuras de instrumentación. Sin brillos ni vidrio.
+   IBM Plex Sans (interfaz), Plex Serif (lectura) y Plex Mono (código e instrumentos).
+   ========================================================================== */
+[data-experience="engineering"] {
+  --brand-primary: #3c57e7;
+  --brand-primary-deep: #07245a;
+  --brand-secondary: #8845f6;
+  --brand-secondary-ink: #6e2fe0;
+  --brand-secondary-soft: #f0e8ff;
+  --brand-accent: #00eefb;
+  --brand-accent-ink: #00777c;
+  --brand-accent-soft: #dcf7f8;
+  --brand-highlight: #01b1b7;
+  --brand-highlight-soft: #dcf7f8;
+  --heading: #07245a;
+
+  --bg: #f5f7fc;
+  --surface: #ffffff;
+  --surface-2: #eaf0fc;
+  --surface-3: #dde6f7;
+  --border: #dce5f2;
+  --border-strong: #b9c7de;
+  --text: #12213d;
+  --text-2: #536480;
+  --text-3: #536480;
+  --action: #3c57e7;
+  --action-hover: #2845bf;
+  --on-action: #ffffff;
+  --link: #2845bf;
+  --accent-soft: #e8edff;
+  --focus: #3c57e7;
+  --info: #2845bf;
+  --info-soft: #e8edff;
+  --demo: #6e2fe0;
+  --demo-soft: #f0e8ff;
+
+  /* Superficies de instrumentación (consolas, telemetría): oscuras en los dos temas. */
+  --instrument-bg: #080f22;
+  --instrument-surface: #101d36;
+  --instrument-border: #2b3c5c;
+  --instrument-text: #f1f5ff;
+  --instrument-muted: #a8b8d5;
+  --instrument-signal: #00eefb;
+  --instrument-signal-2: #a57bff;
+
+  /* Axel */
+  --mascot-ink: #2845bf;
+  --mascot-border: #c7d3f5;
+  --mascot-bubble: #f3f6ff;
+  --mascot-soft: #e8edff;
+  --radius-bubble: 12px;
+
+  /* Gráficas (series ordenadas: azul, violeta, turquesa, ámbar) */
+  --chart-1: #3c57e7;
+  --chart-2: #8845f6;
+  --chart-3: #01868b;
+  --chart-4: #b45309;
+
+  --ill-grid-minor: rgb(60 87 231 / 0.07);
+  --ill-grid-major: rgb(60 87 231 / 0.15);
+  --ill-board: #e8edff;
+  --ill-board-stroke: #3c57e7;
+}
+
+:root[data-theme="dark"] [data-experience="engineering"] {
+  --heading: #f1f5ff;
+  --bg: #080f22;
+  --surface: #101d36;
+  --surface-2: #172846;
+  --surface-3: #1f3355;
+  --border: #2b3c5c;
+  --border-strong: #3d5278;
+  --text: #f1f5ff;
+  --text-2: #a8b8d5;
+  --text-3: #a8b8d5;
+  --action: #8294ff;
+  --action-hover: #9eacff;
+  --on-action: #080f22;
+  --link: #9eacff;
+  --accent-soft: #1a2a55;
+  --focus: #8294ff;
+  --info: #9eacff;
+  --info-soft: #1a2a55;
+  --demo: #a57bff;
+  --demo-soft: #221a3d;
+  --brand-secondary-ink: #a57bff;
+  --brand-secondary-soft: #241a45;
+  --brand-accent-ink: #00eefb;
+  --brand-accent-soft: #0d2e3a;
+  --brand-highlight-soft: #0d2e3a;
+  --mascot-ink: #9eacff;
+  --mascot-border: #2b3c5c;
+  --mascot-bubble: #132342;
+  --mascot-soft: #1a2a55;
+  /* Placa clara detrás de Axel en tema oscuro (halo del recorte del kit). */
+  --mascot-plate: #e8edff;
+  --instrument-bg: #050a18;
+  --instrument-surface: #0b1630;
+  --ill-grid-minor: rgb(130 148 255 / 0.06);
+  --ill-grid-major: rgb(130 148 255 / 0.13);
+  --ill-board: #142445;
+  --ill-board-stroke: #8294ff;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:where(:not([data-theme="light"])) [data-experience="engineering"] {
+    --heading: #f1f5ff;
+    --bg: #080f22;
+    --surface: #101d36;
+    --surface-2: #172846;
+    --surface-3: #1f3355;
+    --border: #2b3c5c;
+    --border-strong: #3d5278;
+    --text: #f1f5ff;
+    --text-2: #a8b8d5;
+    --text-3: #a8b8d5;
+    --action: #8294ff;
+    --action-hover: #9eacff;
+    --on-action: #080f22;
+    --link: #9eacff;
+    --accent-soft: #1a2a55;
+    --focus: #8294ff;
+    --info: #9eacff;
+    --info-soft: #1a2a55;
+    --demo: #a57bff;
+    --demo-soft: #221a3d;
+    --brand-secondary-ink: #a57bff;
+    --brand-secondary-soft: #241a45;
+    --brand-accent-ink: #00eefb;
+    --brand-accent-soft: #0d2e3a;
+    --brand-highlight-soft: #0d2e3a;
+    --mascot-ink: #9eacff;
+    --mascot-border: #2b3c5c;
+    --mascot-bubble: #132342;
+    --mascot-soft: #1a2a55;
+    --mascot-plate: #e8edff;
+    --instrument-bg: #050a18;
+    --instrument-surface: #0b1630;
+    --ill-grid-minor: rgb(130 148 255 / 0.06);
+    --ill-grid-major: rgb(130 148 255 / 0.13);
+    --ill-board: #142445;
+    --ill-board-stroke: #8294ff;
+  }
+}
+
+[data-experience="engineering"] :where(h1, h2, h3) {
+  color: var(--heading);
 }
 
 [data-experience="kids"] {
@@ -357,6 +591,7 @@
 }
 
 [data-experience="kids"] :where(h1, h2, h3) {
+  color: var(--heading);
   font-family: var(--font-display);
   letter-spacing: -0.005em;
 }
@@ -1388,6 +1623,10 @@ a.nav-link:hover {
 .home-mission {
   display: flex;
   flex-direction: column;
+}
+
+.home-mentor {
+  margin-top: var(--space-5);
 }
 
 @media (min-width: 1100px) {

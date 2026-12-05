@@ -253,7 +253,7 @@
   align-items: flex-start;
 }
 
-.guide > svg {
+.guide > :first-child {
   flex: none;
 }
 

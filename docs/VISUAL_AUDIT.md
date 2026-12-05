@@ -82,3 +82,18 @@ Pendiente: auditoría automática de accesibilidad (axe) y revisión de modo osc
 | 2026-12-05 | Engineering, fórmulas | Subíndices escritos con guion bajo («v_R») | `MathText` dibuja subíndices y superíndices | `tests/unit/math-text.test.ts` |
 | 2026-12-05 | Mapa de misiones Kids | Las estaciones eran insignias iguales con distinto texto | Un edificio por estación (fábrica, taller de motores, laboratorio, estación de sensores, taller de programación, pista, centro de construcción); las no alcanzadas, desaturadas | `*-kids-mapa.png` |
 | 2026-12-05 | Mi robot | Primaria veía la elección de placa y la lista de pines desde el inicio | Modo «Paso a paso» con etapas Piezas, Cables, Pruebas y Pista, una tarea a la vez; el taller completo queda como segundo modo | `tests/e2e/kids-robot3d.spec.ts`; `*-kids-mi-robot-3d.png` |
+
+## Rediseño Engel y Axel (2026-12-05)
+
+Capturas del build de producción con `scripts/capture-screens.mjs`: antes en `docs/evidencia/engel-axel/antes/` (14 pantallas × escritorio 1440×900, tableta 820×1180 y teléfono 390×844) y después en `docs/evidencia/engel-axel/despues/` (las mismas 42), más `despues/oscuro/` (escritorio y teléfono) y `despues/movimiento-reducido/` (escritorio).
+
+| Pantalla | Hallazgo | Corrección | Verificado |
+|---|---|---|---|
+| Misión de la lección Kids | Dos Engel a la vez: la ilustración de la misión y el compañero del globo | Si la ilustración ya es Engel, la frase sale de esa figura | Captura de lección en dev |
+| Inicio Kids, teléfono | Engel apilada sobre su globo empujaba el botón «Empezar misión» fuera de la vista | Disposición `auto`: globo al lado hasta 1100 px, encima desde ahí; Engel a 88 px en teléfono | `despues/mobile-kids-inicio.png` |
+| Inicio Kids, oscuro | Halo claro del recorte del kit visible alrededor de Engel | Placa clara `--mascot-plate` solo en tema oscuro | `despues/oscuro/desktop-kids-inicio.png` |
+| Escena de estación, oscuro | Colina verde clara (#b9e3a0) demasiado brillante sobre cielo oscuro | `--k-grass` oscuro #3f6b4a | Misma captura |
+| Mapa de misiones | Fondo verde ajeno a la paleta de Engel | Piso lavanda punteado (`--k-sky`) | `despues/desktop-kids-misiones.png` |
+| Lecciones Engineering | Palabras clave del código en 3,83 : 1 tras el cambio de paleta | Tinta violeta de texto | Barrido axe sin violaciones |
+
+**Pendiente de revisión:** atlas, CAD, visión, editor y simuladores heredan los tokens pero no se rediseñaron uno por uno; las capturas cubren 14 pantallas, no todas; no hubo revisión de un diseñador externo ni pruebas con alumnos.

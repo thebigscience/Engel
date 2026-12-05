@@ -163,3 +163,13 @@ Commit de partida `784b996`; build de producción en el puerto 3002.
 - Que sean correctos para un docente o especialista: la validación humana sigue en 0 %.
 - Los 134 experimentos diseñados antes no declaran evidencia recalculable.
 
+## Rediseño Engel y Axel (2026-12-05)
+
+Commit de partida `ce806dc`; build de producción en el puerto 3002.
+
+| Fecha | Comando | Resultado | Notas |
+|---|---|---|---|
+| 2026-12-05 | `npx tsc --noEmit`, `npx eslint . --max-warnings=0`, `npm run build` | salida 0 | ESLint avisó de una variable sin usar en `scripts/mascot-assets.mjs`; se quitó |
+| 2026-12-05 | `npx vitest run` | 865 pasan, 1 omitida (52 archivos) | Nuevo: `mascot-registry.test.ts` (8). La primera corrida falló en `kids-experience-views.test.tsx` porque `usePrefersReducedMotion` llamaba a `matchMedia`, que jsdom no tiene. Se corrigió el hook (asume «no reducir» si no existe `matchMedia`); la prueba no cambió |
+| 2026-12-05 | `PORT=3002 PLAYWRIGHT_CHANNEL=chrome npx playwright test` | 232 pasan, 1 omitida (233), 1,5 min | La primera corrida tras el cambio de paleta falló en el barrido axe de lecciones: 14 lecciones de Engineering con `color-contrast` en las palabras clave del código (3,83 : 1). Se corrigió el color, no la prueba. En `personas.spec.ts` se actualizó el nombre de la estación «Taller de programación» → «Centro de programación», que cambió en el contenido. Sin reintentos |
+

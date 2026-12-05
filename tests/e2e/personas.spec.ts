@@ -129,9 +129,9 @@ test("Persona 2 · primaria que ya programa con bloques: arena de bloques y bit�
   await page.goto("/?ruta=kids");
   await goNav(page, "Misiones");
   // Puede ver capítulos más adelante sin perder de vista la misión actual.
-  await page.getByRole("button", { name: /Taller de programación/ }).click();
+  await page.getByRole("button", { name: /Centro de programación/ }).click();
   await expect(page.getByRole("heading", { level: 2, name: "Piensa como robot" })).toBeVisible();
-  await expect(page.getByRole("list", { name: "Misiones de Taller de programación" }).getByRole("link").first()).toBeVisible();
+  await expect(page.getByRole("list", { name: "Misiones de Centro de programación" }).getByRole("link").first()).toBeVisible();
   await shot(page, info, "p2-capitulo");
 
   await goNav(page, "Mi robot");

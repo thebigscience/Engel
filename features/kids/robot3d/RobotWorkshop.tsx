@@ -10,7 +10,7 @@
  */
 import Link from "next/link";
 import { useRef, useState, useSyncExternalStore, type ReactNode } from "react";
-import { Mascot } from "@/features/mascot/Mascot";
+import { LearningMascot } from "@/features/mascot/LearningMascot";
 import {
   CONTROLLERS,
   type ControllerId,
@@ -198,7 +198,7 @@ export function RobotWorkshop({ children }: { children?: ReactNode }) {
               </ol>
               {guided.stage === "piezas" ? (
                 <div className={s.guide}>
-                  <Mascot mood="construccion" size={64} />
+                  <LearningMascot character="engel" context="mecanica" size={96} />
                   <div>
                     <p className={s.muted}>
                       Paso {guided.step} de {guided.of}
@@ -213,7 +213,7 @@ export function RobotWorkshop({ children }: { children?: ReactNode }) {
                 </div>
               ) : guided.stage === "cables" ? (
                 <div className={s.guide}>
-                  <Mascot mood="concentracion" size={64} />
+                  <LearningMascot character="engel" context="electronica" size={96} />
                   <div>
                     <p className={s.muted}>
                       Cables {guided.step} de {guided.of}
@@ -228,7 +228,7 @@ export function RobotWorkshop({ children }: { children?: ReactNode }) {
                 </div>
               ) : guided.stage === "pruebas" ? (
                 <div className={s.guide}>
-                  <Mascot mood="experimento" size={64} />
+                  <LearningMascot character="engel" context="pruebas" size={96} />
                   <div>
                     <p className={s.muted}>
                       Prueba {guided.step} de {guided.of}
@@ -250,7 +250,7 @@ export function RobotWorkshop({ children }: { children?: ReactNode }) {
                 </div>
               ) : (
                 <div className={s.guide}>
-                  <Mascot mood="celebracion" size={64} />
+                  <LearningMascot character="engel" state="celebration" size={96} animated cycles={2} />
                   <div>
                     <p className={s.guideTitle}>¡Tu robot está listo!</p>
                     <p>Pasó todas las pruebas de mesa. Ahora veamos cómo sigue la línea.</p>

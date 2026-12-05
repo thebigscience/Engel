@@ -42,7 +42,7 @@ import type {
 import { Chispa } from "@/features/kids/Chispa";
 import { Anatomy } from "@/features/kids/anatomy";
 import type { AnatomyId } from "@/content/curriculum/kids-experiences";
-import { ACTIVE_MASCOT } from "@/content/mascot";
+import { LearningMascot } from "@/features/mascot/LearningMascot";
 import { parseDecimal } from "@/features/lesson/format";
 import { Illustration } from "./illustrations";
 import { InteractiveHost } from "./interactives";
@@ -115,8 +115,12 @@ function GlossaryTerm({ id, text }: { id: string; text: string }) {
 }
 
 function VerdictView({ verdict }: { verdict: Verdict | null }) {
+  const { track } = useRuntime();
+  // En primaria Engel acompaña el resultado; el texto y el icono siguen diciendo lo importante.
+  const engel = track === "kids" && verdict && !verdict.invalid;
   return (
-    <div role="status" aria-live="polite" className={styles.verdictSlot}>
+    <div role="status" aria-live="polite" className={`${styles.verdictSlot} ${engel ? styles.verdictWithMascot : ""}`}>
+      {engel ? <LearningMascot character="engel" state={verdict.correct ? "success" : "retry"} size={56} animated={verdict.correct} cycles={1} /> : null}
       {verdict ? <FeedbackLine tone={verdict.invalid ? "info" : verdict.correct ? "success" : "warning"}>{verdict.message}</FeedbackLine> : null}
     </div>
   );
@@ -126,14 +130,18 @@ export function Hints({ block, hints }: { block: Block; hints: string[] | undefi
   const { stateOf, hint, track } = useRuntime();
   if (!hints || hints.length === 0) return null;
   const used = stateOf(block.id)?.hintsUsed ?? 0;
+  const character = track === "kids" ? "engel" : "axel";
   return (
     <div className={styles.hints}>
       {used > 0 ? (
-        <ol className={styles.hintList} aria-label="Pistas">
-          {hints.slice(0, used).map((h) => (
-            <li key={h}>{h}</li>
-          ))}
-        </ol>
+        <div className={styles.hintBox} data-character={character}>
+          <LearningMascot character={character} state="hint" size={track === "kids" ? 64 : 44} />
+          <ol className={styles.hintList} aria-label={track === "kids" ? "Pistas de Engel" : "Pistas de Axel"}>
+            {hints.slice(0, used).map((h) => (
+              <li key={h}>{h}</li>
+            ))}
+          </ol>
+        </div>
       ) : null}
       {used < hints.length ? (
         <button type="button" className={styles.ghostBtn} onClick={() => hint(block, hints.length)}>
@@ -211,6 +219,20 @@ function MoreView({ block }: { block: MoreBlock }) {
 }
 
 function MissionView({ block }: { block: MissionBlock }) {
+  // Si la ilustración de la misión ya es Engel saludando, la frase sale de esa misma figura:
+  // nunca dos Engel a la vez en pantalla.
+  if (block.illustration === "chispa-hello") {
+    return (
+      <div className={styles.mission}>
+        <div className={styles.missionHost}>
+          <LearningMascot character="engel" state="greeting" size="hero" animated cycles={1} priority layout="stack" message={block.companionLine} />
+        </div>
+        <div className={styles.missionText}>
+          <p className={styles.missionQuestion}>{block.question}</p>
+        </div>
+      </div>
+    );
+  }
   return (
     <div className={styles.mission}>
       <div className={styles.missionArt}>
@@ -219,10 +241,7 @@ function MissionView({ block }: { block: MissionBlock }) {
       <div className={styles.missionText}>
         <p className={styles.missionQuestion}>{block.question}</p>
         {block.companionLine ? (
-          <p className={styles.bubble}>
-            <span className={styles.bubbleName}>{ACTIVE_MASCOT.name}</span>
-            {block.companionLine}
-          </p>
+          <LearningMascot character="engel" state="greeting" size={88} animated cycles={1} message={block.companionLine} className={styles.missionCompanion} />
         ) : null}
       </div>
     </div>

@@ -694,25 +694,6 @@ button:disabled {
   letter-spacing: -0.01em;
 }
 
-.bubble {
-  position: relative;
-  margin: 0;
-  padding: var(--space-3) var(--space-4);
-  border: 2px solid var(--ill-ink);
-  border-radius: 18px;
-  background: var(--surface);
-  font-size: 1.125rem;
-  line-height: 1.45;
-  text-align: left;
-}
-
-.bubbleName {
-  display: block;
-  font-size: 0.875rem;
-  font-weight: 800;
-  color: var(--text-2);
-}
-
 .figure {
   margin: 0;
   display: flex;
@@ -1214,8 +1195,9 @@ button.lineNo {
   text-decoration: underline dotted;
 }
 
+/* Palabras clave: tinta violeta de la experiencia (texto AA); los colores de ruta son solo marcas. */
 .tokKw {
-  color: var(--maze);
+  color: var(--brand-secondary-ink, var(--demo));
   font-weight: 700;
 }
 
@@ -3075,4 +3057,43 @@ button.lineNo {
   .eng .conceptRows {
     grid-column: 1;
   }
+}
+
+/* Engel y Axel en la retroalimentación y las pistas (features/mascot/LearningMascot). */
+.verdictWithMascot {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.verdictWithMascot > :last-child {
+  flex: 1;
+  min-width: 0;
+}
+
+.hintBox {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  padding: var(--space-3);
+  border: 1px solid var(--mascot-border, var(--border));
+  border-radius: var(--radius-md);
+  background: var(--mascot-bubble, var(--surface-2));
+}
+
+.hintBox > ol {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  padding: 0 0 0 1.25rem;
+  background: transparent;
+}
+
+.missionHost {
+  display: flex;
+  justify-content: center;
+}
+
+.missionCompanion {
+  margin-top: var(--space-2);
 }

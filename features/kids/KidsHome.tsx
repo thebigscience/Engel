@@ -2,15 +2,15 @@
 
 /**
  * Inicio Kids: la siguiente misión domina la pantalla, con la escena de su estación (o la
- * ilustración propia de la misión), una frase de objetivo y un solo botón. Debajo, de forma
- * discreta, el avance en el mapa y las piezas de tu robot. Chispa, la mascota, acompaña con una
- * frase corta; el robot que se construye es «tu robot».
+ * ilustración propia de la misión), una frase de objetivo y un solo botón. Engel es la anfitriona:
+ * saluda una vez (animación corta, se detiene sola y respeta el movimiento reducido) y dice qué
+ * toca. Debajo, de forma discreta, el avance en el mapa y las piezas de tu robot. El robot que se
+ * construye es «tu robot» (Chispa), no Engel.
  */
 import Link from "next/link";
 import type { CSSProperties } from "react";
 import { Illustration } from "@/features/lesson-engine/illustrations";
-import { Mascot } from "@/features/mascot/Mascot";
-import { ACTIVE_MASCOT } from "@/content/mascot";
+import { LearningMascot } from "@/features/mascot/LearningMascot";
 import { CHAPTERS, PARTS, PLACE_COLOR, STATIONS } from "./missions";
 import { Chispa } from "./Chispa";
 import { PlaceGlyph, PlaceScene } from "./places";
@@ -34,12 +34,25 @@ export function KidsHome() {
       : inProgress
         ? "¡Vamos a terminarla! Sigue donde te quedaste."
         : done === 0
-          ? `¡Hola! Soy ${ACTIVE_MASCOT.name}. Te acompaño mientras construyes tu robot. ¿Empezamos?`
+          ? "¡Hola! Soy Engel. Te acompaño mientras construyes tu robot. ¿Empezamos?"
           : "¡Bien hecho! Esta es tu siguiente misión.";
 
   return (
     <div className={s.page} data-route="kids" style={{ "--place": PLACE_COLOR[chapter.kind] } as CSSProperties}>
       <section className={s.hero} aria-labelledby="kids-title">
+        <div className={s.host}>
+          <LearningMascot
+            character="engel"
+            state={!station ? "celebration" : inProgress ? "explaining" : done === 0 ? "greeting" : "success"}
+            size="hero"
+            animated={hydrated}
+            cycles={1}
+            priority
+            layout="auto"
+            message={line}
+            className={s.engel}
+          />
+        </div>
         <div className={s.art}>
           {ownArt ? (
             <div className={s.ownArt}>
@@ -71,10 +84,6 @@ export function KidsHome() {
               <span>Ver mis misiones</span>
             </Link>
           )}
-          <div className={s.companion}>
-            <Mascot mood={inProgress ? "ayuda" : done === 0 ? "saludo" : "celebracion"} size={64} />
-            <p className={s.bubble}>{line}</p>
-          </div>
         </div>
       </section>
 

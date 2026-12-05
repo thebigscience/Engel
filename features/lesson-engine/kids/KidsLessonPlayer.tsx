@@ -7,8 +7,8 @@
 import Link from "next/link";
 import { useRef, useState, type ReactNode, type RefObject } from "react";
 import { Chispa } from "@/features/kids/Chispa";
-import { Mascot } from "@/features/mascot/Mascot";
-import type { MascotMood } from "@/content/mascot";
+import { LearningMascot } from "@/features/mascot/LearningMascot";
+import type { MascotState } from "@/lib/mascot/registry";
 import type { LessonDefinition, LessonStep } from "@/lib/lessons/types";
 import { allBlocks } from "@/lib/lessons/types";
 import { LessonLoading, LessonNotices, ResetControl } from "../core/LessonNotices";
@@ -17,37 +17,41 @@ import { useLessonController, type LessonController } from "../core/useLessonCon
 import { LessonRuntimeProvider } from "../runtime";
 import s from "./kids-player.module.css";
 
-/** Estado de la mascota según la escena: acompaña lo que el niño está haciendo. */
-const SCENE_MOOD: Record<string, MascotMood> = {
-  mision: "saludo",
-  explorar: "curiosidad",
-  mirar: "curiosidad",
-  observar: "curiosidad",
-  pieza: "curiosidad",
-  mecanismo: "curiosidad",
-  reto: "curiosidad",
-  descubrir: "descubrimiento",
-  concluir: "descubrimiento",
-  predecir: "pensamiento",
-  planear: "pensamiento",
-  clasificar: "pensamiento",
-  comprobar: "pensamiento",
-  probar: "experimento",
-  experimentar: "experimento",
-  mover: "experimento",
-  construir: "construccion",
-  armar: "construccion",
-  programar: "concentracion",
-  resolver: "concentracion",
-  codigo: "explicacion",
-  explicar: "explicacion",
-  aplicar: "explicacion",
-  revisar: "explicacion",
+/**
+ * Engel según la escena. Presenta, pregunta y explica; en las pantallas donde el niño manipula
+ * un simulador, construye o programa (`null`) se aparta para no competir con la actividad y
+ * vuelve en la pista y en la retroalimentación.
+ */
+const SCENE_STATE: Record<string, MascotState | null> = {
+  mision: "greeting",
+  explorar: "curious",
+  mirar: "curious",
+  observar: "curious",
+  pieza: "curious",
+  mecanismo: "curious",
+  reto: "curious",
+  descubrir: "idea",
+  concluir: "idea",
+  predecir: "thinking",
+  planear: "thinking",
+  clasificar: "thinking",
+  comprobar: "thinking",
+  investigar: "thinking",
+  codigo: "explaining",
+  explicar: "explaining",
+  aplicar: "explaining",
+  revisar: "explaining",
   falla: "error",
   errores: "error",
-  investigar: "duda",
-  arreglar: "ayuda",
-  depurar: "ayuda",
+  arreglar: "retry",
+  depurar: "retry",
+  probar: null,
+  experimentar: null,
+  mover: null,
+  construir: null,
+  armar: null,
+  programar: null,
+  resolver: null,
 };
 
 export function KidsLessonPlayer({ lesson }: { lesson: LessonDefinition }) {
@@ -97,10 +101,12 @@ export function KidsLessonPlayer({ lesson }: { lesson: LessonDefinition }) {
             ) : (
               <>
                 <div className={s.stepHead}>
-                  {/* En la pantalla de misión la mascota ya aparece grande dentro del bloque. */}
-                  {c.step.blocks.some((b) => b.kind === "mission") ? null : (
-                    <Mascot mood={SCENE_MOOD[c.step.scene ?? ""] ?? "explicacion"} size={76} className={s.mascot} />
-                  )}
+                  {/* En la pantalla de misión Engel ya aparece dentro del bloque. */}
+                  {(() => {
+                    if (c.step.blocks.some((b) => b.kind === "mission")) return null;
+                    const state = SCENE_STATE[c.step.scene ?? ""];
+                    return state === null ? null : <LearningMascot character="engel" state={state ?? "explaining"} size={72} className={s.mascot} />;
+                  })()}
                   <div>
                     <p className={s.stepLabel}>{c.step.label}</p>
                     <h2 id="step-heading" ref={headingRef} tabIndex={-1} className={s.stepTitle}>
@@ -162,7 +168,7 @@ function HelpPanel({ step, onClose, children }: { step: LessonStep; onClose: () 
   const hasMore = step.blocks.some((b) => b.kind === "more");
   return (
     <aside id="kids-ayuda" className={s.help} aria-label="Ayuda">
-      <Mascot mood="ayuda" size={84} />
+      <LearningMascot character="engel" state="hint" size={96} />
       <div>
         <p className={s.helpTitle}>¿Te atoraste?</p>
         <ul className={s.helpList}>
@@ -187,7 +193,7 @@ function Completion({ lesson, c, headingRef }: { lesson: LessonDefinition; c: Le
   return (
     <div className={s.completion}>
       <div className={s.celebration}>
-        <Mascot mood="celebracion" size={130} />
+        <LearningMascot character="engel" state="celebration" size={160} animated cycles={2} priority />
         {part ? <Chispa parts={part.part === "body" ? ["body"] : ["body", part.part]} size={170} title="Tu robot con su pieza nueva" /> : null}
       </div>
       <h2 ref={headingRef} tabIndex={-1} id="step-heading" className={s.stepTitle}>

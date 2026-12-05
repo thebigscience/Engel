@@ -1,0 +1,137 @@
+/* Laboratorio: banco de instrumentos. La «pantalla» usa las superficies de instrumentación
+   (oscuras en los dos temas); el texto de la tarjeta vuelve a los tokens normales. */
+.mentor {
+  margin: 0 0 var(--space-5);
+}
+
+.bench {
+  display: grid;
+  gap: var(--space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 900px) {
+  .bench {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.instrument {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg, 12px);
+  background: var(--surface);
+  color: var(--text);
+  text-decoration: none;
+  transition: border-color var(--motion-fast, 140ms) var(--ease-out, ease-out);
+}
+
+.instrument:hover {
+  border-color: var(--action);
+}
+
+.instrument:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.screen {
+  position: relative;
+  display: block;
+  padding: var(--space-3);
+  border-bottom: 1px solid var(--instrument-border, #2b3c5c);
+  background: var(--instrument-bg, #080f22);
+}
+
+.screen svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.grid {
+  fill: none;
+  stroke: var(--instrument-border, #2b3c5c);
+  stroke-width: 0.6;
+}
+
+.trace {
+  fill: none;
+  stroke: var(--instrument-signal, #00eefb);
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.trace2 {
+  fill: none;
+  stroke: var(--instrument-signal-2, #a57bff);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.track {
+  fill: none;
+  stroke: var(--instrument-muted, #a8b8d5);
+  stroke-width: 7;
+  stroke-opacity: 0.35;
+}
+
+.dot {
+  fill: var(--instrument-signal, #00eefb);
+}
+
+.readout {
+  position: absolute;
+  right: var(--space-3);
+  bottom: var(--space-2);
+  color: var(--instrument-muted, #a8b8d5);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+}
+
+.body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-4);
+}
+
+.name {
+  color: var(--heading, var(--text));
+  font-size: 1.15rem;
+  font-weight: 600;
+}
+
+.what {
+  color: var(--text);
+  line-height: 1.5;
+}
+
+.when {
+  color: var(--text-2);
+  font-size: 0.92rem;
+}
+
+.open {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  margin-top: auto;
+  padding-top: var(--space-2);
+  color: var(--link);
+  font-weight: 600;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .instrument {
+    transition: none;
+  }
+}

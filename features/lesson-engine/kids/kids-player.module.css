@@ -350,8 +350,7 @@
   }
 
   .stepHead .mascot {
-    width: 56px;
-    height: 56px;
+    --mascot-size: 56px;
   }
 
   .next {

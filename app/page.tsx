@@ -6,6 +6,7 @@ import { HomeShell } from "@/components/shell/AppShell";
 import { RememberRoute } from "@/components/shell/RememberRoute";
 import { EmptyState } from "@/components/ui";
 import { KidsHome } from "@/features/kids/KidsHome";
+import { LearningMascot } from "@/features/mascot/LearningMascot";
 import { ROUTES, firstParam, isRouteId, type RouteId } from "@/content/routes";
 
 const DEFAULT_ROUTE: RouteId = "line";
@@ -57,6 +58,14 @@ export default async function HomePage({
 
       <div className="home-mission">
         {hasLessons ? <NextMissionCard route={routeId} /> : <EmptyState icon="academy" title="Esta ruta aún no tiene lecciones publicadas" />}
+        {/* Axel, una vez y discreto: qué papel tiene. No es un tutor automático. */}
+        <LearningMascot
+          character="axel"
+          state="greeting"
+          size={56}
+          className="home-mentor"
+          message="Soy Axel. En cada lección te indico qué medir y qué revisar cuando algo no cuadra; el razonamiento y las conclusiones son tuyos."
+        />
       </div>
 
       <figure className="hero__art">

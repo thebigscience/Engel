@@ -64,3 +64,21 @@ En la mitad de la reingeniería, Inicio, Misiones, Academia y Coach transferían
 - Presupuesto automático en CI que falle si una ruta crece más de un umbral (hoy solo protege la prueba de importaciones).
 - Medición en un teléfono Android de gama baja con red limitada (Lighthouse móvil o WebPageTest), y tiempos de interacción (INP) en los laboratorios.
 - Parpadeo del shell en `/` (SCA-34): la página es estática y lee `?ruta=kids` al hidratar. Es un problema de experiencia, no de peso.
+
+## Recursos de Engel y Axel (2026-12-05)
+
+Medido sobre el build de producción (puerto 3002), Chrome de escritorio, contexto nuevo por pantalla, 3,5 s después de `networkidle`. Bytes recibidos de `/mascotas/`:
+
+| Pantalla | Sin preferencia de movimiento | Con movimiento reducido |
+|---|---|---|
+| Inicio Kids | 2 archivos, 282 KB (imagen fija 20 KB + saludo animado 261 KB) | 1 archivo, 20 KB |
+| Primera pantalla de lección Kids | 2 archivos, 282 KB | 1 archivo, 20 KB |
+| Inicio Line | 1 archivo, 17 KB | 1 archivo, 17 KB |
+| Laboratorio | 1 archivo, 23 KB | 1 archivo, 23 KB |
+
+- **Kit original frente a publicado:** 38,51 MB de originales (PNG de 384 px, WebP animados de hasta 2,8 MB) frente a 5,41 MB publicados para 100 recursos. Imágenes fijas: 20,5 KB de media, 26 KB como máximo. Animaciones: 106–316 KB.
+- **WebP frente a GIF:** los GIF del kit pesan menos que sus WebP originales en Engel (por ejemplo, celebración: GIF 937 KB frente a WebP 2476 KB), pero tienen fondo claro y no tienen alfa, así que no sirven sobre las superficies de la interfaz. Se publicó el WebP recodificado a 256 px: 302 KB, menos que el GIF.
+- **Carga diferida:** las imágenes usan `loading="lazy"` salvo la del primer pliegue (`priority`). La animación solo se pide después de hidratar y nunca con movimiento reducido. El recuadro tiene tamaño fijo, así que no hay desplazamiento de diseño.
+- **Sin optimizador de Next:** `unoptimized`, porque los archivos ya están en su tamaño final y el optimizador recodificaría las animaciones.
+
+**Sin medir:** red móvil lenta real y teléfono de gama baja; el coste de decodificar las animaciones en ese hardware.

@@ -31,7 +31,7 @@ export const kidsQueEsUnRobot: LessonDefinition = {
           id: "m-mision",
           question: "¿Todas las máquinas son robots?",
           illustration: "chispa-hello",
-          companionLine: "¡Hola! Soy Chispa y te acompaño en cada misión. ¿Descubrimos juntos qué hace que una máquina sea un robot?",
+          companionLine: "¡Hola! Soy Engel y te acompaño en cada misión. ¿Descubrimos juntos qué hace que una máquina sea un robot?",
         },
       ],
     },
