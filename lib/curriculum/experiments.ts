@@ -35,7 +35,7 @@ function candidateValues(p: ParamSpec, current: number): number[] {
 function fmt(n: number, digits = 2): string {
   const abs = Math.abs(n);
   const d = abs >= 100 ? 0 : abs >= 10 ? Math.min(1, digits) : digits;
-  return Number(n.toFixed(d)).toLocaleString("es-MX", { maximumFractionDigits: d });
+  return (Number(n.toFixed(d)) || 0).toLocaleString("es-MX", { maximumFractionDigits: d });
 }
 
 function valueText(p: ParamSpec, v: number): string {

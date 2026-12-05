@@ -114,6 +114,14 @@
   transform: rotate(45deg);
 }
 
+/* En teléfonos el robot se reduce para que el botón principal y el avance queden a la vista. */
+@media (max-width: 559px) {
+  .robot svg {
+    width: 132px;
+    height: auto;
+  }
+}
+
 @media (max-width: 759px) {
   .bubble::before {
     left: 40px;

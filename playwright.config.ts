@@ -17,6 +17,8 @@ export default defineConfig({
   projects: [
     { name: "desktop-chromium", use: { ...devices["Desktop Chrome"], viewport: { width: 1440, height: 900 } } },
     { name: "mobile-chromium", use: { ...devices["Pixel 7"], viewport: { width: 390, height: 844 } } },
+    // Tableta solo para los recorridos por persona (sección 25: computadoras y tablets).
+    { name: "tablet-chromium", testMatch: /personas\.spec\.ts/, use: { ...devices["Galaxy Tab S4"] } },
   ],
   webServer: {
     command: "npm run dev -- --hostname 127.0.0.1 --port " + PORT,

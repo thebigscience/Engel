@@ -53,4 +53,15 @@ export function useStoredRoute(): RouteId | null {
   return useSyncExternalStore(subscribeStorage, readStoredRoute, () => null);
 }
 
+const readSearch = () => window.location.search;
+
+/**
+ * Consulta de la URL actual («?ruta=maze»). En el servidor y durante la hidratación vale «»;
+ * justo después se lee la del navegador. Se vuelve a leer en cada render (cambio de página) y
+ * cuando cambia la ruta guardada.
+ */
+export function useLocationSearch(): string {
+  return useSyncExternalStore(subscribeStorage, readSearch, () => "");
+}
+
 export const ALL_ROUTES = ROUTE_IDS;

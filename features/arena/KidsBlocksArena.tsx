@@ -292,7 +292,7 @@ export function KidsBlocksArena({
             onClick={() => (setResult(null), setCursor(-1))}
             disabled={!result}
           >
-            Volver al inicio
+            Regresar a la salida
           </button>
           <button
             type="button"

@@ -7,7 +7,7 @@ import { BrandMark, Icon, type IconName } from "@/components/icons";
 import { AutoSync } from "@/features/account/AutoSync";
 import { ThemeToggle } from "@/components/shell/ThemeToggle";
 import { ROUTES, type RouteId } from "@/content/routes";
-import { experienceOf, rememberRoute, routeForPath, useStoredRoute } from "@/lib/experience";
+import { experienceOf, rememberRoute, routeForPath, useLocationSearch, useStoredRoute } from "@/lib/experience";
 
 interface NavLink {
   href: string;
@@ -56,13 +56,16 @@ export function AppShell({ children }: { children: ReactNode }) {
   const closeRef = useRef<HTMLButtonElement>(null);
   const menuRef = useRef<HTMLButtonElement>(null);
   const stored = useStoredRoute();
-  const route = routeForPath(pathname, "", stored);
+  const search = useLocationSearch();
+  const route = routeForPath(pathname, search, stored);
   const kids = experienceOf(route) === "kids";
 
   // Las páginas propias de una ruta la recuerdan para las páginas compartidas (cuenta, ayuda).
+  // En «/» lo hace la propia página (RememberRoute), que conoce la ruta elegida en la URL: si
+  // el shell lo hiciera aquí podría sobrescribir esa elección con la ruta anterior.
   useEffect(() => {
-    if (!isCoach && route !== stored) rememberRoute(route);
-  }, [isCoach, route, stored]);
+    if (!isCoach && pathname !== "/" && route !== stored) rememberRoute(route);
+  }, [isCoach, pathname, route, stored]);
 
   const nav = isCoach ? COACH_NAV : kids ? KIDS_NAV : engineeringNav(route);
   const home = isCoach ? "/coach" : `/?ruta=${route}`;

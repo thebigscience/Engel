@@ -46,7 +46,9 @@ function formatValue(o: OutputValue): string {
   if (o.text) return o.text;
   if (!Number.isFinite(o.value)) return "—";
   const digits = o.digits ?? 2;
-  return o.value.toLocaleString("es-MX", {
+  // Redondear antes de formatear evita mostrar «−0» cuando el valor es un negativo diminuto.
+  const rounded = Number(o.value.toFixed(digits)) || 0;
+  return rounded.toLocaleString("es-MX", {
     minimumFractionDigits: 0,
     maximumFractionDigits: digits,
   });
