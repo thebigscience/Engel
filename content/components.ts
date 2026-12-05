@@ -87,6 +87,24 @@ const ARDUINO_UNO_SPECS: SourceDoc = {
   url: "https://docs.arduino.cc/hardware/uno-rev3/",
 };
 
+const ARDUINO_UNO_DATASHEET: SourceDoc = {
+  id: "uno-datasheet",
+  title: "Arduino UNO R3 — Product Reference Manual (SKU A000066)",
+  short: "Manual A000066",
+  publisher: "Arduino",
+  edition: "Revisión 5, modificado el 19/11/2026",
+  url: "https://docs.arduino.cc/resources/datasheets/A000066-datasheet.pdf",
+};
+
+const ARDUINO_UNO_PINOUT: SourceDoc = {
+  id: "uno-pinout",
+  title: "Arduino UNO R3 — Full Pinout (A000066)",
+  short: "Pinout",
+  publisher: "Arduino",
+  edition: "Última actualización: 12 de noviembre de 2026",
+  url: "https://docs.arduino.cc/resources/pinouts/A000066-full-pinout.pdf",
+};
+
 const ARDUINO_ANALOGREAD: SourceDoc = {
   id: "analogread",
   title: "analogRead() — Language Reference",
@@ -122,6 +140,15 @@ export const COMPONENTS: readonly LibraryComponent[] = [
       { label: "Entradas analógicas", value: "6", source: "uno-docs", where: "Tech Specs: Pins" },
       { label: "Voltaje de E/S", value: "5 V", source: "uno-docs", where: "Tech Specs: Power" },
       { label: "Voltaje de entrada (nominal)", value: "7–12 V", source: "uno-docs", where: "Tech Specs: Power" },
+      {
+        label: "Voltaje en VIN, máximo absoluto",
+        value: "20 V; el fabricante no recomienda trabajar cerca de ese valor",
+        source: "uno-datasheet",
+        where: "2.2 Power Consumption, nota",
+      },
+      { label: "Pines con PWM", value: "D3, D5, D6, D9, D10 y D11 (marcados con ~)", source: "uno-pinout", where: "Pines digitales; leyenda PWM/Timer" },
+      { label: "Bus I²C", value: "SDA en A4 y SCL en A5 (repetidos junto a AREF)", source: "uno-datasheet", where: "5.1 JANALOG; 5.2 JDIGITAL" },
+      { label: "Puerto serie (USB)", value: "D0 = RX, D1 = TX", source: "uno-pinout", where: "Pines digitales; leyenda Serial" },
       { label: "Corriente DC por pin de E/S", value: "20 mA", source: "uno-docs", where: "Tech Specs: Power" },
       { label: "Memoria", value: "2 KB SRAM, 32 KB flash, 1 KB EEPROM", source: "uno-docs", where: "Tech Specs: Memory" },
       { label: "LED integrado", value: "Pin 13", source: "uno-docs", where: "Tech Specs: Pins" },
@@ -140,22 +167,26 @@ export const COMPONENTS: readonly LibraryComponent[] = [
     ],
     signals: [
       { name: "D0–D13", role: "E/S digitales; seis de ellas pueden generar PWM con analogWrite()" },
-      { name: "A0–A5", role: "Entradas analógicas leídas con analogRead()" },
+      { name: "A0–A5", role: "Entradas analógicas leídas con analogRead(); A4 y A5 son también SDA y SCL del bus I²C" },
+      { name: "D0, D1", role: "RX y TX del puerto serie que usa el cable USB" },
       { name: "5V, GND", role: "Alimentación de módulos de 5 V y referencia común" },
     ],
     pinOrder:
-      "Los números de pin están serigrafiados en la placa. Cuáles seis pines tienen PWM se indica en el pinout oficial (PDF en la página de la placa).",
+      "Los números de pin están serigrafiados en la placa; los que tienen PWM llevan «~». El pinout oficial (PDF) muestra además las funciones de cada pin.",
     cautions: [
       "No pidas más de 20 mA a un pin: un motor nunca va directo a un pin, siempre a través de un driver.",
       "Los pines 5 y 6 pueden dar un ciclo de trabajo mayor al esperado con valores bajos, porque comparten temporizador con millis() y delay() (nota de analogWrite).",
       "Usa siempre GND común entre la placa, los sensores y el driver.",
+      "D0 y D1 los usa el puerto serie del USB: si conectas algo ahí, la carga de programas y el monitor serie pueden fallar.",
+      "Si usas I²C, A4 y A5 dejan de estar disponibles como entradas analógicas.",
     ],
-    notStated: ["Lista de pines con PWM y su frecuencia", "Corriente total máxima de la placa"],
-    sources: [ARDUINO_UNO_SPECS, ARDUINO_ANALOGREAD, ARDUINO_ANALOGWRITE],
+    notStated: ["Frecuencia del PWM en cada pin", "Corriente total máxima de la placa"],
+    sources: [ARDUINO_UNO_SPECS, ARDUINO_UNO_DATASHEET, ARDUINO_UNO_PINOUT, ARDUINO_ANALOGREAD, ARDUINO_ANALOGWRITE],
     related: [
       { label: "Lección: El semáforo de Chispa", href: "/lecciones/kids-arduino-semaforo" },
       { label: "Lección: PWM", href: "/lecciones/eng-pwm" },
       { label: "Laboratorio de PWM", href: "/labs/pwm" },
+      { label: "Constructor de robots", href: "/robots" },
     ],
   },
   {

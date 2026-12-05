@@ -46,7 +46,7 @@ Responsable de implementación: Claude Code. Revisión técnica de Codex y aprob
 | 2 · Supabase, auth, equipos, RLS | Bloqueada | Crear proyecto Supabase y claves es un recurso externo: requiere autorización del usuario. El esquema puede redactarse antes, sin aplicar migraciones |
 | 3 · Academia completa | Pendiente | Las unidades Kids 2–8 y el resto de Line/Maze necesitan contenido nuevo y revisión del coach. El motor ya lo admite sin páginas nuevas |
 | 4 · Labs de electrónica, código y mecánica | Pendiente | Compilación real de C++ requiere un servicio aislado (decisión de infraestructura) |
-| 5 · Robot Builder y biblioteca | Pendiente | Las fichas de componentes necesitan datasheets citados; no se inventan pinouts |
+| 5 · Robot Builder y biblioteca | En curso | Biblioteca (6 fichas citadas) y constructor `/robots` hechos. Faltan torque, centro de gravedad, portafolio y la versión Kids del constructor |
 | 6 · Arena | Pendiente | Los reglamentos oficiales deben aportarlos y revisarlos el coach o el usuario |
 | 7 · Tutor IA y panel del coach | Bloqueada en parte | El tutor necesita una API configurada en servidor. Sin ella la UI debe decir que no está configurado |
 | 8 · Preparación para producción | Pendiente | Requiere revisión de privacidad antes de cualquier uso con estudiantes reales |

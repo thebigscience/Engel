@@ -43,13 +43,11 @@ const STUDENT_NAV: NavLink[] = [
       { href: "/arena/laberinto", label: "Laberinto" },
     ],
   },
+  { href: "/robots", label: "Mis robots", icon: "robot" },
   { href: "/biblioteca", label: "Biblioteca", icon: "library" },
 ];
 
-const STUDENT_FUTURE: FutureModule[] = [
-  { label: "Mis robots", icon: "robot", phase: 5 },
-  { label: "Portafolio", icon: "portfolio", phase: 5 },
-];
+const STUDENT_FUTURE: FutureModule[] = [{ label: "Portafolio", icon: "portfolio", phase: 5 }];
 
 const COACH_NAV: NavLink[] = [{ href: "/coach", label: "Equipos y evidencias", icon: "coach" }];
 

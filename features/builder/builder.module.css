@@ -1,0 +1,527 @@
+/* Constructor de robots: piezas a la izquierda, revisión con el esquema a la derecha,
+   y debajo materiales, cableado y pruebas por etapas. */
+.builder {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+.h2 {
+  font-size: 1.125rem;
+  font-weight: 700;
+}
+
+.h3 {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: 1rem;
+  font-weight: 650;
+}
+
+/* ---------- Barra de robots ---------- */
+.bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-3) var(--space-4);
+  padding: var(--space-4);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+}
+
+.barFields {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3) var(--space-4);
+}
+
+.barActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.barNote {
+  flex-basis: 100%;
+  color: var(--text-3);
+  font-size: 0.8125rem;
+}
+
+.confirm {
+  display: flex;
+  flex-basis: 100%;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid color-mix(in srgb, var(--danger) 35%, transparent);
+  border-radius: var(--radius-md);
+  background: var(--danger-soft);
+  font-size: 0.9375rem;
+}
+
+.confirmActions {
+  display: flex;
+  gap: var(--space-2);
+}
+
+.input {
+  min-width: 220px;
+  min-height: 42px;
+  padding: 0 var(--space-3);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  color: var(--text);
+  font-size: 0.9375rem;
+}
+
+.input[aria-invalid="true"] {
+  border-color: var(--danger);
+}
+
+.notice {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid color-mix(in srgb, var(--warning) 35%, transparent);
+  border-radius: var(--radius-md);
+  background: var(--warning-soft);
+  font-size: 0.9375rem;
+}
+
+/* ---------- Área de trabajo ---------- */
+.workspace {
+  display: grid;
+  grid-template-columns: minmax(300px, 380px) minmax(0, 1fr);
+  align-items: start;
+  gap: var(--space-5);
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  margin: 0;
+  padding: var(--space-4);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+}
+
+.group > legend {
+  padding: 0 6px;
+  font-weight: 700;
+}
+
+.group :global(.select),
+.group .input {
+  width: 100%;
+  min-width: 0;
+}
+
+.radios {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-4);
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.radios > legend {
+  margin-bottom: 6px;
+  color: var(--text-2);
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+
+.check {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+  font-size: 0.9375rem;
+  line-height: 1.4;
+}
+
+.check input {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  margin-top: 2px;
+  accent-color: var(--action);
+}
+
+.hint {
+  color: var(--text-3);
+  font-size: 0.8125rem;
+  line-height: 1.45;
+}
+
+.fieldError {
+  color: var(--danger);
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+
+.readout {
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-md);
+  background: var(--surface-2);
+  font-size: 0.9375rem;
+}
+
+.readout strong {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Revisión ---------- */
+.review {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  padding: var(--space-4);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+}
+
+.reviewHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.diagram {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+  margin: 0;
+}
+
+.diagramSvg {
+  width: 100%;
+  max-width: 300px;
+  height: auto;
+}
+
+.chassis {
+  fill: var(--surface-2);
+  stroke: var(--border-strong);
+  stroke-width: 1.5;
+}
+
+.front {
+  fill: var(--text-3);
+  font-size: 10px;
+}
+
+.module {
+  fill: var(--surface);
+  stroke: var(--border-strong);
+  stroke-width: 1.5;
+}
+
+.moduleError {
+  stroke: var(--danger);
+  stroke-width: 2.5;
+}
+
+.moduleWarn {
+  stroke: var(--warning);
+  stroke-width: 2.5;
+}
+
+.moduleDashed {
+  stroke-dasharray: 4 3;
+}
+
+.moduleText {
+  fill: var(--text);
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.sensorDot {
+  fill: var(--text-2);
+}
+
+.wheel {
+  fill: var(--text-2);
+}
+
+.caster {
+  fill: var(--surface);
+  stroke: var(--text-2);
+  stroke-width: 1.5;
+}
+
+.markError {
+  fill: var(--danger);
+}
+
+.markWarn {
+  fill: var(--warning);
+}
+
+.markText {
+  fill: #fff;
+  font-size: 10px;
+  font-weight: 800;
+}
+
+.legend {
+  color: var(--text-3);
+  font-size: 0.8125rem;
+  text-align: center;
+}
+
+.legendMark,
+.legendMarkWarn {
+  display: inline-grid;
+  place-items: center;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--danger);
+  color: #fff;
+  font-size: 0.6875rem;
+  font-weight: 800;
+}
+
+.legendMarkWarn {
+  background: var(--warning);
+}
+
+.issues {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.issue {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-3);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
+
+.issue[data-severity="error"] {
+  border-left-color: var(--danger);
+}
+
+.issue[data-severity="aviso"] {
+  border-left-color: var(--warning);
+}
+
+.issueHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.issueTitle {
+  font-size: 0.9375rem;
+  font-weight: 650;
+}
+
+.cites {
+  color: var(--text-3);
+  font-size: 0.8125rem;
+}
+
+.issueLink {
+  font-size: 0.875rem;
+}
+
+.allClear {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+  padding: var(--space-3);
+  border-radius: var(--radius-md);
+  background: var(--success-soft);
+  font-size: 0.9375rem;
+}
+
+.allClear :global(.icon) {
+  flex: none;
+  margin-top: 2px;
+  color: var(--success);
+}
+
+/* ---------- Materiales, cableado y pruebas ---------- */
+.outputs {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.tabRow :global(.tabs__item) {
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.tabRow :global(.tabs__item)[aria-selected="true"] {
+  background: var(--surface);
+  color: var(--text);
+  font-weight: 600;
+  box-shadow: var(--shadow-sm);
+}
+
+.panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  padding: var(--space-4);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+}
+
+.panelHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.panelLead {
+  max-width: 72ch;
+  color: var(--text-2);
+  font-size: 0.9375rem;
+}
+
+.qty {
+  width: 4rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.note {
+  color: var(--text-2);
+}
+
+.wireTable {
+  min-width: 560px;
+  table-layout: fixed;
+}
+
+.wireTable th:nth-child(1) {
+  width: 36%;
+}
+
+.wireTable th:nth-child(2) {
+  width: 30%;
+}
+
+.wireGroup {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.progressRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3) var(--space-4);
+}
+
+.progress {
+  flex: 1 1 200px;
+  max-width: 320px;
+  height: 10px;
+  accent-color: var(--success);
+}
+
+.stages {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.stage {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-4);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
+
+.stageNum {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--surface-3);
+  font-size: 0.8125rem;
+  font-weight: 700;
+}
+
+.steps {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 0;
+  padding-left: 1.25rem;
+  color: var(--text-2);
+}
+
+.stage .check {
+  margin-top: auto;
+  padding-top: var(--space-2);
+  border-top: 1px solid var(--border);
+}
+
+@media (max-width: 1100px) {
+  .workspace {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 520px) {
+  .barFields,
+  .barFields > :global(.field),
+  .input {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .bar :global(.select) {
+    width: 100%;
+    min-width: 0;
+  }
+}

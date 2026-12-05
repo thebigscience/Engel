@@ -47,11 +47,12 @@ describe("Biblioteca: cada dato tiene fuente", () => {
     }
   });
 
-  it("los enlaces relacionados apuntan a laboratorios y lecciones que existen", () => {
+  it("los enlaces relacionados apuntan a laboratorios, lecciones o herramientas que existen", () => {
     const labs = new Set(LAB_PAGES.map((p) => `/labs/${p.id}`));
     const lessons = new Set(LESSONS.map((l) => `/lecciones/${l.id}`));
+    const tools = new Set(["/robots"]);
     for (const c of COMPONENTS) {
-      for (const r of c.related) expect(labs.has(r.href) || lessons.has(r.href), `${c.id} → ${r.href}`).toBe(true);
+      for (const r of c.related) expect(labs.has(r.href) || lessons.has(r.href) || tools.has(r.href), `${c.id} → ${r.href}`).toBe(true);
     }
   });
 

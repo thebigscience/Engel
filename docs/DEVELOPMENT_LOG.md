@@ -249,3 +249,18 @@ La estación «Tu primer Arduino» del mapa Kids era «próximamente». Ahora es
 - **Los mensajes de error explican la causa física** (corto, standby, sentido contrario, promedio) en lugar de «incorrecto».
 - **La resistencia del motor es de ejemplo** y la lección lo dice; las corrientes límite del driver salen de la hoja («Features»).
 - **Los datos de los ejemplos resueltos ahora pueden partirse en móvil** (`.given .math`): un dato largo ensanchaba la página a 648 px.
+
+## 2026-12-04 — Constructor de robots
+- `/robots` («Mis robots» pasa a la navegación): placa (UNO R3 o ESP32), driver (TB6612FNG o ninguno), Vcc del driver, batería de motores, alimentación de la placa, resistencia del motor, sensores de línea, de color y ultrasónico.
+- `lib/builder/design.ts`: comprobaciones con severidad (error, aviso, por revisar), cada una con la cita del dato (ficha y etiqueta) y un enlace a la lección o laboratorio que lo explica. VM máximo, corriente de arranque contra pico y promedio, VIH ≥ 0.7·Vcc del driver, rango de entrada del UNO, entradas analógicas (A4/A5 se van al I²C), TCS34725 a 3.3 V y dirección 0x29 repetida, Echo de 5 V contra VDD + 0.3 V del ESP32.
+- Plan de pines del UNO (PWMA/PWMB en pines con PWM, D0/D1 libres, 9 y 10 antes que 5 y 6), cableado por etapas, lista de materiales con enlace a la ficha y descarga CSV, y seis etapas de prueba con resultado esperado; marcar etapas se bloquea mientras el diseño tenga errores.
+- Varios robots guardados en este navegador, con nombre, eliminación confirmada y aviso si los datos guardados estaban dañados.
+- Biblioteca: la ficha del UNO suma pines PWM (D3, D5, D6, D9, D10, D11), I²C (A4/A5), puerto serie (D0/D1) y el máximo absoluto de VIN, leídos del manual A000066 (rev. 5) y su pinout oficial.
+
+**Decisiones**
+- **Cada límite numérico se lee de la biblioteca, no se escribe dos veces:** una prueba exige que cada cita exista y contenga el número usado.
+- **Baterías por química, no por producto:** 1.5 V por pila alcalina; 3.7 V nominal y 4.2 V llena por celda LiPo. La interfaz lo dice y pide revisar la etiqueta.
+- **Peor caso en la corriente de arranque:** batería llena y sin los 0.5 Ω del driver.
+- **ESP32 sin numeración de pines:** las placas de desarrollo cambian y la biblioteca no verificó los pines de arranque; se informa como «por revisar».
+- **Sin precios ni marcas en los materiales:** no hay fuente verificable; se eligen con el coach.
+- **No revisa reglamentos de competencia:** solo compatibilidad eléctrica, y la página lo dice.
