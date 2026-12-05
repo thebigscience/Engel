@@ -11,7 +11,22 @@
 import { useCallback, useSyncExternalStore } from "react";
 import { emitStorageChange, listKeys, readKey, removeKey, storageKind, subscribeStorage, writeKey, type StorageKind } from "@/lib/storage";
 import type { BlockResponse, Verdict } from "./grading";
-import { gateOf, majorVersion, type LessonDefinition } from "./types";
+import type { GateBlock } from "./outline";
+import { gateOf, majorVersion, type Block, type Gate } from "./types";
+
+/**
+ * Lo mínimo para guardar, validar y resumir el progreso: la lección completa o su esquema
+ * ligero (lib/lessons/outline.ts). Las reglas de avance solo miran los bloques con requisito.
+ */
+export interface ProgressLesson {
+  id: string;
+  version: string;
+  steps: readonly { blocks: readonly (Block | GateBlock)[] }[];
+}
+
+function gateFor(b: Block | GateBlock): Gate {
+  return b.kind === "gate" ? b.gate : gateOf(b);
+}
 
 export const ENGINE_SCHEMA = 2;
 export const LESSON_KEY_PREFIX = "robotics-academy:lesson:v2:";
@@ -42,7 +57,7 @@ export function lessonKey(lessonId: string): string {
   return LESSON_KEY_PREFIX + lessonId;
 }
 
-export function initialProgress(lesson: LessonDefinition): EngineProgress {
+export function initialProgress(lesson: ProgressLesson): EngineProgress {
   return {
     schema: ENGINE_SCHEMA,
     lessonId: lesson.id,
@@ -98,7 +113,7 @@ function validResponse(v: unknown): boolean {
   }
 }
 
-export function validateProgress(data: unknown, lesson: LessonDefinition): string | null {
+export function validateProgress(data: unknown, lesson: ProgressLesson): string | null {
   if (!isRecord(data)) return "no es un objeto";
   if (data.schema !== ENGINE_SCHEMA) return "esquema desconocido";
   if (data.lessonId !== lesson.id) return "lección distinta";
@@ -128,7 +143,7 @@ export function validateProgress(data: unknown, lesson: LessonDefinition): strin
 
 export type LoadResult = { progress: EngineProgress; status: "empty" | "valid" | "invalid" };
 
-export function parseLessonProgress(raw: string | null, lesson: LessonDefinition): LoadResult {
+export function parseLessonProgress(raw: string | null, lesson: ProgressLesson): LoadResult {
   const initial = initialProgress(lesson);
   if (raw === null || raw === "") return { progress: initial, status: "empty" };
   let data: unknown;
@@ -145,33 +160,33 @@ export function parseLessonProgress(raw: string | null, lesson: LessonDefinition
 // Reglas de avance
 // ---------------------------------------------------------------------------
 
-export function blockSatisfied(lesson: LessonDefinition, progress: EngineProgress, blockId: string): boolean {
+export function blockSatisfied(lesson: ProgressLesson, progress: EngineProgress, blockId: string): boolean {
   const block = lesson.steps.flatMap((s) => s.blocks).find((b) => b.id === blockId);
   if (!block) return true;
-  const gate = gateOf(block);
+  const gate = gateFor(block);
   const state = progress.blocks[blockId];
   if (gate === "none") return true;
   if (gate === "attempt") return (state?.attempts ?? 0) > 0;
   return state?.correct === true;
 }
 
-export function stepSatisfied(lesson: LessonDefinition, progress: EngineProgress, stepIndex: number): boolean {
+export function stepSatisfied(lesson: ProgressLesson, progress: EngineProgress, stepIndex: number): boolean {
   const step = lesson.steps[stepIndex];
   if (!step) return false;
   return step.blocks.every((b) => blockSatisfied(lesson, progress, b.id));
 }
 
-export function pendingInStep(lesson: LessonDefinition, progress: EngineProgress, stepIndex: number): string[] {
+export function pendingInStep(lesson: ProgressLesson, progress: EngineProgress, stepIndex: number): string[] {
   const step = lesson.steps[stepIndex];
   if (!step) return [];
   return step.blocks.filter((b) => !blockSatisfied(lesson, progress, b.id)).map((b) => b.id);
 }
 
-export function allGatesSatisfied(lesson: LessonDefinition, progress: EngineProgress): boolean {
+export function allGatesSatisfied(lesson: ProgressLesson, progress: EngineProgress): boolean {
   return lesson.steps.every((_, i) => stepSatisfied(lesson, progress, i));
 }
 
-export function canEnter(lesson: LessonDefinition, progress: EngineProgress, target: number): boolean {
+export function canEnter(lesson: ProgressLesson, progress: EngineProgress, target: number): boolean {
   if (!Number.isInteger(target) || target < 0 || target >= lesson.steps.length) return false;
   if (target <= progress.maxStep) return true;
   return target === progress.maxStep + 1 && stepSatisfied(lesson, progress, progress.maxStep);
@@ -181,7 +196,7 @@ export function canEnter(lesson: LessonDefinition, progress: EngineProgress, tar
 // Transiciones puras
 // ---------------------------------------------------------------------------
 
-export function withStep(lesson: LessonDefinition, p: EngineProgress, target: number, now: string): EngineProgress {
+export function withStep(lesson: ProgressLesson, p: EngineProgress, target: number, now: string): EngineProgress {
   if (!canEnter(lesson, p, target) || target === p.step) return p;
   return { ...p, step: target, maxStep: Math.max(p.maxStep, target), startedAt: p.startedAt ?? now };
 }
@@ -223,7 +238,7 @@ export function withHint(p: EngineProgress, blockId: string, maxHints: number): 
   return { ...p, blocks: { ...p.blocks, [blockId]: { ...prev, hintsUsed: prev.hintsUsed + 1 } } };
 }
 
-export function withCompleted(lesson: LessonDefinition, p: EngineProgress, now: string): EngineProgress {
+export function withCompleted(lesson: ProgressLesson, p: EngineProgress, now: string): EngineProgress {
   if (p.completedAt || !allGatesSatisfied(lesson, p)) return p;
   return { ...p, completedAt: now };
 }
@@ -243,10 +258,10 @@ export interface LessonSummary {
   gradedCorrect: number;
 }
 
-export function summarize(lesson: LessonDefinition, p: EngineProgress): LessonSummary {
+export function summarize(lesson: ProgressLesson, p: EngineProgress): LessonSummary {
   const gradedIds = lesson.steps
     .flatMap((s) => s.blocks)
-    .filter((b) => gateOf(b) === "correct")
+    .filter((b) => gateFor(b) === "correct")
     .map((b) => b.id);
   return {
     lessonId: lesson.id,
@@ -272,7 +287,7 @@ const cache = new Map<string, { raw: string | null; recovered: boolean; snap: Le
 const serverCache = new Map<string, LessonSnapshot>();
 const stickyRecovered = new Set<string>();
 
-export function readLessonSnapshot(lesson: LessonDefinition): LessonSnapshot {
+export function readLessonSnapshot(lesson: ProgressLesson): LessonSnapshot {
   const key = lessonKey(lesson.id);
   const raw = readKey(key);
   const sticky = stickyRecovered.has(key);
@@ -288,7 +303,7 @@ export function readLessonSnapshot(lesson: LessonDefinition): LessonSnapshot {
   return snap;
 }
 
-function serverSnapshot(lesson: LessonDefinition): LessonSnapshot {
+function serverSnapshot(lesson: ProgressLesson): LessonSnapshot {
   let s = serverCache.get(lesson.id);
   if (!s) {
     s = { progress: initialProgress(lesson), recovered: false, storage: "local" };
@@ -297,7 +312,7 @@ function serverSnapshot(lesson: LessonDefinition): LessonSnapshot {
   return s;
 }
 
-export function updateLesson(lesson: LessonDefinition, fn: (p: EngineProgress) => EngineProgress): EngineProgress {
+export function updateLesson(lesson: ProgressLesson, fn: (p: EngineProgress) => EngineProgress): EngineProgress {
   const key = lessonKey(lesson.id);
   const current = readLessonSnapshot(lesson);
   const next = fn(current.progress);
@@ -313,19 +328,19 @@ export function updateLesson(lesson: LessonDefinition, fn: (p: EngineProgress) =
  * Guarda progreso traído del servidor conservando su `updatedAt` (no es un cambio nuevo
  * del alumno). Debe venir validado con parseLessonProgress.
  */
-export function importLessonProgress(lesson: LessonDefinition, progress: EngineProgress): void {
+export function importLessonProgress(lesson: ProgressLesson, progress: EngineProgress): void {
   writeKey(lessonKey(lesson.id), JSON.stringify(progress));
   emitStorageChange();
 }
 
-export function resetLesson(lesson: LessonDefinition): void {
+export function resetLesson(lesson: ProgressLesson): void {
   const key = lessonKey(lesson.id);
   removeKey(key);
   stickyRecovered.delete(key);
   emitStorageChange();
 }
 
-export function dismissLessonRecovery(lesson: LessonDefinition): void {
+export function dismissLessonRecovery(lesson: ProgressLesson): void {
   const key = lessonKey(lesson.id);
   stickyRecovered.delete(key);
   if (parseLessonProgress(readKey(key), lesson).status === "invalid") removeKey(key);
@@ -353,7 +368,7 @@ export function useHydrated(): boolean {
   );
 }
 
-export function useLessonSnapshot(lesson: LessonDefinition): LessonSnapshot {
+export function useLessonSnapshot(lesson: ProgressLesson): LessonSnapshot {
   const get = useCallback(() => readLessonSnapshot(lesson), [lesson]);
   const getServer = useCallback(() => serverSnapshot(lesson), [lesson]);
   return useSyncExternalStore(subscribeStorage, get, getServer);
@@ -361,12 +376,12 @@ export function useLessonSnapshot(lesson: LessonDefinition): LessonSnapshot {
 
 // useSyncExternalStore exige que el snapshot conserve su identidad mientras no cambie:
 // se reutiliza el arreglo si cada progreso individual (ya cacheado) es el mismo objeto.
-const manyCache = new WeakMap<readonly LessonDefinition[], EngineProgress[]>();
-const manyServerCache = new WeakMap<readonly LessonDefinition[], EngineProgress[]>();
+const manyCache = new WeakMap<readonly ProgressLesson[], EngineProgress[]>();
+const manyServerCache = new WeakMap<readonly ProgressLesson[], EngineProgress[]>();
 
 function stable(
-  store: WeakMap<readonly LessonDefinition[], EngineProgress[]>,
-  lessons: readonly LessonDefinition[],
+  store: WeakMap<readonly ProgressLesson[], EngineProgress[]>,
+  lessons: readonly ProgressLesson[],
   parts: EngineProgress[],
 ): EngineProgress[] {
   const hit = store.get(lessons);
@@ -375,7 +390,7 @@ function stable(
   return parts;
 }
 
-export function readManyProgress(lessons: readonly LessonDefinition[]): EngineProgress[] {
+export function readManyProgress(lessons: readonly ProgressLesson[]): EngineProgress[] {
   return stable(manyCache, lessons, lessons.map((l) => readLessonSnapshot(l).progress));
 }
 
@@ -383,7 +398,7 @@ export function readManyProgress(lessons: readonly LessonDefinition[]): EnginePr
  * Resúmenes de varias lecciones con una sola suscripción (mapa de misiones).
  * `lessons` debe ser un arreglo con identidad estable (constante de módulo).
  */
-export function useManyProgress(lessons: readonly LessonDefinition[]): EngineProgress[] {
+export function useManyProgress(lessons: readonly ProgressLesson[]): EngineProgress[] {
   const get = useCallback(() => readManyProgress(lessons), [lessons]);
   const getServer = useCallback(
     () => stable(manyServerCache, lessons, lessons.map((l) => serverSnapshot(l).progress)),
@@ -392,7 +407,7 @@ export function useManyProgress(lessons: readonly LessonDefinition[]): EnginePro
   return useSyncExternalStore(subscribeStorage, get, getServer);
 }
 
-export function useLessonSummaries(lessons: readonly LessonDefinition[]): Record<string, LessonSummary> {
+export function useLessonSummaries(lessons: readonly ProgressLesson[]): Record<string, LessonSummary> {
   const list = useManyProgress(lessons);
   const out: Record<string, LessonSummary> = {};
   lessons.forEach((l, i) => {

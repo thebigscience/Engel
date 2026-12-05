@@ -35,7 +35,14 @@ const sidebar = (page: Page) => page.getByRole("complementary", { name: "Navegac
 
 /** Kids usa su propio shell: pestañas arriba (o abajo en teléfono) en lugar del menú lateral. */
 async function isKids(page: Page): Promise<boolean> {
-  return (await page.locator('.shell[data-experience="kids"]').count()) > 0;
+  const shell = page.locator('.shell[data-experience="kids"]');
+  // «/» es estático: la ruta de la URL se lee al hidratar y hasta entonces se ve el shell general.
+  // Si la URL pide Kids, se espera a que aparezca su shell en vez de decidir antes de hidratar.
+  if (new URL(page.url()).searchParams.get("ruta") === "kids") {
+    await expect(shell).toBeVisible();
+    return true;
+  }
+  return (await shell.count()) > 0;
 }
 
 async function kidsNav(page: Page) {

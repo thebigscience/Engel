@@ -10,6 +10,36 @@
   min-height: inherit;
 }
 
+/* Paleta de sintaxis con contraste AA sobre --surface y sobre la línea activa. */
+.editor {
+  --cm-keyword: #8a2591;
+  --cm-string: #126b31;
+  --cm-number: #9a4600;
+  --cm-comment: #59616d;
+  --cm-function: #1d4f9e;
+  --cm-type: #7a5100;
+}
+
+:global(:root[data-theme="dark"]) .editor {
+  --cm-keyword: #e3a9f2;
+  --cm-string: #8fdca2;
+  --cm-number: #f5b971;
+  --cm-comment: #a7b0bd;
+  --cm-function: #9cc4ff;
+  --cm-type: #f0d27e;
+}
+
+@media (prefers-color-scheme: dark) {
+  :global(:root:where(:not([data-theme="light"]))) .editor {
+    --cm-keyword: #e3a9f2;
+    --cm-string: #8fdca2;
+    --cm-number: #f5b971;
+    --cm-comment: #a7b0bd;
+    --cm-function: #9cc4ff;
+    --cm-type: #f0d27e;
+  }
+}
+
 .lab {
   display: flex;
   flex-direction: column;

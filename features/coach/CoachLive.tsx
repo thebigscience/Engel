@@ -6,7 +6,7 @@
 import Link from "next/link";
 import { useCallback, useEffect, useMemo, useState, type FormEvent } from "react";
 import { StatusBadge } from "@/components/ui";
-import { LESSONS } from "@/content/lessons";
+import { OUTLINES as LESSONS } from "@/content/lessons/outlines";
 import { getSupabase, useSession } from "@/lib/supabase/client";
 import { buildCsv, progressMatrix, type AttemptRow, type MemberRow, type ProgressRow } from "./analytics";
 import styles from "@/features/account/account.module.css";

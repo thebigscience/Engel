@@ -196,7 +196,7 @@ export function ReflectanceLab() {
           {mode === "calibrado" && stale ? (
             <StatusBadge tone="warning">Cambiaste el cableado, la luz, el ruido o los sensores: la calibración ya no vale. Mide otra vez.</StatusBadge>
           ) : null}
-          <div className={s.tableWrap}>
+          <div className={s.tableWrap} role="region" tabIndex={0} aria-label="Lecturas por sensor">
             <table className="data-table">
               <caption className="visually-hidden">Lecturas por sensor</caption>
               <thead>

@@ -9,8 +9,8 @@
  * especialización se recorren aparte (SPECIALIZATION_PATHS).
  */
 import { ROUTE_IDS, ROUTES, lessonHref, type RouteId } from "@/content/routes";
-import type { LessonDefinition } from "@/lib/lessons/types";
-import { lessonsForUnit } from "./index";
+import type { LessonOutline } from "@/lib/lessons/outline";
+import { outlinesForUnit } from "./outlines";
 
 export interface PathItem {
   /** Id del motor, o "legacy:led-resistencia" para la lección de fase 1. */
@@ -27,19 +27,19 @@ export interface PathItem {
 export interface RoutePath {
   items: PathItem[];
   /** Lecciones del motor del recorrido, con identidad estable para suscribirse a su progreso. */
-  engineLessons: LessonDefinition[];
+  engineLessons: LessonOutline[];
 }
 
 export const LEGACY_PATH_ID = "legacy:led-resistencia";
 
-const PRACTICE: Record<LessonDefinition["practice"], string> = {
+const PRACTICE: Record<LessonOutline["practice"], string> = {
   virtual: "Simulación virtual",
   "virtual-y-fisica": "Simulación y robot físico",
 };
 
 function buildPath(route: RouteId, specialization = false): RoutePath {
   const items: PathItem[] = [];
-  const engineLessons: LessonDefinition[] = [];
+  const engineLessons: LessonOutline[] = [];
   const seen = new Set<string>();
   for (const unit of ROUTES[route].units) {
     if (Boolean(unit.specialization) !== specialization) continue;
@@ -57,7 +57,7 @@ function buildPath(route: RouteId, specialization = false): RoutePath {
         href: lessonHref(route),
       });
     }
-    for (const lesson of lessonsForUnit(route, unit.code)) {
+    for (const lesson of outlinesForUnit(route, unit.code)) {
       if (seen.has(lesson.id)) continue;
       seen.add(lesson.id);
       engineLessons.push(lesson);

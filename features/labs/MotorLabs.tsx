@@ -307,7 +307,7 @@ export function BridgeDiagram({ switches, state, vm, unlisted }: { switches: Swi
 function TruthTable({ in1, in2, pwm, stby }: { in1: Level; in2: Level; pwm: Level; stby: Level }) {
   const fits = (want: "H" | "L" | "X", got: Level) => want === "X" || want === got;
   return (
-    <div className={s.tableWrap}>
+    <div className={s.tableWrap} role="region" tabIndex={0} aria-label="Tabla de verdad del TB6612FNG">
       <table className={`data-table ${s.truth}`}>
         <caption className={s.caption}>
           Tabla de la hoja de datos del TB6612FNG (H-SW control function). Resaltada: la fila de las entradas actuales.{" "}

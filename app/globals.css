@@ -285,6 +285,8 @@
   --k-ink: #1c2a48;
   --k-paper: #fffdf8;
   --k-sun: #ffc23d;
+  /* Tinta sobre --k-sun: no cambia en el tema oscuro (texto claro sobre amarillo no llega a AA). */
+  --k-on-sun: #1c2a48;
   --k-sky: #bfe3ee;
   --k-grass: #a7d46f;
   --k-metal: #c9d3df;

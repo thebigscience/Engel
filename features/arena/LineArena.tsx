@@ -491,7 +491,7 @@ function History({ attempts, onLoad }: { attempts: LineAttempt[]; onLoad: (a: Li
         <p className={styles.note}>Aún no hay vueltas terminadas. Cada vuelta que termine se guarda aquí, en este navegador, para comparar configuraciones.</p>
       ) : (
         <>
-          <div className={styles.tableWrap}>
+          <div className={styles.tableWrap} role="region" tabIndex={0} aria-label="Intentos terminados">
             <table className="data-table">
               <caption className="visually-hidden">Intentos terminados, del más reciente al más antiguo</caption>
               <thead>

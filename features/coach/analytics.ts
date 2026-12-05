@@ -2,7 +2,8 @@
  * Analítica del coach derivada de evidencias (progreso e intentos), sin tiempo ni clics.
  * Funciones puras: se prueban sin red.
  */
-import type { LessonDefinition } from "@/lib/lessons/types";
+/** Lo que el panel necesita de cada lección: la lección completa o su esquema ligero. */
+type LessonRef = { id: string; title: string };
 
 export interface MemberRow {
   id: string;
@@ -28,7 +29,7 @@ export interface MatrixRowOut {
 
 export function progressMatrix(
   members: readonly MemberRow[],
-  lessons: readonly LessonDefinition[],
+  lessons: readonly LessonRef[],
   progress: readonly ProgressRow[],
   attempts: readonly AttemptRow[],
 ): MatrixRowOut[] {
@@ -48,7 +49,7 @@ export function csvCell(value: string | number): string {
   return /[",\n;]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
 }
 
-export function buildCsv(rows: readonly MatrixRowOut[], lessons: readonly LessonDefinition[]): string {
+export function buildCsv(rows: readonly MatrixRowOut[], lessons: readonly LessonRef[]): string {
   const header = ["Alumno", ...lessons.map((l) => l.title), "Intentos", "Aciertos"];
   const lines = rows.map((r) => [r.member.name, ...lessons.map((l) => r.status[l.id] ?? "sin empezar"), r.attempts, r.correct]);
   return [header, ...lines].map((line) => line.map(csvCell).join(",")).join("\n") + "\n";

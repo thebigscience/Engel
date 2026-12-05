@@ -199,7 +199,7 @@ export function DataTable({ table }: { table: ChartTable }) {
   return (
     <details className={v.data}>
       <summary>Ver datos</summary>
-      <div className={v.tableWrap}>
+      <div className={v.tableWrap} role="region" tabIndex={0} aria-label={table.caption}>
         <table>
           <caption>{table.caption}</caption>
           <thead>

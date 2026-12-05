@@ -7,8 +7,10 @@
 import { useEffect, useRef } from "react";
 import { cpp } from "@codemirror/lang-cpp";
 import { python } from "@codemirror/lang-python";
+import { HighlightStyle, syntaxHighlighting } from "@codemirror/language";
 import { EditorState } from "@codemirror/state";
 import { EditorView } from "@codemirror/view";
+import { tags as t } from "@lezer/highlight";
 import { basicSetup } from "codemirror";
 import s from "./code.module.css";
 
@@ -24,6 +26,21 @@ const theme = EditorView.theme({
   ".cm-cursor": { borderLeftColor: "var(--text)" },
   "&.cm-focused .cm-selectionBackground, ::selection": { backgroundColor: "color-mix(in srgb, var(--link) 30%, transparent)" },
 });
+
+/**
+ * Colores de sintaxis desde variables CSS (code.module.css): el estilo por defecto de CodeMirror
+ * está pensado para fondo claro y en el tema oscuro no llega al contraste AA.
+ */
+const highlight = HighlightStyle.define([
+  { tag: [t.keyword, t.controlKeyword, t.definitionKeyword, t.moduleKeyword, t.processingInstruction], color: "var(--cm-keyword)" },
+  { tag: [t.string, t.special(t.string), t.character], color: "var(--cm-string)" },
+  { tag: [t.number, t.bool, t.null, t.atom], color: "var(--cm-number)" },
+  { tag: [t.comment, t.lineComment, t.blockComment], color: "var(--cm-comment)", fontStyle: "italic" },
+  { tag: [t.function(t.variableName), t.function(t.propertyName), t.macroName], color: "var(--cm-function)" },
+  { tag: [t.typeName, t.className, t.standard(t.variableName)], color: "var(--cm-type)" },
+  { tag: [t.variableName, t.propertyName, t.operator, t.punctuation], color: "var(--text)" },
+  { tag: t.invalid, color: "var(--danger)" },
+]);
 
 export function CodeEditor({
   value,
@@ -57,9 +74,11 @@ export function CodeEditor({
           basicSetup,
           language === "python" ? python() : cpp(),
           theme,
+          syntaxHighlighting(highlight),
           EditorState.readOnly.of(readOnly),
           EditorView.editable.of(!readOnly),
-          EditorView.contentAttributes.of({ "aria-label": label, ...(readOnly ? { "aria-readonly": "true" } : {}) }),
+          // tabindex explícito: también el editor de solo lectura se alcanza y se desplaza con el teclado.
+          EditorView.contentAttributes.of({ "aria-label": label, tabindex: "0", ...(readOnly ? { "aria-readonly": "true" } : {}) }),
           EditorView.updateListener.of((u) => {
             if (u.docChanged) onChangeRef.current?.(u.state.doc.toString());
           }),

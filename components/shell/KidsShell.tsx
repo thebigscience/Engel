@@ -92,11 +92,13 @@ export function KidsShell({ pathname, immersive, children }: { pathname: string;
         Saltar al contenido
       </a>
       <header className={s.top}>
-        <Link href="/?ruta=kids" className={s.brand} aria-label="Robotics Academy Kids, inicio">
+        {/* El nombre accesible es el texto visible («Robotics Academy Kids») más «inicio» oculto. */}
+        <Link href="/?ruta=kids" className={s.brand}>
           <KidsMark />
           <span className={s.brandText}>
-            <span className={s.brandName}>Robotics Academy</span>
+            <span className={s.brandName}>Robotics Academy</span>{" "}
             <span className={s.brandSub}>Kids</span>
+            <span className="visually-hidden">, inicio</span>
           </span>
         </Link>
         <nav className={s.topNav} aria-label="Navegación principal">

@@ -1,0 +1,531 @@
+{
+  "tool": "axe-core (@axe-core/playwright) con etiquetas wcag2a, wcag2aa, wcag21a, wcag21aa",
+  "scope": "Pantalla inicial de cada lección, escritorio 1440×900, tema claro. Las demás pantallas y la revisión manual no están cubiertas.",
+  "lessons": [
+    {
+      "id": "kids-robots-a-tu-alrededor",
+      "violations": 0,
+      "rules": []
+    },
+    {
+      "id": "kids-siente-piensa-actua",
+      "violations": 0,
+      "rules": []
+    },
+    {
+      "id": "kids-robot-autonomo",
+      "violations": 0,
+      "rules": []
+    },
+    {
+      "id": "kids-ruedas-y-ejes",
+      "violations": 0,
+      "rules": []
+    },
+    {
+      "id": "kids-motores-y-engranes",
+      "violations": 0,
+      "rules": []
+    },
+    {
+      "id": "kids-fuerza-y-velocidad",
+      "violations": 0,
+      "rules": []
+    },
+    {
+      "id": "kids-chasis-estable",
+      "violations": 0,
+      "rules": []
+    },
+    {
+      "id": "kids-que-es-la-electricidad",
+      "violations": 0,
+      "rules": []
+    },
+    {
+      "id": "kids-voltaje-y-corriente",
+      "violations": 0,
+      "rules": []
+    },
+    {
+      "id": "kids-led-sin-quemar",
+      "violations": 0,
+      "rules": []
+    },
+    {
+      "id": "kids-circuitos-seguros",
+      "violations": 0,
+      "rules": []
+    },
+    {
+      "id": "kids-protoboard",
+      "violations": 0,
+      "rules": []
+    },
+    {
+      "id": "kids-arduino-pines",
+      "violations": 0,
+      "rules": []
+    },
+    {
+      "id": "kids-motor-con-arduino",
+      "violations": 0,
+      "rules": []
+    },
+    {
+      "id": "kids-luz-que-no-ves",
+      "violations": 0,
+      "rules": []
+    },
+    {
+      "id": "kids-ojos-invisibles",
+      "violations": 0,
+      "rules": []
+    },
+    {
+      "id": "kids-umbral-y-calibracion",
+      "violations": 0,
+      "rules": []
+    },
+    {
+      "id": "kids-otros-sentidos",
+      "violations": 0,
+      "rules": []
+    },
+    {
+      "id": "kids-algoritmos",
+      "violations": 0,
+      "rules": []
+    },
+    {
+      "id": "kids-variables-y-datos",
+      "violations": 0,
+      "rules": []
+    },
+    {
+      "id": "kids-decisiones-y-repeticiones",
+      "violations": 0,
+      "rules": []
+    },
+    {
+      "id": "kids-programa-tu-robot",
+      "violations": 0,
+      "rules": []
+    },
+    {
+      "id": "kids-de-bloques-a-codigo",
+      "violations": 0,
+      "rules": []
+    },
+    {
+      "id": "kids-lazo-abierto-y-cerrado",
+      "violations": 0,
+      "rules": []
+    },
+    {
+      "id": "kids-sigue-la-linea",
+      "violations": 0,
+      "rules": []
+    },
+    {
+      "id": "kids-pruebas-y-velocidad",
+      "violations": 0,
+      "rules": []
+    },
+    {
+      "id": "kids-ingenieria-paso-a-paso",
+      "violations": 0,
+      "rules": []
+    },
+    {
+      "id": "kids-mejora-segura",
+      "violations": 0,
+      "rules": []
+    },
+    {
+      "id": "line-cad-planos-coordenadas",
+      "violations": 0,
+      "rules": []
+    },
+    {
+      "id": "line-movimiento-y-fuerzas",
+      "violations": 0,
+      "rules": []
+    },
+    {
+      "id": "line-transmision-y-traccion",
+      "violations": 0,
+      "rules": []
+    },
+    {
+      "id": "line-cinematica-diferencial",
+      "violations": 0,
+      "rules": []
+    },
+    {
+      "id": "line-estabilidad",
+      "violations": 0,
+      "rules": []
+    },
+    {
+      "id": "line-fabricacion",
+      "violations": 0,
+      "rules": []
+    },
+    {
+      "id": "line-mecanismos-y-camara",
+      "violations": 0,
+      "rules": []
+    },
+    {
+      "id": "line-circuitos-y-energia",
+      "violations": 0,
+      "rules": []
+    },
+    {
+      "id": "line-baterias-y-reguladores",
+      "violations": 0,
+      "rules": []
+    },
+    {
+      "id": "line-semiconductores",
+      "violations": 0,
+      "rules": []
+    },
+    {
+      "id": "line-motores-y-drivers",
+      "violations": 0,
+      "rules": []
+    },
+    {
+      "id": "line-microcontroladores",
+      "violations": 0,
+      "rules": []
+    },
+    {
+      "id": "line-senales-digitales",
+      "violations": 0,
+      "rules": []
+    },
+    {
+      "id": "line-comunicacion-y-senales",
+      "violations": 0,
+      "rules": []
+    },
+    {
+      "id": "line-diseno-electronico",
+      "violations": 0,
+      "rules": []
+    },
+    {
+      "id": "line-lenguajes-y-datos",
+      "violations": 0,
+      "rules": []
+    },
+    {
+      "id": "line-estructuras-y-funciones",
+      "violations": 0,
+      "rules": []
+    },
+    {
+      "id": "line-programas-reactivos",
+      "violations": 0,
+      "rules": []
+    },
+    {
+      "id": "line-calidad-de-software",
+      "violations": 0,
+      "rules": []
+    },
+    {
+      "id": "line-matematicas-aplicadas",
+      "violations": 0,
+      "rules": []
+    },
+    {
+      "id": "line-datos-y-filtros",
+      "violations": 0,
+      "rules": []
+    },
+    {
+      "id": "line-control-basico",
+      "violations": 0,
+      "rules": []
+    },
+    {
+      "id": "line-control-pid",
+      "violations": 0,
+      "rules": []
+    },
+    {
+      "id": "line-sensores-reflectivos",
+      "violations": 0,
+      "rules": []
+    },
+    {
+      "id": "line-calibracion-y-color",
+      "violations": 0,
+      "rules": []
+    },
+    {
+      "id": "line-posicion-y-pid",
+      "violations": 0,
+      "rules": []
+    },
+    {
+      "id": "line-eventos-de-pista",
+      "violations": 0,
+      "rules": []
+    },
+    {
+      "id": "line-obstaculos-y-zonas",
+      "violations": 0,
+      "rules": []
+    },
+    {
+      "id": "line-camara-digital",
+      "violations": 0,
+      "rules": []
+    },
+    {
+      "id": "line-optica-de-camara",
+      "violations": 0,
+      "rules": []
+    },
+    {
+      "id": "line-color-e-imagen",
+      "violations": 0,
+      "rules": []
+    },
+    {
+      "id": "line-segmentacion",
+      "violations": 0,
+      "rules": []
+    },
+    {
+      "id": "line-filtros-y-morfologia",
+      "violations": 0,
+      "rules": []
+    },
+    {
+      "id": "line-regiones-y-formas",
+      "violations": 0,
+      "rules": []
+    },
+    {
+      "id": "line-geometria-visual",
+      "violations": 0,
+      "rules": []
+    },
+    {
+      "id": "line-vision-en-tiempo-real",
+      "violations": 0,
+      "rules": []
+    },
+    {
+      "id": "line-arquitectura-autonoma",
+      "violations": 0,
+      "rules": []
+    },
+    {
+      "id": "line-zona-de-evacuacion",
+      "violations": 0,
+      "rules": []
+    },
+    {
+      "id": "line-rescate-autonomo",
+      "violations": 0,
+      "rules": []
+    },
+    {
+      "id": "maze-geometria-compacta",
+      "violations": 0,
+      "rules": []
+    },
+    {
+      "id": "maze-ruedas-y-terreno",
+      "violations": 0,
+      "rules": []
+    },
+    {
+      "id": "maze-precision-y-mecanismos",
+      "violations": 0,
+      "rules": []
+    },
+    {
+      "id": "maze-distancia-por-eco",
+      "violations": 0,
+      "rules": []
+    },
+    {
+      "id": "maze-distancia-optica",
+      "violations": 0,
+      "rules": []
+    },
+    {
+      "id": "maze-sensores-inerciales",
+      "violations": 0,
+      "rules": []
+    },
+    {
+      "id": "maze-color-temperatura-encoders",
+      "violations": 0,
+      "rules": []
+    },
+    {
+      "id": "maze-energia-y-comunicacion",
+      "violations": 0,
+      "rules": []
+    },
+    {
+      "id": "maze-coordenadas-y-pose",
+      "violations": 0,
+      "rules": []
+    },
+    {
+      "id": "maze-distancias-y-transformaciones",
+      "violations": 0,
+      "rules": []
+    },
+    {
+      "id": "maze-incertidumbre",
+      "violations": 0,
+      "rules": []
+    },
+    {
+      "id": "maze-matrices-y-estructuras",
+      "violations": 0,
+      "rules": []
+    },
+    {
+      "id": "maze-pilas-y-colas",
+      "violations": 0,
+      "rules": []
+    },
+    {
+      "id": "maze-grafos",
+      "violations": 0,
+      "rules": []
+    },
+    {
+      "id": "maze-recursion-y-estados",
+      "violations": 0,
+      "rules": []
+    },
+    {
+      "id": "maze-datos-y-telemetria",
+      "violations": 0,
+      "rules": []
+    },
+    {
+      "id": "maze-paredes",
+      "violations": 0,
+      "rules": []
+    },
+    {
+      "id": "maze-reglas-y-celdas",
+      "violations": 0,
+      "rules": []
+    },
+    {
+      "id": "maze-odometria-y-localizacion",
+      "violations": 0,
+      "rules": []
+    },
+    {
+      "id": "maze-mapas",
+      "violations": 0,
+      "rules": []
+    },
+    {
+      "id": "maze-busqueda-en-grafos",
+      "violations": 0,
+      "rules": []
+    },
+    {
+      "id": "maze-caminos-minimos",
+      "violations": 0,
+      "rules": []
+    },
+    {
+      "id": "maze-slam-y-kalman",
+      "violations": 0,
+      "rules": []
+    },
+    {
+      "id": "maze-vision-regiones",
+      "violations": 0,
+      "rules": []
+    },
+    {
+      "id": "maze-simbolos",
+      "violations": 0,
+      "rules": []
+    },
+    {
+      "id": "maze-aprendizaje-automatico",
+      "violations": 0,
+      "rules": []
+    },
+    {
+      "id": "maze-vision-en-el-mapa",
+      "violations": 0,
+      "rules": []
+    },
+    {
+      "id": "maze-arquitectura-de-mision",
+      "violations": 0,
+      "rules": []
+    },
+    {
+      "id": "maze-rampas-y-orientacion",
+      "violations": 0,
+      "rules": []
+    },
+    {
+      "id": "maze-kits-y-terrenos",
+      "violations": 0,
+      "rules": []
+    },
+    {
+      "id": "maze-exploracion-y-retorno",
+      "violations": 0,
+      "rules": []
+    },
+    {
+      "id": "maze-mision-completa",
+      "violations": 0,
+      "rules": []
+    },
+    {
+      "id": "spec-brazos-roboticos",
+      "violations": 0,
+      "rules": []
+    },
+    {
+      "id": "spec-mecanismos",
+      "violations": 0,
+      "rules": []
+    },
+    {
+      "id": "spec-perifericos",
+      "violations": 0,
+      "rules": []
+    },
+    {
+      "id": "spec-conectividad",
+      "violations": 0,
+      "rules": []
+    },
+    {
+      "id": "spec-aprendizaje",
+      "violations": 0,
+      "rules": []
+    },
+    {
+      "id": "spec-sistemas",
+      "violations": 0,
+      "rules": []
+    }
+  ]
+}

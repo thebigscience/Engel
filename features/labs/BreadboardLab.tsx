@@ -441,7 +441,7 @@ export function BreadboardLab() {
           </ul>
         ) : null}
         {circuit.parts.length ? (
-          <div className={b.tableWrap}>
+          <div className={b.tableWrap} role="region" tabIndex={0} aria-label="Componentes colocados">
             <table className="data-table">
               <caption className="visually-hidden">Componentes colocados con su corriente, voltaje y potencia</caption>
               <thead>

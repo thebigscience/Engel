@@ -739,7 +739,8 @@ function CodeScene({ d }: { d: DrawData | undefined }) {
   const lang = d?.lang === "python" ? "Python" : d?.lang === "git" ? "Git" : "Arduino C++";
   return (
     <div className={s.codeView}>
-      <pre className={s.code} aria-label={`Programa en ${lang}; línea activa ${line + 1}.`}>
+      {/* Región desplazable: se enfoca con Tab para recorrerla con las flechas. */}
+      <pre className={s.code} role="region" tabIndex={0} aria-label={`Programa en ${lang}; línea activa ${line + 1}.`}>
         {code.map((l, i) => (
           <span key={i} className={i === line ? s.codeActive : undefined} aria-current={i === line ? "step" : undefined}>
             <span className={s.lineNo} aria-hidden="true">

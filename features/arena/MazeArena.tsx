@@ -409,7 +409,7 @@ export function MazeArena() {
           </button>
         </div>
         {comparison && comparison.key === currentKey ? (
-          <div className={styles.tableWrap}>
+          <div className={styles.tableWrap} role="region" tabIndex={0} aria-label="Resultado de cada algoritmo">
             <table className="data-table">
               <caption className="visually-hidden">Resultado de cada algoritmo</caption>
               <thead>
@@ -486,7 +486,7 @@ function MazeHistory({ attempts }: { attempts: MazeAttempt[] }) {
         <p className={styles.note}>Aún no hay carreras terminadas. Cada carrera se guarda aquí, en este navegador.</p>
       ) : (
         <>
-          <div className={styles.tableWrap}>
+          <div className={styles.tableWrap} role="region" tabIndex={0} aria-label="Carreras terminadas">
             <table className="data-table">
               <caption className="visually-hidden">Carreras terminadas, de la más reciente a la más antigua</caption>
               <thead>

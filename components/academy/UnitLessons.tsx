@@ -7,9 +7,9 @@ import Link from "next/link";
 import { useMemo } from "react";
 import { Icon } from "@/components/icons";
 import { StatusBadge } from "@/components/ui";
-import { getLesson, lessonPath } from "@/content/lessons";
+import { getOutline, lessonPath } from "@/content/lessons/outlines";
 import { useHydrated, useLessonSummaries } from "@/lib/lessons/progress";
-import type { LessonDefinition } from "@/lib/lessons/types";
+import type { LessonOutline } from "@/lib/lessons/outline";
 
 const BADGE = {
   completada: { tone: "success", text: "Completada" },
@@ -20,7 +20,7 @@ const BADGE = {
 export function UnitLessons({ ids }: { ids: string[] }) {
   const key = ids.join("|");
   // useManyProgress necesita un arreglo con identidad estable.
-  const lessons = useMemo(() => key.split("|").map((id) => getLesson(id)).filter((l): l is LessonDefinition => Boolean(l)), [key]);
+  const lessons = useMemo(() => key.split("|").map((id) => getOutline(id)).filter((l): l is LessonOutline => Boolean(l)), [key]);
   const summaries = useLessonSummaries(lessons);
   const hydrated = useHydrated();
   const nextId = hydrated ? lessons.find((l) => summaries[l.id]?.status !== "completada")?.id : undefined;

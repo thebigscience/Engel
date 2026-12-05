@@ -3,7 +3,7 @@
  * orden pedagógico del recorrido publicado. Nunca se muestran los 98 conceptos como lista:
  * el alumno ve capítulos y, dentro del capítulo actual, sus misiones.
  */
-import { getLesson } from "@/content/lessons";
+import { getOutline } from "@/content/lessons/outlines";
 import { LEGACY_PATH_ID, ROUTE_PATHS } from "@/content/lessons/route-path";
 import { ROUTES } from "@/content/routes";
 import type { EngineProgress } from "@/lib/lessons/progress";
@@ -77,22 +77,18 @@ const CHAPTER_COPY: Record<string, { title: string; question: string; place: str
 const LEGACY_REWARD = { part: "antenna" as RobotPart, label: "Antena con LED" };
 
 function lessonIllustration(id: string): string | undefined {
-  const block = getLesson(id)?.steps[0]?.blocks.find((b) => b.kind === "mission");
-  return block && block.kind === "mission" ? block.illustration : undefined;
+  return getOutline(id)?.illustration;
 }
 
 function lessonReward(id: string): { part: RobotPart; label: string } | undefined {
-  const block = getLesson(id)
-    ?.steps.flatMap((s) => s.blocks)
-    .find((b) => b.kind === "robot-link" && b.reward);
-  return block && block.kind === "robot-link" ? block.reward : undefined;
+  return getOutline(id)?.reward;
 }
 
 function buildStations(): Station[] {
   const given = new Set<RobotPart>();
   return ROUTE_PATHS.kids.items.map((item) => {
     const legacy = item.id === LEGACY_PATH_ID;
-    const lesson = legacy ? undefined : getLesson(item.id);
+    const lesson = legacy ? undefined : getOutline(item.id);
     const chapter = legacy ? "1" : (lesson?.unit.code ?? "");
     const reward = legacy ? LEGACY_REWARD : lessonReward(item.id);
     const first = reward && !given.has(reward.part) ? reward : undefined;

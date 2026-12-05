@@ -186,7 +186,7 @@ export function qualityMatrix(ev: QualityEvidence): ConceptQuality[] {
         ? ok(`${graded} bloques calificables; respuestas, intentos y eventos se guardan con el id del concepto.`)
         : st("no-cumple", "Las pantallas no registran respuestas con el id del concepto."),
       accesibilidad: ev.accessibilityChecked.has(spec.id)
-        ? st("parcial", "Revisión automática (axe) sin violaciones; falta la revisión manual con lector de pantalla.")
+        ? st("parcial", "axe sin violaciones WCAG A/AA en la pantalla inicial de la lección; faltan sus demás pantallas y la revisión manual con lector de pantalla.")
         : st("pendiente", "La lección no tiene revisión de accesibilidad registrada."),
       validacionHumana: human.length ? ok(human.map((r) => `${r.role} ${r.date}: ${r.verdict}`).join("; ")) : st("pendiente", "Ninguna persona ha validado este concepto con estudiantes."),
       aprobacionCoach:
