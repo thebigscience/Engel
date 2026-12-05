@@ -6,6 +6,7 @@
 import type { ReactElement } from "react";
 import type { IllustrationId } from "@/content/illustrations";
 import { Chispa } from "@/features/kids/Chispa";
+import { Mascot } from "@/features/mascot/Mascot";
 import { CONCEPT_ILLUSTRATIONS } from "./illustrations-concepts";
 
 const S = { fill: "none", stroke: "var(--ill-ink)", strokeWidth: 2.5, strokeLinecap: "round", strokeLinejoin: "round" } as const;
@@ -67,7 +68,8 @@ function Wheel({ cx, cy, r = 9 }: { cx: number; cy: number; r?: number }) {
 
 const ILLUSTRATIONS: Record<IllustrationId, () => ReactElement> = {
   ...CONCEPT_ILLUSTRATIONS,
-  "chispa-hello": () => <Chispa parts={["body"]} wave size={220} />,
+  // La mascota acompaña; no es el robot que construye el alumno (ese se dibuja con Chispa/robot-parts).
+  "chispa-hello": () => <Mascot mood="saludo" size={210} />,
   "chispa-dark-eyes": () => <Chispa parts={["body"]} eyesLit={false} size={220} />,
   "card-sensor": () => (
     <svg viewBox="0 0 120 90" aria-hidden="true">

@@ -33,7 +33,25 @@ export function LessonRuntimeProvider({
   progress: EngineProgress;
   children: ReactNode;
 }) {
-  const ctx = useCallback((block: Block) => ({ lessonId: lesson.id, contentVersion: lesson.version, blockId: block.id }), [lesson]);
+  // Concepto de cada bloque: el del paso que lo contiene (explícito en la lección compilada).
+  const conceptOf = useMemo(() => {
+    const map = new Map<string, string>();
+    for (const step of lesson.steps) if (step.concept) for (const b of step.blocks) map.set(b.id, step.concept);
+    return map;
+  }, [lesson]);
+  const ctx = useCallback(
+    (block: Block, attempt?: number) => {
+      const conceptId = conceptOf.get(block.id);
+      return {
+        lessonId: lesson.id,
+        contentVersion: lesson.version,
+        blockId: block.id,
+        ...(conceptId ? { conceptId } : {}),
+        ...(attempt !== undefined ? { attemptId: `${lesson.id}:${block.id}:${attempt}` } : {}),
+      };
+    },
+    [lesson, conceptOf],
+  );
 
   const respond = useCallback(
     (block: Block, response: BlockResponse, verdict: Verdict) => {
@@ -41,10 +59,11 @@ export function LessonRuntimeProvider({
       const before = readLessonSnapshot(lesson).progress.blocks[block.id];
       const next = updateLesson(lesson, (p) => withResponse(p, block.id, response, verdict, new Date().toISOString()));
       const state = next.blocks[block.id];
-      logEvent("exercise_attempted", ctx(block), { kind: block.kind, attempt: state?.attempts ?? 0, correct: verdict.correct });
+      const attempt = state?.attempts ?? 0;
+      logEvent("exercise_attempted", ctx(block, attempt), { kind: block.kind, attempt, correct: verdict.correct });
       playFeedbackTone(verdict.correct);
       if (verdict.correct && !before?.correct) {
-        logEvent("exercise_answered", ctx(block), { kind: block.kind, attempts: state?.attempts ?? 0 });
+        logEvent("exercise_answered", ctx(block, attempt), { kind: block.kind, attempts: attempt });
         const comps = "competencies" in block ? (block.competencies ?? []) : [];
         for (const c of comps) logEvent("competency_updated", ctx(block), { competency: c });
       }

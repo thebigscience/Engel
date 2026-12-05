@@ -24,7 +24,7 @@ export const DIFFERENTIATION_EVIDENCE: readonly DifferentiationEvidence[] = [
   },
   {
     id: "6-002",
-    kids: "Explicaciones de 1 a 3 frases con analogías (Chispa, agua en tuberías, murciélago).",
+    kids: "Explicaciones de 1 a 3 frases con analogías (tu robot, agua en tuberías, murciélago).",
     engineering: "Explicación técnica, fundamento científico con unidades y supuestos, y ejemplo aplicado a un robot real.",
     status: "integrado",
     gaps: [],
@@ -52,7 +52,7 @@ export const DIFFERENTIATION_EVIDENCE: readonly DifferentiationEvidence[] = [
   },
   {
     id: "6-006",
-    kids: "Capítulo «Arma tu robot»: construcción guiada pieza por pieza y Chispa que gana piezas.",
+    kids: "Capítulo «Arma tu robot»: construcción guiada pieza por pieza: tu robot gana piezas en cada misión.",
     engineering: "Dimensionamiento de torque, trenes de engranes, tracción, estabilidad, tolerancias y tiempo de impresión 3D.",
     status: "parcial",
     gaps: ["No hay fabricación asistida (CAD o exportación de piezas)."],
@@ -73,7 +73,7 @@ export const DIFFERENTIATION_EVIDENCE: readonly DifferentiationEvidence[] = [
   },
   {
     id: "6-009",
-    kids: "Retroalimentación inmediata y visual: «¡Meta lograda!», el LED que enciende o el robot que choca; Chispa celebra cada misión.",
+    kids: "Retroalimentación inmediata y visual: «¡Meta lograda!», el LED que enciende o el robot que choca; la mascota celebra cada misión.",
     engineering: "Diagnóstico de errores frecuentes: las comprobaciones numéricas reconocen respuestas equivocadas típicas y explican la causa.",
     status: "integrado",
     gaps: [],

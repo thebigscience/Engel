@@ -51,7 +51,15 @@ export interface SimSpec {
 export type ChoiceTuple = [id: string, label: string, explain: string];
 
 export type CheckSpec =
-  | { kind: "mc"; prompt: string; options: ChoiceTuple[]; correct: string[]; hints?: string[]; visual?: boolean }
+  | {
+      kind: "mc";
+      prompt: string;
+      options: ChoiceTuple[];
+      correct: string[];
+      hints?: string[];
+      /** Ilustración por opción (id de opción → ilustración registrada). Con todas, la pregunta es visual. */
+      art?: Record<string, string>;
+    }
   | {
       kind: "num";
       prompt: string;
@@ -164,8 +172,9 @@ function checkBlocks(s: string, unit: ConceptUnit, kids: boolean): Block[] {
           kind: "multiple-choice",
           id,
           prompt: c.prompt,
-          variant: c.visual || kids ? "visual" : "list",
-          options: c.options.map(([oid, label, explain]) => ({ id: oid, label, explain })),
+          // Solo es «visual» si cada opción tiene su ilustración; en Kids, si no, tarjetas grandes de texto.
+          variant: c.art && c.options.every(([oid]) => c.art?.[oid]) ? "visual" : kids ? "cards" : "list",
+          options: c.options.map(([oid, label, explain]) => ({ id: oid, label, explain, ...(c.art?.[oid] ? { illustration: c.art[oid] } : {}) })),
           correct: c.correct,
           ...(c.hints ? { hints: c.hints } : {}),
         },
@@ -236,6 +245,17 @@ export function effectiveLinks(spec: CurriculumLessonSpec, index: number): { bef
   return { before: [...before], after: [...after] };
 }
 
+/** Escena de la pantalla «Descubre»: según lo que el niño manipula (circuito, bloques, experimento…). */
+function discoverScene(unit: ConceptUnit): string {
+  if (isNA(unit.sim)) return isNA(unit.experiment) ? "explorar" : "experimentar";
+  const e = unit.sim.engine;
+  const model = typeof unit.sim.config.model === "string" ? unit.sim.config.model : "";
+  if (e === "kids-circuit" || e === "kids-wheels" || model === "assembly") return "construir";
+  if (e === "kids-blocks" || e === "kids-traffic-light" || model === "trace") return "programar";
+  if (model === "sorter") return "clasificar";
+  return isNA(unit.experiment) ? "explorar" : "experimentar";
+}
+
 function kidsSteps(spec: CurriculumLessonSpec, unit: ConceptUnit, index: number, isLast: boolean): LessonStep[] {
   const s = slug(unit.id);
   const name = conceptName(unit);
@@ -275,8 +295,8 @@ function kidsSteps(spec: CurriculumLessonSpec, unit: ConceptUnit, index: number,
   if (!isNA(unit.code)) check.push({ kind: "code", id: `${s}-code`, ...unit.code });
 
   return [
-    { id: `${s}-descubre`, title: name, label: "Descubre", concept: unit.id, blocks: discover },
-    { id: `${s}-comprueba`, title: `${name}: compruébalo`, label: "Comprueba", concept: unit.id, blocks: check },
+    { id: `${s}-descubre`, title: name, label: "Descubre", concept: unit.id, scene: discoverScene(unit), blocks: discover },
+    { id: `${s}-comprueba`, title: `${name}: compruébalo`, label: "Comprueba", concept: unit.id, scene: "comprobar", blocks: check },
   ];
 }
 
@@ -335,6 +355,7 @@ export function compileLesson(spec: CurriculumLessonSpec): LessonDefinition {
       id: "mision",
       title: spec.title,
       label: "Misión",
+      scene: "mision",
       blocks: [{ kind: "mission", id: "mision", question: m.question, illustration: m.illustration, ...(m.companionLine ? { companionLine: m.companionLine } : {}) }],
     });
     spec.units.forEach((u, i) => steps.push(...kidsSteps(spec, u, i, i === spec.units.length - 1)));

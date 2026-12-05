@@ -1,0 +1,371 @@
+/* Reproductor Kids inmersivo */
+.player {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+}
+
+.bar {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: var(--space-3) var(--space-4);
+  padding: var(--space-2) clamp(12px, 3vw, 32px);
+  min-height: 68px;
+  background: color-mix(in srgb, var(--bg) 92%, transparent);
+  backdrop-filter: blur(10px);
+}
+
+.exit {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 48px;
+  padding: 0 var(--space-4) 0 var(--space-3);
+  border: 2px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--text);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.exit:hover {
+  border-color: var(--k-ink);
+}
+
+.mission {
+  margin: 0;
+  min-width: 0;
+  overflow: hidden;
+  color: var(--text-2);
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.05rem;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.dots {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  max-width: 40vw;
+}
+
+.dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--surface);
+  box-shadow: inset 0 0 0 2px var(--border-strong);
+}
+
+.dot[data-state="done"] {
+  background: var(--success);
+  box-shadow: none;
+}
+
+.dot[data-state="current"] {
+  width: 28px;
+  border-radius: 999px;
+  background: var(--k-ink);
+  box-shadow: none;
+}
+
+.helpBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 48px;
+  padding: 0 var(--space-4);
+  border: 2px solid var(--k-ink);
+  border-radius: 999px;
+  background: var(--k-sun);
+  color: var(--k-ink);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.helpBtn > span:first-child {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--k-ink);
+  color: var(--k-sun);
+  font-family: var(--font-display);
+}
+
+.help {
+  display: flex;
+  gap: var(--space-4);
+  align-items: flex-start;
+  width: min(760px, calc(100% - 32px));
+  margin: var(--space-3) auto 0;
+  padding: var(--space-4) var(--space-5);
+  border: 2px solid var(--k-ink);
+  border-radius: var(--k-radius);
+  background: var(--surface);
+  box-shadow: 0 5px 0 var(--k-shadow);
+}
+
+.helpTitle {
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  font-weight: 600;
+}
+
+.helpList {
+  margin: var(--space-2) 0 var(--space-3);
+  padding-left: 1.2em;
+  list-style: disc;
+  font-size: 1.05rem;
+  line-height: 1.6;
+}
+
+.helpClose {
+  min-height: 44px;
+  padding: 0 var(--space-5);
+  border: 2px solid var(--k-ink);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.stage {
+  width: min(900px, calc(100% - 32px));
+  margin: var(--space-5) auto var(--space-5);
+  font-size: 1.125rem;
+}
+
+.stepHead {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  margin-bottom: var(--space-5);
+}
+
+.mascot {
+  flex: none;
+}
+
+.stepLabel {
+  color: var(--text-2);
+  font-weight: 600;
+  font-size: 1rem;
+}
+
+.stepTitle {
+  font-family: var(--font-display);
+  font-size: clamp(1.7rem, 4vw, 2.4rem);
+  font-weight: 600;
+  line-height: 1.15;
+  outline: none;
+}
+
+.actions {
+  position: sticky;
+  bottom: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin-top: auto;
+  padding: var(--space-3) clamp(12px, 3vw, 32px) calc(var(--space-3) + env(safe-area-inset-bottom));
+  background: var(--surface);
+  border-top: 2px solid var(--border);
+}
+
+.back {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  min-height: 52px;
+  padding: 0 var(--space-4);
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--text-2);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.back:hover {
+  color: var(--text);
+  background: var(--surface-2);
+}
+
+.nextWrap {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.reason {
+  color: var(--text-2);
+  font-size: 0.95rem;
+  text-align: right;
+}
+
+.next {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-height: 60px;
+  padding: 0 var(--space-6);
+  border: 0;
+  border-radius: 999px;
+  background: var(--action);
+  color: var(--on-action);
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  font-weight: 600;
+  text-decoration: none;
+  box-shadow: 0 5px 0 color-mix(in srgb, var(--action) 60%, #000);
+  cursor: pointer;
+  transition: transform 120ms ease, box-shadow 120ms ease;
+}
+
+.next:hover:not(:disabled) {
+  background: var(--action-hover);
+}
+
+.next:active:not(:disabled) {
+  transform: translateY(3px);
+  box-shadow: 0 2px 0 color-mix(in srgb, var(--action) 60%, #000);
+}
+
+.next:disabled {
+  background: var(--surface-3);
+  color: var(--text-3);
+  box-shadow: none;
+  cursor: not-allowed;
+}
+
+.secondary {
+  display: inline-flex;
+  align-items: center;
+  min-height: 56px;
+  padding: 0 var(--space-5);
+  border: 2px solid var(--k-ink);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.completion {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-4);
+  padding: var(--space-6) var(--space-4);
+  border-radius: var(--k-radius);
+  background: var(--surface);
+  text-align: center;
+  box-shadow: 0 6px 0 var(--k-shadow);
+}
+
+.celebration {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: center;
+  gap: var(--space-4);
+}
+
+.completionText {
+  max-width: 34ch;
+  font-size: 1.2rem;
+}
+
+.completionActions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-3);
+}
+
+.reset {
+  width: min(900px, calc(100% - 32px));
+  margin: 0 auto var(--space-5);
+}
+
+@media (max-width: 719.98px) {
+  .bar {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    min-height: 60px;
+  }
+
+  .exit span,
+  .helpText {
+    display: none;
+  }
+
+  .exit {
+    width: 48px;
+    padding: 0;
+    justify-content: center;
+  }
+
+  /* El título de la misión sigue en el árbol de accesibilidad (h1), solo se oculta a la vista. */
+  .mission {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+
+  .dots {
+    max-width: none;
+    justify-content: center;
+  }
+
+  .stepHead {
+    gap: var(--space-3);
+  }
+
+  .stepHead .mascot {
+    width: 56px;
+    height: 56px;
+  }
+
+  .next {
+    min-height: 56px;
+    padding: 0 var(--space-5);
+    font-size: 1.15rem;
+  }
+
+  .reason {
+    max-width: 16ch;
+    font-size: 0.85rem;
+    line-height: 1.25;
+  }
+
+  .back {
+    padding: 0 var(--space-2);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .next {
+    transition: none;
+  }
+}

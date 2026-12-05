@@ -34,6 +34,7 @@ import type {
   WorkedExampleBlock,
 } from "@/lib/lessons/types";
 import { Chispa } from "@/features/kids/Chispa";
+import { ACTIVE_MASCOT } from "@/content/mascot";
 import { parseDecimal } from "@/features/lesson/format";
 import { Illustration } from "./illustrations";
 import { InteractiveHost } from "./interactives";
@@ -187,7 +188,7 @@ function MissionView({ block }: { block: MissionBlock }) {
         <p className={styles.missionQuestion}>{block.question}</p>
         {block.companionLine ? (
           <p className={styles.bubble}>
-            <span className={styles.bubbleName}>Chispa</span>
+            <span className={styles.bubbleName}>{ACTIVE_MASCOT.name}</span>
             {block.companionLine}
           </p>
         ) : null}
@@ -493,7 +494,7 @@ function RobotLinkView({ block }: { block: RobotLinkBlock }) {
         </p>
         {block.reward ? (
           <p className={styles.reward}>
-            Al terminar la misión, Chispa gana: <strong>{block.reward.label}</strong>
+            Al terminar la misión, tu robot gana: <strong>{block.reward.label}</strong>
           </p>
         ) : null}
       </div>
@@ -513,7 +514,8 @@ function MultipleChoiceView({ block }: { block: MultipleChoiceBlock }) {
   const [verdict, setVerdict] = useState<Verdict | null>(saved?.kind === "choice" ? gradeChoice(block, saved.value) : null);
   const multi = block.correct.length > 1;
   const name = useId();
-  const visual = block.variant === "visual";
+  // Tarjetas grandes para Kids (texto) y para la selección visual (ilustración + texto).
+  const visual = block.variant === "visual" || block.variant === "cards";
   const instant = track === "kids" && !multi;
 
   function check(choice: string[]) {

@@ -189,8 +189,12 @@ export interface MultipleChoiceBlock extends Assessed {
   kind: "multiple-choice";
   id: string;
   prompt: string;
-  /** Presentación con tarjetas grandes ilustradas (Kids) o lista (Engineering). */
-  variant?: "list" | "visual";
+  /**
+   * Presentación: lista (Engineering), tarjetas grandes de texto (Kids) o selección visual,
+   * donde cada opción es una ilustración. «visual» exige ilustración en todas las opciones
+   * (lo comprueba el validador): una pregunta de texto no se presenta como visual.
+   */
+  variant?: "list" | "cards" | "visual";
   options: ChoiceOption[];
   correct: string[];
 }
@@ -321,6 +325,12 @@ export interface LessonStep {
   blocks: Block[];
   /** Concepto de la matriz curricular que este paso desarrolla (p. ej. «1.4-005»). */
   concept?: string;
+  /**
+   * Tipo de escena: en Kids, la experiencia (explorar, construir, clasificar…); en Engineering,
+   * la fase de la disciplina (intuición, cálculo, circuito…). El reproductor la usa para la
+   * composición visual de la pantalla.
+   */
+  scene?: string;
 }
 
 export type RobotPart = "body" | "eyes" | "antenna" | "wheels" | "sensors" | "arm";

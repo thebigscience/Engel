@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * Mi robot (Kids): Chispa con las piezas ganadas, qué pieza da cada misión, un lugar para
+ * Mi robot (Kids): tu robot con las piezas ganadas, qué pieza da cada misión, un lugar para
  * ponerlo a prueba (arena de bloques) y la bitácora ilustrada.
  */
 import Link from "next/link";
@@ -19,16 +19,16 @@ export function MyRobot() {
     <div className={styles.home} data-route="kids">
       <header className={styles.pageHead}>
         <h1 className={styles.title}>Mi robot</h1>
-        <p className={styles.lead}>Chispa gana una pieza con cada misión clave. Las piezas que faltan se ven como plano punteado.</p>
+        <p className={styles.lead}>Tu robot gana una pieza con cada misión clave. Las piezas que faltan se ven como plano punteado.</p>
       </header>
 
       <section className={styles.robotPanel} aria-labelledby="chispa">
         <div className={styles.robot}>
           <h2 id="chispa" className={styles.srOnly}>
-            Chispa
+            Tu robot
           </h2>
-          <Chispa parts={parts} size={240} color={color.value} title="Chispa, tu robot" />
-          <div role="radiogroup" aria-label="Color de Chispa" className={styles.colors}>
+          <Chispa parts={parts} size={240} color={color.value} title="Tu robot con sus piezas" />
+          <div role="radiogroup" aria-label="Color de tu robot" className={styles.colors}>
             {AVATAR_COLORS.map((c) => (
               <button
                 key={c.id}
@@ -62,7 +62,7 @@ export function MyRobot() {
             })}
           </ul>
           <Link href="/arena/kids" className={styles.secondaryCta}>
-            Pon a prueba a Chispa con bloques
+            Pon a prueba tu robot con bloques
           </Link>
         </div>
       </section>

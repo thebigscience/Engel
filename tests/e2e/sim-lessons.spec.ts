@@ -17,7 +17,7 @@ const nextEng = (page: Page) => page.getByRole("button", { name: /^Siguiente: / 
 test("Kids: secuencia ordenada y primer programa con bloques dentro de la lección", async ({ page }, info) => {
   const errors = trackErrors(page);
   await page.goto("/lecciones/kids-programa-al-robot");
-  await expect(page.getByRole("heading", { level: 1, name: "Dale órdenes a Chispa" })).toBeVisible();
+  await expect(page.getByRole("heading", { level: 1, name: "Dale órdenes a tu robot" })).toBeVisible();
   await next(page).click();
 
   // Ordenar: regar va al final.

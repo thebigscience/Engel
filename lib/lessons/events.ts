@@ -33,8 +33,26 @@ export interface LearningEvent {
   lessonId: string;
   contentVersion: string;
   blockId?: string;
+  /** Concepto de la matriz curricular («2.6-020»), explícito: no se deduce del id del bloque. */
+  conceptId?: string;
+  /** Intento al que pertenece (uno por bloque y por respuesta enviada). */
+  attemptId?: string;
+  /** Experimento diseñado al que pertenece el evento, si lo hay. */
+  experimentId?: string;
   data?: EventData;
 }
+
+export interface EventContext {
+  lessonId: string;
+  contentVersion: string;
+  blockId?: string;
+  conceptId?: string;
+  attemptId?: string;
+  experimentId?: string;
+}
+
+/** Formato de los identificadores de la matriz curricular. */
+export const CONCEPT_ID = /^[1-4]\.[1-7]-\d{3}$/;
 
 export const EVENTS_KEY = "robotics-academy:events:v1";
 export const MAX_EVENTS = 500;
@@ -80,7 +98,7 @@ function sanitize(data: EventData | undefined): EventData | undefined {
 
 export function logEvent(
   type: EventType,
-  context: { lessonId: string; contentVersion: string; blockId?: string },
+  context: EventContext,
   data?: EventData,
   now: () => number = Date.now,
 ): LearningEvent | null {
@@ -97,6 +115,9 @@ export function logEvent(
     lessonId: context.lessonId,
     contentVersion: context.contentVersion,
     ...(context.blockId ? { blockId: context.blockId } : {}),
+    ...(context.conceptId && CONCEPT_ID.test(context.conceptId) ? { conceptId: context.conceptId } : {}),
+    ...(context.attemptId ? { attemptId: context.attemptId.slice(0, 64) } : {}),
+    ...(context.experimentId ? { experimentId: context.experimentId.slice(0, 64) } : {}),
     ...(data ? { data: sanitize(data) } : {}),
   };
   const events = readEvents();

@@ -15,7 +15,7 @@ export const kidsCircuitoCerrado: LessonDefinition = {
   track: "kids",
   routes: ["kids"],
   unit: { route: "kids", code: "1" },
-  title: "Enciende los ojos de Chispa",
+  title: "Enciende los ojos de tu robot",
   subtitle: "Circuitos abiertos y cerrados.",
   minutes: 12,
   prerequisites: ["kids-que-es-un-robot"],
@@ -33,7 +33,7 @@ export const kidsCircuitoCerrado: LessonDefinition = {
         {
           kind: "mission",
           id: "m-ojos",
-          question: "Los ojos de Chispa están apagados. ¿Puedes encenderlos?",
+          question: "Los ojos de tu robot están apagados. ¿Puedes encenderlos?",
           illustration: "chispa-dark-eyes",
           companionLine: "Mis ojos son LEDs. Necesitan electricidad para brillar.",
         },
@@ -227,7 +227,7 @@ export const kidsCircuitoCerrado: LessonDefinition = {
         {
           kind: "robot-link",
           id: "r-ojos",
-          title: "¡Los ojos de Chispa brillan!",
+          title: "¡Los ojos de tu robot brillan!",
           body: "Tu robot tiene un interruptor de encendido: abre y cierra el circuito de su batería. Y sus LEDs te avisan cosas, como “ya vi la línea”.",
           reward: { part: "eyes", label: "Ojos LED" },
         },

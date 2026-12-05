@@ -76,7 +76,7 @@ export const KIDS_ACTIVITIES: Model[] = [
       { label: "Vueltas de la rueda: 3", cat: 0, why: "se cuentan sin partes: es un entero." },
       { label: "Distancia: 12.5 cm", cat: 1, why: "tiene parte decimal." },
       { label: "¿Hay línea? sí", cat: 2, why: "solo puede ser sí o no: es un booleano." },
-      { label: "Nombre del robot: Chispa", cat: 3, why: "son letras: es texto." },
+      { label: "Nombre del robot: Rayo", cat: 3, why: "son letras: es texto." },
       { label: "Temperatura: 24.5 °C", cat: 1, why: "tiene parte decimal." },
       { label: "¿Botón presionado? no", cat: 2, why: "solo puede ser sí o no." },
       { label: "Obstáculos esquivados: 7", cat: 0, why: "se cuentan de uno en uno." },

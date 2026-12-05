@@ -233,7 +233,7 @@ export const KIDS_3: CurriculumLessonSpec[] = [
         explain: ["Sobre blanco, el sensor recibe mucha luz; sobre negro, poca.", "Comparando la lectura, el robot sabe dónde está."],
         science: "Blanco y negro reflejan cantidades muy distintas de infrarrojo: esa diferencia es lo que el robot usa.",
         example: "Si el sensor izquierdo ve negro, la línea está a la izquierda.",
-        sim: { engine: "kids-line-sensor", config: { white: 15, gray: 45, black: 85 }, instructions: "Pasea el sensor por el blanco, el gris y el negro. Luego mueve el umbral para que solo la cinta negra cuente como línea.", goal: "Chispa dice «línea» solo sobre la cinta negra.", modelNote: SENSOR_NOTE },
+        sim: { engine: "kids-line-sensor", config: { white: 15, gray: 45, black: 85 }, instructions: "Pasea el sensor por el blanco, el gris y el negro. Luego mueve el umbral para que solo la cinta negra cuente como línea.", goal: "Tu robot dice «línea» solo sobre la cinta negra.", modelNote: SENSOR_NOTE },
         experiment: NA_EXPERIMENT_DEF,
         check: mc(
           "El sensor da un número alto sobre negro. ¿Qué número esperas sobre blanco?",

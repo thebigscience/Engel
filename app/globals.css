@@ -51,9 +51,10 @@
 :root {
   color-scheme: light;
 
-  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial,
+  --font-sans: var(--font-eng-sans, ui-sans-serif), system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial,
     "Noto Sans", sans-serif;
-  --font-mono: ui-monospace, "Cascadia Code", "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+  --font-mono: var(--font-eng-mono, ui-monospace), "Cascadia Code", "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+  --font-display: var(--font-sans);
 
   --space-1: 4px;
   --space-2: 8px;
@@ -237,6 +238,125 @@
   --heat-2-fg: #07101f;
   --heat-3-bg: #84b9f3;
   --heat-3-fg: #07101f;
+}
+
+/* ==========================================================================
+   Experiencia Kids — «Taller de exploración»
+   Cielo tranquilo de fondo, papel cálido en las superficies y tinta azul marino. El color
+   fuerte se reserva para la acción principal y para la identidad de cada estación del mapa.
+   Tipografía redonda (Fredoka) en títulos y Lexend para leer.
+   ========================================================================== */
+[data-experience="kids"] {
+  --font-sans: var(--font-kids-body, ui-rounded), system-ui, "Segoe UI", Roboto, sans-serif;
+  --font-display: var(--font-kids-display, ui-rounded), var(--font-kids-body), system-ui, sans-serif;
+
+  --bg: #e3f2f6;
+  --surface: #fffdf8;
+  --surface-2: #f4f1e8;
+  --surface-3: #ebe6d8;
+  --border: #d9d3c2;
+  --border-strong: #b9b09a;
+  --text: #1c2a48;
+  --text-2: #445274;
+  --text-3: #55627f;
+  --action: #c4411d;
+  --action-hover: #a83515;
+  --on-action: #ffffff;
+  --link: #1d5fa8;
+  --accent-soft: #fff1c9;
+  --focus: #1d5fa8;
+  --success: #1f7a43;
+  --success-soft: #e2f4e8;
+  --warning: #8a4b00;
+  --warning-soft: #fff0d6;
+
+  /* Estaciones del mapa y familias de objetos */
+  --k-robots: #2b8fb3;
+  --k-mechanics: #d9822b;
+  --k-energy: #e9a90c;
+  --k-electronics: #2e9e5b;
+  --k-sensors: #7a5af8;
+  --k-code: #5b4bd6;
+  --k-track: #3d4b66;
+  --k-build: #c4411d;
+  --k-final: #e9a90c;
+
+  /* Ilustración Kids */
+  --k-ink: #1c2a48;
+  --k-paper: #fffdf8;
+  --k-sun: #ffc23d;
+  --k-sky: #bfe3ee;
+  --k-grass: #a7d46f;
+  --k-metal: #c9d3df;
+  --k-pcb: #2e9e5b;
+  --k-copper: #d08a3a;
+  --k-shadow: rgb(28 42 72 / 0.12);
+  --k-radius: 22px;
+}
+
+:root[data-theme="dark"] [data-experience="kids"] {
+  --bg: #12203a;
+  --surface: #1b2a48;
+  --surface-2: #22345a;
+  --surface-3: #2a3e69;
+  --border: #33497a;
+  --border-strong: #4a63a0;
+  --text: #f4f1e8;
+  --text-2: #c9d2e6;
+  --text-3: #aab5cf;
+  --action: #ff7a52;
+  --action-hover: #ff906e;
+  --on-action: #1c1206;
+  --link: #9cc9ff;
+  --accent-soft: #3a3320;
+  --focus: #9cc9ff;
+  --success: #6fd69a;
+  --success-soft: #173826;
+  --warning: #ffcf70;
+  --warning-soft: #3a2c12;
+  --k-ink: #f4f1e8;
+  --k-paper: #1b2a48;
+  --k-sky: #22345a;
+  --k-shadow: rgb(0 0 0 / 0.35);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:where(:not([data-theme="light"])) [data-experience="kids"] {
+    --bg: #12203a;
+    --surface: #1b2a48;
+    --surface-2: #22345a;
+    --surface-3: #2a3e69;
+    --border: #33497a;
+    --border-strong: #4a63a0;
+    --text: #f4f1e8;
+    --text-2: #c9d2e6;
+    --text-3: #aab5cf;
+    --action: #ff7a52;
+    --action-hover: #ff906e;
+    --on-action: #1c1206;
+    --link: #9cc9ff;
+    --accent-soft: #3a3320;
+    --focus: #9cc9ff;
+    --success: #6fd69a;
+    --success-soft: #173826;
+    --warning: #ffcf70;
+    --warning-soft: #3a2c12;
+    --k-ink: #f4f1e8;
+    --k-paper: #1b2a48;
+    --k-sky: #22345a;
+    --k-shadow: rgb(0 0 0 / 0.35);
+  }
+}
+
+[data-experience="kids"] {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+}
+
+[data-experience="kids"] :where(h1, h2, h3) {
+  font-family: var(--font-display);
+  letter-spacing: -0.005em;
 }
 
 /* Color de identidad de la ruta en contexto */
@@ -685,7 +805,8 @@ a.nav-link:hover {
 
 /* Escritorio: barra lateral fija */
 @media (min-width: 1024px) {
-  .shell {
+  /* El shell Kids no tiene barra lateral: usa su propio diseño (kids-shell.module.css). */
+  .shell:not([data-experience="kids"]) {
     display: grid;
     grid-template-columns: var(--sidebar-w) minmax(0, 1fr);
   }
@@ -2906,4 +3027,57 @@ a.task__title:hover {
 .help-list dd {
   margin: 0;
   color: var(--text-2);
+}
+
+/* ---------- Modo demostración: selector de experiencias ---------- */
+.demo-switch {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin-top: var(--space-2);
+}
+
+.demo-switch__label {
+  color: var(--text-3);
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+
+.demo-switch ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.demo-switch a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 0 12px;
+  border: 1px dashed var(--border-strong);
+  border-radius: 999px;
+  color: var(--text-2);
+  font-size: 0.875rem;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.demo-switch a:hover {
+  color: var(--text);
+  border-style: solid;
+}
+
+.demo-switch a[aria-current="true"] {
+  border-style: solid;
+  border-color: var(--text);
+  color: var(--text);
+  font-weight: 600;
+}
+
+/* Reproductor Kids: la barra de acción es fija abajo; al enfocar o desplazar a un control,
+   el navegador lo deja por encima de ella (teclado y lectores de pantalla incluidos). */
+html:has([data-track="kids"]) {
+  scroll-padding-bottom: 120px;
+  scroll-padding-top: 84px;
 }

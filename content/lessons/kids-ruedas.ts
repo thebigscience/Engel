@@ -33,7 +33,7 @@ export const kidsRuedas: LessonDefinition = {
         {
           kind: "mission",
           id: "m-volante",
-          question: "Chispa no tiene volante. ¿Cómo va a dar la vuelta?",
+          question: "Tu robot no tiene volante. ¿Cómo va a dar la vuelta?",
           illustration: "chispa-hello",
           companionLine: "Tengo dos ruedas y un motor en cada una. ¡Tú decides cómo giran!",
         },
@@ -42,7 +42,7 @@ export const kidsRuedas: LessonDefinition = {
     {
       id: "piezas",
       label: "Piezas",
-      title: "Lo que mueve a Chispa",
+      title: "Lo que mueve a tu robot",
       blocks: [
         {
           kind: "component-cards",
@@ -66,8 +66,8 @@ export const kidsRuedas: LessonDefinition = {
           id: "i-recto",
           interactive: "kids-wheels",
           config: { goal: "recto" },
-          instructions: "Haz que Chispa vaya derecho hacia adelante.",
-          goal: "Chispa va derecho hacia adelante.",
+          instructions: "Haz que tu robot vaya derecho hacia adelante.",
+          goal: "Tu robot va derecho hacia adelante.",
           modelNote: MODEL_NOTE,
           competencies: ["kids-ruedas"],
           hints: ["Las dos ruedas tienen que ir hacia adelante.", "Y las dos igual de rápido."],
@@ -82,7 +82,7 @@ export const kidsRuedas: LessonDefinition = {
         {
           kind: "prediction",
           id: "p-curva",
-          prompt: "La rueda izquierda va rápido y la derecha despacio. ¿Hacia dónde curva Chispa?",
+          prompt: "La rueda izquierda va rápido y la derecha despacio. ¿Hacia dónde curva tu robot?",
           options: [
             { id: "derecha", label: "Hacia la derecha" },
             { id: "izquierda", label: "Hacia la izquierda" },
@@ -96,8 +96,8 @@ export const kidsRuedas: LessonDefinition = {
           id: "i-curva",
           interactive: "kids-wheels",
           config: { goal: "curva-derecha" },
-          instructions: "Haz que Chispa haga una curva hacia la derecha.",
-          goal: "Chispa curva hacia la derecha.",
+          instructions: "Haz que tu robot haga una curva hacia la derecha.",
+          goal: "Tu robot curva hacia la derecha.",
           modelNote: MODEL_NOTE,
           competencies: ["kids-ruedas"],
           hints: ["Las dos ruedas van hacia adelante, pero no igual.", "La rueda de afuera de la curva va más rápido: aquí es la izquierda."],
@@ -114,8 +114,8 @@ export const kidsRuedas: LessonDefinition = {
           id: "i-gira",
           interactive: "kids-wheels",
           config: { goal: "gira-izquierda" },
-          instructions: "Haz que Chispa gire hacia la izquierda sin moverse de su lugar.",
-          goal: "Chispa gira en su lugar hacia la izquierda.",
+          instructions: "Haz que tu robot gire hacia la izquierda sin moverse de su lugar.",
+          goal: "Tu robot gira en su lugar hacia la izquierda.",
           modelNote: MODEL_NOTE,
           competencies: ["kids-ruedas"],
           hints: ["Si una rueda va adelante, la otra tiene que ir hacia atrás.", "Para girar a la izquierda, la rueda derecha va adelante y la izquierda atrás, igual de rápido."],
@@ -124,7 +124,7 @@ export const kidsRuedas: LessonDefinition = {
           kind: "text",
           id: "t-descubre",
           body: [
-            "Ruedas iguales: Chispa va derecho. Una rueda más lenta: Chispa curva hacia ese lado.",
+            "Ruedas iguales: tu robot va derecho. Una rueda más lenta: tu robot curva hacia ese lado.",
             "Una adelante y otra atrás: ¡gira en su lugar! Así giran los robots de competencia.",
           ],
         },
@@ -146,7 +146,7 @@ export const kidsRuedas: LessonDefinition = {
         {
           kind: "multiple-choice",
           id: "q-patina",
-          prompt: "¿En qué piso patinarían más las ruedas de Chispa?",
+          prompt: "¿En qué piso patinarían más las ruedas de tu robot?",
           options: [
             { id: "mojado", label: "Un piso liso y mojado", explain: "¡Sí! Casi no hay fricción: la rueda gira pero no empuja." },
             { id: "tapete", label: "Un tapete de goma", explain: "La goma se agarra bien: hay mucha fricción." },
@@ -165,10 +165,10 @@ export const kidsRuedas: LessonDefinition = {
         {
           kind: "multiple-choice",
           id: "q-derecha-rapida",
-          prompt: "La rueda derecha va más rápido que la izquierda. ¿Hacia dónde curva Chispa?",
+          prompt: "La rueda derecha va más rápido que la izquierda. ¿Hacia dónde curva tu robot?",
           options: [
             { id: "izquierda", label: "Hacia la izquierda", explain: "¡Correcto! Curva hacia el lado de la rueda lenta." },
-            { id: "derecha", label: "Hacia la derecha", explain: "Mira la rueda lenta: Chispa curva hacia ese lado." },
+            { id: "derecha", label: "Hacia la derecha", explain: "Mira la rueda lenta: tu robot curva hacia ese lado." },
             { id: "recto", label: "Sigue derecho", explain: "Solo va derecho si las dos ruedas van igual." },
           ],
           correct: ["izquierda"],
@@ -179,7 +179,7 @@ export const kidsRuedas: LessonDefinition = {
           id: "q-engrane",
           prompt: "Un engrane chico hace girar a uno grande. ¿Cómo gira la rueda?",
           options: [
-            { id: "fuerza", label: "Más despacio y con más fuerza", explain: "¡Sí! Eso necesita Chispa para subir una rampa." },
+            { id: "fuerza", label: "Más despacio y con más fuerza", explain: "¡Sí! Eso necesita tu robot para subir una rampa." },
             { id: "rapido", label: "Más rápido y con más fuerza", explain: "No se puede ganar las dos cosas: se cambia rapidez por fuerza." },
             { id: "igual", label: "Igual que el motor", explain: "Solo si los dos engranes tuvieran el mismo tamaño." },
           ],

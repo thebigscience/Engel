@@ -6,6 +6,8 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import { BrandMark, Icon, type IconName } from "@/components/icons";
 import { AutoSync } from "@/features/account/AutoSync";
 import { ThemeToggle } from "@/components/shell/ThemeToggle";
+import { DemoSwitcher } from "@/components/shell/DemoSwitcher";
+import { KidsShell } from "@/components/shell/KidsShell";
 import { ROUTES, type RouteId } from "@/content/routes";
 import { experienceOf, rememberRoute, routeForPath, useLocationSearch, useStoredRoute } from "@/lib/experience";
 
@@ -16,13 +18,6 @@ interface NavLink {
   /** Otras rutas que pertenecen a este espacio (para marcarlo como activo). */
   also?: string[];
 }
-
-/** Primaria: tres espacios. Simuladores, ejercicios y bitácora viven dentro de ellos. */
-const KIDS_NAV: NavLink[] = [
-  { href: "/?ruta=kids", label: "Inicio", icon: "home" },
-  { href: "/misiones", label: "Misiones", icon: "flag", also: ["/academia/kids", "/lecciones/kids-"] },
-  { href: "/mi-robot", label: "Mi robot", icon: "robot", also: ["/arena/kids"] },
-];
 
 /** Secundaria y preparatoria: cuatro espacios; las herramientas avanzadas viven dentro. */
 function engineeringNav(route: RouteId): NavLink[] {
@@ -67,7 +62,7 @@ export function AppShell({ children }: { children: ReactNode }) {
     if (!isCoach && pathname !== "/" && route !== stored) rememberRoute(route);
   }, [isCoach, pathname, route, stored]);
 
-  const nav = isCoach ? COACH_NAV : kids ? KIDS_NAV : engineeringNav(route);
+  const nav = isCoach ? COACH_NAV : engineeringNav(route);
   const home = isCoach ? "/coach" : `/?ruta=${route}`;
 
   useEffect(() => {
@@ -94,8 +89,17 @@ export function AppShell({ children }: { children: ReactNode }) {
 
   const close = () => setOpen(false);
 
+  // Primaria tiene su propio shell; durante una misión no hay navegación global.
+  if (!isCoach && kids) {
+    return (
+      <KidsShell pathname={pathname} immersive={pathname.startsWith("/lecciones/")}>
+        {children}
+      </KidsShell>
+    );
+  }
+
   return (
-    <div className="shell" data-drawer={open ? "open" : "closed"} data-mode={isCoach ? "coach" : "student"} data-experience={isCoach ? undefined : kids ? "kids" : "engineering"}>
+    <div className="shell" data-drawer={open ? "open" : "closed"} data-mode={isCoach ? "coach" : "student"} data-experience={isCoach ? undefined : "engineering"}>
       <a href="#contenido" className="skip-link">
         Saltar al contenido
       </a>
@@ -167,17 +171,7 @@ export function AppShell({ children }: { children: ReactNode }) {
               <Icon name="arrow-left" />
               <span>Vista de alumno</span>
             </Link>
-          ) : (
-            <Link
-              href="/coach"
-              className="nav-link"
-              aria-current={pathActive(pathname, "/coach") ? "page" : undefined}
-              onClick={close}
-            >
-              <Icon name="coach" />
-              <span>Panel del coach</span>
-            </Link>
-          )}
+          ) : null}
           <Link href="/ayuda" className="nav-link" aria-current={pathActive(pathname, "/ayuda") ? "page" : undefined} onClick={close}>
             <Icon name="info" />
             <span>Ayuda</span>
@@ -187,6 +181,7 @@ export function AppShell({ children }: { children: ReactNode }) {
             <span>Mi cuenta y ajustes</span>
           </Link>
           <ThemeToggle />
+          <DemoSwitcher current={isCoach ? null : route} coach={isCoach} onNavigate={close} />
           <AutoSync />
         </div>
       </aside>

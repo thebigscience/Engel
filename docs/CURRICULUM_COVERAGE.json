@@ -269,8 +269,8 @@
     {
       "id": "7-009",
       "element": "Reto práctico",
-      "present": 352,
-      "notApplicable": 47,
+      "present": 357,
+      "notApplicable": 42,
       "missing": 0
     },
     {
@@ -360,7 +360,7 @@
       "resource": "Constructor 3D de robots",
       "priority": "Muy alta",
       "status": "parcial",
-      "summary": "Constructor de robots por etapas: elige chasis, motores, driver, sensores y batería; comprueba compatibilidad con datos citados y entrega lista de materiales, cableado y pruebas por etapa. Kids arma a Chispa pieza por pieza.",
+      "summary": "Constructor de robots por etapas: elige chasis, motores, driver, sensores y batería; comprueba compatibilidad con datos citados y entrega lista de materiales, cableado y pruebas por etapa. Kids arma su robot pieza por pieza.",
       "where": [
         {
           "label": "Constructor de robots",
@@ -782,7 +782,7 @@
       "characteristic": "Explicaciones",
       "primaria": "Breves, concretas y con analogías",
       "secundaria": "Detalladas, técnicas y fundamentadas",
-      "kidsEvidence": "Explicaciones de 1 a 3 frases con analogías (Chispa, agua en tuberías, murciélago).",
+      "kidsEvidence": "Explicaciones de 1 a 3 frases con analogías (tu robot, agua en tuberías, murciélago).",
       "engineeringEvidence": "Explicación técnica, fundamento científico con unidades y supuestos, y ejemplo aplicado a un robot real.",
       "status": "integrado",
       "gaps": []
@@ -824,7 +824,7 @@
       "characteristic": "Mecánica",
       "primaria": "Construcción guiada",
       "secundaria": "Diseño, cálculos y fabricación",
-      "kidsEvidence": "Capítulo «Arma tu robot»: construcción guiada pieza por pieza y Chispa que gana piezas.",
+      "kidsEvidence": "Capítulo «Arma tu robot»: construcción guiada pieza por pieza: tu robot gana piezas en cada misión.",
       "engineeringEvidence": "Dimensionamiento de torque, trenes de engranes, tracción, estabilidad, tolerancias y tiempo de impresión 3D.",
       "status": "parcial",
       "gaps": [
@@ -856,7 +856,7 @@
       "characteristic": "Retroalimentación",
       "primaria": "Inmediata, visual y sencilla",
       "secundaria": "Diagnóstico técnico de errores",
-      "kidsEvidence": "Retroalimentación inmediata y visual: «¡Meta lograda!», el LED que enciende o el robot que choca; Chispa celebra cada misión.",
+      "kidsEvidence": "Retroalimentación inmediata y visual: «¡Meta lograda!», el LED que enciende o el robot que choca; la mascota celebra cada misión.",
       "engineeringEvidence": "Diagnóstico de errores frecuentes: las comprobaciones numéricas reconocen respuestas equivocadas típicas y explican la causa.",
       "status": "integrado",
       "gaps": []
@@ -1436,9 +1436,8 @@
         "kids"
       ],
       "unit": "kids 1",
-      "present": 11,
+      "present": 12,
       "notApplicable": [
-        "7-009",
         "7-011",
         "7-012"
       ],
@@ -1503,9 +1502,8 @@
         "kids"
       ],
       "unit": "kids 1",
-      "present": 11,
+      "present": 12,
       "notApplicable": [
-        "7-009",
         "7-011",
         "7-012"
       ],
@@ -1658,9 +1656,8 @@
         "kids"
       ],
       "unit": "kids 1",
-      "present": 11,
+      "present": 12,
       "notApplicable": [
-        "7-009",
         "7-011",
         "7-012"
       ],
@@ -2453,10 +2450,9 @@
         "kids"
       ],
       "unit": "kids 2",
-      "present": 10,
+      "present": 11,
       "notApplicable": [
         "7-007",
-        "7-009",
         "7-011",
         "7-012"
       ],
@@ -2544,10 +2540,9 @@
         "kids"
       ],
       "unit": "kids 2",
-      "present": 11,
+      "present": 12,
       "notApplicable": [
         "7-007",
-        "7-009",
         "7-011"
       ],
       "missing": [],

@@ -135,6 +135,7 @@ export function validateLesson(lesson: LessonDefinition, knownLessonIds: Readonl
           for (const c of block.correct) if (!block.options.some((o) => o.id === c)) err(where, `respuesta correcta inexistente: ${c}`);
           if (block.correct.length === block.options.length) err(where, "todas las opciones son correctas");
           for (const o of block.options) if (!o.explain.trim()) err(where, `opción sin explicación: ${o.id}`);
+          if (block.variant === "visual") for (const o of block.options) if (!o.illustration) err(where, `variante visual sin ilustración en la opción: ${o.id}`);
           break;
         }
         case "prediction":

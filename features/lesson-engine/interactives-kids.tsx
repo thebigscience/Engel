@@ -82,7 +82,7 @@ export function KidsWheels({ block }: { block: InteractiveBlock }) {
       respond(
         block,
         { kind: "interactive", value: { achieved: ok, summary: `izq:${left};der:${right};mov:${motion}` } },
-        { correct: ok, message: ok ? `¡Sí! Chispa ${MOTION_NAMES[motion]}.` : `Chispa ${MOTION_NAMES[motion]}. Prueba otra combinación.` },
+        { correct: ok, message: ok ? `¡Sí! Tu robot ${MOTION_NAMES[motion]}.` : `Tu robot ${MOTION_NAMES[motion]}. Prueba otra combinación.` },
       );
       if (ok) simEvent(block, "simulator_experiment_completed", { left, right });
     };
@@ -125,7 +125,7 @@ export function KidsWheels({ block }: { block: InteractiveBlock }) {
 
   return (
     <div className={styles.senseLab}>
-      <svg viewBox="0 0 320 300" className={styles.senseSvg} role="img" aria-label={result ? `Chispa ${MOTION_NAMES[result]}.` : "Tapete con Chispa en el centro, mirando hacia arriba."}>
+      <svg viewBox="0 0 320 300" className={styles.senseSvg} role="img" aria-label={result ? `Tu robot ${MOTION_NAMES[result]}.` : "Tapete con tu robot en el centro, mirando hacia arriba."}>
         <rect x={10} y={10} width={300} height={280} rx={16} className={styles.mat} />
         {d ? <path d={d} className={styles.trail} /> : null}
         <g transform={`translate(${X(pose.x)} ${Y(pose.y)}) rotate(${(-pose.theta * 180) / Math.PI + 90})`}>
@@ -145,8 +145,8 @@ export function KidsWheels({ block }: { block: InteractiveBlock }) {
       <p className={styles.circuitStatus} role="status">
         {result
           ? result === goal
-            ? `¡Lo lograste! Chispa ${MOTION_NAMES[result]}.`
-            : `Chispa ${MOTION_NAMES[result]}. Esa no es la misión: prueba otra combinación.`
+            ? `¡Lo lograste! Tu robot ${MOTION_NAMES[result]}.`
+            : `Tu robot ${MOTION_NAMES[result]}. Esa no es la misión: prueba otra combinación.`
           : achieved
             ? "Ya lo lograste. Puedes seguir probando."
             : "Elige cómo gira cada rueda y pulsa Probar."}
@@ -180,7 +180,7 @@ export function KidsLineSensor({ block }: { block: InteractiveBlock }) {
     respond(
       block,
       { kind: "interactive", value: { achieved: res.ok, summary: `umbral:${threshold}` } },
-      { correct: res.ok, message: res.ok ? "¡Chispa ya distingue la línea!" : "Chispa se confunde con alguna superficie." },
+      { correct: res.ok, message: res.ok ? "¡Tu robot ya distingue la línea!" : "Tu robot se confunde con alguna superficie." },
     );
     if (res.ok) simEvent(block, "simulator_experiment_completed", { threshold });
   }
@@ -221,7 +221,7 @@ export function KidsLineSensor({ block }: { block: InteractiveBlock }) {
           <span className={styles.sensorThreshold} style={{ left: `${threshold}%` }} />
         </div>
         <p className={styles.sensorText}>
-          Lee <strong>{reading}</strong> · Chispa dice: <strong>{saysLine ? "¡Línea!" : "Piso"}</strong>
+          Lee <strong>{reading}</strong> · tu robot dice: <strong>{saysLine ? "¡Línea!" : "Piso"}</strong>
         </p>
       </div>
 
@@ -250,7 +250,7 @@ export function KidsLineSensor({ block }: { block: InteractiveBlock }) {
         <ul className={styles.sensorChecks}>
           {checked.cases.map((c) => (
             <li key={c.surface} data-right={c.right}>
-              {SURFACE_NAMES[c.surface]}: Chispa dice «{c.saysLine ? "línea" : "piso"}» · {c.right ? "bien" : "se equivoca"}
+              {SURFACE_NAMES[c.surface]}: tu robot dice «{c.saysLine ? "línea" : "piso"}» · {c.right ? "bien" : "se equivoca"}
             </li>
           ))}
         </ul>

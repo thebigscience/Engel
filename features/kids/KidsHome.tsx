@@ -1,66 +1,126 @@
 "use client";
 
 /**
- * Inicio Kids: solo lo necesario para empezar. La siguiente misión con su ilustración (Chispa),
- * el objetivo en una frase, un botón principal y el progreso de forma discreta.
- * El recorrido completo vive en Misiones; el robot y la bitácora, en Mi robot.
+ * Inicio Kids: la siguiente misión domina la pantalla, con la escena de su estación (o la
+ * ilustración propia de la misión), una frase de objetivo y un solo botón. Debajo, de forma
+ * discreta, el avance en el mapa y las piezas de tu robot. Chispa, la mascota, acompaña con una
+ * frase corta; el robot que se construye es «tu robot».
  */
 import Link from "next/link";
-import { CHAPTERS, STATIONS } from "./missions";
+import type { CSSProperties } from "react";
+import { Illustration } from "@/features/lesson-engine/illustrations";
+import { Mascot } from "@/features/mascot/Mascot";
+import { ACTIVE_MASCOT } from "@/content/mascot";
+import { CHAPTERS, PARTS, PLACE_COLOR, STATIONS } from "./missions";
 import { Chispa } from "./Chispa";
+import { PlaceGlyph, PlaceScene } from "./places";
 import { useAvatarColor, useKidsProgress } from "./useKidsProgress";
-import styles from "./kids.module.css";
+import s from "./home.module.css";
 
 export function KidsHome() {
   const { hydrated, statuses, next, parts, done, total } = useKidsProgress();
   const color = useAvatarColor();
   const station = next >= 0 ? STATIONS[next] : undefined;
-  const chapterIdx = station ? CHAPTERS.findIndex((c) => c.code === station.chapter) : -1;
-  const chapter = chapterIdx >= 0 ? CHAPTERS[chapterIdx] : undefined;
+  const chapterIdx = station ? CHAPTERS.findIndex((c) => c.code === station.chapter) : CHAPTERS.length - 1;
+  const chapter = CHAPTERS[chapterIdx] ?? CHAPTERS[0]!;
   const inProgress = next >= 0 && statuses[next] === "en-curso";
+  const ownArt = station?.illustration && station.illustration !== "chispa-hello" ? station.illustration : undefined;
+  const missionInChapter = station ? chapter.stations.findIndex((x) => x.id === station.id) + 1 : 0;
+
+  const line = !hydrated
+    ? "Un momento…"
+    : !station
+      ? "¡Terminaste todas las misiones! Puedes repasar cualquiera o probar tu robot."
+      : inProgress
+        ? "¡Vamos a terminarla! Sigue donde te quedaste."
+        : done === 0
+          ? `¡Hola! Soy ${ACTIVE_MASCOT.name}. Te acompaño mientras construyes tu robot. ¿Empezamos?`
+          : "¡Bien hecho! Esta es tu siguiente misión.";
 
   return (
-    <div className={styles.home} data-route="kids">
-      <section className={styles.hero} aria-labelledby="kids-title">
-        <div className={styles.robot}>
-          <Chispa parts={parts} size={210} wave color={color.value} title="Chispa, tu robot" />
+    <div className={s.page} data-route="kids" style={{ "--place": PLACE_COLOR[chapter.kind] } as CSSProperties}>
+      <section className={s.hero} aria-labelledby="kids-title">
+        <div className={s.art}>
+          {ownArt ? (
+            <div className={s.ownArt}>
+              <Illustration id={ownArt} />
+            </div>
+          ) : (
+            <PlaceScene kind={chapter.kind} />
+          )}
         </div>
-        <div className={styles.heroText}>
-          <p className={styles.kicker}>{chapter ? `Capítulo ${chapterIdx + 1}: ${chapter.title}` : "Todas las misiones"}</p>
-          <h1 id="kids-title" className={styles.title}>
-            {!hydrated ? "Cargando tu misión…" : station ? station.title : "¡Terminaste todas las misiones!"}
-          </h1>
-          {station ? <p className={styles.goal}>{station.goal}</p> : null}
-          <p className={styles.bubble}>
-            {!hydrated
-              ? "Un momento…"
-              : station
-                ? inProgress
-                  ? "¡Vamos a terminarla! Sigue donde te quedaste."
-                  : done === 0
-                    ? "¡Hola! Soy Chispa. Cada misión me enseña algo nuevo. ¿Empezamos?"
-                    : "¡Bien hecho! Esta es tu siguiente misión."
-                : "Ya puedes repasar cualquier misión o mejorar tu robot en Mi robot."}
+        <div className={s.text}>
+          <p className={s.place}>
+            <PlaceGlyph kind={chapter.kind} size={30} />
+            <span>
+              {chapter.place}
+              {station ? <span className={s.placeStep}>, misión {missionInChapter} de {chapter.stations.length}</span> : null}
+            </span>
           </p>
+          <h1 id="kids-title" className={s.title}>
+            {!hydrated ? "Preparando tu misión…" : station ? station.title : "¡Recorrido completo!"}
+          </h1>
+          {station ? <p className={s.goal}>{station.goal}</p> : null}
           {station ? (
-            <Link href={station.href} className={styles.cta}>
-              {inProgress ? "Continuar misión" : "Empezar misión"}
-              <span className={styles.ctaSub}>{station.minutes ? `Unos ${station.minutes} minutos` : station.unit}</span>
+            <Link href={station.href} className={s.cta}>
+              <span>{inProgress ? "Continuar misión" : "Empezar misión"}</span>
+              <span className={s.ctaSub}>{station.minutes ? `Unos ${station.minutes} minutos` : station.unit}</span>
             </Link>
           ) : (
-            <Link href="/misiones" className={styles.cta}>
-              Ver mis misiones
+            <Link href="/misiones" className={s.cta}>
+              <span>Ver mis misiones</span>
             </Link>
           )}
-          <p className={styles.count}>
-            {done} de {total} misiones logradas ·{" "}
-            <Link href="/misiones" className={styles.quietLink}>
-              Ver el mapa
-            </Link>
-          </p>
+          <div className={s.companion}>
+            <Mascot mood={inProgress ? "ayuda" : done === 0 ? "saludo" : "celebracion"} size={64} />
+            <p className={s.bubble}>{line}</p>
+          </div>
         </div>
       </section>
-      <p className={styles.note}>Tu avance se guarda solo en este navegador.</p>
+
+      <div className={s.secondary}>
+        <section className={s.card} aria-labelledby="kids-mapa">
+          <h2 id="kids-mapa" className={s.cardTitle}>
+            Tu recorrido
+          </h2>
+          <ol className={s.stops} aria-label="Estaciones del recorrido">
+            {CHAPTERS.map((c, i) => {
+              const n = c.stations.filter((x) => statuses[STATIONS.indexOf(x)] === "completada").length;
+              const state = n === c.stations.length ? "done" : i === chapterIdx ? "here" : "ahead";
+              return (
+                <li key={c.code} data-state={state} style={{ "--place": PLACE_COLOR[c.kind] } as CSSProperties} title={c.place}>
+                  <span className={s.srOnly}>
+                    {c.place}: {n} de {c.stations.length}
+                  </span>
+                </li>
+              );
+            })}
+          </ol>
+          <p className={s.count}>
+            {done} de {total} misiones logradas
+          </p>
+          <Link href="/misiones" className={s.cardLink}>
+            Ver el mapa
+          </Link>
+        </section>
+
+        <section className={s.card} aria-labelledby="kids-robot">
+          <div className={s.robotRow}>
+            <Chispa parts={parts} size={84} color={color.value} />
+            <div>
+              <h2 id="kids-robot" className={s.cardTitle}>
+                Tu robot
+              </h2>
+              <p className={s.count}>
+                {parts.length} de {PARTS.length} piezas ganadas
+              </p>
+            </div>
+          </div>
+          <Link href="/mi-robot" className={s.cardLink}>
+            Ver mi robot
+          </Link>
+        </section>
+      </div>
     </div>
   );
 }

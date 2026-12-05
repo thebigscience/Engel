@@ -33,14 +33,43 @@ async function fits(page: Page, where: string) {
 
 const sidebar = (page: Page) => page.getByRole("complementary", { name: "Navegación principal" });
 
+/** Kids usa su propio shell: pestañas arriba (o abajo en teléfono) en lugar del menú lateral. */
+async function isKids(page: Page): Promise<boolean> {
+  return (await page.locator('.shell[data-experience="kids"]').count()) > 0;
+}
+
+async function kidsNav(page: Page) {
+  const top = page.getByRole("navigation", { name: "Navegación principal", exact: true });
+  return (await top.isVisible()) ? top : page.getByRole("navigation", { name: "Navegación principal (inferior)" });
+}
+
 /** Abre el menú en móvil y tableta, sigue un enlace de la navegación principal. */
 async function goNav(page: Page, name: string) {
+  if (await isKids(page)) {
+    await (await kidsNav(page)).getByRole("link", { name, exact: true }).click();
+    return;
+  }
   const menu = page.getByRole("button", { name: "Abrir menú" });
   if (await menu.isVisible()) await menu.click();
   await sidebar(page).getByRole("link", { name, exact: true }).click();
 }
 
+/** Selector de experiencias del modo demostración (sin cuenta): fuera de la navegación principal. */
+async function goDemo(page: Page, name: string) {
+  if (await isKids(page)) {
+    await page.getByRole("button", { name: "Más", exact: true }).click();
+  } else {
+    const menu = page.getByRole("button", { name: "Abrir menú" });
+    if (await menu.isVisible()) await menu.click();
+  }
+  await page.getByRole("navigation", { name: /Modo demostración/ }).getByRole("link", { name, exact: true }).click();
+}
+
 async function primaryNav(page: Page): Promise<string[]> {
+  if (await isKids(page)) {
+    const names = await (await kidsNav(page)).getByRole("link").allInnerTexts();
+    return names.map((n) => n.trim()).filter(Boolean);
+  }
   const menu = page.getByRole("button", { name: "Abrir menú" });
   const opened = await menu.isVisible();
   if (opened) await menu.click();
@@ -53,8 +82,9 @@ test.describe.configure({ mode: "parallel" });
 
 test("Persona 1 · primaria sin conocimientos: elige Kids, empieza una misión y la retoma", async ({ page }, info) => {
   const errors = trackErrors(page);
+  // Sin cuenta (modo demostración) un adulto elige la experiencia; un alumno con cuenta no la elige.
   await page.goto("/");
-  await page.getByRole("main").getByRole("link", { name: "Kids", exact: true }).click();
+  await goDemo(page, "Kids");
   await expect(page).toHaveURL(/ruta=kids/);
 
   // Tres espacios y una sola acción principal.
@@ -78,7 +108,9 @@ test("Persona 1 · primaria sin conocimientos: elige Kids, empieza una misión y
 
   await goNav(page, "Misiones");
   await expect(page.getByRole("heading", { level: 1, name: "Tus misiones" })).toBeVisible();
-  await expect(page.locator("details[open]")).toHaveCount(1);
+  // Una estación elegida (la actual) y su panel con la siguiente misión marcada.
+  await expect(page.getByRole("list", { name: "Estaciones del recorrido" }).getByRole("button", { pressed: true })).toHaveCount(1);
+  await expect(page.locator('#capitulo [aria-current="step"]')).toHaveCount(1);
   await fits(page, "misiones");
   await shot(page, info, "p1-misiones");
 
@@ -95,13 +127,13 @@ test("Persona 2 · primaria que ya programa con bloques: arena de bloques y bit�
   await page.goto("/?ruta=kids");
   await goNav(page, "Misiones");
   // Puede ver capítulos más adelante sin perder de vista la misión actual.
-  const chapter = page.locator("details").filter({ hasText: "Piensa como robot" });
-  await chapter.locator("summary").click();
-  await expect(chapter.getByRole("link").first()).toBeVisible();
+  await page.getByRole("button", { name: /Taller de órdenes/ }).click();
+  await expect(page.getByRole("heading", { level: 2, name: "Piensa como robot" })).toBeVisible();
+  await expect(page.getByRole("list", { name: "Misiones de Taller de órdenes" }).getByRole("link").first()).toBeVisible();
   await shot(page, info, "p2-capitulo");
 
   await goNav(page, "Mi robot");
-  await page.getByRole("link", { name: "Pon a prueba a Chispa con bloques" }).click();
+  await page.getByRole("link", { name: "Pon a prueba tu robot con bloques" }).click();
   await expect(page).toHaveURL(/\/arena\/kids$/);
   const block = (name: string) => page.getByRole("group", { name: /Bloques disponibles/ }).getByRole("button", { name, exact: true });
   await expect(async () => {
@@ -251,7 +283,8 @@ test("Persona 6 · preparatoria avanzado: especializaciones y límites declarado
 test("Persona 7 · coach: panel del equipo, vista de tabla y ayuda", async ({ page }, info) => {
   const errors = trackErrors(page);
   await page.goto("/?ruta=line");
-  await goNav(page, "Panel del coach");
+  // El alumno ya no ve el enlace al panel; en modo demostración se llega desde el selector.
+  await goDemo(page, "Coach");
   await expect(page).toHaveURL(/\/coach$/);
   await expect(page.getByLabel("Equipo", { exact: true })).toBeVisible();
   await fits(page, "coach");

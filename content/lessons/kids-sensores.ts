@@ -4,7 +4,7 @@ import type { LessonDefinition } from "@/lib/lessons/types";
  * Kids · Unidad 5 · Sensores: luz y reflexión, umbral, detección de obstáculos.
  * El alumno pasea un sensor de línea sobre el tapete, lee cuánto «oscuro» ve y elige el
  * umbral que separa la cinta negra del piso (incluida una mancha gris que engaña). Después
- * programa a Chispa para que decida por sí misma si hay camino (Arena Kids, nivel k5).
+ * programa su robot para que decida por sí mismo si hay camino (Arena Kids, nivel k5).
  */
 const SENSOR_NOTE =
   "Las lecturas (15 en blanco, 45 en gris y 85 en negro) son de ejemplo: cada sensor y cada tapete dan números distintos. Por eso los robots de verdad se calibran midiendo. En la orilla de la cinta la lectura cambia poco a poco.";
@@ -35,7 +35,7 @@ export const kidsSensores: LessonDefinition = {
         {
           kind: "mission",
           id: "m-linea",
-          question: "Chispa quiere seguir la línea negra. ¿Cómo sabe dónde está?",
+          question: "Tu robot quiere seguir la línea negra. ¿Cómo sabe dónde está?",
           illustration: "line-follow",
           companionLine: "Tengo un ojito que mira el piso. ¡Ayúdame a entender lo que ve!",
         },
@@ -78,7 +78,7 @@ export const kidsSensores: LessonDefinition = {
           interactive: "kids-line-sensor",
           config: { white: 15, gray: 45, black: 85 },
           instructions: "Pasea el sensor por el blanco, el gris y el negro. Luego mueve el umbral para que solo la cinta negra cuente como línea.",
-          goal: "Chispa dice «línea» solo sobre la cinta negra.",
+          goal: "Tu robot dice «línea» solo sobre la cinta negra.",
           modelNote: SENSOR_NOTE,
           competencies: ["kids-sensor-luz"],
           hints: ["Anota cuánto lee el sensor en cada color.", "El umbral tiene que quedar entre la mancha gris y la cinta negra.", "Prueba con 65: está a la mitad entre 45 y 85."],
@@ -98,15 +98,15 @@ export const kidsSensores: LessonDefinition = {
         {
           kind: "text",
           id: "t-distancia",
-          body: ["Otro sensor mira hacia adelante y avisa si hay una pared. Con él, Chispa puede decidir sola qué hacer."],
+          body: ["Otro sensor mira hacia adelante y avisa si hay una pared. Con él, tu robot puede decidir solo qué hacer."],
         },
         {
           kind: "interactive",
           id: "i-camino",
           interactive: "kids-blocks",
           config: { level: "k5-sensor" },
-          instructions: "Usa «Si hay camino» dentro de «Repetir hasta la meta» para que Chispa encuentre la salida.",
-          goal: "Chispa llega a la bandera.",
+          instructions: "Usa «Si hay camino» dentro de «Repetir hasta la meta» para que tu robot encuentre la salida.",
+          goal: "Tu robot llega a la bandera.",
           modelNote: BLOCKS_NOTE,
           competencies: ["kids-obstaculo"],
           hints: [
@@ -124,11 +124,11 @@ export const kidsSensores: LessonDefinition = {
         {
           kind: "multiple-choice",
           id: "q-lee-70",
-          prompt: "El umbral es 50 y el sensor lee 70. ¿Qué dice Chispa?",
+          prompt: "El umbral es 50 y el sensor lee 70. ¿Qué dice tu robot?",
           options: [
             { id: "linea", label: "¡Línea!", explain: "¡Sí! 70 es más oscuro que 50." },
             { id: "piso", label: "Piso", explain: "70 es mayor que 50: es más oscuro que el umbral." },
-            { id: "nada", label: "No sabe", explain: "Con un umbral, Chispa siempre decide: línea o piso." },
+            { id: "nada", label: "No sabe", explain: "Con un umbral, tu robot siempre decide: línea o piso." },
           ],
           correct: ["linea"],
           competencies: ["kids-sensor-luz"],
@@ -138,9 +138,9 @@ export const kidsSensores: LessonDefinition = {
           id: "q-umbral-bajo",
           prompt: "¿Qué pasa si el umbral es muy bajo, por ejemplo 20?",
           options: [
-            { id: "gris", label: "La mancha gris parece línea", explain: "¡Correcto! Chispa se iría siguiendo la mancha." },
-            { id: "nada", label: "No pasa nada", explain: "Prueba 20 en el tapete: mira qué dice Chispa sobre el gris." },
-            { id: "ciego", label: "Chispa ya no ve la línea negra", explain: "La negra sí la ve; el problema es que también «ve» línea donde no la hay." },
+            { id: "gris", label: "La mancha gris parece línea", explain: "¡Correcto! Tu robot se iría siguiendo la mancha." },
+            { id: "nada", label: "No pasa nada", explain: "Prueba 20 en el tapete: mira qué dice tu robot sobre el gris." },
+            { id: "ciego", label: "Tu robot ya no ve la línea negra", explain: "La negra sí la ve; el problema es que también «ve» línea donde no la hay." },
           ],
           correct: ["gris"],
           competencies: ["kids-sensor-luz"],
@@ -155,7 +155,7 @@ export const kidsSensores: LessonDefinition = {
         {
           kind: "robot-link",
           id: "r-sensores",
-          title: "¡Chispa ya tiene ojos para la línea!",
+          title: "¡Tu robot ya tiene ojos para la línea!",
           body: "Los robots de verdad llevan varios sensores en fila debajo del frente. Antes de cada carrera se miden el piso y la línea para elegir el umbral.",
           reward: { part: "sensors", label: "Sensores de línea" },
         },

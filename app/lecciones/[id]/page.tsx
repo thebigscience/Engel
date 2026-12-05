@@ -21,6 +21,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function LessonPage({ params }: Props) {
   const { id } = await params;
-  if (!getLesson(id)) notFound();
-  return <LessonPlayer lessonId={id} />;
+  const lesson = getLesson(id);
+  if (!lesson) notFound();
+  // La lección se resuelve en el servidor: el cliente no descarga el catálogo completo.
+  return <LessonPlayer lesson={lesson} />;
 }

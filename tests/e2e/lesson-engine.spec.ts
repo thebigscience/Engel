@@ -35,12 +35,14 @@ test("Kids: inicio, mapa de misiones, misión completa, reanudación y recompens
   // Misiones: capítulos con estaciones, no una lista larga de conceptos.
   await page.getByRole("link", { name: "Ver el mapa" }).click();
   await expect(page.getByRole("heading", { level: 1, name: "Tus misiones" })).toBeVisible();
-  await expect(page.locator("details[open]")).toHaveCount(1);
+  // Una estación elegida (la actual) y su panel con la siguiente misión marcada.
+  await expect(page.getByRole("list", { name: "Estaciones del recorrido" }).getByRole("button", { pressed: true })).toHaveCount(1);
+  await expect(page.locator('#capitulo [aria-current="step"]')).toHaveCount(1);
   await noHorizontalScroll(page, "mapa kids");
   await shot(page, p, "kids-mapa");
 
   await page.goto("/lecciones/kids-circuito-cerrado");
-  await expect(page.getByRole("heading", { level: 1, name: "Enciende los ojos de Chispa" })).toBeVisible();
+  await expect(page.getByRole("heading", { level: 1, name: "Enciende los ojos de tu robot" })).toBeVisible();
   await noHorizontalScroll(page, "misión kids");
   await next(page).click(); // Misión
   await next(page).click(); // Piezas
@@ -93,7 +95,7 @@ test("Kids: inicio, mapa de misiones, misión completa, reanudación y recompens
   await next(page).click();
 
   await page.getByRole("button", { name: "Terminar misión" }).click();
-  await expect(page.getByRole("img", { name: "Chispa con sus piezas nuevas" })).toBeVisible();
+  await expect(page.getByRole("img", { name: "Tu robot con su pieza nueva" })).toBeVisible();
   await shot(page, p, "kids-recompensa");
 
   await page.goto("/?ruta=kids");

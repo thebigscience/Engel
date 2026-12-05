@@ -54,23 +54,23 @@ test("Kids 4: ir derecho, curvar y girar en su lugar eligiendo cada rueda", asyn
   // Derecho: una combinación equivocada da retroalimentación y no desbloquea.
   await expect(next(page)).toBeDisabled();
   await drive(page, "Adelante rápido", "Adelante");
-  await expect(page.getByText("Chispa hace una curva hacia la derecha. Esa no es la misión")).toBeVisible();
+  await expect(page.getByText("Tu robot hace una curva hacia la derecha. Esa no es la misión")).toBeVisible();
   await expect(next(page)).toBeDisabled();
   await drive(page, "Adelante", "Adelante");
-  await expect(page.getByText("¡Lo lograste! Chispa va derecho hacia adelante.")).toBeVisible();
+  await expect(page.getByText("¡Lo lograste! Tu robot va derecho hacia adelante.")).toBeVisible();
   await noHorizontalScroll(page, "ruedas: derecho");
   await clickCentered(next(page));
 
   // Curva: primero se predice, luego se comprueba.
   await predict(page, "Hacia la derecha");
   await drive(page, "Adelante rápido", "Adelante");
-  await expect(page.getByText("¡Lo lograste! Chispa hace una curva hacia la derecha.")).toBeVisible();
+  await expect(page.getByText("¡Lo lograste! Tu robot hace una curva hacia la derecha.")).toBeVisible();
   await shot(page, info.project.name, "kids-ruedas-curva");
   await clickCentered(next(page));
 
   // Girar en su lugar.
   await drive(page, "Atrás", "Adelante");
-  await expect(page.getByText("¡Lo lograste! Chispa gira en su lugar hacia la izquierda.")).toBeVisible();
+  await expect(page.getByText("¡Lo lograste! Tu robot gira en su lugar hacia la izquierda.")).toBeVisible();
   await expect(next(page)).toBeEnabled();
   expect(errors).toEqual([]);
 });
@@ -95,7 +95,7 @@ test("Kids 5: medir el tapete y elegir el umbral que separa la línea del piso",
   // Umbral bajo: la mancha gris se confunde con la línea.
   await threshold.fill("20");
   await clickCentered(page.getByRole("button", { name: "Probar umbral" }));
-  await expect(page.getByText("Mancha gris: Chispa dice «línea» · se equivoca")).toBeVisible();
+  await expect(page.getByText("Mancha gris: tu robot dice «línea» · se equivoca")).toBeVisible();
   await expect(next(page)).toBeDisabled();
 
   await threshold.fill("65");
@@ -127,7 +127,7 @@ test("Kids 3: pines de entrada y salida, y un semáforo con el botón del peató
   test.setTimeout(90_000);
   const errors = trackErrors(page);
   await page.goto("/lecciones/kids-arduino-semaforo");
-  await expect(page.getByRole("heading", { level: 1, name: "El semáforo de Chispa" })).toBeVisible();
+  await expect(page.getByRole("heading", { level: 1, name: "El semáforo de tu robot" })).toBeVisible();
   await next(page).click();
   await next(page).click();
 

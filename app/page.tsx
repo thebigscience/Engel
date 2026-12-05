@@ -5,7 +5,7 @@ import { NextMissionCard, RouteProgressSummary } from "@/components/progress/Les
 import { RememberRoute } from "@/components/shell/RememberRoute";
 import { EmptyState } from "@/components/ui";
 import { KidsHome } from "@/features/kids/KidsHome";
-import { ROUTE_IDS, ROUTES, firstParam, isRouteId, type RouteId } from "@/content/routes";
+import { ROUTES, firstParam, isRouteId, type RouteId } from "@/content/routes";
 
 const DEFAULT_ROUTE: RouteId = "line";
 
@@ -24,9 +24,6 @@ export default async function HomePage({
     return (
       <>
         {remember}
-        <div className="kids-switch">
-          <RouteSwitch current={routeId} />
-        </div>
         <KidsHome />
       </>
     );
@@ -42,7 +39,6 @@ export default async function HomePage({
       {remember}
       <section className="hero" aria-labelledby="hero-title">
         <div className="hero__text">
-          <RouteSwitch current={routeId} />
           <p className="eyebrow">
             {route.audience} · {route.lessonLength}
           </p>
@@ -65,26 +61,6 @@ export default async function HomePage({
         <RobotBlueprint />
         <figcaption>Plano ilustrativo del robot de la ruta.</figcaption>
       </figure>
-    </div>
-  );
-}
-
-function RouteSwitch({ current }: { current: RouteId }) {
-  return (
-    <div className="route-switch" role="group" aria-label="Elegir ruta de aprendizaje">
-      {ROUTE_IDS.map((id) => (
-        <Link
-          key={id}
-          href={`/?ruta=${id}`}
-          scroll={false}
-          className="route-switch__item"
-          data-route={id}
-          aria-current={id === current ? "true" : undefined}
-        >
-          <span className="route-dot" aria-hidden="true" />
-          {ROUTES[id].short}
-        </Link>
-      ))}
     </div>
   );
 }

@@ -2,11 +2,11 @@
 /**
  * Con sesión iniciada sincroniza al entrar y 3 s después de cada cambio local.
  * Sin Supabase configurado no hace nada: el progreso sigue solo en el navegador.
+ * El módulo de sincronización se carga solo cuando hay sesión.
  */
 import { useEffect } from "react";
 import { getSupabase, useSession } from "@/lib/supabase/client";
 import { subscribeStorage } from "@/lib/storage";
-import { syncAll } from "@/lib/sync/sync";
 import { setSyncState } from "./sync-store";
 
 let inFlight = false;
@@ -20,6 +20,9 @@ export async function runSync(): Promise<void> {
   inFlight = true;
   setSyncState({ running: true });
   try {
+    // Importación diferida: la sincronización arrastra el catálogo de lecciones y solo hace
+    // falta con sesión iniciada (antes se descargaba en todas las rutas).
+    const { syncAll } = await import("@/lib/sync/sync");
     setSyncState({ last: await syncAll(client, userId) });
   } finally {
     inFlight = false;

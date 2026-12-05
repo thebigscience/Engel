@@ -2,7 +2,7 @@ import type { LessonDefinition } from "@/lib/lessons/types";
 
 /**
  * Kids · Unidad 2 · Pensamiento computacional: secuencia y repetición.
- * El alumno programa a Chispa con bloques (intérprete simulators/blocks.ts): primero una
+ * El alumno programa su robot con bloques (intérprete simulators/blocks.ts): primero una
  * línea recta, luego una esquina y al final una escalera con «Repetir». El robot hace
  * exactamente lo que dice el programa, incluso chocar: el error es parte del aprendizaje.
  */
@@ -15,7 +15,7 @@ export const kidsProgramaAlRobot: LessonDefinition = {
   track: "kids",
   routes: ["kids"],
   unit: { route: "kids", code: "2" },
-  title: "Dale órdenes a Chispa",
+  title: "Dale órdenes a tu robot",
   subtitle: "Secuencias y repeticiones con bloques.",
   minutes: 15,
   prerequisites: ["kids-que-es-un-robot"],
@@ -33,7 +33,7 @@ export const kidsProgramaAlRobot: LessonDefinition = {
         {
           kind: "mission",
           id: "m-bandera",
-          question: "Chispa quiere llegar a la bandera. ¿Le das las órdenes?",
+          question: "Tu robot quiere llegar a la bandera. ¿Le das las órdenes?",
           illustration: "chispa-hello",
           companionLine: "Hago justo lo que me digas. ¡Ni más ni menos!",
         },
@@ -70,7 +70,7 @@ export const kidsProgramaAlRobot: LessonDefinition = {
           interactive: "kids-blocks",
           config: { level: "k1-recto" },
           instructions: "Toca Avanzar las veces necesarias y pulsa Ir.",
-          goal: "Chispa llega a la bandera.",
+          goal: "Tu robot llega a la bandera.",
           modelNote: MODEL_NOTE,
           competencies: ["kids-secuencia"],
           hints: ["Cuenta las casillas blancas hasta la bandera.", "Son dos pasos: dos bloques Avanzar."],
@@ -85,14 +85,14 @@ export const kidsProgramaAlRobot: LessonDefinition = {
         {
           kind: "prediction",
           id: "p-girar",
-          prompt: "Chispa mira hacia la derecha. Si gira a la derecha, ¿hacia dónde mira?",
+          prompt: "Tu robot mira hacia la derecha. Si gira a la derecha, ¿hacia dónde mira?",
           options: [
             { id: "abajo", label: "Hacia abajo" },
             { id: "arriba", label: "Hacia arriba" },
             { id: "igual", label: "Hacia el mismo lado" },
           ],
           expected: "abajo",
-          reveal: "Pruébalo abajo: mira la nariz de Chispa.",
+          reveal: "Pruébalo abajo: mira la nariz de tu robot.",
         },
         {
           kind: "interactive",
@@ -100,7 +100,7 @@ export const kidsProgramaAlRobot: LessonDefinition = {
           interactive: "kids-blocks",
           config: { level: "k2-esquina" },
           instructions: "Llega a la bandera dando la vuelta en la esquina.",
-          goal: "Chispa llega a la bandera.",
+          goal: "Tu robot llega a la bandera.",
           modelNote: MODEL_NOTE,
           competencies: ["kids-secuencia"],
           hints: ["Avanza hasta la esquina.", "Gira hacia la bandera y avanza otra vez."],
@@ -140,7 +140,7 @@ export const kidsProgramaAlRobot: LessonDefinition = {
           interactive: "kids-blocks",
           config: { level: "k3-escalera" },
           instructions: "Sube la escalera usando Repetir.",
-          goal: "Chispa llega a la bandera.",
+          goal: "Tu robot llega a la bandera.",
           modelNote: MODEL_NOTE,
           competencies: ["kids-bucle"],
           hints: [
@@ -164,7 +164,7 @@ export const kidsProgramaAlRobot: LessonDefinition = {
         {
           kind: "multiple-choice",
           id: "q-repetir",
-          prompt: "Repetir 3 veces: Avanzar. ¿Cuántas casillas avanza Chispa?",
+          prompt: "Repetir 3 veces: Avanzar. ¿Cuántas casillas avanza tu robot?",
           options: [
             { id: "uno", label: "1", explain: "Repetir hace el bloque de adentro 3 veces." },
             { id: "tres", label: "3", explain: "¡Sí! Avanza una casilla cada vez." },
@@ -195,7 +195,7 @@ export const kidsProgramaAlRobot: LessonDefinition = {
         {
           kind: "robot-link",
           id: "r-ruedas",
-          title: "¡Chispa ya puede moverse!",
+          title: "¡Tu robot ya puede moverse!",
           body: "Un robot de verdad también sigue un programa. Cada orden mueve sus ruedas: avanzar es girar las dos ruedas igual; girar es moverlas distinto.",
           reward: { part: "wheels", label: "Ruedas" },
         },

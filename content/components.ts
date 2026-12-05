@@ -200,7 +200,7 @@ export const COMPONENTS: readonly LibraryComponent[] = [
     notStated: ["Corriente total máxima de la placa"],
     sources: [ARDUINO_UNO_SPECS, ARDUINO_UNO_DATASHEET, ARDUINO_UNO_PINOUT, ARDUINO_CORE_WIRING, ARDUINO_ANALOGREAD, ARDUINO_ANALOGWRITE],
     related: [
-      { label: "Lección: El semáforo de Chispa", href: "/lecciones/kids-arduino-semaforo" },
+      { label: "Lección: El semáforo de tu robot", href: "/lecciones/kids-arduino-semaforo" },
       { label: "Lección: PWM", href: "/lecciones/eng-pwm" },
       { label: "Laboratorio de PWM", href: "/labs/pwm" },
       { label: "Constructor de robots", href: "/robots" },

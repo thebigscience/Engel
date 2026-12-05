@@ -56,7 +56,7 @@ Un concepto cuenta como cubierto cuando tiene una unidad publicada con los 14 el
 | 7-006 | Simulación interactiva | 387 | 12 | 0 |
 | 7-007 | Experimento guiado | 310 | 89 | 0 |
 | 7-008 | Ejercicios de comprensión | 399 | 0 | 0 |
-| 7-009 | Reto práctico | 352 | 47 | 0 |
+| 7-009 | Reto práctico | 357 | 42 | 0 |
 | 7-010 | Errores frecuentes | 399 | 0 | 0 |
 | 7-011 | Implementación física | 384 | 15 | 0 |
 | 7-012 | Implementación mediante código | 84 | 315 | 0 |
@@ -103,14 +103,14 @@ Los recursos se integran en el contexto de cada lección; los que existen como e
 | Id | Característica | Primaria (Kids) | Secundaria (Engineering) | Estado | Qué falta |
 | --- | --- | --- | --- | --- | --- |
 | 6-001 | Distribución orientativa del contenido | Cada concepto Kids es una secuencia de pantallas con ilustración, interactivo o simulador y una idea breve por pantalla; el validador avisa si un párrafo Kids es largo. | Cada concepto suma explicación técnica, fundamento científico, fórmula, ejemplo resuelto y código a los interactivos. | Parcial | La proporción 80/20 y 60/40 es orientativa; se mide el porcentaje de conceptos con interactivo y la longitud de las explicaciones, no el tiempo de pantalla. |
-| 6-002 | Explicaciones | Explicaciones de 1 a 3 frases con analogías (Chispa, agua en tuberías, murciélago). | Explicación técnica, fundamento científico con unidades y supuestos, y ejemplo aplicado a un robot real. | Integrado | — |
+| 6-002 | Explicaciones | Explicaciones de 1 a 3 frases con analogías (tu robot, agua en tuberías, murciélago). | Explicación técnica, fundamento científico con unidades y supuestos, y ejemplo aplicado a un robot real. | Integrado | — |
 | 6-003 | Programación | Programación por bloques en la Arena Kids y en lecciones; la misión «De bloques a código» hace la transición a Arduino C++. | Arduino C++ y Python explicados línea por línea, trazas de ejecución paso a paso y algoritmos de búsqueda, control y visión. | Parcial | No hay editor de código ejecutable (ver recurso 5-005 y 5-006). |
 | 6-004 | Matemáticas | Matemáticas intuitivas: comparar, contar, medir con regla y ver la relación en el simulador, sin fórmulas algebraicas. | Fórmulas con variables, unidades y rango de validez, ejemplos resueltos y gráficas de salida de los modelos. | Integrado | — |
 | 6-005 | Electrónica | Circuito cerrado, LED, interruptor y corto en el interactivo de circuito; conectar pines de Arduino. | Análisis con Ohm y Kirchhoff, divisores, reguladores y drivers; selección de componentes con datos citados en el Atlas y el constructor. | Integrado | — |
-| 6-006 | Mecánica | Capítulo «Arma tu robot»: construcción guiada pieza por pieza y Chispa que gana piezas. | Dimensionamiento de torque, trenes de engranes, tracción, estabilidad, tolerancias y tiempo de impresión 3D. | Parcial | No hay fabricación asistida (CAD o exportación de piezas). |
+| 6-006 | Mecánica | Capítulo «Arma tu robot»: construcción guiada pieza por pieza: tu robot gana piezas en cada misión. | Dimensionamiento de torque, trenes de engranes, tracción, estabilidad, tolerancias y tiempo de impresión 3D. | Parcial | No hay fabricación asistida (CAD o exportación de piezas). |
 | 6-007 | Simuladores | Interactivos guiados con pocos controles y una meta por pantalla; el botón Siguiente espera a que se logre. | Laboratorios de modelo con varios parámetros, salidas numéricas y exploración libre, además de arenas configurables. | Integrado | — |
 | 6-008 | Proyectos | Misiones con instrucciones paso a paso agrupadas en capítulos. | Retos en la arena con criterios medibles y el constructor de robots con restricciones de compatibilidad, corriente y voltaje. | Integrado | — |
-| 6-009 | Retroalimentación | Retroalimentación inmediata y visual: «¡Meta lograda!», el LED que enciende o el robot que choca; Chispa celebra cada misión. | Diagnóstico de errores frecuentes: las comprobaciones numéricas reconocen respuestas equivocadas típicas y explican la causa. | Integrado | — |
+| 6-009 | Retroalimentación | Retroalimentación inmediata y visual: «¡Meta lograda!», el LED que enciende o el robot que choca; la mascota celebra cada misión. | Diagnóstico de errores frecuentes: las comprobaciones numéricas reconocen respuestas equivocadas típicas y explican la causa. | Integrado | — |
 | 6-010 | Evaluación | Retos en simulador, demostraciones con predicción y construcción del robot digital. | Ejercicios, experimentos con predicción, código explicado y proyectos en la arena y el constructor. | Integrado | — |
 | 6-011 | Documentación | Bitácora ilustrada en Mi robot: qué construí, qué probé, qué falló y cómo lo mejoré, con un dibujo elegido. | Bitácora de ingeniería en Mis proyectos con objetivo, hipótesis, prueba, resultado con unidades y mejora. | Integrado | — |
 | 6-012 | Autonomía | Progresiva y guiada: una misión siguiente clara y pasos que se desbloquean al lograr la meta. | Laboratorio y arenas de uso libre, especializaciones opcionales tras 10 lecciones y bitácora para diseñar experimentos propios. | Integrado | — |
@@ -171,17 +171,17 @@ El grafo completo está en `docs/CURRICULUM_COVERAGE.json` (`graph.nodes`, `grap
 | 1.2-013 | Movimiento diferencial | kids-ruedas-y-ejes | kids | 13 + 1 no pertinentes | diff-wheels, kids-wheels | — |
 | 1.2-014 | Colocación de sensores | kids-chasis-estable | kids | 13 + 1 no pertinentes | ir-reflect | — |
 | 1.2-015 | Ensamble mecánico | kids-chasis-estable | kids | 10 + 4 no pertinentes | — | — |
-| 1.3-001 | Electricidad | kids-que-es-la-electricidad | kids | 11 + 3 no pertinentes | water-voltage | — |
+| 1.3-001 | Electricidad | kids-que-es-la-electricidad | kids | 12 + 2 no pertinentes | water-voltage | — |
 | 1.3-002 | Circuito eléctrico | kids-que-es-la-electricidad | kids | 11 + 3 no pertinentes | kids-circuit | — |
 | 1.3-003 | Voltaje | kids-voltaje-y-corriente | kids | 13 + 1 no pertinentes | water-voltage | — |
-| 1.3-004 | Corriente | kids-voltaje-y-corriente | kids | 11 + 3 no pertinentes | series-parallel | — |
+| 1.3-004 | Corriente | kids-voltaje-y-corriente | kids | 12 + 2 no pertinentes | series-parallel | — |
 | 1.3-005 | Resistencia eléctrica | kids-voltaje-y-corriente | kids | 13 + 1 no pertinentes | water-voltage | — |
 | 1.3-006 | Conductores y aislantes | kids-que-es-la-electricidad | kids | 11 + 3 no pertinentes | k-conductors | — |
 | 1.3-007 | Polaridad | kids-led-sin-quemar | kids | 11 + 3 no pertinentes | kids-circuit | — |
 | 1.3-008 | GND | kids-led-sin-quemar | kids | 11 + 3 no pertinentes | k-arduino-pins | — |
 | 1.3-009 | Circuitos en serie y paralelo | kids-circuitos-seguros | kids | 13 + 1 no pertinentes | series-parallel | — |
 | 1.3-010 | Baterías | kids-voltaje-y-corriente | kids | 13 + 1 no pertinentes | battery-pack | — |
-| 1.3-011 | Cortocircuitos | kids-circuitos-seguros | kids | 11 + 3 no pertinentes | short-circuit | — |
+| 1.3-011 | Cortocircuitos | kids-circuitos-seguros | kids | 12 + 2 no pertinentes | short-circuit | — |
 | 1.3-012 | Interruptores | kids-que-es-la-electricidad | kids | 11 + 3 no pertinentes | kids-circuit | — |
 | 1.3-013 | Protoboard | kids-protoboard | kids | 12 + 2 no pertinentes | k-breadboard | — |
 | 1.3-014 | Cables jumper | kids-protoboard | kids | 11 + 3 no pertinentes | kids-circuit | — |
@@ -218,11 +218,11 @@ El grafo completo está en `docs/CURRICULUM_COVERAGE.json` (`graph.nodes`, `grap
 | 1.5-006 | Tipos de datos | kids-variables-y-datos | kids | 10 + 4 no pertinentes | k-data-types | — |
 | 1.5-007 | Operadores aritméticos | kids-variables-y-datos | kids | 13 + 1 no pertinentes | axle-coupling | — |
 | 1.5-008 | Operadores de comparación | kids-variables-y-datos | kids | 12 + 2 no pertinentes | prog-conditionals | — |
-| 1.5-009 | Booleanos | kids-variables-y-datos | kids | 10 + 4 no pertinentes | prog-logic | — |
+| 1.5-009 | Booleanos | kids-variables-y-datos | kids | 11 + 3 no pertinentes | prog-logic | — |
 | 1.5-010 | Condicionales | kids-decisiones-y-repeticiones | kids | 12 + 2 no pertinentes | kids-blocks, prog-conditionals | arduino |
 | 1.5-011 | Operadores lógicos | kids-decisiones-y-repeticiones | kids | 12 + 2 no pertinentes | prog-logic | — |
 | 1.5-012 | Bucles | kids-decisiones-y-repeticiones | kids | 13 + 1 no pertinentes | kids-blocks, prog-loops | arduino |
-| 1.5-013 | Funciones | kids-decisiones-y-repeticiones | kids | 11 + 3 no pertinentes | prog-functions | arduino |
+| 1.5-013 | Funciones | kids-decisiones-y-repeticiones | kids | 12 + 2 no pertinentes | prog-functions | arduino |
 | 1.5-014 | Lectura de sensores | kids-programa-tu-robot | kids | 13 + 1 no pertinentes | prog-arrays | arduino |
 | 1.5-015 | Control de motores | kids-programa-tu-robot | kids | 13 + 1 no pertinentes | kids-wheels, diff-wheels | arduino |
 | 1.5-016 | Temporización | kids-programa-tu-robot | kids | 11 + 3 no pertinentes | kids-traffic-light | — |

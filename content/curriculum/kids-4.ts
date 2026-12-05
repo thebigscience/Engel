@@ -15,7 +15,7 @@ const blocks = (level: string, text: string): SimSpec & { goal: string } => ({
   engine: "kids-blocks",
   config: { level },
   instructions: text,
-  goal: "Chispa llega a la bandera.",
+  goal: "Tu robot llega a la bandera.",
   modelNote: BLOCKS_NOTE,
 });
 
@@ -285,7 +285,13 @@ export const KIDS_4: CurriculumLessonSpec[] = [
           ],
           "a",
         ),
-        challenge: NA_CHALLENGE_DEF,
+        challenge: task("prog-logic", {
+          show: ["izq", "der", "step"],
+          text: "Elige qué ve cada sensor para que el programa decida girar a la derecha. Avanza paso a paso para ver por qué.",
+          goal: "El programa decide «girar derecha».",
+          when: [["accion", 2, 2]],
+          hints: ["Mira la línea con «izq || der»: si algún sensor ve negro, el robot gira.", "Gira hacia el lado del sensor que ve la línea."],
+        }),
         mistakes: [["Guardaste «sí» como texto y luego no puedes compararlo.", "El texto no es un booleano.", "Usa true y false."]],
         physical: na("Es un tipo de dato: se ve en la simulación y en el monitor serie."),
         code: NA_CODE_KIDS,
@@ -312,7 +318,7 @@ export const KIDS_4: CurriculumLessonSpec[] = [
         explain: ["Un condicional ejecuta algo SOLO si se cumple una condición.", "«Si hay camino, avanza; si no, gira.»"],
         science: "if revisa la condición: si es verdadera hace un bloque; si es falsa, hace el bloque else.",
         example: "Si el sensor izquierdo ve negro, gira a la izquierda.",
-        sim: blocks("k5-sensor", "Usa «Si hay camino» dentro de «Repetir hasta la meta» para que Chispa encuentre la salida."),
+        sim: blocks("k5-sensor", "Usa «Si hay camino» dentro de «Repetir hasta la meta» para que tu robot encuentre la salida."),
         experiment: NA_EXPERIMENT_DEF,
         check: mc(
           "«Si llueve, llevo paraguas; si no, llevo gorra.» Hoy no llueve. ¿Qué llevas?",
@@ -418,7 +424,16 @@ export const KIDS_4: CurriculumLessonSpec[] = [
           ],
           "a",
         ),
-        challenge: NA_CHALLENGE_DEF,
+        challenge: task("prog-functions", {
+          show: ["err", "step"],
+          text: "Cambia el ERROR para que la rueda izquierda vaya a 180 y la derecha a 120. Sigue la función paso a paso.",
+          goal: "Izquierda a 180 y derecha a 120.",
+          when: [
+            ["izq", 180, 180],
+            ["der", 120, 120],
+          ],
+          hints: ["La función devuelve base − KP × error, con base = 150 y KP = 5.", "Para subir la izquierda, el ajuste debe ser negativo."],
+        }),
         mistakes: [["Cambias la función y se rompe en otro lugar.", "Varias partes del programa la usan.", "Prueba todas las partes que la llaman."]],
         physical: na("Las funciones organizan el programa; se ven en la simulación y en el código."),
         code: code("arduino", "Una función", "Agrupar las órdenes de girar.", "void girarDerecha() {\n  analogWrite(9, 150);\n  analogWrite(10, 0);\n}\n\nvoid loop() {\n  girarDerecha();\n  delay(200);\n}", [
@@ -478,7 +493,7 @@ export const KIDS_4: CurriculumLessonSpec[] = [
         explain: ["El programa manda al driver un sentido y una velocidad para cada motor.", "Diferentes velocidades hacen girar al robot."],
         science: "analogWrite fija la velocidad (0 a 255) y dos pines fijan el sentido de cada motor.",
         example: "Rueda izquierda adelante y derecha atrás: el robot gira a la derecha en su lugar.",
-        sim: { engine: "kids-wheels", config: { goal: "gira-derecha" }, instructions: "Haz que Chispa gire a la derecha sin moverse de su lugar.", goal: "Chispa gira en su lugar hacia la derecha.", modelNote: "Robot diferencial ideal: las ruedas no patinan." },
+        sim: { engine: "kids-wheels", config: { goal: "gira-derecha" }, instructions: "Haz que tu robot gire a la derecha sin moverse de su lugar.", goal: "Tu robot gira en su lugar hacia la derecha.", modelNote: "Robot diferencial ideal: las ruedas no patinan." },
         experiment: NA_EXPERIMENT_DEF,
         check: mc(
           "Para avanzar recto, ¿cómo deben ir las ruedas?",

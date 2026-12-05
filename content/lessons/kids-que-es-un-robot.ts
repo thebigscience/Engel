@@ -31,7 +31,7 @@ export const kidsQueEsUnRobot: LessonDefinition = {
           id: "m-mision",
           question: "¿Todas las máquinas son robots?",
           illustration: "chispa-hello",
-          companionLine: "¡Hola! Soy Chispa. Me faltan piezas. ¿Me ayudas a descubrir qué me hace un robot?",
+          companionLine: "¡Hola! Soy Chispa y te acompaño en cada misión. ¿Descubrimos juntos qué hace que una máquina sea un robot?",
         },
       ],
     },
@@ -122,7 +122,7 @@ export const kidsQueEsUnRobot: LessonDefinition = {
         {
           kind: "ordering",
           id: "o-linea",
-          prompt: "Chispa sigue una línea negra. Ordena lo que pasa.",
+          prompt: "Tu robot sigue una línea negra. Ordena lo que pasa.",
           items: [
             { id: "siente", label: "El sensor ve que la línea se movió a la izquierda" },
             { id: "piensa", label: "El controlador decide girar a la izquierda" },
@@ -195,7 +195,7 @@ export const kidsQueEsUnRobot: LessonDefinition = {
         {
           kind: "robot-link",
           id: "r-robot",
-          title: "¡Chispa ya tiene cuerpo!",
+          title: "¡Tu robot ya tiene cuerpo!",
           body: "En RoboLine Kids, tu robot usa sensores de luz para ver la línea, el controlador decide y los motores mueven las ruedas.",
           illustration: "line-follow",
           reward: { part: "body", label: "Cuerpo y cerebro" },

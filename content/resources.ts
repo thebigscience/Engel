@@ -85,7 +85,7 @@ export const PLATFORM_RESOURCES: readonly PlatformResource[] = [
     id: "5-003",
     status: "parcial",
     summary:
-      "Constructor de robots por etapas: elige chasis, motores, driver, sensores y batería; comprueba compatibilidad con datos citados y entrega lista de materiales, cableado y pruebas por etapa. Kids arma a Chispa pieza por pieza.",
+      "Constructor de robots por etapas: elige chasis, motores, driver, sensores y batería; comprueba compatibilidad con datos citados y entrega lista de materiales, cableado y pruebas por etapa. Kids arma su robot pieza por pieza.",
     where: [
       { label: "Constructor de robots", href: "/robots" },
       { label: "Mi robot (Kids)", href: "/mi-robot" },

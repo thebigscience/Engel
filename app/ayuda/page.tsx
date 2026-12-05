@@ -24,7 +24,7 @@ export default function HelpPage() {
           </div>
           <div>
             <dt>Mi robot</dt>
-            <dd>Chispa con las piezas que ganaste, la arena de bloques y tu bitácora.</dd>
+            <dd>Tu robot con las piezas que ganaste, la arena de bloques y tu bitácora.</dd>
           </div>
         </dl>
       </section>

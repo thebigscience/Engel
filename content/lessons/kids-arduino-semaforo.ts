@@ -15,7 +15,7 @@ export const kidsArduinoSemaforo: LessonDefinition = {
   track: "kids",
   routes: ["kids"],
   unit: { route: "kids", code: "3" },
-  title: "El semáforo de Chispa",
+  title: "El semáforo de tu robot",
   subtitle: "Tu primer Arduino: pines de entrada y de salida.",
   minutes: 18,
   prerequisites: ["kids-circuito-cerrado", "kids-programa-al-robot"],
@@ -33,7 +33,7 @@ export const kidsArduinoSemaforo: LessonDefinition = {
         {
           kind: "mission",
           id: "m-semaforo",
-          question: "Chispa cuida el cruce de su maqueta. ¿Le ayudas a programar un semáforo?",
+          question: "En la maqueta de tu robot hay un cruce. ¿Programas un semáforo para cuidarlo?",
           illustration: "traffic-light",
           companionLine: "Un Arduino será el cerebro del semáforo. ¡Tú le das las órdenes!",
         },

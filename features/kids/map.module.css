@@ -1,0 +1,377 @@
+/*
+ * Mapa de misiones Kids. La pista (tapete claro + cinta negra) es el elemento memorable;
+ * el resto es tranquilo. Horizontal desde 700 px, vertical en teléfono.
+ */
+.page {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: var(--space-5) var(--space-4) var(--space-7);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.head {
+  max-width: 62ch;
+}
+
+.title {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 5vw, 2.8rem);
+  font-weight: 600;
+  line-height: 1.1;
+}
+
+.lead {
+  margin-top: var(--space-2);
+  color: var(--text-2);
+  font-size: 1.125rem;
+}
+
+.lead strong {
+  color: var(--text);
+  font-weight: 600;
+}
+
+/* ---------- Mapa ---------- */
+.map {
+  position: relative;
+  width: 100%;
+  max-width: 400px;
+  margin: 0 auto;
+  aspect-ratio: 360 / 1100;
+  border-radius: var(--k-radius);
+  background:
+    radial-gradient(circle at 1px 1px, color-mix(in srgb, var(--k-ink) 10%, transparent) 1px, transparent 1.5px) 0 0 / 22px 22px,
+    color-mix(in srgb, var(--k-grass) 55%, var(--surface));
+  box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--k-ink) 14%, transparent);
+}
+
+.trackH,
+.trackV {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.trackH {
+  display: none;
+}
+
+.tape {
+  fill: none;
+  stroke: var(--k-paper);
+  stroke-width: 34;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* La cinta negra continua: una pista real de seguidor de línea. */
+.line {
+  fill: none;
+  stroke: var(--k-ink);
+  stroke-width: 7;
+  stroke-linecap: round;
+}
+
+/* Tramo recorrido: el tapete se tiñe de sol debajo de la cinta. */
+.tapeDone {
+  fill: none;
+  stroke: var(--k-sun);
+  stroke-width: 34;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.stations {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.station {
+  --x: var(--xv);
+  --y: var(--yv);
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  width: 132px;
+  transform: translate(-50%, -34px);
+}
+
+.stationBtn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--text);
+  font: inherit;
+  text-align: center;
+  cursor: pointer;
+}
+
+.badge {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 68px;
+  height: 68px;
+  border: 3px solid var(--k-ink);
+  border-radius: 22px;
+  background: var(--k-paper);
+  box-shadow: 0 5px 0 var(--k-shadow);
+  transition: transform 140ms ease;
+}
+
+.station[data-state="ahead"] .badge {
+  border-style: dashed;
+  box-shadow: none;
+}
+
+.station[data-state="here"] .badge {
+  outline: 4px solid var(--place);
+  outline-offset: 3px;
+}
+
+.stationBtn:hover .badge {
+  transform: translateY(-2px);
+}
+
+.stationBtn[aria-pressed="true"] .badge {
+  background: color-mix(in srgb, var(--place) 22%, var(--k-paper));
+}
+
+.stationBtn:focus-visible {
+  outline: none;
+}
+
+.stationBtn:focus-visible .badge {
+  outline: 3px solid var(--focus, var(--action));
+  outline-offset: 4px;
+}
+
+.tick {
+  position: absolute;
+  top: -9px;
+  right: -9px;
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border: 2px solid var(--k-ink);
+  border-radius: 50%;
+  background: var(--success);
+  color: #fff;
+}
+
+.token {
+  position: absolute;
+  left: -30px;
+  bottom: -14px;
+  filter: drop-shadow(0 3px 0 var(--k-shadow));
+}
+
+.placeName {
+  padding: 2px 8px;
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--k-paper) 88%, transparent);
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 0.98rem;
+  line-height: 1.15;
+}
+
+.placeCount {
+  color: var(--text-2);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.stationBtn[aria-pressed="true"] .placeName {
+  background: var(--k-ink);
+  color: var(--k-paper);
+}
+
+@media (min-width: 700px) {
+  .map {
+    max-width: none;
+    aspect-ratio: 1000 / 440;
+  }
+
+  .trackH {
+    display: block;
+  }
+
+  .trackV {
+    display: none;
+  }
+
+  .station {
+    --x: var(--xh);
+    --y: var(--yh);
+  }
+}
+
+/* ---------- Panel del capítulo ---------- */
+.layout {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+.panel {
+  scroll-margin-top: 90px;
+  padding: var(--space-5);
+  border: 2px solid var(--k-ink);
+  border-radius: var(--k-radius);
+  background: var(--surface);
+  box-shadow: 0 6px 0 var(--k-shadow);
+}
+
+.panelHead {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.panelHead > svg {
+  flex: none;
+  padding: 6px;
+  border-radius: 18px;
+  background: color-mix(in srgb, var(--place) 20%, var(--k-paper));
+}
+
+.panelPlace {
+  color: var(--text-2);
+  font-weight: 600;
+}
+
+.panelTitle {
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 3.4vw, 2rem);
+  font-weight: 600;
+  line-height: 1.15;
+}
+
+.question {
+  margin: var(--space-3) 0 var(--space-4);
+  font-size: 1.15rem;
+}
+
+.missions {
+  display: grid;
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 900px) {
+  .missions {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.mission {
+  display: flex;
+  gap: var(--space-3);
+  align-items: flex-start;
+  height: 100%;
+  padding: var(--space-4);
+  border: 2px solid var(--border);
+  border-radius: 18px;
+  background: var(--surface);
+  color: var(--text);
+  text-decoration: none;
+}
+
+.mission:hover {
+  border-color: var(--k-ink);
+}
+
+li[data-next="true"] > .mission {
+  border-color: var(--k-ink);
+  background: color-mix(in srgb, var(--k-sun) 22%, var(--surface));
+  box-shadow: 0 4px 0 var(--k-shadow);
+}
+
+.missionNum {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: 2px solid var(--k-ink);
+  border-radius: 50%;
+  background: var(--k-paper);
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.1rem;
+}
+
+li[data-status="completada"] .missionNum {
+  background: var(--success);
+  color: #fff;
+}
+
+.missionBody {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.missionTitle {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.15rem;
+  line-height: 1.2;
+}
+
+.missionGoal {
+  color: var(--text-2);
+}
+
+.missionMeta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-3);
+  margin-top: var(--space-1);
+  color: var(--text-2);
+  font-size: 0.92rem;
+}
+
+.status {
+  font-weight: 700;
+  color: var(--text);
+}
+
+.status[data-status="completada"] {
+  color: var(--success-text, var(--success));
+}
+
+.note {
+  color: var(--text-2);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .badge {
+    transition: none;
+  }
+}
