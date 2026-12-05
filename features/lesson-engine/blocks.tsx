@@ -21,6 +21,7 @@ import type {
   FormulaBlock,
   IllustrationBlock,
   InteractiveBlock,
+  MoreBlock,
   MatchingBlock,
   MissionBlock,
   MultipleChoiceBlock,
@@ -158,6 +159,21 @@ function CalloutView({ block }: { block: CalloutBlock }) {
         <RichText text={block.body} />
       </p>
     </aside>
+  );
+}
+
+function MoreView({ block }: { block: MoreBlock }) {
+  return (
+    <details className={styles.more}>
+      <summary>{block.title}</summary>
+      <div className={styles.prose}>
+        {block.body.map((p, i) => (
+          <p key={i}>
+            <RichText text={p} />
+          </p>
+        ))}
+      </div>
+    </details>
   );
 }
 
@@ -886,6 +902,8 @@ export function BlockView({ block }: { block: Block }) {
       return <MissionView block={block} />;
     case "illustration":
       return <IllustrationView block={block} />;
+    case "more":
+      return <MoreView block={block} />;
     case "concept":
       return <ConceptView block={block} />;
     case "formula":

@@ -1,0 +1,3690 @@
+{
+  "fuente": "The_Big_Science_Matriz_Curricular_Robotica(1).pdf",
+  "paginas": 49,
+  "tablas": 25,
+  "registros": 453,
+  "nota": "Transcripción de las tablas de la matriz. Se han unido líneas de celdas y añadido identificadores estables y páginas. El PDF original prevalece ante discrepancias.",
+  "secciones": [
+    {
+      "titulo": "1.1. Fundamentos de robótica",
+      "registros": [
+        {
+          "id": "1.1-001",
+          "pagina": 1,
+          "concepto": "¿Qué es un robot?",
+          "descripcion": "Máquina programable capaz de realizar determinadas tareas.",
+          "importancia": "Comprender qué distingue a un robot de una máquina convencional.",
+          "recurso_educativo": "Galería interactiva de robots y juego de clasificación."
+        },
+        {
+          "id": "1.1-002",
+          "pagina": 1,
+          "concepto": "Partes de un robot",
+          "descripcion": "Estructura, controlador, sensores, actuadores y alimentación.",
+          "importancia": "Identificar los sistemas que conforman un robot.",
+          "recurso_educativo": "Modelo 3D desmontable con partes seleccionables."
+        },
+        {
+          "id": "1.1-003",
+          "pagina": 1,
+          "concepto": "Robots autónomos",
+          "descripcion": "Robots que toman decisiones mediante información de su entorno sin control humano directo durante la operación.",
+          "importancia": "Entender el propósito de un seguidor de línea.",
+          "recurso_educativo": "Simulador comparativo entre robot manual y autónomo."
+        },
+        {
+          "id": "1.1-004",
+          "pagina": 1,
+          "concepto": "Sensores",
+          "descripcion": "Componentes que permiten obtener información del entorno.",
+          "importancia": "Comprender cómo un robot puede percibir lo que sucede a su alrededor.",
+          "recurso_educativo": "Laboratorio virtual de sensores."
+        },
+        {
+          "id": "1.1-005",
+          "pagina": 1,
+          "concepto": "Actuadores",
+          "descripcion": "Componentes que producen movimiento u otras acciones físicas.",
+          "importancia": "Comprender cómo un robot ejecuta sus decisiones.",
+          "recurso_educativo": "Animaciones interactivas de motores y servomotores."
+        },
+        {
+          "id": "1.1-006",
+          "pagina": 1,
+          "concepto": "Controlador",
+          "descripcion": "Componente encargado de procesar información y ejecutar instrucciones.",
+          "importancia": "Entender qué función cumple Arduino o ESP32.",
+          "recurso_educativo": "Modelo animado del cerebro electrónico del robot."
+        },
+        {
+          "id": "1.1-007",
+          "pagina": 1,
+          "concepto": "Entrada, procesamiento y salida",
+          "descripcion": "Ciclo mediante el cual un robot recibe información, la procesa y actúa.",
+          "importancia": "Comprender la lógica fundamental de cualquier robot.",
+          "recurso_educativo": "Diagrama interactivo de flujo de información."
+        },
+        {
+          "id": "1.1-008",
+          "pagina": 1,
+          "concepto": "Robótica en la vida cotidiana",
+          "descripcion": "Aplicaciones industriales, médicas, espaciales y domésticas.",
+          "importancia": "Relacionar los conocimientos adquiridos con problemas reales.",
+          "recurso_educativo": "Explorador visual de aplicaciones de robótica."
+        }
+      ]
+    },
+    {
+      "titulo": "1.2. Mecánica y física",
+      "registros": [
+        {
+          "id": "1.2-001",
+          "pagina": 2,
+          "concepto": "Chasis",
+          "descripcion": "Estructura principal que sostiene los componentes.",
+          "importancia": "Aprender a construir robots resistentes y organizados.",
+          "recurso_educativo": "Constructor virtual de chasis en 3D."
+        },
+        {
+          "id": "1.2-002",
+          "pagina": 2,
+          "concepto": "Ruedas",
+          "descripcion": "Elementos que permiten el desplazamiento del robot.",
+          "importancia": "Comprender cómo el tamaño de las ruedas afecta el movimiento.",
+          "recurso_educativo": "Simulador de ruedas intercambiables."
+        },
+        {
+          "id": "1.2-003",
+          "pagina": 2,
+          "concepto": "Ejes",
+          "descripcion": "Elementos alrededor de los cuales giran las ruedas.",
+          "importancia": "Comprender la transmisión del movimiento.",
+          "recurso_educativo": "Animación 3D de rueda y eje."
+        },
+        {
+          "id": "1.2-004",
+          "pagina": 2,
+          "concepto": "Motor DC",
+          "descripcion": "Motor que transforma energía eléctrica en movimiento rotacional.",
+          "importancia": "Entender de dónde proviene el movimiento del robot.",
+          "recurso_educativo": "Motor 3D seccionado y animado."
+        },
+        {
+          "id": "1.2-005",
+          "pagina": 2,
+          "concepto": "Engranajes",
+          "descripcion": "Piezas dentadas que transmiten movimiento.",
+          "importancia": "Comprender cómo se modifica la fuerza y velocidad.",
+          "recurso_educativo": "Simulador interactivo de engranajes."
+        },
+        {
+          "id": "1.2-006",
+          "pagina": 2,
+          "concepto": "Motorreductores TT",
+          "descripcion": "Motores con engranajes reductores incorporados.",
+          "importancia": "Entender por qué son útiles para mover robots pequeños.",
+          "recurso_educativo": "Modelo 3D desmontable de un motor TT."
+        },
+        {
+          "id": "1.2-007",
+          "pagina": 2,
+          "concepto": "Rueda loca",
+          "descripcion": "Rueda de apoyo que permite estabilizar el robot sin controlar directamente su dirección.",
+          "importancia": "Comprender cómo mantener el equilibrio durante el desplazamiento.",
+          "recurso_educativo": "Simulador de distintas configuraciones de ruedas."
+        },
+        {
+          "id": "1.2-008",
+          "pagina": 2,
+          "concepto": "Fricción",
+          "descripcion": "Resistencia al movimiento relativo entre superficies.",
+          "importancia": "Entender por qué algunas ruedas se deslizan y otras tienen mayor agarre.",
+          "recurso_educativo": "Simulador con diferentes pisos y materiales."
+        },
+        {
+          "id": "1.2-009",
+          "pagina": 2,
+          "concepto": "Fuerza",
+          "descripcion": "Acción capaz de modificar el movimiento de un objeto.",
+          "importancia": "Comprender cómo los motores desplazan el robot.",
+          "recurso_educativo": "Laboratorio visual de fuerzas."
+        },
+        {
+          "id": "1.2-010",
+          "pagina": 2,
+          "concepto": "Velocidad",
+          "descripcion": "Relación entre el desplazamiento y el tiempo empleado.",
+          "importancia": "Entender cómo controlar qué tan rápido se mueve el robot.",
+          "recurso_educativo": "Pista virtual con medición de tiempo y distancia."
+        },
+        {
+          "id": "1.2-011",
+          "pagina": 2,
+          "concepto": "Torque",
+          "descripcion": "Capacidad de una fuerza para producir rotación.",
+          "importancia": "Comprender por qué algunos motores pueden mover robots más pesados.",
+          "recurso_educativo": "Simulador visual de palancas y motores."
+        },
+        {
+          "id": "1.2-012",
+          "pagina": 2,
+          "concepto": "Centro de gravedad",
+          "descripcion": "Punto que representa la distribución del peso de un objeto.",
+          "importancia": "Evitar que el robot se vuelque o pierda estabilidad.",
+          "recurso_educativo": "Simulador de distribución de componentes sobre el chasis."
+        },
+        {
+          "id": "1.2-013",
+          "pagina": 3,
+          "concepto": "Movimiento diferencial",
+          "descripcion": "Movimiento mediante el control independiente de las ruedas izquierda y derecha.",
+          "importancia": "Comprender cómo el robot avanza, retrocede y gira.",
+          "recurso_educativo": "Simulador con controles independientes de ambas ruedas."
+        },
+        {
+          "id": "1.2-014",
+          "pagina": 3,
+          "concepto": "Colocación de sensores",
+          "descripcion": "Posición, altura y orientación de los sensores.",
+          "importancia": "Aprender que el diseño físico afecta la capacidad de seguir una línea.",
+          "recurso_educativo": "Editor 3D de posiciones de sensores."
+        },
+        {
+          "id": "1.2-015",
+          "pagina": 3,
+          "concepto": "Ensamble mecánico",
+          "descripcion": "Unión de componentes mediante tornillos, soportes y otras piezas.",
+          "importancia": "Desarrollar habilidades de construcción.",
+          "recurso_educativo": "Manual de ensamble interactivo paso a paso."
+        }
+      ]
+    },
+    {
+      "titulo": "1.3. Electricidad y electrónica",
+      "registros": [
+        {
+          "id": "1.3-001",
+          "pagina": 4,
+          "concepto": "Electricidad",
+          "descripcion": "Fenómenos relacionados con las cargas eléctricas.",
+          "importancia": "Comprender qué permite funcionar a los componentes electrónicos.",
+          "recurso_educativo": "Animación de cargas eléctricas dentro de un conductor."
+        },
+        {
+          "id": "1.3-002",
+          "pagina": 4,
+          "concepto": "Circuito eléctrico",
+          "descripcion": "Camino cerrado por el que puede circular corriente eléctrica.",
+          "importancia": "Aprender cómo se conectan los componentes.",
+          "recurso_educativo": "Constructor virtual de circuitos."
+        },
+        {
+          "id": "1.3-003",
+          "pagina": 4,
+          "concepto": "Voltaje",
+          "descripcion": "Diferencia de potencial eléctrico entre dos puntos.",
+          "importancia": "Comprender por qué los componentes requieren diferentes alimentaciones.",
+          "recurso_educativo": "Simulador visual con analogías hidráulicas."
+        },
+        {
+          "id": "1.3-004",
+          "pagina": 4,
+          "concepto": "Corriente",
+          "descripcion": "Flujo de carga eléctrica.",
+          "importancia": "Comprender cómo se alimentan los componentes.",
+          "recurso_educativo": "Circuito animado con representación de corriente."
+        },
+        {
+          "id": "1.3-005",
+          "pagina": 4,
+          "concepto": "Resistencia eléctrica",
+          "descripcion": "Oposición al paso de corriente.",
+          "importancia": "Aprender cómo proteger determinados componentes.",
+          "recurso_educativo": "Simulador de resistencia y brillo de un LED."
+        },
+        {
+          "id": "1.3-006",
+          "pagina": 4,
+          "concepto": "Conductores y aislantes",
+          "descripcion": "Materiales que permiten o dificultan el flujo de corriente.",
+          "importancia": "Aprender a seleccionar materiales y conexiones.",
+          "recurso_educativo": "Juego interactivo de clasificación."
+        },
+        {
+          "id": "1.3-007",
+          "pagina": 4,
+          "concepto": "Polaridad",
+          "descripcion": "Orientación de las conexiones positivas y negativas.",
+          "importancia": "Evitar conexiones incorrectas.",
+          "recurso_educativo": "Simulador de conexión de componentes polarizados."
+        },
+        {
+          "id": "1.3-008",
+          "pagina": 4,
+          "concepto": "GND",
+          "descripcion": "Punto de referencia eléctrica de un circuito.",
+          "importancia": "Comprender por qué los componentes necesitan una referencia común.",
+          "recurso_educativo": "Diagrama interactivo de conexiones."
+        },
+        {
+          "id": "1.3-009",
+          "pagina": 4,
+          "concepto": "Circuitos en serie y paralelo",
+          "descripcion": "Diferentes formas de conectar componentes.",
+          "importancia": "Comprender cómo distribuir la energía.",
+          "recurso_educativo": "Laboratorio virtual de circuitos."
+        },
+        {
+          "id": "1.3-010",
+          "pagina": 4,
+          "concepto": "Baterías",
+          "descripcion": "Dispositivos que suministran energía eléctrica.",
+          "importancia": "Aprender cómo alimentar un robot de manera segura.",
+          "recurso_educativo": "Explorador interactivo de baterías."
+        },
+        {
+          "id": "1.3-011",
+          "pagina": 4,
+          "concepto": "Cortocircuitos",
+          "descripcion": "Conexiones accidentales de muy baja resistencia entre puntos con diferente potencial.",
+          "importancia": "Prevenir daños y accidentes.",
+          "recurso_educativo": "Simulador de errores eléctricos en un entorno seguro."
+        },
+        {
+          "id": "1.3-012",
+          "pagina": 4,
+          "concepto": "Interruptores",
+          "descripcion": "Elementos que abren o cierran un circuito.",
+          "importancia": "Controlar el encendido y apagado del robot.",
+          "recurso_educativo": "Circuito interactivo de encendido."
+        },
+        {
+          "id": "1.3-013",
+          "pagina": 5,
+          "concepto": "Protoboard",
+          "descripcion": "Placa que permite realizar conexiones sin soldadura.",
+          "importancia": "Construir y probar circuitos fácilmente.",
+          "recurso_educativo": "Protoboard virtual con conexiones internas visibles."
+        },
+        {
+          "id": "1.3-014",
+          "pagina": 5,
+          "concepto": "Cables jumper",
+          "descripcion": "Cables empleados para conectar componentes electrónicos.",
+          "importancia": "Aprender a realizar conexiones ordenadas.",
+          "recurso_educativo": "Actividad de cableado virtual."
+        },
+        {
+          "id": "1.3-015",
+          "pagina": 5,
+          "concepto": "LED",
+          "descripcion": "Diodo emisor de luz.",
+          "importancia": "Introducir las salidas electrónicas y señales visuales.",
+          "recurso_educativo": "Simulador de LED con resistencia."
+        },
+        {
+          "id": "1.3-016",
+          "pagina": 5,
+          "concepto": "Resistencias",
+          "descripcion": "Componentes empleados para limitar corriente o establecer voltajes.",
+          "importancia": "Proteger componentes y comprender circuitos básicos.",
+          "recurso_educativo": "Juego de selección de resistencias."
+        },
+        {
+          "id": "1.3-017",
+          "pagina": 5,
+          "concepto": "Arduino y ESP32",
+          "descripcion": "Placas de desarrollo basadas en microcontroladores programables.",
+          "importancia": "Comprender cómo controlar sensores y motores.",
+          "recurso_educativo": "Placas virtuales con pines seleccionables."
+        },
+        {
+          "id": "1.3-018",
+          "pagina": 5,
+          "concepto": "GPIO",
+          "descripcion": "Pines programables de entrada y salida.",
+          "importancia": "Aprender dónde conectar los componentes.",
+          "recurso_educativo": "Explorador interactivo de pinout."
+        },
+        {
+          "id": "1.3-019",
+          "pagina": 5,
+          "concepto": "Señales digitales",
+          "descripcion": "Señales representadas normalmente mediante estados HIGH y LOW.",
+          "importancia": "Comprender cómo leer sensores y controlar dispositivos.",
+          "recurso_educativo": "Simulador de señales digitales."
+        },
+        {
+          "id": "1.3-020",
+          "pagina": 5,
+          "concepto": "Señales analógicas",
+          "descripcion": "Señales que pueden tomar valores dentro de un intervalo.",
+          "importancia": "Comprender que un sensor puede medir diferentes intensidades.",
+          "recurso_educativo": "Gráfica interactiva de lecturas."
+        },
+        {
+          "id": "1.3-021",
+          "pagina": 5,
+          "concepto": "PWM",
+          "descripcion": "Técnica que modifica la proporción de tiempo que permanece activa una señal digital.",
+          "importancia": "Comprender cómo regular la velocidad de los motores.",
+          "recurso_educativo": "Simulador de pulsos y velocidad del motor."
+        },
+        {
+          "id": "1.3-022",
+          "pagina": 5,
+          "concepto": "Puente H",
+          "descripcion": "Circuito que permite controlar la dirección de un motor DC.",
+          "importancia": "Aprender cómo hacer que el robot avance y retroceda.",
+          "recurso_educativo": "Animación interactiva del flujo eléctrico en un puente H."
+        },
+        {
+          "id": "1.3-023",
+          "pagina": 5,
+          "concepto": "TB6612FNG",
+          "descripcion": "Controlador de dos motores DC.",
+          "importancia": "Aprender a controlar los motores sin alimentarlos directamente desde el microcontrolador.",
+          "recurso_educativo": "Componente virtual con explicación de cada pin."
+        },
+        {
+          "id": "1.3-024",
+          "pagina": 5,
+          "concepto": "Diagramas electrónicos",
+          "descripcion": "Representaciones gráficas de las conexiones de un circuito.",
+          "importancia": "Aprender a interpretar instrucciones de construcción.",
+          "recurso_educativo": "Editor visual de diagramas electrónicos."
+        },
+        {
+          "id": "1.3-025",
+          "pagina": 6,
+          "concepto": "Uso básico del multímetro",
+          "descripcion": "Medición de voltaje y comprobación de continuidad, bajo supervisión.",
+          "importancia": "Aprender a identificar errores eléctricos.",
+          "recurso_educativo": "Multímetro virtual interactivo."
+        }
+      ]
+    },
+    {
+      "titulo": "1.4. Sensores y percepción del entorno",
+      "registros": [
+        {
+          "id": "1.4-001",
+          "pagina": 7,
+          "concepto": "Luz visible",
+          "descripcion": "Radiación que puede detectar el ojo humano.",
+          "importancia": "Introducir el funcionamiento de los sensores ópticos.",
+          "recurso_educativo": "Simulador visual del espectro electromagnético."
+        },
+        {
+          "id": "1.4-002",
+          "pagina": 7,
+          "concepto": "Luz infrarroja",
+          "descripcion": "Radiación que el ojo humano no puede ver directamente.",
+          "importancia": "Comprender el principio de funcionamiento del TCRT5000.",
+          "recurso_educativo": "Animación de emisión de luz infrarroja."
+        },
+        {
+          "id": "1.4-003",
+          "pagina": 7,
+          "concepto": "Reflexión de la luz",
+          "descripcion": "Fenómeno en el que una superficie devuelve parte de la luz que recibe.",
+          "importancia": "Comprender cómo se distinguen superficies claras y oscuras.",
+          "recurso_educativo": "Laboratorio de reflexión sobre diferentes materiales."
+        },
+        {
+          "id": "1.4-004",
+          "pagina": 7,
+          "concepto": "Absorción de luz",
+          "descripcion": "Fenómeno en el que una superficie absorbe parte de la radiación recibida.",
+          "importancia": "Comprender por qué una superficie oscura suele generar una lectura diferente.",
+          "recurso_educativo": "Simulador de absorción y reflexión."
+        },
+        {
+          "id": "1.4-005",
+          "pagina": 7,
+          "concepto": "Sensor TCRT5000",
+          "descripcion": "Sensor óptico compuesto por un emisor infrarrojo y un fototransistor.",
+          "importancia": "Comprender cómo el robot puede detectar una línea.",
+          "recurso_educativo": "Modelo 3D animado del funcionamiento interno del sensor."
+        },
+        {
+          "id": "1.4-006",
+          "pagina": 7,
+          "concepto": "Fototransistor",
+          "descripcion": "Componente cuya conducción eléctrica cambia según la luz que recibe.",
+          "importancia": "Entender cómo se transforma la luz en una señal eléctrica.",
+          "recurso_educativo": "Animación del funcionamiento interno."
+        },
+        {
+          "id": "1.4-007",
+          "pagina": 7,
+          "concepto": "Detección de blanco y negro",
+          "descripcion": "Clasificación de superficies mediante sus diferencias de reflectancia.",
+          "importancia": "Identificar la trayectoria del robot.",
+          "recurso_educativo": "Pista interactiva con lectura del sensor en tiempo real."
+        },
+        {
+          "id": "1.4-008",
+          "pagina": 7,
+          "concepto": "Umbral de detección",
+          "descripcion": "Valor utilizado para distinguir entre dos condiciones de lectura.",
+          "importancia": "Aprender a decidir cuándo el sensor está sobre la línea.",
+          "recurso_educativo": "Simulador con umbral ajustable."
+        },
+        {
+          "id": "1.4-009",
+          "pagina": 7,
+          "concepto": "Calibración",
+          "descripcion": "Ajuste de la interpretación del sensor a las condiciones reales del entorno.",
+          "importancia": "Evitar errores de detección.",
+          "recurso_educativo": "Laboratorio virtual de calibración."
+        },
+        {
+          "id": "1.4-010",
+          "pagina": 7,
+          "concepto": "Altura del sensor",
+          "descripcion": "Distancia entre el sensor y la superficie.",
+          "importancia": "Entender por qué una instalación incorrecta produce lecturas poco confiables.",
+          "recurso_educativo": "Simulador 3D de altura y reflectancia."
+        },
+        {
+          "id": "1.4-011",
+          "pagina": 7,
+          "concepto": "Arreglo de sensores",
+          "descripcion": "Distribución de dos o más sensores para observar distintas posiciones.",
+          "importancia": "Comprender cómo detectar desviaciones de la trayectoria.",
+          "recurso_educativo": "Editor interactivo de arreglos de sensores."
+        },
+        {
+          "id": "1.4-012",
+          "pagina": 7,
+          "concepto": "Sensor ultrasónico",
+          "descripcion": "Sensor que estima distancias mediante ondas sonoras.",
+          "importancia": "Permitir la creación de robots que evitan obstáculos.",
+          "recurso_educativo": "Simulador de ondas y medición de distancia."
+        },
+        {
+          "id": "1.4-013",
+          "pagina": 8,
+          "concepto": "Sensor de contacto",
+          "descripcion": "Dispositivo que detecta contacto físico.",
+          "importancia": "Introducir mecanismos simples de detección de obstáculos.",
+          "recurso_educativo": "Laboratorio de interruptores y sensores táctiles."
+        },
+        {
+          "id": "1.4-014",
+          "pagina": 8,
+          "concepto": "Sensor de luminosidad",
+          "descripcion": "Componente que detecta variaciones en la intensidad luminosa.",
+          "importancia": "Desarrollar proyectos como robots seguidores de luz.",
+          "recurso_educativo": "Simulador de fuentes de iluminación."
+        }
+      ]
+    },
+    {
+      "titulo": "1.5. Programación y pensamiento computacional",
+      "registros": [
+        {
+          "id": "1.5-001",
+          "pagina": 9,
+          "concepto": "Algoritmos",
+          "descripcion": "Secuencias ordenadas de instrucciones para resolver un problema.",
+          "importancia": "Desarrollar pensamiento lógico.",
+          "recurso_educativo": "Juego de instrucciones para mover un robot."
+        },
+        {
+          "id": "1.5-002",
+          "pagina": 9,
+          "concepto": "Secuencias",
+          "descripcion": "Ejecución de acciones en un orden determinado.",
+          "importancia": "Aprender a organizar el comportamiento del robot.",
+          "recurso_educativo": "Editor de bloques arrastrables."
+        },
+        {
+          "id": "1.5-003",
+          "pagina": 9,
+          "concepto": "Pseudocódigo",
+          "descripcion": "Representación simplificada de un algoritmo mediante lenguaje natural.",
+          "importancia": "Aprender a planificar antes de programar.",
+          "recurso_educativo": "Constructor interactivo de algoritmos."
+        },
+        {
+          "id": "1.5-004",
+          "pagina": 9,
+          "concepto": "Diagramas de flujo",
+          "descripcion": "Representación gráfica de decisiones e instrucciones.",
+          "importancia": "Visualizar el comportamiento de un programa.",
+          "recurso_educativo": "Editor de diagramas de flujo ejecutables."
+        },
+        {
+          "id": "1.5-005",
+          "pagina": 9,
+          "concepto": "Variables",
+          "descripcion": "Espacios donde un programa almacena valores.",
+          "importancia": "Guardar velocidades y lecturas de sensores.",
+          "recurso_educativo": "Animación de cajas de memoria."
+        },
+        {
+          "id": "1.5-006",
+          "pagina": 9,
+          "concepto": "Tipos de datos",
+          "descripcion": "Diferentes clases de valores, como números y booleanos.",
+          "importancia": "Comprender qué información utiliza el robot.",
+          "recurso_educativo": "Juego de clasificación de datos."
+        },
+        {
+          "id": "1.5-007",
+          "pagina": 9,
+          "concepto": "Operadores aritméticos",
+          "descripcion": "Operaciones como suma, resta y multiplicación.",
+          "importancia": "Realizar cálculos de velocidad y distancia.",
+          "recurso_educativo": "Laboratorio de operaciones aplicadas a robótica."
+        },
+        {
+          "id": "1.5-008",
+          "pagina": 9,
+          "concepto": "Operadores de comparación",
+          "descripcion": "Operaciones que comparan dos valores.",
+          "importancia": "Tomar decisiones según las lecturas de sensores.",
+          "recurso_educativo": "Juego interactivo de comparaciones."
+        },
+        {
+          "id": "1.5-009",
+          "pagina": 9,
+          "concepto": "Booleanos",
+          "descripcion": "Valores verdadero y falso.",
+          "importancia": "Comprender las condiciones de un programa.",
+          "recurso_educativo": "Simulador visual de decisiones binarias."
+        },
+        {
+          "id": "1.5-010",
+          "pagina": 9,
+          "concepto": "Condicionales",
+          "descripcion": "Instrucciones que ejecutan acciones cuando se cumple una condición.",
+          "importancia": "Permitir que el robot tome decisiones.",
+          "recurso_educativo": "Pista virtual programada mediante bloques if y else."
+        },
+        {
+          "id": "1.5-011",
+          "pagina": 9,
+          "concepto": "Operadores lógicos",
+          "descripcion": "Combinaciones de condiciones mediante AND, OR y NOT.",
+          "importancia": "Interpretar varios sensores al mismo tiempo.",
+          "recurso_educativo": "Laboratorio de lógica interactiva."
+        },
+        {
+          "id": "1.5-012",
+          "pagina": 9,
+          "concepto": "Bucles",
+          "descripcion": "Estructuras que repiten instrucciones.",
+          "importancia": "Permitir que el robot revise continuamente sus sensores.",
+          "recurso_educativo": "Simulador con ejecución paso a paso."
+        },
+        {
+          "id": "1.5-013",
+          "pagina": 10,
+          "concepto": "Funciones",
+          "descripcion": "Bloques reutilizables de instrucciones.",
+          "importancia": "Organizar acciones como avanzar, girar y detenerse.",
+          "recurso_educativo": "Constructor visual de funciones."
+        },
+        {
+          "id": "1.5-014",
+          "pagina": 10,
+          "concepto": "Lectura de sensores",
+          "descripcion": "Obtención de datos desde las entradas del controlador.",
+          "importancia": "Utilizar información del entorno.",
+          "recurso_educativo": "Consola virtual con lecturas en tiempo real."
+        },
+        {
+          "id": "1.5-015",
+          "pagina": 10,
+          "concepto": "Control de motores",
+          "descripcion": "Envío de instrucciones al controlador de motores.",
+          "importancia": "Programar el movimiento del robot.",
+          "recurso_educativo": "Panel virtual de control de motores."
+        },
+        {
+          "id": "1.5-016",
+          "pagina": 10,
+          "concepto": "Temporización",
+          "descripcion": "Organización de acciones según intervalos de tiempo.",
+          "importancia": "Controlar la duración de determinados movimientos.",
+          "recurso_educativo": "Línea de tiempo interactiva."
+        },
+        {
+          "id": "1.5-017",
+          "pagina": 10,
+          "concepto": "Programación por bloques",
+          "descripcion": "Programación mediante elementos visuales conectables.",
+          "importancia": "Reducir la dificultad inicial de aprender sintaxis.",
+          "recurso_educativo": "Editor similar a Scratch o Blockly."
+        },
+        {
+          "id": "1.5-018",
+          "pagina": 10,
+          "concepto": "Introducción a Arduino C++",
+          "descripcion": "Traducción de instrucciones visuales a código textual.",
+          "importancia": "Facilitar la transición hacia proyectos avanzados.",
+          "recurso_educativo": "Editor con bloques y código sincronizados."
+        },
+        {
+          "id": "1.5-019",
+          "pagina": 10,
+          "concepto": "Depuración",
+          "descripcion": "Identificación y corrección de errores de programación.",
+          "importancia": "Desarrollar autonomía para resolver problemas.",
+          "recurso_educativo": "Juego de reparación de programas defectuosos."
+        }
+      ]
+    },
+    {
+      "titulo": "1.6. Control del robot y seguimiento de línea",
+      "registros": [
+        {
+          "id": "1.6-001",
+          "pagina": 11,
+          "concepto": "Control de movimiento",
+          "descripcion": "Coordinación de motores para producir desplazamientos.",
+          "importancia": "Dominar los movimientos fundamentales.",
+          "recurso_educativo": "Simulador de conducción diferencial."
+        },
+        {
+          "id": "1.6-002",
+          "pagina": 11,
+          "concepto": "Retroalimentación",
+          "descripcion": "Uso de información de los sensores para corregir una acción.",
+          "importancia": "Comprender cómo el robot se corrige automáticamente.",
+          "recurso_educativo": "Animación del ciclo sensor–decisión–motor."
+        },
+        {
+          "id": "1.6-003",
+          "pagina": 11,
+          "concepto": "Control de lazo abierto",
+          "descripcion": "Ejecución de acciones sin verificar el resultado mediante sensores.",
+          "importancia": "Comprender las limitaciones de movimientos preprogramados.",
+          "recurso_educativo": "Simulador de recorridos sin sensores."
+        },
+        {
+          "id": "1.6-004",
+          "pagina": 11,
+          "concepto": "Control de lazo cerrado",
+          "descripcion": "Modificación de acciones utilizando mediciones del entorno.",
+          "importancia": "Comprender la base de un robot autónomo.",
+          "recurso_educativo": "Comparador interactivo de sistemas de control."
+        },
+        {
+          "id": "1.6-005",
+          "pagina": 11,
+          "concepto": "Seguimiento con dos sensores",
+          "descripcion": "Interpretación de las lecturas izquierda y derecha para corregir la dirección.",
+          "importancia": "Construir un primer seguidor de línea funcional.",
+          "recurso_educativo": "Simulador con dos sensores configurables."
+        },
+        {
+          "id": "1.6-006",
+          "pagina": 11,
+          "concepto": "Seguimiento con tres sensores",
+          "descripcion": "Incorporación de un sensor central para mejorar la detección.",
+          "importancia": "Aprender a utilizar información adicional.",
+          "recurso_educativo": "Pista virtual con tres sensores y tabla de estados."
+        },
+        {
+          "id": "1.6-007",
+          "pagina": 11,
+          "concepto": "Detección de curvas",
+          "descripcion": "Reconocimiento de desviaciones en la trayectoria.",
+          "importancia": "Evitar que el robot salga de la línea.",
+          "recurso_educativo": "Constructor de pistas con curvas variables."
+        },
+        {
+          "id": "1.6-008",
+          "pagina": 11,
+          "concepto": "Recuperación de línea",
+          "descripcion": "Estrategia para encontrar nuevamente la trayectoria perdida.",
+          "importancia": "Hacer robots más confiables.",
+          "recurso_educativo": "Desafío interactivo con interrupciones de línea."
+        },
+        {
+          "id": "1.6-009",
+          "pagina": 11,
+          "concepto": "Ajuste de velocidad",
+          "descripcion": "Modificación de la velocidad según el comportamiento del robot.",
+          "importancia": "Evitar movimientos excesivamente rápidos o imprecisos.",
+          "recurso_educativo": "Simulador con controles de velocidad."
+        },
+        {
+          "id": "1.6-010",
+          "pagina": 11,
+          "concepto": "Pruebas experimentales",
+          "descripcion": "Ejecución repetida de recorridos para observar resultados.",
+          "importancia": "Aprender a mejorar un diseño mediante evidencia.",
+          "recurso_educativo": "Laboratorio con registro automático de resultados."
+        }
+      ]
+    },
+    {
+      "titulo": "1.7. Metodología de ingeniería",
+      "registros": [
+        {
+          "id": "1.7-001",
+          "pagina": 12,
+          "concepto": "Identificación de problemas",
+          "descripcion": "Reconocer una necesidad que puede resolverse mediante tecnología.",
+          "importancia": "Evitar construir sin un propósito definido.",
+          "recurso_educativo": "Retos ilustrados de ingeniería."
+        },
+        {
+          "id": "1.7-002",
+          "pagina": 12,
+          "concepto": "Diseño conceptual",
+          "descripcion": "Representación inicial de una posible solución.",
+          "importancia": "Desarrollar creatividad y planificación.",
+          "recurso_educativo": "Pizarra digital de diseño."
+        },
+        {
+          "id": "1.7-003",
+          "pagina": 12,
+          "concepto": "Prototipado",
+          "descripcion": "Construcción de una primera versión de un robot.",
+          "importancia": "Comprender que los diseños pueden mejorar.",
+          "recurso_educativo": "Constructor virtual de prototipos."
+        },
+        {
+          "id": "1.7-004",
+          "pagina": 12,
+          "concepto": "Prueba y error",
+          "descripcion": "Experimentación organizada de diferentes soluciones.",
+          "importancia": "Desarrollar perseverancia y pensamiento crítico.",
+          "recurso_educativo": "Retos con múltiples soluciones posibles."
+        },
+        {
+          "id": "1.7-005",
+          "pagina": 12,
+          "concepto": "Optimización",
+          "descripcion": "Mejora del funcionamiento de un diseño.",
+          "importancia": "Aprender a comparar alternativas.",
+          "recurso_educativo": "Simulador con estadísticas de desempeño."
+        },
+        {
+          "id": "1.7-006",
+          "pagina": 12,
+          "concepto": "Seguridad",
+          "descripcion": "Prácticas para evitar accidentes eléctricos y mecánicos.",
+          "importancia": "Trabajar responsablemente con herramientas y componentes.",
+          "recurso_educativo": "Juego interactivo de identificación de riesgos."
+        },
+        {
+          "id": "1.7-007",
+          "pagina": 12,
+          "concepto": "Documentación",
+          "descripcion": "Registro de diseños, pruebas y descubrimientos.",
+          "importancia": "Comunicar lo aprendido durante la construcción.",
+          "recurso_educativo": "Bitácora digital ilustrada."
+        }
+      ]
+    },
+    {
+      "titulo": "2.1. Mecánica y diseño de ingeniería",
+      "registros": [
+        {
+          "id": "2.1-001",
+          "pagina": 13,
+          "concepto": "Diseño CAD",
+          "descripcion": "Diseño asistido por computadora de piezas y ensamblajes.",
+          "importancia": "Diseñar robots personalizados antes de construirlos.",
+          "recurso_educativo": "Editor CAD educativo integrado."
+        },
+        {
+          "id": "2.1-002",
+          "pagina": 13,
+          "concepto": "Dibujo técnico",
+          "descripcion": "Representación de piezas mediante vistas, dimensiones y escalas.",
+          "importancia": "Fabricar piezas con medidas precisas.",
+          "recurso_educativo": "Visor interactivo de planos y modelos 3D."
+        },
+        {
+          "id": "2.1-003",
+          "pagina": 13,
+          "concepto": "Sistemas de coordenadas",
+          "descripcion": "Representación de posiciones mediante ejes de referencia.",
+          "importancia": "Describir matemáticamente la posición de componentes.",
+          "recurso_educativo": "Simulador tridimensional de coordenadas."
+        },
+        {
+          "id": "2.1-004",
+          "pagina": 13,
+          "concepto": "Cinemática",
+          "descripcion": "Estudio del movimiento sin considerar directamente las fuerzas que lo producen.",
+          "importancia": "Comprender y predecir el desplazamiento del robot.",
+          "recurso_educativo": "Laboratorio de movimiento con gráficas."
+        },
+        {
+          "id": "2.1-005",
+          "pagina": 13,
+          "concepto": "Dinámica",
+          "descripcion": "Estudio de la relación entre fuerzas y movimiento.",
+          "importancia": "Comprender aceleraciones y comportamiento mecánico.",
+          "recurso_educativo": "Simulador físico de robots."
+        },
+        {
+          "id": "2.1-006",
+          "pagina": 13,
+          "concepto": "Leyes de Newton",
+          "descripcion": "Principios que describen la relación entre fuerzas y movimiento.",
+          "importancia": "Fundamentar las decisiones de diseño mecánico.",
+          "recurso_educativo": "Laboratorio interactivo de fuerzas."
+        },
+        {
+          "id": "2.1-007",
+          "pagina": 13,
+          "concepto": "Masa e inercia",
+          "descripcion": "Propiedades relacionadas con la resistencia a cambios de movimiento.",
+          "importancia": "Comprender cómo afecta el peso al desempeño.",
+          "recurso_educativo": "Simulador con masas configurables."
+        },
+        {
+          "id": "2.1-008",
+          "pagina": 13,
+          "concepto": "Torque de motores",
+          "descripcion": "Capacidad de producir movimiento rotacional.",
+          "importancia": "Seleccionar motores adecuados para el robot.",
+          "recurso_educativo": "Calculadora interactiva de torque."
+        },
+        {
+          "id": "2.1-009",
+          "pagina": 13,
+          "concepto": "Relación de transmisión",
+          "descripcion": "Proporción entre las velocidades de entrada y salida de un mecanismo.",
+          "importancia": "Diseñar sistemas con mayor velocidad o fuerza.",
+          "recurso_educativo": "Simulador de trenes de engranajes."
+        },
+        {
+          "id": "2.1-010",
+          "pagina": 13,
+          "concepto": "RPM",
+          "descripcion": "Número de revoluciones por minuto.",
+          "importancia": "Relacionar la velocidad del motor con el desplazamiento.",
+          "recurso_educativo": "Simulador de RPM, diámetro y velocidad lineal."
+        },
+        {
+          "id": "2.1-011",
+          "pagina": 13,
+          "concepto": "Tracción",
+          "descripcion": "Capacidad de transmitir fuerza al suelo sin deslizamiento excesivo.",
+          "importancia": "Superar pendientes y superficies irregulares.",
+          "recurso_educativo": "Laboratorio de materiales y superficies."
+        },
+        {
+          "id": "2.1-012",
+          "pagina": 13,
+          "concepto": "Cinemática diferencial",
+          "descripcion": "Relación matemática entre las velocidades de las ruedas y el movimiento del robot.",
+          "importancia": "Programar desplazamientos y giros precisos.",
+          "recurso_educativo": "Simulador con vectores, velocidades y trayectorias."
+        },
+        {
+          "id": "2.1-013",
+          "pagina": 14,
+          "concepto": "Radio de giro",
+          "descripcion": "Radio de la trayectoria curva que describe el robot.",
+          "importancia": "Optimizar el movimiento en espacios reducidos.",
+          "recurso_educativo": "Simulador de curvas y maniobras."
+        },
+        {
+          "id": "2.1-014",
+          "pagina": 14,
+          "concepto": "Distribución de masas",
+          "descripcion": "Ubicación relativa del peso de los componentes.",
+          "importancia": "Mejorar estabilidad y capacidad de maniobra.",
+          "recurso_educativo": "Editor de distribución de masas en 3D."
+        },
+        {
+          "id": "2.1-015",
+          "pagina": 14,
+          "concepto": "Estabilidad en pendientes",
+          "descripcion": "Capacidad del robot de mantener el equilibrio sobre rampas.",
+          "importancia": "Evitar vuelcos durante recorridos complejos.",
+          "recurso_educativo": "Simulador de rampas ajustables."
+        },
+        {
+          "id": "2.1-016",
+          "pagina": 14,
+          "concepto": "Tolerancias mecánicas",
+          "descripcion": "Variaciones dimensionales permitidas durante la fabricación.",
+          "importancia": "Diseñar componentes que ensamblen correctamente.",
+          "recurso_educativo": "Laboratorio virtual de ajustes mecánicos."
+        },
+        {
+          "id": "2.1-017",
+          "pagina": 14,
+          "concepto": "Materiales de fabricación",
+          "descripcion": "Propiedades del PLA, PETG, acrílico, aluminio y otros materiales.",
+          "importancia": "Seleccionar materiales apropiados según resistencia y peso.",
+          "recurso_educativo": "Biblioteca interactiva de materiales."
+        },
+        {
+          "id": "2.1-018",
+          "pagina": 14,
+          "concepto": "Impresión 3D",
+          "descripcion": "Fabricación de objetos mediante deposición sucesiva de material.",
+          "importancia": "Producir componentes personalizados.",
+          "recurso_educativo": "Simulador del proceso de impresión 3D."
+        },
+        {
+          "id": "2.1-019",
+          "pagina": 14,
+          "concepto": "Mecanismos de recolección",
+          "descripcion": "Sistemas físicos para recoger objetos.",
+          "importancia": "Diseñar mecanismos de rescate.",
+          "recurso_educativo": "Constructor virtual de pinzas, palas y rodillos."
+        },
+        {
+          "id": "2.1-020",
+          "pagina": 14,
+          "concepto": "Servomotores",
+          "descripcion": "Actuadores que permiten controlar una posición angular dentro de su rango de operación.",
+          "importancia": "Automatizar mecanismos de recolección y liberación.",
+          "recurso_educativo": "Simulador de servomotores y brazos mecánicos."
+        },
+        {
+          "id": "2.1-021",
+          "pagina": 14,
+          "concepto": "Campo de visión mecánico",
+          "descripcion": "Región observable por una cámara según su posición y orientación.",
+          "importancia": "Instalar la cámara correctamente.",
+          "recurso_educativo": "Editor 3D de posición e inclinación de cámaras."
+        },
+        {
+          "id": "2.1-022",
+          "pagina": 14,
+          "concepto": "Diseño modular",
+          "descripcion": "Separación del robot en subsistemas reemplazables.",
+          "importancia": "Facilitar mantenimiento y modificaciones.",
+          "recurso_educativo": "Constructor de robots mediante módulos intercambiables."
+        }
+      ]
+    },
+    {
+      "titulo": "2.2. Electrónica y sistemas embebidos",
+      "registros": [
+        {
+          "id": "2.2-001",
+          "pagina": 15,
+          "concepto": "Ley de Ohm",
+          "descripcion": "Relación entre voltaje, corriente y resistencia.",
+          "importancia": "Dimensionar y analizar circuitos correctamente.",
+          "recurso_educativo": "Laboratorio de circuitos con cálculos en tiempo real."
+        },
+        {
+          "id": "2.2-002",
+          "pagina": 15,
+          "concepto": "Leyes de Kirchhoff",
+          "descripcion": "Principios de conservación aplicados a corrientes y voltajes en circuitos.",
+          "importancia": "Analizar sistemas eléctricos más complejos.",
+          "recurso_educativo": "Simulador de nodos y mallas."
+        },
+        {
+          "id": "2.2-003",
+          "pagina": 15,
+          "concepto": "Potencia eléctrica",
+          "descripcion": "Tasa de transferencia de energía eléctrica.",
+          "importancia": "Estimar el consumo de motores y controladores.",
+          "recurso_educativo": "Calculadora interactiva de potencia."
+        },
+        {
+          "id": "2.2-004",
+          "pagina": 15,
+          "concepto": "Energía eléctrica",
+          "descripcion": "Cantidad de energía consumida durante un intervalo.",
+          "importancia": "Estimar la autonomía de funcionamiento.",
+          "recurso_educativo": "Simulador de consumo energético."
+        },
+        {
+          "id": "2.2-005",
+          "pagina": 15,
+          "concepto": "Capacidad de baterías",
+          "descripcion": "Cantidad de carga que puede suministrar una batería.",
+          "importancia": "Seleccionar fuentes de alimentación adecuadas.",
+          "recurso_educativo": "Simulador de autonomía y descarga."
+        },
+        {
+          "id": "2.2-006",
+          "pagina": 15,
+          "concepto": "Baterías Li-ion y LiPo",
+          "descripcion": "Tecnologías de almacenamiento energético utilizadas en sistemas portátiles.",
+          "importancia": "Comprender sus características, límites y riesgos.",
+          "recurso_educativo": "Laboratorio virtual de baterías y seguridad."
+        },
+        {
+          "id": "2.2-007",
+          "pagina": 15,
+          "concepto": "Reguladores de voltaje",
+          "descripcion": "Circuitos que proporcionan voltajes de salida controlados.",
+          "importancia": "Alimentar componentes con requerimientos diferentes.",
+          "recurso_educativo": "Simulador de regulación eléctrica."
+        },
+        {
+          "id": "2.2-008",
+          "pagina": 15,
+          "concepto": "Convertidores Buck",
+          "descripcion": "Convertidores electrónicos que reducen voltaje DC.",
+          "importancia": "Alimentar microcontroladores y computadoras desde una batería.",
+          "recurso_educativo": "Modelo interactivo de un convertidor Buck."
+        },
+        {
+          "id": "2.2-009",
+          "pagina": 15,
+          "concepto": "Convertidores Boost",
+          "descripcion": "Convertidores electrónicos que elevan voltaje DC.",
+          "importancia": "Comprender alternativas de distribución energética.",
+          "recurso_educativo": "Simulador de conversión de voltaje."
+        },
+        {
+          "id": "2.2-010",
+          "pagina": 15,
+          "concepto": "Corriente de arranque",
+          "descripcion": "Corriente elevada que puede demandar un motor al comenzar a moverse.",
+          "importancia": "Evitar caídas de tensión y dimensionar fuentes.",
+          "recurso_educativo": "Gráfica interactiva de corriente del motor."
+        },
+        {
+          "id": "2.2-011",
+          "pagina": 15,
+          "concepto": "Corriente de bloqueo",
+          "descripcion": "Corriente que consume un motor cuando su eje permanece inmóvil estando energizado.",
+          "importancia": "Prevenir sobrecargas y daños electrónicos.",
+          "recurso_educativo": "Simulador de condiciones de carga."
+        },
+        {
+          "id": "2.2-012",
+          "pagina": 15,
+          "concepto": "Capacitores",
+          "descripcion": "Componentes capaces de almacenar energía en un campo eléctrico.",
+          "importancia": "Comprender filtrado y reducción de perturbaciones eléctricas.",
+          "recurso_educativo": "Simulador de carga y descarga."
+        },
+        {
+          "id": "2.2-013",
+          "pagina": 16,
+          "concepto": "Diodos",
+          "descripcion": "Componentes que permiten principalmente la conducción en una dirección.",
+          "importancia": "Comprender aplicaciones de protección eléctrica.",
+          "recurso_educativo": "Laboratorio de diodos interactivo."
+        },
+        {
+          "id": "2.2-014",
+          "pagina": 16,
+          "concepto": "Transistores y MOSFET",
+          "descripcion": "Dispositivos semiconductores empleados para conmutación y amplificación.",
+          "importancia": "Comprender el funcionamiento de controladores electrónicos.",
+          "recurso_educativo": "Circuitos animados de conmutación."
+        },
+        {
+          "id": "2.2-015",
+          "pagina": 16,
+          "concepto": "Puentes H",
+          "descripcion": "Circuitos que controlan la dirección de corriente de los motores.",
+          "importancia": "Comprender el funcionamiento interno de los drivers.",
+          "recurso_educativo": "Simulador electrónico de puente H."
+        },
+        {
+          "id": "2.2-016",
+          "pagina": 16,
+          "concepto": "TB6612FNG y L298N",
+          "descripcion": "Controladores de motores con distintas características eléctricas.",
+          "importancia": "Seleccionar un driver según las necesidades del robot.",
+          "recurso_educativo": "Laboratorio comparativo de controladores."
+        },
+        {
+          "id": "2.2-017",
+          "pagina": 16,
+          "concepto": "Microcontroladores",
+          "descripcion": "Sistemas integrados diseñados para ejecutar tareas de control.",
+          "importancia": "Comprender las capacidades de Arduino y ESP32.",
+          "recurso_educativo": "Arquitectura interactiva de un microcontrolador."
+        },
+        {
+          "id": "2.2-018",
+          "pagina": 16,
+          "concepto": "Raspberry Pi",
+          "descripcion": "Computadora de placa reducida capaz de ejecutar un sistema operativo.",
+          "importancia": "Implementar procesamiento de imágenes y algoritmos avanzados.",
+          "recurso_educativo": "Escritorio virtual de Raspberry Pi."
+        },
+        {
+          "id": "2.2-019",
+          "pagina": 16,
+          "concepto": "Microcontrolador vs. computadora",
+          "descripcion": "Diferencias de procesamiento, consumo y control de hardware.",
+          "importancia": "Diseñar una arquitectura electrónica apropiada.",
+          "recurso_educativo": "Comparador interactivo de arquitecturas."
+        },
+        {
+          "id": "2.2-020",
+          "pagina": 16,
+          "concepto": "ADC",
+          "descripcion": "Conversión de señales analógicas a valores digitales.",
+          "importancia": "Interpretar correctamente las mediciones de los sensores.",
+          "recurso_educativo": "Simulador de cuantización de señales."
+        },
+        {
+          "id": "2.2-021",
+          "pagina": 16,
+          "concepto": "Resolución digital",
+          "descripcion": "Número de niveles representables mediante una cantidad determinada de bits.",
+          "importancia": "Comprender la precisión de las mediciones.",
+          "recurso_educativo": "Laboratorio de resolución de 8, 10 y 12 bits."
+        },
+        {
+          "id": "2.2-022",
+          "pagina": 16,
+          "concepto": "PWM",
+          "descripcion": "Modulación por ancho de pulso.",
+          "importancia": "Controlar la velocidad y potencia efectiva de los motores.",
+          "recurso_educativo": "Osciloscopio virtual con PWM configurable."
+        },
+        {
+          "id": "2.2-023",
+          "pagina": 16,
+          "concepto": "Frecuencia y ciclo de trabajo",
+          "descripcion": "Parámetros temporales de una señal periódica.",
+          "importancia": "Configurar correctamente señales de control.",
+          "recurso_educativo": "Generador interactivo de señales."
+        },
+        {
+          "id": "2.2-024",
+          "pagina": 16,
+          "concepto": "UART",
+          "descripcion": "Protocolo de comunicación serial asíncrona.",
+          "importancia": "Comunicar una Raspberry Pi con un ESP32.",
+          "recurso_educativo": "Simulador de transmisión serial."
+        },
+        {
+          "id": "2.2-025",
+          "pagina": 16,
+          "concepto": "I²C",
+          "descripcion": "Bus de comunicación entre dispositivos mediante dos líneas principales.",
+          "importancia": "Integrar sensores y periféricos.",
+          "recurso_educativo": "Analizador virtual de comunicaciones I²C."
+        },
+        {
+          "id": "2.2-026",
+          "pagina": 17,
+          "concepto": "SPI",
+          "descripcion": "Protocolo de comunicación serial síncrona.",
+          "importancia": "Comprender conexiones con periféricos de alta velocidad.",
+          "recurso_educativo": "Simulador de señales SPI."
+        },
+        {
+          "id": "2.2-027",
+          "pagina": 17,
+          "concepto": "Niveles lógicos",
+          "descripcion": "Voltajes utilizados para representar estados digitales.",
+          "importancia": "Evitar conexiones incompatibles entre dispositivos de 3.3 V y 5 V.",
+          "recurso_educativo": "Laboratorio de compatibilidad eléctrica."
+        },
+        {
+          "id": "2.2-028",
+          "pagina": 17,
+          "concepto": "Ruido eléctrico",
+          "descripcion": "Perturbaciones no deseadas presentes en las señales.",
+          "importancia": "Comprender lecturas erráticas y problemas electrónicos.",
+          "recurso_educativo": "Simulador de señales con ruido."
+        },
+        {
+          "id": "2.2-029",
+          "pagina": 17,
+          "concepto": "Diagramas esquemáticos",
+          "descripcion": "Representaciones normalizadas de circuitos.",
+          "importancia": "Documentar y reproducir sistemas electrónicos.",
+          "recurso_educativo": "Editor esquemático educativo."
+        },
+        {
+          "id": "2.2-030",
+          "pagina": 17,
+          "concepto": "Diseño de PCB",
+          "descripcion": "Diseño de placas de circuito impreso.",
+          "importancia": "Evolucionar de prototipos hacia robots más confiables.",
+          "recurso_educativo": "Editor introductorio de PCB."
+        },
+        {
+          "id": "2.2-031",
+          "pagina": 17,
+          "concepto": "Soldadura electrónica",
+          "descripcion": "Unión eléctrica y mecánica de componentes mediante soldadura.",
+          "importancia": "Construir conexiones permanentes bajo supervisión.",
+          "recurso_educativo": "Tutorial visual y simulador de errores de soldadura."
+        },
+        {
+          "id": "2.2-032",
+          "pagina": 17,
+          "concepto": "Instrumentación electrónica",
+          "descripcion": "Uso del multímetro y osciloscopio para realizar mediciones.",
+          "importancia": "Diagnosticar problemas de hardware.",
+          "recurso_educativo": "Laboratorio de instrumentos virtuales."
+        }
+      ]
+    },
+    {
+      "titulo": "2.3. Programación de robots",
+      "registros": [
+        {
+          "id": "2.3-001",
+          "pagina": 18,
+          "concepto": "Arduino C++",
+          "descripcion": "Lenguaje empleado en numerosos sistemas embebidos.",
+          "importancia": "Programar microcontroladores y actuadores.",
+          "recurso_educativo": "IDE integrado con compilación y simulación."
+        },
+        {
+          "id": "2.3-002",
+          "pagina": 18,
+          "concepto": "Python",
+          "descripcion": "Lenguaje de programación utilizado ampliamente en computación científica y visión.",
+          "importancia": "Programar sistemas de percepción con cámara.",
+          "recurso_educativo": "Editor Python con ejecución integrada."
+        },
+        {
+          "id": "2.3-003",
+          "pagina": 18,
+          "concepto": "Sintaxis y semántica",
+          "descripcion": "Reglas de escritura y significado de las instrucciones.",
+          "importancia": "Comprender el código en lugar de memorizarlo.",
+          "recurso_educativo": "Editor con explicaciones línea por línea."
+        },
+        {
+          "id": "2.3-004",
+          "pagina": 18,
+          "concepto": "Variables y constantes",
+          "descripcion": "Almacenamiento de datos modificables y valores fijos.",
+          "importancia": "Configurar parámetros del robot.",
+          "recurso_educativo": "Visualizador del estado de memoria."
+        },
+        {
+          "id": "2.3-005",
+          "pagina": 18,
+          "concepto": "Tipos y conversiones de datos",
+          "descripcion": "Representaciones de valores y transformaciones entre ellas.",
+          "importancia": "Evitar errores en cálculos y lectura de sensores.",
+          "recurso_educativo": "Laboratorio de tipos de datos."
+        },
+        {
+          "id": "2.3-006",
+          "pagina": 18,
+          "concepto": "Arreglos y listas",
+          "descripcion": "Estructuras que almacenan múltiples elementos.",
+          "importancia": "Procesar lecturas de varios sensores.",
+          "recurso_educativo": "Visualizador interactivo de arreglos."
+        },
+        {
+          "id": "2.3-007",
+          "pagina": 18,
+          "concepto": "Matrices",
+          "descripcion": "Estructuras de datos bidimensionales.",
+          "importancia": "Representar imágenes y mapas.",
+          "recurso_educativo": "Editor visual de matrices."
+        },
+        {
+          "id": "2.3-008",
+          "pagina": 18,
+          "concepto": "Funciones y parámetros",
+          "descripcion": "Bloques de código reutilizables que pueden recibir argumentos.",
+          "importancia": "Organizar algoritmos de movimiento y percepción.",
+          "recurso_educativo": "Constructor interactivo de funciones."
+        },
+        {
+          "id": "2.3-009",
+          "pagina": 18,
+          "concepto": "Ámbito de variables",
+          "descripcion": "Región del programa donde puede utilizarse una variable.",
+          "importancia": "Prevenir errores de acceso a datos.",
+          "recurso_educativo": "Visualizador de ejecución y memoria."
+        },
+        {
+          "id": "2.3-010",
+          "pagina": 18,
+          "concepto": "Programación modular",
+          "descripcion": "División del software en componentes independientes.",
+          "importancia": "Facilitar mantenimiento y trabajo colaborativo.",
+          "recurso_educativo": "IDE con módulos y dependencias visualizadas."
+        },
+        {
+          "id": "2.3-011",
+          "pagina": 18,
+          "concepto": "Librerías",
+          "descripcion": "Colecciones reutilizables de funciones y componentes de software.",
+          "importancia": "Utilizar herramientas sin reinventar cada implementación.",
+          "recurso_educativo": "Explorador de librerías con ejemplos ejecutables."
+        },
+        {
+          "id": "2.3-012",
+          "pagina": 18,
+          "concepto": "Programación orientada a objetos",
+          "descripcion": "Organización del código mediante clases y objetos.",
+          "importancia": "Representar sensores, motores y robots como entidades independientes.",
+          "recurso_educativo": "Constructor visual de clases."
+        },
+        {
+          "id": "2.3-013",
+          "pagina": 19,
+          "concepto": "Máquinas de estados finitos",
+          "descripcion": "Modelos que representan comportamientos mediante estados y transiciones.",
+          "importancia": "Organizar tareas complejas del robot.",
+          "recurso_educativo": "Editor visual de estados ejecutables."
+        },
+        {
+          "id": "2.3-014",
+          "pagina": 19,
+          "concepto": "Programación no bloqueante",
+          "descripcion": "Ejecución de tareas sin detener innecesariamente el programa.",
+          "importancia": "Leer sensores mientras se controlan los motores.",
+          "recurso_educativo": "Comparador de delay() y temporización mediante millis()."
+        },
+        {
+          "id": "2.3-015",
+          "pagina": 19,
+          "concepto": "Interrupciones",
+          "descripcion": "Mecanismos que permiten responder a determinados eventos de hardware.",
+          "importancia": "Detectar eventos con requisitos temporales.",
+          "recurso_educativo": "Simulador de ejecución e interrupciones."
+        },
+        {
+          "id": "2.3-016",
+          "pagina": 19,
+          "concepto": "Comunicación serial",
+          "descripcion": "Intercambio de datos entre sistemas electrónicos.",
+          "importancia": "Transmitir instrucciones y mediciones entre controladores.",
+          "recurso_educativo": "Terminal serial virtual."
+        },
+        {
+          "id": "2.3-017",
+          "pagina": 19,
+          "concepto": "Manejo de errores",
+          "descripcion": "Identificación y tratamiento de condiciones inesperadas.",
+          "importancia": "Evitar fallos completos del robot.",
+          "recurso_educativo": "Laboratorio de programas con errores."
+        },
+        {
+          "id": "2.3-018",
+          "pagina": 19,
+          "concepto": "Complejidad algorítmica",
+          "descripcion": "Estudio introductorio del crecimiento de recursos necesarios por un algoritmo.",
+          "importancia": "Comprender por qué algunos procesos son más lentos.",
+          "recurso_educativo": "Comparador visual de algoritmos."
+        },
+        {
+          "id": "2.3-019",
+          "pagina": 19,
+          "concepto": "Depuración avanzada",
+          "descripcion": "Inspección de variables, estados y ejecución.",
+          "importancia": "Resolver problemas sin modificar código aleatoriamente.",
+          "recurso_educativo": "Depurador interactivo con breakpoints."
+        },
+        {
+          "id": "2.3-020",
+          "pagina": 19,
+          "concepto": "Git y control de versiones",
+          "descripcion": "Registro organizado de modificaciones de código.",
+          "importancia": "Recuperar versiones anteriores y colaborar.",
+          "recurso_educativo": "Simulador visual de repositorios y commits."
+        },
+        {
+          "id": "2.3-021",
+          "pagina": 19,
+          "concepto": "Pruebas unitarias",
+          "descripcion": "Verificación aislada de partes individuales de un programa.",
+          "importancia": "Validar funciones antes de integrarlas al robot.",
+          "recurso_educativo": "Laboratorio automático de pruebas."
+        }
+      ]
+    },
+    {
+      "titulo": "2.4. Matemáticas y sistemas de control",
+      "registros": [
+        {
+          "id": "2.4-001",
+          "pagina": 20,
+          "concepto": "Proporcionalidad",
+          "descripcion": "Relación entre cantidades que cambian de manera proporcional.",
+          "importancia": "Relacionar errores de posición con correcciones de velocidad.",
+          "recurso_educativo": "Simulador de relaciones proporcionales."
+        },
+        {
+          "id": "2.4-002",
+          "pagina": 20,
+          "concepto": "Funciones matemáticas",
+          "descripcion": "Relaciones entre variables de entrada y salida.",
+          "importancia": "Modelar el comportamiento de sensores y motores.",
+          "recurso_educativo": "Graficador interactivo aplicado a robótica."
+        },
+        {
+          "id": "2.4-003",
+          "pagina": 20,
+          "concepto": "Trigonometría",
+          "descripcion": "Relaciones entre ángulos y longitudes.",
+          "importancia": "Calcular orientaciones, distancias y posiciones.",
+          "recurso_educativo": "Laboratorio visual de triángulos."
+        },
+        {
+          "id": "2.4-004",
+          "pagina": 20,
+          "concepto": "Vectores",
+          "descripcion": "Representaciones de magnitud y dirección.",
+          "importancia": "Describir desplazamientos y fuerzas.",
+          "recurso_educativo": "Simulador de vectores sobre una pista."
+        },
+        {
+          "id": "2.4-005",
+          "pagina": 20,
+          "concepto": "Estadística descriptiva",
+          "descripcion": "Uso de medias, medianas y medidas de dispersión.",
+          "importancia": "Analizar la confiabilidad de los sensores.",
+          "recurso_educativo": "Laboratorio de datos experimentales."
+        },
+        {
+          "id": "2.4-006",
+          "pagina": 20,
+          "concepto": "Frecuencia de muestreo",
+          "descripcion": "Número de mediciones realizadas por unidad de tiempo.",
+          "importancia": "Comprender la rapidez de respuesta del robot.",
+          "recurso_educativo": "Simulador de muestreo de señales."
+        },
+        {
+          "id": "2.4-007",
+          "pagina": 20,
+          "concepto": "Filtrado de señales",
+          "descripcion": "Procesamiento para reducir perturbaciones no deseadas.",
+          "importancia": "Obtener lecturas más estables.",
+          "recurso_educativo": "Laboratorio de señales con ruido ajustable."
+        },
+        {
+          "id": "2.4-008",
+          "pagina": 20,
+          "concepto": "Media móvil",
+          "descripcion": "Filtro que promedia un conjunto reciente de mediciones.",
+          "importancia": "Suavizar lecturas variables.",
+          "recurso_educativo": "Simulador de filtrado con gráficas comparativas."
+        },
+        {
+          "id": "2.4-009",
+          "pagina": 20,
+          "concepto": "Normalización",
+          "descripcion": "Transformación de valores a una escala común.",
+          "importancia": "Comparar lecturas de sensores diferentes.",
+          "recurso_educativo": "Editor interactivo de datos."
+        },
+        {
+          "id": "2.4-010",
+          "pagina": 20,
+          "concepto": "Error de control",
+          "descripcion": "Diferencia entre el estado deseado y el estado medido.",
+          "importancia": "Calcular cuánto debe corregirse la trayectoria.",
+          "recurso_educativo": "Simulador de desviación lateral."
+        },
+        {
+          "id": "2.4-011",
+          "pagina": 20,
+          "concepto": "Setpoint",
+          "descripcion": "Valor de referencia deseado para un sistema.",
+          "importancia": "Definir objetivos de posición, velocidad u orientación.",
+          "recurso_educativo": "Laboratorio de control con referencias ajustables."
+        },
+        {
+          "id": "2.4-012",
+          "pagina": 20,
+          "concepto": "Control ON/OFF",
+          "descripcion": "Control basado en decisiones discretas entre acciones.",
+          "importancia": "Comprender las limitaciones de los algoritmos simples.",
+          "recurso_educativo": "Simulador de seguimiento con correcciones discretas."
+        },
+        {
+          "id": "2.4-013",
+          "pagina": 20,
+          "concepto": "Control proporcional",
+          "descripcion": "Corrección cuya magnitud depende del error actual.",
+          "importancia": "Lograr un seguimiento más suave.",
+          "recurso_educativo": "Simulador con ajuste de Kp."
+        },
+        {
+          "id": "2.4-014",
+          "pagina": 21,
+          "concepto": "Acción integral",
+          "descripcion": "Corrección basada en la acumulación del error.",
+          "importancia": "Comprender cómo compensar errores persistentes.",
+          "recurso_educativo": "Simulador con visualización del error acumulado."
+        },
+        {
+          "id": "2.4-015",
+          "pagina": 21,
+          "concepto": "Acción derivativa",
+          "descripcion": "Corrección basada en la rapidez de cambio del error.",
+          "importancia": "Reducir oscilaciones en determinadas condiciones.",
+          "recurso_educativo": "Simulador con gráficas de cambio del error."
+        },
+        {
+          "id": "2.4-016",
+          "pagina": 21,
+          "concepto": "Control PID",
+          "descripcion": "Combinación de acciones proporcional, integral y derivativa.",
+          "importancia": "Desarrollar algoritmos de seguimiento más precisos.",
+          "recurso_educativo": "Laboratorio PID con parámetros ajustables."
+        },
+        {
+          "id": "2.4-017",
+          "pagina": 21,
+          "concepto": "Saturación",
+          "descripcion": "Limitación física o electrónica de una señal de control.",
+          "importancia": "Comprender que los motores tienen valores máximos y mínimos.",
+          "recurso_educativo": "Simulador de límites de velocidad."
+        },
+        {
+          "id": "2.4-018",
+          "pagina": 21,
+          "concepto": "Estabilidad",
+          "descripcion": "Capacidad de un sistema de mantener o recuperar un comportamiento deseado.",
+          "importancia": "Evitar oscilaciones excesivas y pérdida de trayectoria.",
+          "recurso_educativo": "Comparador de sistemas estables e inestables."
+        },
+        {
+          "id": "2.4-019",
+          "pagina": 21,
+          "concepto": "Sintonización de controladores",
+          "descripcion": "Ajuste experimental de parámetros de control.",
+          "importancia": "Optimizar el desempeño del robot mediante mediciones.",
+          "recurso_educativo": "Laboratorio de ajuste y comparación de PID."
+        }
+      ]
+    },
+    {
+      "titulo": "2.5. Rescue Line mediante sensores TCRT5000",
+      "registros": [
+        {
+          "id": "2.5-001",
+          "pagina": 22,
+          "concepto": "Reflectancia infrarroja",
+          "descripcion": "Relación entre la radiación incidente y la reflejada por una superficie.",
+          "importancia": "Comprender físicamente la detección de líneas.",
+          "recurso_educativo": "Laboratorio óptico interactivo."
+        },
+        {
+          "id": "2.5-002",
+          "pagina": 22,
+          "concepto": "Caracterización del TCRT5000",
+          "descripcion": "Análisis de su respuesta ante diferentes distancias y superficies.",
+          "importancia": "Determinar las mejores condiciones de funcionamiento.",
+          "recurso_educativo": "Simulador con curvas de respuesta."
+        },
+        {
+          "id": "2.5-003",
+          "pagina": 22,
+          "concepto": "Arreglos de 3, 5 y 8 sensores",
+          "descripcion": "Configuraciones que permiten observar una región más amplia de la trayectoria.",
+          "importancia": "Mejorar la estimación de posición.",
+          "recurso_educativo": "Constructor configurable de arreglos."
+        },
+        {
+          "id": "2.5-004",
+          "pagina": 22,
+          "concepto": "Calibración individual",
+          "descripcion": "Determinación de valores de referencia para cada sensor.",
+          "importancia": "Compensar diferencias entre componentes.",
+          "recurso_educativo": "Asistente virtual de calibración."
+        },
+        {
+          "id": "2.5-005",
+          "pagina": 22,
+          "concepto": "Calibración automática",
+          "descripcion": "Obtención programada de valores de referencia.",
+          "importancia": "Reducir ajustes manuales antes de cada recorrido.",
+          "recurso_educativo": "Simulador de rutinas de calibración."
+        },
+        {
+          "id": "2.5-006",
+          "pagina": 22,
+          "concepto": "Posición ponderada de la línea",
+          "descripcion": "Estimación de la posición mediante las lecturas y ubicaciones de los sensores.",
+          "importancia": "Obtener un error de trayectoria continuo.",
+          "recurso_educativo": "Visualizador matemático de promedio ponderado."
+        },
+        {
+          "id": "2.5-007",
+          "pagina": 22,
+          "concepto": "Detección de intersecciones",
+          "descripcion": "Identificación de configuraciones particulares de la trayectoria.",
+          "importancia": "Navegar por cruces y bifurcaciones.",
+          "recurso_educativo": "Laboratorio de intersecciones configurables."
+        },
+        {
+          "id": "2.5-008",
+          "pagina": 22,
+          "concepto": "Sensor de color TCS34725",
+          "descripcion": "Sensor que proporciona mediciones de canales de color y luz.",
+          "importancia": "Interpretar marcas de color presentes en determinados retos.",
+          "recurso_educativo": "Simulador de lecturas RGB y calibración."
+        },
+        {
+          "id": "2.5-009",
+          "pagina": 22,
+          "concepto": "Detección de gaps",
+          "descripcion": "Identificación de interrupciones en la línea.",
+          "importancia": "Continuar el recorrido cuando desaparece temporalmente la trayectoria.",
+          "recurso_educativo": "Pista con interrupciones configurables."
+        },
+        {
+          "id": "2.5-010",
+          "pagina": 22,
+          "concepto": "Detección de obstáculos",
+          "descripcion": "Identificación de objetos que bloquean el camino.",
+          "importancia": "Evitar colisiones y continuar la misión.",
+          "recurso_educativo": "Pista con obstáculos móviles."
+        },
+        {
+          "id": "2.5-011",
+          "pagina": 22,
+          "concepto": "Estrategias de evasión",
+          "descripcion": "Secuencias de movimientos para rodear objetos.",
+          "importancia": "Superar obstáculos sin perder la trayectoria.",
+          "recurso_educativo": "Editor de algoritmos de evasión."
+        },
+        {
+          "id": "2.5-012",
+          "pagina": 22,
+          "concepto": "Detección de rampas",
+          "descripcion": "Identificación de cambios de inclinación o elevación.",
+          "importancia": "Adaptar el movimiento a desniveles.",
+          "recurso_educativo": "Simulador tridimensional de rampas."
+        },
+        {
+          "id": "2.5-013",
+          "pagina": 23,
+          "concepto": "Detección de pérdida de línea",
+          "descripcion": "Reconocimiento de situaciones en las que ningún sensor identifica correctamente la trayectoria.",
+          "importancia": "Activar procedimientos de recuperación.",
+          "recurso_educativo": "Laboratorio de recuperación ante fallos."
+        },
+        {
+          "id": "2.5-014",
+          "pagina": 23,
+          "concepto": "Velocidad adaptativa",
+          "descripcion": "Variación de velocidad según el error y las condiciones del recorrido.",
+          "importancia": "Mejorar el equilibrio entre rapidez y precisión.",
+          "recurso_educativo": "Pista con curvas de distinta dificultad."
+        },
+        {
+          "id": "2.5-015",
+          "pagina": 23,
+          "concepto": "Seguimiento mediante PID",
+          "descripcion": "Aplicación de retroalimentación continua a las velocidades de los motores.",
+          "importancia": "Mejorar el comportamiento del robot.",
+          "recurso_educativo": "Simulador PID conectado al arreglo de sensores."
+        },
+        {
+          "id": "2.5-016",
+          "pagina": 23,
+          "concepto": "Navegación en zonas especiales",
+          "descripcion": "Ejecución de comportamientos diferentes según la región de la pista.",
+          "importancia": "Integrar seguimiento, búsqueda y rescate.",
+          "recurso_educativo": "Simulador completo de misiones Rescue Line."
+        }
+      ]
+    },
+    {
+      "titulo": "2.6. Rescue Line mediante cámara y visión por computadora",
+      "registros": [
+        {
+          "id": "2.6-001",
+          "pagina": 24,
+          "concepto": "Visión por computadora",
+          "descripcion": "Disciplina dedicada a extraer información de imágenes y videos.",
+          "importancia": "Permitir que el robot interprete visualmente su entorno.",
+          "recurso_educativo": "Laboratorio interactivo de visión artificial."
+        },
+        {
+          "id": "2.6-002",
+          "pagina": 24,
+          "concepto": "Cámara digital",
+          "descripcion": "Dispositivo que transforma la luz recibida en datos digitales.",
+          "importancia": "Comprender de dónde provienen las imágenes.",
+          "recurso_educativo": "Modelo 3D seccionado de una cámara."
+        },
+        {
+          "id": "2.6-003",
+          "pagina": 24,
+          "concepto": "Píxeles",
+          "descripcion": "Elementos individuales que componen una imagen digital.",
+          "importancia": "Comprender cómo una computadora representa imágenes.",
+          "recurso_educativo": "Explorador de imágenes a nivel de píxel."
+        },
+        {
+          "id": "2.6-004",
+          "pagina": 24,
+          "concepto": "Resolución",
+          "descripcion": "Cantidad de píxeles que forman una imagen.",
+          "importancia": "Equilibrar precisión visual y velocidad de procesamiento.",
+          "recurso_educativo": "Comparador de resoluciones."
+        },
+        {
+          "id": "2.6-005",
+          "pagina": 24,
+          "concepto": "FPS",
+          "descripcion": "Número de fotogramas capturados o procesados por segundo.",
+          "importancia": "Comprender el impacto del procesamiento en la respuesta del robot.",
+          "recurso_educativo": "Simulador de velocidad de video."
+        },
+        {
+          "id": "2.6-006",
+          "pagina": 24,
+          "concepto": "Campo de visión",
+          "descripcion": "Región angular que puede observar una cámara.",
+          "importancia": "Seleccionar correctamente la posición de la cámara.",
+          "recurso_educativo": "Simulador óptico tridimensional."
+        },
+        {
+          "id": "2.6-007",
+          "pagina": 24,
+          "concepto": "Distancia focal",
+          "descripcion": "Parámetro óptico relacionado con la proyección de la escena en la imagen.",
+          "importancia": "Comprender escalas, perspectiva y medición de objetos.",
+          "recurso_educativo": "Laboratorio de lentes virtuales."
+        },
+        {
+          "id": "2.6-008",
+          "pagina": 24,
+          "concepto": "Exposición",
+          "descripcion": "Control de la cantidad de luz registrada por el sensor.",
+          "importancia": "Evitar imágenes demasiado oscuras o saturadas.",
+          "recurso_educativo": "Simulador de exposición."
+        },
+        {
+          "id": "2.6-009",
+          "pagina": 24,
+          "concepto": "Balance de blancos",
+          "descripcion": "Ajuste de la representación cromática según la iluminación.",
+          "importancia": "Mejorar la consistencia de la detección de colores.",
+          "recurso_educativo": "Laboratorio de iluminación."
+        },
+        {
+          "id": "2.6-010",
+          "pagina": 24,
+          "concepto": "Matrices de imágenes",
+          "descripcion": "Representación computacional de imágenes mediante arreglos numéricos.",
+          "importancia": "Comprender cómo se procesan las imágenes con Python.",
+          "recurso_educativo": "Visualizador de matrices y píxeles."
+        },
+        {
+          "id": "2.6-011",
+          "pagina": 24,
+          "concepto": "Espacio RGB/BGR",
+          "descripcion": "Representación de colores mediante canales rojo, verde y azul.",
+          "importancia": "Manipular los valores de color correctamente.",
+          "recurso_educativo": "Explorador de canales de color."
+        },
+        {
+          "id": "2.6-012",
+          "pagina": 24,
+          "concepto": "Espacio HSV",
+          "descripcion": "Representación del color mediante tono, saturación y valor.",
+          "importancia": "Facilitar la segmentación por color.",
+          "recurso_educativo": "Selector interactivo de rangos HSV."
+        },
+        {
+          "id": "2.6-013",
+          "pagina": 25,
+          "concepto": "Espacio CIELAB",
+          "descripcion": "Representación que separa luminosidad y componentes cromáticas.",
+          "importancia": "Explorar métodos de detección más resistentes a algunas variaciones de iluminación.",
+          "recurso_educativo": "Laboratorio comparativo de espacios de color."
+        },
+        {
+          "id": "2.6-014",
+          "pagina": 25,
+          "concepto": "Escala de grises",
+          "descripcion": "Representación mediante niveles de intensidad.",
+          "importancia": "Simplificar el procesamiento de líneas.",
+          "recurso_educativo": "Convertidor interactivo de imágenes."
+        },
+        {
+          "id": "2.6-015",
+          "pagina": 25,
+          "concepto": "Histograma",
+          "descripcion": "Distribución de las intensidades o valores de color de una imagen.",
+          "importancia": "Analizar contrastes e iluminación.",
+          "recurso_educativo": "Histograma interactivo conectado a una imagen."
+        },
+        {
+          "id": "2.6-016",
+          "pagina": 25,
+          "concepto": "Binarización",
+          "descripcion": "Transformación de una imagen en dos clases de píxeles.",
+          "importancia": "Separar la línea del fondo.",
+          "recurso_educativo": "Simulador de umbrales ajustables."
+        },
+        {
+          "id": "2.6-017",
+          "pagina": 25,
+          "concepto": "Umbral adaptativo",
+          "descripcion": "Determinación de umbrales según regiones locales de la imagen.",
+          "importancia": "Mejorar la segmentación ante iluminación desigual.",
+          "recurso_educativo": "Comparador de binarización global y adaptativa."
+        },
+        {
+          "id": "2.6-018",
+          "pagina": 25,
+          "concepto": "Máscaras de segmentación",
+          "descripcion": "Imágenes que indican qué píxeles pertenecen a una región de interés.",
+          "importancia": "Aislar líneas, marcas u objetos.",
+          "recurso_educativo": "Constructor de máscaras visuales."
+        },
+        {
+          "id": "2.6-019",
+          "pagina": 25,
+          "concepto": "Región de interés (ROI)",
+          "descripcion": "Selección de una parte específica de una imagen.",
+          "importancia": "Reducir procesamiento innecesario.",
+          "recurso_educativo": "Editor interactivo de regiones."
+        },
+        {
+          "id": "2.6-020",
+          "pagina": 25,
+          "concepto": "Convolución",
+          "descripcion": "Aplicación de una operación local mediante una matriz o kernel.",
+          "importancia": "Comprender el funcionamiento de filtros de imágenes.",
+          "recurso_educativo": "Simulador de convoluciones píxel por píxel."
+        },
+        {
+          "id": "2.6-021",
+          "pagina": 25,
+          "concepto": "Filtro gaussiano",
+          "descripcion": "Filtro de suavizado basado en pesos gaussianos.",
+          "importancia": "Reducir determinados tipos de ruido visual.",
+          "recurso_educativo": "Laboratorio de filtros configurables."
+        },
+        {
+          "id": "2.6-022",
+          "pagina": 25,
+          "concepto": "Erosión",
+          "descripcion": "Operación morfológica que reduce regiones del primer plano.",
+          "importancia": "Eliminar ciertas detecciones pequeñas no deseadas.",
+          "recurso_educativo": "Simulador de morfología matemática."
+        },
+        {
+          "id": "2.6-023",
+          "pagina": 25,
+          "concepto": "Dilatación",
+          "descripcion": "Operación morfológica que expande regiones del primer plano.",
+          "importancia": "Reconectar algunas regiones fragmentadas.",
+          "recurso_educativo": "Simulador de operaciones morfológicas."
+        },
+        {
+          "id": "2.6-024",
+          "pagina": 25,
+          "concepto": "Detección de bordes",
+          "descripcion": "Identificación de transiciones significativas de intensidad.",
+          "importancia": "Reconocer límites y estructuras visuales.",
+          "recurso_educativo": "Laboratorio de operadores Sobel y Canny."
+        },
+        {
+          "id": "2.6-025",
+          "pagina": 25,
+          "concepto": "Contornos",
+          "descripcion": "Representaciones de los límites de regiones en imágenes.",
+          "importancia": "Identificar líneas y objetos segmentados.",
+          "recurso_educativo": "Visualizador automático de contornos."
+        },
+        {
+          "id": "2.6-026",
+          "pagina": 26,
+          "concepto": "Centroide",
+          "descripcion": "Centro geométrico de una región.",
+          "importancia": "Estimar la posición de la línea respecto al robot.",
+          "recurso_educativo": "Simulador de cálculo de centroides."
+        },
+        {
+          "id": "2.6-027",
+          "pagina": 26,
+          "concepto": "Momentos de imagen",
+          "descripcion": "Descriptores matemáticos de regiones visuales.",
+          "importancia": "Calcular posición y propiedades de objetos.",
+          "recurso_educativo": "Laboratorio gráfico de momentos."
+        },
+        {
+          "id": "2.6-028",
+          "pagina": 26,
+          "concepto": "Detección de líneas",
+          "descripcion": "Identificación de estructuras lineales dentro de una imagen.",
+          "importancia": "Estimar la dirección de la trayectoria.",
+          "recurso_educativo": "Simulador de transformación de Hough."
+        },
+        {
+          "id": "2.6-029",
+          "pagina": 26,
+          "concepto": "Error angular y lateral",
+          "descripcion": "Diferencia entre la orientación y posición deseadas y las observadas.",
+          "importancia": "Controlar el robot mediante información visual.",
+          "recurso_educativo": "Simulador de seguimiento visual."
+        },
+        {
+          "id": "2.6-030",
+          "pagina": 26,
+          "concepto": "Perspectiva",
+          "descripcion": "Efecto geométrico por el cual la apariencia depende de la posición de la cámara.",
+          "importancia": "Interpretar correctamente las imágenes de la pista.",
+          "recurso_educativo": "Simulador de perspectiva tridimensional."
+        },
+        {
+          "id": "2.6-031",
+          "pagina": 26,
+          "concepto": "Homografía",
+          "descripcion": "Transformación proyectiva entre representaciones de un plano.",
+          "importancia": "Generar vistas superiores aproximadas de la pista.",
+          "recurso_educativo": "Laboratorio de transformación de perspectiva."
+        },
+        {
+          "id": "2.6-032",
+          "pagina": 26,
+          "concepto": "Calibración de cámara",
+          "descripcion": "Estimación de parámetros intrínsecos y distorsiones ópticas.",
+          "importancia": "Mejorar mediciones y procesamiento geométrico.",
+          "recurso_educativo": "Asistente de calibración con patrones."
+        },
+        {
+          "id": "2.6-033",
+          "pagina": 26,
+          "concepto": "Modelo pinhole",
+          "descripcion": "Modelo geométrico simplificado de formación de imágenes.",
+          "importancia": "Estimar distancias bajo supuestos conocidos.",
+          "recurso_educativo": "Simulador de proyección y distancia."
+        },
+        {
+          "id": "2.6-034",
+          "pagina": 26,
+          "concepto": "OpenCV",
+          "descripcion": "Biblioteca de procesamiento de imágenes y visión por computadora.",
+          "importancia": "Implementar algoritmos reales de percepción.",
+          "recurso_educativo": "IDE Python con imágenes y OpenCV."
+        },
+        {
+          "id": "2.6-035",
+          "pagina": 26,
+          "concepto": "Picamera2",
+          "descripcion": "Biblioteca de control de cámaras en sistemas Raspberry Pi compatibles.",
+          "importancia": "Capturar imágenes directamente desde el robot.",
+          "recurso_educativo": "Laboratorio virtual de captura de imágenes."
+        },
+        {
+          "id": "2.6-036",
+          "pagina": 26,
+          "concepto": "Reconocimiento de formas",
+          "descripcion": "Identificación de objetos según propiedades geométricas.",
+          "importancia": "Detectar elementos relevantes para misiones de rescate.",
+          "recurso_educativo": "Laboratorio de figuras y contornos."
+        },
+        {
+          "id": "2.6-037",
+          "pagina": 26,
+          "concepto": "Marcadores visuales",
+          "descripcion": "Patrones diseñados para ser detectados mediante visión artificial.",
+          "importancia": "Introducir localización y referencias visuales para proyectos generales.",
+          "recurso_educativo": "Simulador de ArUco y AprilTag."
+        },
+        {
+          "id": "2.6-038",
+          "pagina": 26,
+          "concepto": "Latencia",
+          "descripcion": "Retraso entre la captura de información y la ejecución de una acción.",
+          "importancia": "Comprender las limitaciones del control mediante cámaras.",
+          "recurso_educativo": "Simulador con latencia configurable."
+        },
+        {
+          "id": "2.6-039",
+          "pagina": 27,
+          "concepto": "Pipeline de procesamiento",
+          "descripcion": "Secuencia organizada de transformaciones sobre una imagen.",
+          "importancia": "Diseñar sistemas completos de percepción.",
+          "recurso_educativo": "Editor visual de pipelines de visión artificial."
+        },
+        {
+          "id": "2.6-040",
+          "pagina": 27,
+          "concepto": "Visión en tiempo real",
+          "descripcion": "Procesamiento continuo de fotogramas con tiempos compatibles con la tarea.",
+          "importancia": "Integrar percepción y movimiento autónomo.",
+          "recurso_educativo": "Simulador de cámara conectado a un robot virtual."
+        }
+      ]
+    },
+    {
+      "titulo": "2.7. Sistemas de rescate y autonomía",
+      "registros": [
+        {
+          "id": "2.7-001",
+          "pagina": 28,
+          "concepto": "Arquitectura de autonomía",
+          "descripcion": "Organización de los sistemas de percepción, decisión y actuación.",
+          "importancia": "Integrar los componentes del robot.",
+          "recurso_educativo": "Constructor visual de arquitecturas robóticas."
+        },
+        {
+          "id": "2.7-002",
+          "pagina": 28,
+          "concepto": "Fusión de sensores",
+          "descripcion": "Combinación de información procedente de diferentes sensores.",
+          "importancia": "Mejorar la confiabilidad de las decisiones.",
+          "recurso_educativo": "Simulador con sensores ópticos, cámara y distancia."
+        },
+        {
+          "id": "2.7-003",
+          "pagina": 28,
+          "concepto": "Detección de zonas de rescate",
+          "descripcion": "Reconocimiento de regiones donde cambian las tareas del robot.",
+          "importancia": "Activar diferentes comportamientos autónomos.",
+          "recurso_educativo": "Simulador de transición entre regiones."
+        },
+        {
+          "id": "2.7-004",
+          "pagina": 28,
+          "concepto": "Búsqueda de objetos",
+          "descripcion": "Estrategias para localizar objetivos dentro de un espacio.",
+          "importancia": "Encontrar elementos de rescate.",
+          "recurso_educativo": "Laboratorio de patrones de búsqueda."
+        },
+        {
+          "id": "2.7-005",
+          "pagina": 28,
+          "concepto": "Clasificación de objetos",
+          "descripcion": "Distinción de objetivos según sus características observables.",
+          "importancia": "Tomar decisiones diferentes para cada objeto.",
+          "recurso_educativo": "Laboratorio de clasificación visual."
+        },
+        {
+          "id": "2.7-006",
+          "pagina": 28,
+          "concepto": "Estimación de distancia",
+          "descripcion": "Cálculo aproximado de la separación entre robot y objetivo.",
+          "importancia": "Aproximarse correctamente a los elementos de rescate.",
+          "recurso_educativo": "Simulador de distancia mediante cámara y sensores."
+        },
+        {
+          "id": "2.7-007",
+          "pagina": 28,
+          "concepto": "Alineación",
+          "descripcion": "Corrección de la posición relativa respecto al objetivo.",
+          "importancia": "Mejorar la precisión de recolección.",
+          "recurso_educativo": "Simulador de aproximación y alineación."
+        },
+        {
+          "id": "2.7-008",
+          "pagina": 28,
+          "concepto": "Recolección autónoma",
+          "descripcion": "Coordinación de movimientos y mecanismos para recoger objetos.",
+          "importancia": "Completar misiones sin intervención humana.",
+          "recurso_educativo": "Simulador físico de mecanismos de rescate."
+        },
+        {
+          "id": "2.7-009",
+          "pagina": 28,
+          "concepto": "Transporte de objetos",
+          "descripcion": "Desplazamiento del robot mientras lleva elementos recolectados.",
+          "importancia": "Evitar pérdidas y mantener estabilidad.",
+          "recurso_educativo": "Laboratorio de transporte de cargas."
+        },
+        {
+          "id": "2.7-010",
+          "pagina": 28,
+          "concepto": "Liberación de objetos",
+          "descripcion": "Depositar objetos en regiones determinadas.",
+          "importancia": "Completar correctamente la tarea de rescate.",
+          "recurso_educativo": "Simulador de zonas de entrega."
+        },
+        {
+          "id": "2.7-011",
+          "pagina": 28,
+          "concepto": "Gestión de prioridades",
+          "descripcion": "Selección de tareas según el estado del robot y los objetivos.",
+          "importancia": "Resolver situaciones donde existen múltiples acciones posibles.",
+          "recurso_educativo": "Editor de comportamientos y prioridades."
+        },
+        {
+          "id": "2.7-012",
+          "pagina": 28,
+          "concepto": "Recuperación ante fallos",
+          "descripcion": "Estrategias para continuar después de perder la línea o fallar una acción.",
+          "importancia": "Diseñar robots más robustos.",
+          "recurso_educativo": "Simulador con inyección de fallos."
+        }
+      ]
+    },
+    {
+      "titulo": "3.1. Mecánica especializada",
+      "registros": [
+        {
+          "id": "3.1-001",
+          "pagina": 29,
+          "concepto": "Diseño compacto",
+          "descripcion": "Distribución de componentes dentro de dimensiones reducidas.",
+          "importancia": "Facilitar el desplazamiento por corredores.",
+          "recurso_educativo": "Constructor 3D con restricciones dimensionales."
+        },
+        {
+          "id": "3.1-002",
+          "pagina": 29,
+          "concepto": "Geometría del robot",
+          "descripcion": "Relación entre ancho, largo, altura y distribución de ruedas.",
+          "importancia": "Determinar si el robot puede realizar maniobras en espacios estrechos.",
+          "recurso_educativo": "Simulador de dimensiones y corredores."
+        },
+        {
+          "id": "3.1-003",
+          "pagina": 29,
+          "concepto": "Espacio de maniobra",
+          "descripcion": "Región necesaria para realizar movimientos sin colisionar.",
+          "importancia": "Evitar que el robot quede atrapado.",
+          "recurso_educativo": "Laboratorio de maniobras en espacios confinados."
+        },
+        {
+          "id": "3.1-004",
+          "pagina": 29,
+          "concepto": "Locomoción diferencial",
+          "descripcion": "Desplazamiento mediante ruedas controladas independientemente.",
+          "importancia": "Realizar giros precisos en intersecciones.",
+          "recurso_educativo": "Simulador cinemático diferencial."
+        },
+        {
+          "id": "3.1-005",
+          "pagina": 29,
+          "concepto": "Configuración de ruedas",
+          "descripcion": "Distribución y número de ruedas motrices y de apoyo.",
+          "importancia": "Seleccionar una arquitectura apropiada para el terreno.",
+          "recurso_educativo": "Comparador de configuraciones mecánicas."
+        },
+        {
+          "id": "3.1-006",
+          "pagina": 29,
+          "concepto": "Despeje del suelo",
+          "descripcion": "Distancia entre la parte inferior del robot y el terreno.",
+          "importancia": "Superar irregularidades y cambios de superficie.",
+          "recurso_educativo": "Simulador de terreno tridimensional."
+        },
+        {
+          "id": "3.1-007",
+          "pagina": 29,
+          "concepto": "Suspensión",
+          "descripcion": "Mecanismos que ayudan a mantener contacto con el terreno.",
+          "importancia": "Introducir soluciones para superficies irregulares.",
+          "recurso_educativo": "Laboratorio de mecanismos de suspensión."
+        },
+        {
+          "id": "3.1-008",
+          "pagina": 29,
+          "concepto": "Encoders",
+          "descripcion": "Dispositivos que permiten medir la rotación de ejes o ruedas.",
+          "importancia": "Obtener información sobre el desplazamiento del robot.",
+          "recurso_educativo": "Motor virtual con encoder y señales animadas."
+        },
+        {
+          "id": "3.1-009",
+          "pagina": 29,
+          "concepto": "Holgura mecánica",
+          "descripcion": "Juego existente entre componentes móviles.",
+          "importancia": "Comprender los errores de movimiento.",
+          "recurso_educativo": "Simulador de engranajes con holgura ajustable."
+        },
+        {
+          "id": "3.1-010",
+          "pagina": 29,
+          "concepto": "Deslizamiento",
+          "descripcion": "Movimiento relativo entre la rueda y el suelo.",
+          "importancia": "Comprender por qué la rotación de las ruedas no siempre corresponde al desplazamiento real.",
+          "recurso_educativo": "Simulador de odometría con deslizamiento."
+        },
+        {
+          "id": "3.1-011",
+          "pagina": 29,
+          "concepto": "Posicionamiento de sensores de distancia",
+          "descripcion": "Distribución de sensores frontales y laterales.",
+          "importancia": "Detectar paredes y espacios disponibles.",
+          "recurso_educativo": "Editor 3D de sensores con campos de detección."
+        },
+        {
+          "id": "3.1-012",
+          "pagina": 30,
+          "concepto": "Protección contra colisiones",
+          "descripcion": "Elementos físicos que reducen los efectos de impactos.",
+          "importancia": "Proteger componentes delicados.",
+          "recurso_educativo": "Constructor de estructuras protectoras."
+        },
+        {
+          "id": "3.1-013",
+          "pagina": 30,
+          "concepto": "Mecanismos de dispensación",
+          "descripcion": "Sistemas que liberan objetos o kits controladamente.",
+          "importancia": "Automatizar determinadas tareas de rescate.",
+          "recurso_educativo": "Constructor virtual de dispensadores."
+        },
+        {
+          "id": "3.1-014",
+          "pagina": 30,
+          "concepto": "Diseño para mantenimiento",
+          "descripcion": "Organización física que facilita acceder y sustituir componentes.",
+          "importancia": "Reparar el robot con rapidez.",
+          "recurso_educativo": "Simulador de desmontaje y mantenimiento."
+        }
+      ]
+    },
+    {
+      "titulo": "3.2. Electrónica, instrumentación y sensores",
+      "registros": [
+        {
+          "id": "3.2-001",
+          "pagina": 31,
+          "concepto": "Ondas sonoras",
+          "descripcion": "Perturbaciones mecánicas que se propagan a través de un medio.",
+          "importancia": "Comprender el funcionamiento de sensores ultrasónicos.",
+          "recurso_educativo": "Simulador de propagación de ondas."
+        },
+        {
+          "id": "3.2-002",
+          "pagina": 31,
+          "concepto": "Tiempo de vuelo",
+          "descripcion": "Tiempo requerido para que una señal viaje y, cuando corresponda, regrese al sensor.",
+          "importancia": "Calcular distancias mediante señales físicas.",
+          "recurso_educativo": "Laboratorio de emisión y recepción."
+        },
+        {
+          "id": "3.2-003",
+          "pagina": 31,
+          "concepto": "Sensor HC-SR04",
+          "descripcion": "Sensor ultrasónico que estima distancias mediante ecos.",
+          "importancia": "Detectar paredes y obstáculos.",
+          "recurso_educativo": "Modelo virtual con pines y ondas animadas."
+        },
+        {
+          "id": "3.2-004",
+          "pagina": 31,
+          "concepto": "Sensores ToF",
+          "descripcion": "Sensores ópticos que estiman distancias mediante principios de tiempo de vuelo.",
+          "importancia": "Obtener mediciones de distancia para navegación.",
+          "recurso_educativo": "Simulador de sensores ToF."
+        },
+        {
+          "id": "3.2-005",
+          "pagina": 31,
+          "concepto": "LiDAR",
+          "descripcion": "Tecnología que utiliza luz para obtener mediciones de distancia del entorno.",
+          "importancia": "Introducir sistemas de percepción espacial.",
+          "recurso_educativo": "Visualizador de escaneo y nubes de puntos."
+        },
+        {
+          "id": "3.2-006",
+          "pagina": 31,
+          "concepto": "Ángulo de detección",
+          "descripcion": "Región angular en la que un sensor puede detectar objetos.",
+          "importancia": "Identificar zonas ciegas.",
+          "recurso_educativo": "Simulador de campos de detección."
+        },
+        {
+          "id": "3.2-007",
+          "pagina": 31,
+          "concepto": "Interferencia entre sensores",
+          "descripcion": "Alteración de lecturas por señales procedentes de otros sensores.",
+          "importancia": "Evitar mediciones incorrectas.",
+          "recurso_educativo": "Laboratorio con múltiples sensores ultrasónicos."
+        },
+        {
+          "id": "3.2-008",
+          "pagina": 31,
+          "concepto": "Precisión y exactitud",
+          "descripcion": "Diferencias entre repetibilidad y cercanía al valor real.",
+          "importancia": "Evaluar la calidad de las mediciones.",
+          "recurso_educativo": "Simulador de experimentos de medición."
+        },
+        {
+          "id": "3.2-009",
+          "pagina": 31,
+          "concepto": "Rango y resolución",
+          "descripcion": "Intervalo medible y capacidad para distinguir cambios pequeños.",
+          "importancia": "Seleccionar sensores adecuados.",
+          "recurso_educativo": "Comparador interactivo de sensores."
+        },
+        {
+          "id": "3.2-010",
+          "pagina": 31,
+          "concepto": "Acelerómetro",
+          "descripcion": "Sensor que mide aceleración específica.",
+          "importancia": "Estimar inclinación bajo ciertas condiciones y detectar cambios de movimiento.",
+          "recurso_educativo": "Modelo 3D con ejes y lecturas."
+        },
+        {
+          "id": "3.2-011",
+          "pagina": 31,
+          "concepto": "Giroscopio",
+          "descripcion": "Sensor que mide velocidad angular.",
+          "importancia": "Estimar cambios de orientación.",
+          "recurso_educativo": "Simulador de rotación y velocidad angular."
+        },
+        {
+          "id": "3.2-012",
+          "pagina": 31,
+          "concepto": "IMU",
+          "descripcion": "Unidad que integra sensores inerciales.",
+          "importancia": "Obtener información sobre el movimiento y orientación.",
+          "recurso_educativo": "Laboratorio interactivo de IMU."
+        },
+        {
+          "id": "3.2-013",
+          "pagina": 32,
+          "concepto": "MPU6050",
+          "descripcion": "Dispositivo que incorpora acelerómetro y giroscopio de tres ejes.",
+          "importancia": "Implementar un sistema introductorio de estimación de movimiento.",
+          "recurso_educativo": "Simulador del MPU6050 con comunicación I²C."
+        },
+        {
+          "id": "3.2-014",
+          "pagina": 32,
+          "concepto": "Magnetómetro",
+          "descripcion": "Sensor que mide el campo magnético.",
+          "importancia": "Explorar métodos de estimación de orientación y sus limitaciones.",
+          "recurso_educativo": "Simulador de campos magnéticos."
+        },
+        {
+          "id": "3.2-015",
+          "pagina": 32,
+          "concepto": "Deriva de sensores",
+          "descripcion": "Acumulación o variación gradual de errores de medición.",
+          "importancia": "Comprender por qué las estimaciones pueden deteriorarse.",
+          "recurso_educativo": "Laboratorio de deriva del giroscopio."
+        },
+        {
+          "id": "3.2-016",
+          "pagina": 32,
+          "concepto": "Filtro complementario",
+          "descripcion": "Combinación de mediciones con características de error diferentes.",
+          "importancia": "Obtener estimaciones de orientación más estables.",
+          "recurso_educativo": "Simulador de fusión inercial."
+        },
+        {
+          "id": "3.2-017",
+          "pagina": 32,
+          "concepto": "Sensor de color",
+          "descripcion": "Dispositivo que mide componentes de la luz recibida.",
+          "importancia": "Identificar regiones señalizadas del entorno.",
+          "recurso_educativo": "Laboratorio de clasificación de superficies."
+        },
+        {
+          "id": "3.2-018",
+          "pagina": 32,
+          "concepto": "Sensor de temperatura",
+          "descripcion": "Dispositivo que mide temperatura en el entorno o en un objeto, según su tecnología.",
+          "importancia": "Explorar aplicaciones de detección y rescate.",
+          "recurso_educativo": "Simulador térmico de un entorno."
+        },
+        {
+          "id": "3.2-019",
+          "pagina": 32,
+          "concepto": "Encoder incremental",
+          "descripcion": "Sensor que registra cambios de posición mediante pulsos.",
+          "importancia": "Calcular distancias y velocidades de ruedas.",
+          "recurso_educativo": "Analizador virtual de pulsos."
+        },
+        {
+          "id": "3.2-020",
+          "pagina": 32,
+          "concepto": "Encoder en cuadratura",
+          "descripcion": "Encoder con dos canales desfasados que permiten determinar el sentido de giro.",
+          "importancia": "Medir desplazamientos positivos y negativos.",
+          "recurso_educativo": "Simulador de señales A y B."
+        },
+        {
+          "id": "3.2-021",
+          "pagina": 32,
+          "concepto": "Alimentación distribuida",
+          "descripcion": "Organización de fuentes y reguladores para distintos subsistemas.",
+          "importancia": "Evitar reinicios y problemas eléctricos.",
+          "recurso_educativo": "Constructor de arquitecturas energéticas."
+        },
+        {
+          "id": "3.2-022",
+          "pagina": 32,
+          "concepto": "Comunicación ESP32–Raspberry Pi",
+          "descripcion": "Intercambio de datos entre sistemas de control y procesamiento.",
+          "importancia": "Separar el control de motores de los algoritmos de percepción.",
+          "recurso_educativo": "Simulador de comunicación y telemetría."
+        },
+        {
+          "id": "3.2-023",
+          "pagina": 32,
+          "concepto": "Sensores redundantes",
+          "descripcion": "Uso de mediciones adicionales para verificar estados relevantes.",
+          "importancia": "Reducir la dependencia de un único sensor.",
+          "recurso_educativo": "Simulador con fallos de sensores configurables."
+        }
+      ]
+    },
+    {
+      "titulo": "3.3. Matemáticas y representación espacial",
+      "registros": [
+        {
+          "id": "3.3-001",
+          "pagina": 33,
+          "concepto": "Plano cartesiano",
+          "descripcion": "Representación de posiciones mediante coordenadas x, y.",
+          "importancia": "Describir la ubicación del robot.",
+          "recurso_educativo": "Laberinto sobre una cuadrícula cartesiana."
+        },
+        {
+          "id": "3.3-002",
+          "pagina": 33,
+          "concepto": "Coordenadas locales y globales",
+          "descripcion": "Representaciones relativas al robot o al entorno.",
+          "importancia": "Transformar mediciones de sensores en posiciones del mapa.",
+          "recurso_educativo": "Simulador de sistemas de referencia."
+        },
+        {
+          "id": "3.3-003",
+          "pagina": 33,
+          "concepto": "Orientación angular",
+          "descripcion": "Representación del ángulo de dirección del robot.",
+          "importancia": "Identificar hacia dónde está mirando.",
+          "recurso_educativo": "Simulador de orientación en grados y radianes."
+        },
+        {
+          "id": "3.3-004",
+          "pagina": 33,
+          "concepto": "Pose",
+          "descripcion": "Combinación de posición y orientación del robot.",
+          "importancia": "Representar su estado espacial mediante x, y, θ.",
+          "recurso_educativo": "Visualizador interactivo de poses."
+        },
+        {
+          "id": "3.3-005",
+          "pagina": 33,
+          "concepto": "Distancia euclidiana",
+          "descripcion": "Distancia geométrica directa entre dos puntos.",
+          "importancia": "Estimar separaciones espaciales.",
+          "recurso_educativo": "Calculadora visual de distancias."
+        },
+        {
+          "id": "3.3-006",
+          "pagina": 33,
+          "concepto": "Distancia Manhattan",
+          "descripcion": "Distancia calculada mediante desplazamientos sobre ejes perpendiculares.",
+          "importancia": "Estimar recorridos en laberintos discretizados.",
+          "recurso_educativo": "Laboratorio comparativo de distancias."
+        },
+        {
+          "id": "3.3-007",
+          "pagina": 33,
+          "concepto": "Vectores de desplazamiento",
+          "descripcion": "Representación de cambios de posición.",
+          "importancia": "Modelar los movimientos del robot.",
+          "recurso_educativo": "Simulador vectorial de navegación."
+        },
+        {
+          "id": "3.3-008",
+          "pagina": 33,
+          "concepto": "Rotaciones",
+          "descripcion": "Transformaciones que cambian la orientación de un objeto.",
+          "importancia": "Interpretar datos después de que el robot gira.",
+          "recurso_educativo": "Laboratorio de matrices de rotación."
+        },
+        {
+          "id": "3.3-009",
+          "pagina": 33,
+          "concepto": "Transformaciones de coordenadas",
+          "descripcion": "Conversión de posiciones entre sistemas de referencia.",
+          "importancia": "Integrar sensores y mapas.",
+          "recurso_educativo": "Visualizador interactivo de transformaciones."
+        },
+        {
+          "id": "3.3-010",
+          "pagina": 33,
+          "concepto": "Geometría de intersecciones",
+          "descripcion": "Análisis de encuentros y separaciones entre líneas.",
+          "importancia": "Interpretar paredes, esquinas y corredores.",
+          "recurso_educativo": "Editor geométrico de laberintos."
+        },
+        {
+          "id": "3.3-011",
+          "pagina": 33,
+          "concepto": "Probabilidad",
+          "descripcion": "Cuantificación de la incertidumbre de determinados eventos.",
+          "importancia": "Comprender que las mediciones pueden ser incorrectas.",
+          "recurso_educativo": "Laboratorio de incertidumbre de sensores."
+        },
+        {
+          "id": "3.3-012",
+          "pagina": 33,
+          "concepto": "Distribución normal",
+          "descripcion": "Modelo probabilístico utilizado en determinadas representaciones del error.",
+          "importancia": "Introducir el análisis estadístico de mediciones.",
+          "recurso_educativo": "Simulador de distribuciones y ruido."
+        },
+        {
+          "id": "3.3-013",
+          "pagina": 34,
+          "concepto": "Acumulación de errores",
+          "descripcion": "Propagación de pequeñas imprecisiones a lo largo de un proceso.",
+          "importancia": "Comprender las limitaciones de la navegación sin referencias externas.",
+          "recurso_educativo": "Simulador de recorridos con errores acumulativos."
+        }
+      ]
+    },
+    {
+      "titulo": "3.4. Programación y estructuras de datos",
+      "registros": [
+        {
+          "id": "3.4-001",
+          "pagina": 35,
+          "concepto": "Matrices bidimensionales",
+          "descripcion": "Estructuras organizadas mediante filas y columnas.",
+          "importancia": "Representar laberintos y regiones.",
+          "recurso_educativo": "Editor de mapas mediante matrices."
+        },
+        {
+          "id": "3.4-002",
+          "pagina": 35,
+          "concepto": "Estructuras de datos",
+          "descripcion": "Formas de organizar y almacenar información.",
+          "importancia": "Seleccionar representaciones eficientes del entorno.",
+          "recurso_educativo": "Visualizador de estructuras de datos."
+        },
+        {
+          "id": "3.4-003",
+          "pagina": 35,
+          "concepto": "Pilas (Stack)",
+          "descripcion": "Estructuras que recuperan primero el último elemento agregado.",
+          "importancia": "Implementar retrocesos durante la exploración.",
+          "recurso_educativo": "Animador interactivo de pilas."
+        },
+        {
+          "id": "3.4-004",
+          "pagina": 35,
+          "concepto": "Colas (Queue)",
+          "descripcion": "Estructuras que recuperan primero el elemento agregado inicialmente.",
+          "importancia": "Implementar exploraciones por niveles.",
+          "recurso_educativo": "Visualizador de colas."
+        },
+        {
+          "id": "3.4-005",
+          "pagina": 35,
+          "concepto": "Colas de prioridad",
+          "descripcion": "Estructuras que seleccionan elementos de acuerdo con una prioridad.",
+          "importancia": "Implementar algoritmos de planificación de rutas.",
+          "recurso_educativo": "Simulador de colas de prioridad."
+        },
+        {
+          "id": "3.4-006",
+          "pagina": 35,
+          "concepto": "Diccionarios",
+          "descripcion": "Estructuras que asocian claves con valores.",
+          "importancia": "Almacenar información de posiciones y estados.",
+          "recurso_educativo": "Editor visual de mapas clave–valor."
+        },
+        {
+          "id": "3.4-007",
+          "pagina": 35,
+          "concepto": "Conjuntos",
+          "descripcion": "Colecciones de elementos únicos.",
+          "importancia": "Registrar posiciones visitadas sin duplicarlas.",
+          "recurso_educativo": "Simulador de conjuntos."
+        },
+        {
+          "id": "3.4-008",
+          "pagina": 35,
+          "concepto": "Grafos",
+          "descripcion": "Estructuras formadas por nodos y conexiones.",
+          "importancia": "Representar caminos e intersecciones.",
+          "recurso_educativo": "Editor interactivo de grafos."
+        },
+        {
+          "id": "3.4-009",
+          "pagina": 35,
+          "concepto": "Grafos ponderados",
+          "descripcion": "Grafos cuyas conexiones tienen costos asociados.",
+          "importancia": "Evaluar rutas según distancia, tiempo o dificultad.",
+          "recurso_educativo": "Constructor de grafos con pesos modificables."
+        },
+        {
+          "id": "3.4-010",
+          "pagina": 35,
+          "concepto": "Listas de adyacencia",
+          "descripcion": "Representaciones de las conexiones existentes entre nodos.",
+          "importancia": "Almacenar mapas mediante grafos.",
+          "recurso_educativo": "Convertidor visual de laberintos a grafos."
+        },
+        {
+          "id": "3.4-011",
+          "pagina": 35,
+          "concepto": "Recursividad",
+          "descripcion": "Técnica en la que una función se invoca a sí misma.",
+          "importancia": "Comprender determinados algoritmos de exploración.",
+          "recurso_educativo": "Visualizador de llamadas recursivas."
+        },
+        {
+          "id": "3.4-012",
+          "pagina": 35,
+          "concepto": "Backtracking",
+          "descripcion": "Técnica de exploración que regresa a estados anteriores cuando es necesario.",
+          "importancia": "Salir de caminos sin solución.",
+          "recurso_educativo": "Simulador de laberintos con retroceso."
+        },
+        {
+          "id": "3.4-013",
+          "pagina": 36,
+          "concepto": "Estados del robot",
+          "descripcion": "Representaciones de sus situaciones o comportamientos actuales.",
+          "importancia": "Organizar exploración, rescate y retorno.",
+          "recurso_educativo": "Editor de máquinas de estados."
+        },
+        {
+          "id": "3.4-014",
+          "pagina": 36,
+          "concepto": "Persistencia de datos",
+          "descripcion": "Conservación de información más allá de una operación o ejecución, cuando el almacenamiento lo permite.",
+          "importancia": "Registrar mapas, mediciones y resultados para análisis.",
+          "recurso_educativo": "Laboratorio de almacenamiento de mapas."
+        },
+        {
+          "id": "3.4-015",
+          "pagina": 36,
+          "concepto": "Telemetría",
+          "descripcion": "Recopilación de información sobre el funcionamiento de un sistema.",
+          "importancia": "Analizar el comportamiento del robot durante las pruebas.",
+          "recurso_educativo": "Dashboard virtual de telemetría."
+        }
+      ]
+    },
+    {
+      "titulo": "3.5. Navegación, localización y mapeo",
+      "registros": [
+        {
+          "id": "3.5-001",
+          "pagina": 37,
+          "concepto": "Detección de paredes",
+          "descripcion": "Identificación de límites físicos mediante sensores.",
+          "importancia": "Determinar qué direcciones son transitables.",
+          "recurso_educativo": "Simulador de sensores dentro de un laberinto."
+        },
+        {
+          "id": "3.5-002",
+          "pagina": 37,
+          "concepto": "Seguimiento de paredes",
+          "descripcion": "Control de movimiento manteniendo una separación respecto a una pared.",
+          "importancia": "Navegar por corredores sin colisionar.",
+          "recurso_educativo": "Laboratorio de seguimiento lateral con PID."
+        },
+        {
+          "id": "3.5-003",
+          "pagina": 37,
+          "concepto": "Regla de la mano derecha",
+          "descripcion": "Estrategia que prioriza el seguimiento de una pared por el lado derecho.",
+          "importancia": "Aprender una primera técnica de navegación y sus limitaciones.",
+          "recurso_educativo": "Simulador visual de exploración."
+        },
+        {
+          "id": "3.5-004",
+          "pagina": 37,
+          "concepto": "Regla de la mano izquierda",
+          "descripcion": "Estrategia equivalente utilizando el lado izquierdo.",
+          "importancia": "Comparar alternativas de exploración.",
+          "recurso_educativo": "Comparador de estrategias de navegación."
+        },
+        {
+          "id": "3.5-005",
+          "pagina": 37,
+          "concepto": "Detección de esquinas",
+          "descripcion": "Reconocimiento de cambios geométricos en las paredes.",
+          "importancia": "Identificar oportunidades de giro.",
+          "recurso_educativo": "Simulador de lecturas de distancia en esquinas."
+        },
+        {
+          "id": "3.5-006",
+          "pagina": 37,
+          "concepto": "Detección de intersecciones",
+          "descripcion": "Identificación de regiones con múltiples rutas disponibles.",
+          "importancia": "Seleccionar nuevas direcciones de exploración.",
+          "recurso_educativo": "Laboratorio de intersecciones."
+        },
+        {
+          "id": "3.5-007",
+          "pagina": 37,
+          "concepto": "Calles sin salida",
+          "descripcion": "Regiones donde no existe una continuación transitable.",
+          "importancia": "Activar estrategias de retroceso.",
+          "recurso_educativo": "Simulador de callejones sin salida."
+        },
+        {
+          "id": "3.5-008",
+          "pagina": 37,
+          "concepto": "Navegación por celdas",
+          "descripcion": "División del entorno en unidades discretas.",
+          "importancia": "Simplificar la exploración y construcción de mapas.",
+          "recurso_educativo": "Editor de laberintos cuadriculados."
+        },
+        {
+          "id": "3.5-009",
+          "pagina": 37,
+          "concepto": "Odometría",
+          "descripcion": "Estimación del desplazamiento mediante información de movimiento, como la rotación de ruedas.",
+          "importancia": "Estimar la posición del robot.",
+          "recurso_educativo": "Simulador de encoders y odometría."
+        },
+        {
+          "id": "3.5-010",
+          "pagina": 37,
+          "concepto": "Dead reckoning",
+          "descripcion": "Estimación de la pose actual a partir de estados y movimientos anteriores.",
+          "importancia": "Comprender los fundamentos de localización incremental.",
+          "recurso_educativo": "Laboratorio de navegación sin referencias externas."
+        },
+        {
+          "id": "3.5-011",
+          "pagina": 37,
+          "concepto": "Localización",
+          "descripcion": "Estimación de la ubicación del robot en un entorno.",
+          "importancia": "Relacionar movimientos y observaciones con una posición.",
+          "recurso_educativo": "Simulador de localización."
+        },
+        {
+          "id": "3.5-012",
+          "pagina": 37,
+          "concepto": "Mapeo",
+          "descripcion": "Construcción de una representación del entorno.",
+          "importancia": "Registrar caminos, paredes y objetivos.",
+          "recurso_educativo": "Constructor de mapas en tiempo real."
+        },
+        {
+          "id": "3.5-013",
+          "pagina": 38,
+          "concepto": "Mapas topológicos",
+          "descripcion": "Representaciones del entorno mediante lugares y conexiones.",
+          "importancia": "Modelar la navegación con grafos.",
+          "recurso_educativo": "Convertidor de laberinto físico a mapa topológico."
+        },
+        {
+          "id": "3.5-014",
+          "pagina": 38,
+          "concepto": "Mapas de ocupación",
+          "descripcion": "Representaciones de regiones libres, ocupadas o desconocidas.",
+          "importancia": "Construir mapas detallados mediante sensores.",
+          "recurso_educativo": "Editor interactivo de occupancy grids."
+        },
+        {
+          "id": "3.5-015",
+          "pagina": 38,
+          "concepto": "Celdas visitadas y no visitadas",
+          "descripcion": "Registro del estado de exploración de cada región.",
+          "importancia": "Evitar recorridos redundantes.",
+          "recurso_educativo": "Simulador con mapa coloreado según el estado."
+        },
+        {
+          "id": "3.5-016",
+          "pagina": 38,
+          "concepto": "Exploración por fronteras",
+          "descripcion": "Selección de regiones próximas a zonas todavía desconocidas.",
+          "importancia": "Explorar entornos sistemáticamente.",
+          "recurso_educativo": "Visualizador de fronteras de exploración."
+        },
+        {
+          "id": "3.5-017",
+          "pagina": 38,
+          "concepto": "Planificación de trayectorias",
+          "descripcion": "Determinación de una ruta entre posiciones.",
+          "importancia": "Regresar a regiones conocidas y completar objetivos.",
+          "recurso_educativo": "Laboratorio de algoritmos de navegación."
+        },
+        {
+          "id": "3.5-018",
+          "pagina": 38,
+          "concepto": "DFS",
+          "descripcion": "Algoritmo de búsqueda que explora una rama antes de retroceder.",
+          "importancia": "Explorar laberintos mediante una estrategia estructurada.",
+          "recurso_educativo": "Animador de búsqueda en profundidad."
+        },
+        {
+          "id": "3.5-019",
+          "pagina": 38,
+          "concepto": "BFS",
+          "descripcion": "Algoritmo que explora nodos por niveles de distancia.",
+          "importancia": "Encontrar rutas mínimas en grafos sin pesos.",
+          "recurso_educativo": "Animador de búsqueda en anchura."
+        },
+        {
+          "id": "3.5-020",
+          "pagina": 38,
+          "concepto": "Algoritmo de Dijkstra",
+          "descripcion": "Algoritmo de búsqueda de caminos mínimos con costos no negativos.",
+          "importancia": "Encontrar rutas de menor costo.",
+          "recurso_educativo": "Laboratorio visual de costos y rutas."
+        },
+        {
+          "id": "3.5-021",
+          "pagina": 38,
+          "concepto": "Algoritmo A*",
+          "descripcion": "Algoritmo que combina costos recorridos con una estimación del costo restante.",
+          "importancia": "Introducir planificación informada de trayectorias.",
+          "recurso_educativo": "Simulador con heurísticas configurables."
+        },
+        {
+          "id": "3.5-022",
+          "pagina": 38,
+          "concepto": "Flood Fill",
+          "descripcion": "Técnicas que propagan información a través de regiones o celdas conectadas.",
+          "importancia": "Desarrollar estrategias de navegación en cuadrículas.",
+          "recurso_educativo": "Laboratorio de propagación de distancias."
+        },
+        {
+          "id": "3.5-023",
+          "pagina": 38,
+          "concepto": "Replanificación",
+          "descripcion": "Actualización de una ruta cuando cambia la información disponible.",
+          "importancia": "Adaptarse a obstáculos y descubrimientos.",
+          "recurso_educativo": "Laberinto dinámico con obstáculos configurables."
+        },
+        {
+          "id": "3.5-024",
+          "pagina": 38,
+          "concepto": "Cierre de ciclos",
+          "descripcion": "Reconocimiento de una región previamente visitada.",
+          "importancia": "Corregir inconsistencias en la representación del entorno.",
+          "recurso_educativo": "Simulador de recorridos cerrados."
+        },
+        {
+          "id": "3.5-025",
+          "pagina": 38,
+          "concepto": "SLAM",
+          "descripcion": "Localización y mapeo simultáneos.",
+          "importancia": "Introducir un problema central de la robótica móvil moderna.",
+          "recurso_educativo": "Simulador introductorio de construcción de mapas con incertidumbre."
+        },
+        {
+          "id": "3.5-026",
+          "pagina": 39,
+          "concepto": "Filtro de Kalman",
+          "descripcion": "Método de estimación de estados a partir de modelos y mediciones bajo determinados supuestos.",
+          "importancia": "Introducir técnicas matemáticas de fusión de sensores.",
+          "recurso_educativo": "Laboratorio visual de predicción y corrección, como contenido avanzado."
+        }
+      ]
+    },
+    {
+      "titulo": "3.6. Visión artificial y reconocimiento de elementos de rescate",
+      "registros": [
+        {
+          "id": "3.6-001",
+          "pagina": 40,
+          "concepto": "Detección de regiones visuales",
+          "descripcion": "Identificación de áreas relevantes dentro de una imagen.",
+          "importancia": "Localizar posibles elementos de rescate.",
+          "recurso_educativo": "Laboratorio de segmentación de paredes."
+        },
+        {
+          "id": "3.6-002",
+          "pagina": 40,
+          "concepto": "Clasificación de colores",
+          "descripcion": "Identificación de regiones según características cromáticas.",
+          "importancia": "Interpretar marcas visuales.",
+          "recurso_educativo": "Simulador de detección cromática."
+        },
+        {
+          "id": "3.6-003",
+          "pagina": 40,
+          "concepto": "Reconocimiento de símbolos",
+          "descripcion": "Clasificación de patrones y formas visuales.",
+          "importancia": "Identificar señales asociadas a tareas de rescate.",
+          "recurso_educativo": "Laboratorio de reconocimiento de patrones."
+        },
+        {
+          "id": "3.6-004",
+          "pagina": 40,
+          "concepto": "Extracción de características",
+          "descripcion": "Obtención de propiedades relevantes de una imagen.",
+          "importancia": "Diferenciar símbolos y objetos.",
+          "recurso_educativo": "Visualizador de características geométricas."
+        },
+        {
+          "id": "3.6-005",
+          "pagina": 40,
+          "concepto": "Template matching",
+          "descripcion": "Comparación de regiones de una imagen con patrones de referencia.",
+          "importancia": "Introducir técnicas de reconocimiento visual.",
+          "recurso_educativo": "Laboratorio de similitud de imágenes."
+        },
+        {
+          "id": "3.6-006",
+          "pagina": 40,
+          "concepto": "Reconocimiento de caracteres",
+          "descripcion": "Identificación computacional de letras o símbolos escritos.",
+          "importancia": "Explorar métodos de clasificación de señales visuales.",
+          "recurso_educativo": "Simulador de reconocimiento de caracteres desarrollados por el estudiante."
+        },
+        {
+          "id": "3.6-007",
+          "pagina": 40,
+          "concepto": "Clasificación mediante aprendizaje automático",
+          "descripcion": "Entrenamiento de modelos para reconocer categorías a partir de ejemplos.",
+          "importancia": "Introducir aplicaciones de inteligencia artificial en robótica.",
+          "recurso_educativo": "Laboratorio de entrenamiento de clasificadores."
+        },
+        {
+          "id": "3.6-008",
+          "pagina": 40,
+          "concepto": "Conjuntos de entrenamiento y prueba",
+          "descripcion": "Separación de ejemplos utilizados para aprender y evaluar un modelo.",
+          "importancia": "Comprobar que un algoritmo reconoce ejemplos nuevos.",
+          "recurso_educativo": "Editor de datasets visuales."
+        },
+        {
+          "id": "3.6-009",
+          "pagina": 40,
+          "concepto": "Falsos positivos y negativos",
+          "descripcion": "Errores de detección y clasificación.",
+          "importancia": "Evaluar la confiabilidad del reconocimiento.",
+          "recurso_educativo": "Simulador de resultados incorrectos."
+        },
+        {
+          "id": "3.6-010",
+          "pagina": 40,
+          "concepto": "Matriz de confusión",
+          "descripcion": "Representación tabular de resultados reales y predichos.",
+          "importancia": "Medir el desempeño de un clasificador.",
+          "recurso_educativo": "Dashboard interactivo de clasificación."
+        },
+        {
+          "id": "3.6-011",
+          "pagina": 40,
+          "concepto": "Detección multivista",
+          "descripcion": "Observación de un mismo elemento desde distintas posiciones.",
+          "importancia": "Reducir errores producidos por perspectiva.",
+          "recurso_educativo": "Entorno 3D con cámara móvil."
+        },
+        {
+          "id": "3.6-012",
+          "pagina": 40,
+          "concepto": "Posición relativa del objetivo",
+          "descripcion": "Estimación de la ubicación de un elemento respecto al robot.",
+          "importancia": "Ejecutar acciones de rescate con precisión.",
+          "recurso_educativo": "Laboratorio de localización visual."
+        },
+        {
+          "id": "3.6-013",
+          "pagina": 41,
+          "concepto": "Asociación de observaciones con el mapa",
+          "descripcion": "Registro de detecciones en posiciones del entorno.",
+          "importancia": "Evitar rescates duplicados y recordar objetivos encontrados.",
+          "recurso_educativo": "Simulador de mapa semántico."
+        }
+      ]
+    },
+    {
+      "titulo": "3.7. Arquitectura autónoma y misiones de rescate",
+      "registros": [
+        {
+          "id": "3.7-001",
+          "pagina": 42,
+          "concepto": "Arquitectura percepción– planificación–acción",
+          "descripcion": "Organización funcional de un sistema robótico autónomo.",
+          "importancia": "Integrar todos los conocimientos adquiridos.",
+          "recurso_educativo": "Constructor de arquitecturas ejecutables."
+        },
+        {
+          "id": "3.7-002",
+          "pagina": 42,
+          "concepto": "Exploración autónoma",
+          "descripcion": "Adquisición de información sobre regiones desconocidas sin intervención humana.",
+          "importancia": "Completar misiones de navegación.",
+          "recurso_educativo": "Entorno tridimensional de exploración."
+        },
+        {
+          "id": "3.7-003",
+          "pagina": 42,
+          "concepto": "Gestión del mapa",
+          "descripcion": "Actualización y almacenamiento organizado de información espacial.",
+          "importancia": "Mantener una representación consistente del entorno.",
+          "recurso_educativo": "Visualizador de cambios del mapa."
+        },
+        {
+          "id": "3.7-004",
+          "pagina": 42,
+          "concepto": "Gestión de objetivos",
+          "descripcion": "Registro de tareas pendientes y completadas.",
+          "importancia": "Organizar misiones con múltiples elementos de rescate.",
+          "recurso_educativo": "Dashboard de objetivos."
+        },
+        {
+          "id": "3.7-005",
+          "pagina": 42,
+          "concepto": "Entrega de kits",
+          "descripcion": "Ejecución de acciones mecánicas para dispensar elementos de rescate.",
+          "importancia": "Integrar decisiones con mecanismos físicos.",
+          "recurso_educativo": "Simulador de mecanismos dispensadores."
+        },
+        {
+          "id": "3.7-006",
+          "pagina": 42,
+          "concepto": "Detección de terrenos restringidos",
+          "descripcion": "Reconocimiento de superficies o regiones que requieren comportamientos especiales.",
+          "importancia": "Evitar acciones incorrectas durante el recorrido.",
+          "recurso_educativo": "Laberinto con superficies diferenciadas."
+        },
+        {
+          "id": "3.7-007",
+          "pagina": 42,
+          "concepto": "Navegación por rampas",
+          "descripcion": "Control del robot durante cambios de inclinación.",
+          "importancia": "Superar trayectorias tridimensionales.",
+          "recurso_educativo": "Simulador físico de laberintos multinivel."
+        },
+        {
+          "id": "3.7-008",
+          "pagina": 42,
+          "concepto": "Control de orientación",
+          "descripcion": "Corrección de errores angulares mediante retroalimentación.",
+          "importancia": "Realizar giros y desplazamientos precisos.",
+          "recurso_educativo": "Laboratorio de PID angular."
+        },
+        {
+          "id": "3.7-009",
+          "pagina": 42,
+          "concepto": "Gestión de energía",
+          "descripcion": "Monitoreo del consumo y disponibilidad energética.",
+          "importancia": "Reducir interrupciones por falta de alimentación.",
+          "recurso_educativo": "Dashboard de batería y consumo."
+        },
+        {
+          "id": "3.7-010",
+          "pagina": 42,
+          "concepto": "Gestión del tiempo",
+          "descripcion": "Organización de tareas dentro de un límite temporal.",
+          "importancia": "Completar prioridades en una misión.",
+          "recurso_educativo": "Simulador de misiones cronometradas."
+        },
+        {
+          "id": "3.7-011",
+          "pagina": 42,
+          "concepto": "Retorno al punto inicial",
+          "descripcion": "Planificación de una ruta de regreso.",
+          "importancia": "Utilizar la información aprendida durante la exploración.",
+          "recurso_educativo": "Desafío autónomo de exploración y retorno."
+        },
+        {
+          "id": "3.7-012",
+          "pagina": 42,
+          "concepto": "Tolerancia a fallos",
+          "descripcion": "Capacidad de continuar funcionando ante errores parciales.",
+          "importancia": "Aumentar la robustez del robot.",
+          "recurso_educativo": "Simulador de fallos eléctricos y sensoriales."
+        },
+        {
+          "id": "3.7-013",
+          "pagina": 43,
+          "concepto": "Validación integral",
+          "descripcion": "Comprobación de que todos los subsistemas funcionan conjuntamente.",
+          "importancia": "Preparar robots confiables para misiones reales.",
+          "recurso_educativo": "Entorno completo de pruebas automatizadas."
+        }
+      ]
+    },
+    {
+      "titulo": "4.1. Conocimientos transversales y especializaciones",
+      "registros": [
+        {
+          "id": "4.1-001",
+          "pagina": 44,
+          "concepto": "Brazos robóticos",
+          "descripcion": "Sistemas mecánicos articulados que permiten manipular objetos.",
+          "importancia": "Introducir aplicaciones industriales.",
+          "recurso_educativo": "Constructor 3D de brazos robóticos."
+        },
+        {
+          "id": "4.1-002",
+          "pagina": 44,
+          "concepto": "Grados de libertad",
+          "descripcion": "Número de movimientos independientes de un mecanismo.",
+          "importancia": "Comprender las capacidades de movimiento de un robot.",
+          "recurso_educativo": "Simulador de articulaciones."
+        },
+        {
+          "id": "4.1-003",
+          "pagina": 44,
+          "concepto": "Cinemática directa",
+          "descripcion": "Cálculo de la posición de un mecanismo a partir de sus articulaciones.",
+          "importancia": "Controlar brazos robóticos.",
+          "recurso_educativo": "Laboratorio de cinemática 3D."
+        },
+        {
+          "id": "4.1-004",
+          "pagina": 44,
+          "concepto": "Cinemática inversa",
+          "descripcion": "Determinación de configuraciones articulares para alcanzar una posición.",
+          "importancia": "Programar movimientos hacia objetivos espaciales.",
+          "recurso_educativo": "Simulador de brazos con objetivos arrastrables."
+        },
+        {
+          "id": "4.1-005",
+          "pagina": 44,
+          "concepto": "Motores paso a paso",
+          "descripcion": "Motores cuyo movimiento puede controlarse mediante pasos discretos.",
+          "importancia": "Desarrollar sistemas de posicionamiento preciso.",
+          "recurso_educativo": "Simulador de pasos y señales."
+        },
+        {
+          "id": "4.1-006",
+          "pagina": 44,
+          "concepto": "Transmisión por poleas",
+          "descripcion": "Mecanismos que transmiten movimiento mediante correas.",
+          "importancia": "Diseñar sistemas de movimiento alternativos.",
+          "recurso_educativo": "Constructor de mecanismos."
+        },
+        {
+          "id": "4.1-007",
+          "pagina": 44,
+          "concepto": "Mecanismos de cuatro barras",
+          "descripcion": "Conjuntos de eslabones articulados.",
+          "importancia": "Comprender mecanismos de transformación de movimiento.",
+          "recurso_educativo": "Simulador cinemático."
+        },
+        {
+          "id": "4.1-008",
+          "pagina": 44,
+          "concepto": "Sensores ambientales",
+          "descripcion": "Sensores de temperatura, humedad, presión e iluminación.",
+          "importancia": "Construir proyectos de monitoreo ambiental.",
+          "recurso_educativo": "Estación meteorológica virtual."
+        },
+        {
+          "id": "4.1-009",
+          "pagina": 44,
+          "concepto": "Pantallas LCD y OLED",
+          "descripcion": "Dispositivos electrónicos de visualización.",
+          "importancia": "Mostrar información producida por los robots.",
+          "recurso_educativo": "Editor virtual de interfaces para pantallas."
+        },
+        {
+          "id": "4.1-010",
+          "pagina": 44,
+          "concepto": "Buzzers",
+          "descripcion": "Actuadores que producen señales acústicas.",
+          "importancia": "Diseñar alarmas y notificaciones.",
+          "recurso_educativo": "Simulador de frecuencias audibles."
+        },
+        {
+          "id": "4.1-011",
+          "pagina": 44,
+          "concepto": "Comunicación Wi-Fi",
+          "descripcion": "Intercambio inalámbrico de información mediante redes.",
+          "importancia": "Crear dispositivos conectados.",
+          "recurso_educativo": "Simulador de redes de dispositivos."
+        },
+        {
+          "id": "4.1-012",
+          "pagina": 44,
+          "concepto": "Bluetooth",
+          "descripcion": "Tecnología de comunicación inalámbrica de corto alcance.",
+          "importancia": "Construir robots controlables desde otros dispositivos.",
+          "recurso_educativo": "Laboratorio de comunicación inalámbrica."
+        },
+        {
+          "id": "4.1-013",
+          "pagina": 45,
+          "concepto": "Internet de las cosas (IoT)",
+          "descripcion": "Integración de dispositivos físicos con servicios de comunicación y datos.",
+          "importancia": "Desarrollar sistemas inteligentes conectados.",
+          "recurso_educativo": "Constructor virtual de proyectos IoT."
+        },
+        {
+          "id": "4.1-014",
+          "pagina": 45,
+          "concepto": "Interfaces humano–robot",
+          "descripcion": "Sistemas que permiten intercambiar instrucciones e información con robots.",
+          "importancia": "Diseñar productos utilizables por personas.",
+          "recurso_educativo": "Constructor de paneles de control."
+        },
+        {
+          "id": "4.1-015",
+          "pagina": 45,
+          "concepto": "Redes neuronales",
+          "descripcion": "Modelos computacionales formados por capas de operaciones parametrizadas.",
+          "importancia": "Introducir aplicaciones de inteligencia artificial.",
+          "recurso_educativo": "Visualizador interactivo de redes neuronales."
+        },
+        {
+          "id": "4.1-016",
+          "pagina": 45,
+          "concepto": "Aprendizaje supervisado",
+          "descripcion": "Entrenamiento de modelos a partir de ejemplos etiquetados.",
+          "importancia": "Crear sistemas básicos de reconocimiento.",
+          "recurso_educativo": "Laboratorio visual de entrenamiento."
+        },
+        {
+          "id": "4.1-017",
+          "pagina": 45,
+          "concepto": "Aprendizaje por refuerzo",
+          "descripcion": "Método de aprendizaje mediante acciones, recompensas e interacción con un entorno.",
+          "importancia": "Explorar técnicas avanzadas de comportamiento autónomo.",
+          "recurso_educativo": "Simulador de agentes y recompensas."
+        },
+        {
+          "id": "4.1-018",
+          "pagina": 45,
+          "concepto": "Robótica colaborativa",
+          "descripcion": "Sistemas robóticos que trabajan coordinadamente con personas u otros robots.",
+          "importancia": "Comprender aplicaciones de cooperación.",
+          "recurso_educativo": "Simulador de múltiples robots."
+        },
+        {
+          "id": "4.1-019",
+          "pagina": 45,
+          "concepto": "Gemelos digitales",
+          "descripcion": "Representaciones virtuales vinculadas a información de un sistema físico.",
+          "importancia": "Probar y analizar comportamientos antes de modificar el robot real.",
+          "recurso_educativo": "Entorno virtual configurable de robots."
+        },
+        {
+          "id": "4.1-020",
+          "pagina": 45,
+          "concepto": "ROS 2",
+          "descripcion": "Conjunto de herramientas y middleware para desarrollar sistemas robóticos distribuidos.",
+          "importancia": "Introducir arquitectura profesional de software robótico.",
+          "recurso_educativo": "Simulador educativo de nodos y mensajes."
+        },
+        {
+          "id": "4.1-021",
+          "pagina": 45,
+          "concepto": "Ética de la robótica",
+          "descripcion": "Análisis de las responsabilidades e implicaciones del uso de robots.",
+          "importancia": "Desarrollar tecnología considerando sus consecuencias.",
+          "recurso_educativo": "Casos interactivos de toma de decisiones."
+        },
+        {
+          "id": "4.1-022",
+          "pagina": 45,
+          "concepto": "Sostenibilidad",
+          "descripcion": "Diseño considerando consumo energético, materiales y ciclo de vida.",
+          "importancia": "Construir sistemas tecnológicamente responsables.",
+          "recurso_educativo": "Comparador de impacto de diferentes diseños."
+        }
+      ]
+    },
+    {
+      "titulo": "5. Recursos generales de la plataforma",
+      "registros": [
+        {
+          "id": "5-001",
+          "pagina": 46,
+          "recurso": "Atlas interactivo de componentes",
+          "funcionalidades": "Modelos 3D, pinout, funcionamiento interno, conexiones y aplicaciones.",
+          "prioridad": "Muy alta"
+        },
+        {
+          "id": "5-002",
+          "pagina": 46,
+          "recurso": "Laboratorio de electrónica",
+          "funcionalidades": "Protoboard, cables, baterías, resistencias, microcontroladores y simulación eléctrica.",
+          "prioridad": "Muy alta"
+        },
+        {
+          "id": "5-003",
+          "pagina": 46,
+          "recurso": "Constructor 3D de robots",
+          "funcionalidades": "Chasis, motores, ruedas, sensores, baterías y mecanismos configurables.",
+          "prioridad": "Muy alta"
+        },
+        {
+          "id": "5-004",
+          "pagina": 46,
+          "recurso": "Editor de programación por bloques",
+          "funcionalidades": "Programación visual, ejecución paso a paso y generación de código.",
+          "prioridad": "Muy alta"
+        },
+        {
+          "id": "5-005",
+          "pagina": 46,
+          "recurso": "IDE de Arduino C++",
+          "funcionalidades": "Editor textual, compilación, depuración y conexión con simuladores.",
+          "prioridad": "Muy alta"
+        },
+        {
+          "id": "5-006",
+          "pagina": 46,
+          "recurso": "IDE de Python",
+          "funcionalidades": "Ejecución de algoritmos, procesamiento de imágenes y análisis de datos.",
+          "prioridad": "Muy alta"
+        },
+        {
+          "id": "5-007",
+          "pagina": 46,
+          "recurso": "Laboratorio de sensores",
+          "funcionalidades": "Lecturas virtuales, ruido, calibración, distancias y condiciones ambientales.",
+          "prioridad": "Muy alta"
+        },
+        {
+          "id": "5-008",
+          "pagina": 46,
+          "recurso": "Simulador seguidor de línea",
+          "funcionalidades": "Pistas personalizables, sensores configurables y control mediante código.",
+          "prioridad": "Muy alta"
+        },
+        {
+          "id": "5-009",
+          "pagina": 46,
+          "recurso": "Simulador Rescue Line",
+          "funcionalidades": "Obstáculos, rampas, intersecciones y zonas de rescate.",
+          "prioridad": "Muy alta"
+        },
+        {
+          "id": "5-010",
+          "pagina": 46,
+          "recurso": "Simulador Rescue Maze",
+          "funcionalidades": "Laberintos configurables, exploración, mapeo y navegación.",
+          "prioridad": "Muy alta"
+        },
+        {
+          "id": "5-011",
+          "pagina": 46,
+          "recurso": "Laboratorio de visión artificial",
+          "funcionalidades": "Imágenes, videos, filtros, segmentación, contornos y procesamiento en Python.",
+          "prioridad": "Muy alta"
+        },
+        {
+          "id": "5-012",
+          "pagina": 46,
+          "recurso": "Laboratorio de sistemas de control",
+          "funcionalidades": "PID, retroalimentación, estabilidad y gráficas en tiempo real.",
+          "prioridad": "Muy alta"
+        },
+        {
+          "id": "5-013",
+          "pagina": 46,
+          "recurso": "Laboratorio de algoritmos",
+          "funcionalidades": "Grafos, BFS, DFS, A*, Dijkstra y estructuras de datos animadas.",
+          "prioridad": "Muy alta"
+        },
+        {
+          "id": "5-014",
+          "pagina": 46,
+          "recurso": "Laboratorio de física",
+          "funcionalidades": "Movimiento, fuerzas, torque, fricción y energía.",
+          "prioridad": "Alta"
+        },
+        {
+          "id": "5-015",
+          "pagina": 46,
+          "recurso": "Laboratorio de matemáticas",
+          "funcionalidades": "Funciones, vectores, matrices, trigonometría y estadística.",
+          "prioridad": "Alta"
+        },
+        {
+          "id": "5-016",
+          "pagina": 46,
+          "recurso": "Editor de diagramas de flujo",
+          "funcionalidades": "Diseño y ejecución de algoritmos visuales.",
+          "prioridad": "Alta"
+        },
+        {
+          "id": "5-017",
+          "pagina": 46,
+          "recurso": "Editor de máquinas de estados",
+          "funcionalidades": "Definición de estados, eventos, condiciones y transiciones.",
+          "prioridad": "Alta"
+        },
+        {
+          "id": "5-018",
+          "pagina": 46,
+          "recurso": "Generador de pistas y laberintos",
+          "funcionalidades": "Creación manual y procedimental de entornos.",
+          "prioridad": "Alta"
+        },
+        {
+          "id": "5-019",
+          "pagina": 46,
+          "recurso": "Laboratorio de instrumentación",
+          "funcionalidades": "Multímetro, osciloscopio y analizador lógico virtuales.",
+          "prioridad": "Alta"
+        },
+        {
+          "id": "5-020",
+          "pagina": 46,
+          "recurso": "Laboratorio de mecanismos",
+          "funcionalidades": "Engranajes, palancas, brazos, poleas y sistemas de transmisión.",
+          "prioridad": "Alta"
+        },
+        {
+          "id": "5-021",
+          "pagina": 47,
+          "recurso": "Manuales interactivos de ensamble",
+          "funcionalidades": "Instrucciones visuales, piezas resaltadas y verificación de pasos.",
+          "prioridad": "Alta"
+        },
+        {
+          "id": "5-022",
+          "pagina": 47,
+          "recurso": "Bitácora de ingeniería",
+          "funcionalidades": "Registro de diseños, experimentos, código y resultados.",
+          "prioridad": "Alta"
+        },
+        {
+          "id": "5-023",
+          "pagina": 47,
+          "recurso": "Tutor de inteligencia artificial",
+          "funcionalidades": "Explicaciones, preguntas orientadoras y diagnóstico de errores.",
+          "prioridad": "Alta"
+        },
+        {
+          "id": "5-024",
+          "pagina": 47,
+          "recurso": "Sistema de retos y ejercicios",
+          "funcionalidades": "Problemas teóricos, prácticos, visuales y de programación.",
+          "prioridad": "Alta"
+        },
+        {
+          "id": "5-025",
+          "pagina": 47,
+          "recurso": "Dashboard de aprendizaje",
+          "funcionalidades": "Dominio de conceptos, progreso, errores y desempeño.",
+          "prioridad": "Alta"
+        },
+        {
+          "id": "5-026",
+          "pagina": 47,
+          "recurso": "Laboratorio de inteligencia artificial",
+          "funcionalidades": "Entrenamiento y evaluación de modelos sencillos.",
+          "prioridad": "Media"
+        },
+        {
+          "id": "5-027",
+          "pagina": 47,
+          "recurso": "Laboratorio de ROS 2",
+          "funcionalidades": "Nodos, tópicos, mensajes y arquitecturas robóticas.",
+          "prioridad": "Especialización"
+        },
+        {
+          "id": "5-028",
+          "pagina": 47,
+          "recurso": "Gemelo digital del robot físico",
+          "funcionalidades": "Integración de mediciones reales con una representación simulada.",
+          "prioridad": "Especialización"
+        }
+      ]
+    },
+    {
+      "titulo": "6. Diferenciación pedagógica entre primaria y secundaria",
+      "registros": [
+        {
+          "id": "6-001",
+          "pagina": 48,
+          "caracteristica": "Distribución orientativa del contenido",
+          "primaria": "80% visual e interactivo, 20% textual",
+          "secundaria": "60% visual e interactivo, 40% textual y técnico"
+        },
+        {
+          "id": "6-002",
+          "pagina": 48,
+          "caracteristica": "Explicaciones",
+          "primaria": "Breves, concretas y con analogías",
+          "secundaria": "Detalladas, técnicas y fundamentadas"
+        },
+        {
+          "id": "6-003",
+          "pagina": 48,
+          "caracteristica": "Programación",
+          "primaria": "Bloques y transición gradual a código",
+          "secundaria": "C++, Python y algoritmos"
+        },
+        {
+          "id": "6-004",
+          "pagina": 48,
+          "caracteristica": "Matemáticas",
+          "primaria": "Intuitivas y visuales",
+          "secundaria": "Fórmulas, gráficas y aplicaciones"
+        },
+        {
+          "id": "6-005",
+          "pagina": 48,
+          "caracteristica": "Electrónica",
+          "primaria": "Conexiones y funcionamiento básico",
+          "secundaria": "Análisis de circuitos y selección de componentes"
+        },
+        {
+          "id": "6-006",
+          "pagina": 48,
+          "caracteristica": "Mecánica",
+          "primaria": "Construcción guiada",
+          "secundaria": "Diseño, cálculos y fabricación"
+        },
+        {
+          "id": "6-007",
+          "pagina": 48,
+          "caracteristica": "Simuladores",
+          "primaria": "Guiados y con controles sencillos",
+          "secundaria": "Configurables y con mayor libertad experimental"
+        },
+        {
+          "id": "6-008",
+          "pagina": 48,
+          "caracteristica": "Proyectos",
+          "primaria": "Instrucciones paso a paso",
+          "secundaria": "Problemas abiertos con restricciones"
+        },
+        {
+          "id": "6-009",
+          "pagina": 48,
+          "caracteristica": "Retroalimentación",
+          "primaria": "Inmediata, visual y sencilla",
+          "secundaria": "Diagnóstico técnico de errores"
+        },
+        {
+          "id": "6-010",
+          "pagina": 48,
+          "caracteristica": "Evaluación",
+          "primaria": "Retos, demostraciones y construcciones",
+          "secundaria": "Ejercicios, experimentos, código y proyectos"
+        },
+        {
+          "id": "6-011",
+          "pagina": 48,
+          "caracteristica": "Documentación",
+          "primaria": "Bitácoras ilustradas",
+          "secundaria": "Reportes técnicos de ingeniería"
+        },
+        {
+          "id": "6-012",
+          "pagina": 48,
+          "caracteristica": "Autonomía",
+          "primaria": "Progresiva y guiada",
+          "secundaria": "Diseño independiente y experimentación"
+        }
+      ]
+    },
+    {
+      "titulo": "7. Estructura de cada concepto dentro de la plataforma",
+      "registros": [
+        {
+          "id": "7-001",
+          "pagina": 49,
+          "elemento": "Pregunta inicial",
+          "funcion": "Despertar curiosidad y presentar un problema."
+        },
+        {
+          "id": "7-002",
+          "pagina": 49,
+          "elemento": "Explicación conceptual",
+          "funcion": "Enseñar qué es el concepto y cómo funciona."
+        },
+        {
+          "id": "7-003",
+          "pagina": 49,
+          "elemento": "Representación visual",
+          "funcion": "Mostrar componentes, fenómenos o procesos."
+        },
+        {
+          "id": "7-004",
+          "pagina": 49,
+          "elemento": "Fundamento científico",
+          "funcion": "Explicar los principios físicos, matemáticos o computacionales involucrados."
+        },
+        {
+          "id": "7-005",
+          "pagina": 49,
+          "elemento": "Ejemplo aplicado",
+          "funcion": "Relacionar el concepto con un robot real."
+        },
+        {
+          "id": "7-006",
+          "pagina": 49,
+          "elemento": "Simulación interactiva",
+          "funcion": "Permitir modificar variables y observar consecuencias."
+        },
+        {
+          "id": "7-007",
+          "pagina": 49,
+          "elemento": "Experimento guiado",
+          "funcion": "Enseñar mediante manipulación y descubrimiento."
+        },
+        {
+          "id": "7-008",
+          "pagina": 49,
+          "elemento": "Ejercicios de comprensión",
+          "funcion": "Comprobar que el estudiante entendió el concepto."
+        },
+        {
+          "id": "7-009",
+          "pagina": 49,
+          "elemento": "Reto práctico",
+          "funcion": "Aplicar lo aprendido a una situación diferente."
+        },
+        {
+          "id": "7-010",
+          "pagina": 49,
+          "elemento": "Errores frecuentes",
+          "funcion": "Explicar causas, síntomas y soluciones."
+        },
+        {
+          "id": "7-011",
+          "pagina": 49,
+          "elemento": "Implementación física",
+          "funcion": "Mostrar cómo trasladar el conocimiento a un robot real."
+        },
+        {
+          "id": "7-012",
+          "pagina": 49,
+          "elemento": "Implementación mediante código",
+          "funcion": "Enseñar la programación correspondiente, cuando sea pertinente."
+        },
+        {
+          "id": "7-013",
+          "pagina": 49,
+          "elemento": "Conexión con otros conceptos",
+          "funcion": "Mostrar prerrequisitos y aplicaciones posteriores."
+        },
+        {
+          "id": "7-014",
+          "pagina": 49,
+          "elemento": "Registro de aprendizaje",
+          "funcion": "Almacenar interacciones, respuestas, intentos y resultados."
+        }
+      ]
+    }
+  ]
+}

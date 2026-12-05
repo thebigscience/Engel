@@ -2427,3 +2427,25 @@ button.lineNo {
     text-align: left;
   }
 }
+
+/* Lectura opcional plegable («Para saber más», «Si algo sale mal»). */
+.more {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+}
+
+.more > summary {
+  padding: var(--space-3) var(--space-4);
+  font-weight: 650;
+  cursor: pointer;
+  list-style-position: inside;
+}
+
+.more[open] > summary {
+  border-bottom: 1px solid var(--border);
+}
+
+.more > div {
+  padding: var(--space-3) var(--space-4);
+}

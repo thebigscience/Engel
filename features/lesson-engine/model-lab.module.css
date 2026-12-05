@@ -1,0 +1,505 @@
+/* Laboratorio genérico de modelos (model-lab). */
+.lab {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  grid-template-areas:
+    "stage controls"
+    "formula formula";
+  gap: var(--space-4);
+  align-items: start;
+}
+
+@media (max-width: 760px) {
+  .lab {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "stage"
+      "controls"
+      "formula";
+  }
+}
+
+.stage {
+  grid-area: stage;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  min-width: 0;
+}
+
+.controls {
+  grid-area: controls;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  min-width: 0;
+}
+
+.visual {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-3);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+}
+
+.scene,
+.chart svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 260px;
+}
+
+.chart {
+  margin: 0;
+}
+
+.param label {
+  display: block;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  margin-bottom: var(--space-1);
+}
+
+.unit {
+  font-weight: 400;
+  color: var(--text-2);
+}
+
+.paramRow {
+  display: flex;
+  gap: var(--space-2);
+  align-items: center;
+}
+
+.paramRow input[type="range"] {
+  flex: 1;
+  min-width: 0;
+  accent-color: var(--action);
+  min-height: 32px;
+}
+
+.num {
+  width: 6.5rem;
+  padding: var(--space-1) var(--space-2);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  background: var(--surface);
+  color: inherit;
+}
+
+.kidsValue {
+  min-width: 4.5rem;
+  text-align: right;
+  font-weight: 800;
+  font-size: 1.125rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.choices {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.choices legend {
+  font-size: 0.9375rem;
+  font-weight: 600;
+  margin-bottom: var(--space-1);
+}
+
+.choices > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.choice {
+  min-height: 40px;
+  padding: var(--space-1) var(--space-3);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-pill);
+  background: var(--surface);
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.choice[aria-pressed="true"] {
+  border-color: var(--action);
+  background: var(--accent-soft);
+  font-weight: 700;
+}
+
+.choice:focus-visible,
+.paramRow input:focus-visible,
+.num:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.outputs {
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 1px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  background: var(--border-strong);
+}
+
+.outputs > div {
+  padding: var(--space-2) var(--space-3);
+  background: var(--surface);
+}
+
+.outputs dt {
+  font-size: 0.8125rem;
+  color: var(--text-2);
+}
+
+.outputs dd {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 1.125rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.outputs > div[data-flag="no"] dd {
+  color: var(--danger);
+}
+
+.outputs > div[data-flag="yes"] dd {
+  color: var(--color-success);
+}
+
+.lab[data-kids="true"] .outputs dd {
+  font-family: var(--font-sans);
+  font-size: 1.375rem;
+}
+
+.say {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.verdict {
+  margin: 0;
+  min-height: 1.4em;
+  font-weight: 600;
+}
+
+.verdict[data-ok="true"] {
+  color: var(--color-success);
+}
+
+.verdict[data-ok="false"] {
+  color: var(--color-warning);
+}
+
+.formula {
+  grid-area: formula;
+  font-size: 0.9375rem;
+}
+
+.formula summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.formula ul {
+  margin: var(--space-2) 0;
+  padding-left: var(--space-4);
+}
+
+.formula code {
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+}
+
+.formula p {
+  margin: 0;
+  color: var(--text-2);
+}
+
+.error {
+  color: var(--danger);
+}
+
+/* ---------- Dibujos ---------- */
+.grid {
+  stroke: var(--ill-grid-minor);
+  stroke-width: 1;
+}
+
+.axis {
+  stroke: var(--ill-ink);
+  stroke-width: 1.2;
+}
+
+.tick {
+  font-size: 10px;
+  fill: var(--text-2);
+  font-variant-numeric: tabular-nums;
+}
+
+.axisLabel {
+  font-size: 11px;
+  fill: var(--text-2);
+}
+
+.line {
+  fill: none;
+  stroke-width: 2;
+  stroke: currentColor;
+}
+
+.ref {
+  stroke-dasharray: 5 4;
+  stroke-width: 1.5;
+}
+
+.mark {
+  fill: currentColor;
+  fill-opacity: 0.75;
+}
+
+.s0 {
+  color: var(--action);
+}
+
+.s1 {
+  color: var(--color-warning);
+}
+
+.s2 {
+  color: var(--color-success);
+}
+
+.s3 {
+  color: var(--ill-ink);
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  font-size: 0.8125rem;
+  color: var(--text-2);
+}
+
+.legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.key,
+.keyRef,
+.keyDot,
+.keySquare {
+  display: inline-block;
+  background: currentColor;
+}
+
+.key {
+  width: 16px;
+  height: 3px;
+}
+
+.keyRef {
+  width: 16px;
+  height: 0;
+  border-top: 2px dashed currentColor;
+  background: none;
+}
+
+.keyDot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+.keySquare {
+  width: 8px;
+  height: 8px;
+}
+
+.ground {
+  stroke: var(--ill-ink);
+  stroke-width: 2;
+}
+
+.part {
+  fill: var(--ill-part);
+  stroke: var(--ill-ink);
+  stroke-width: 1.5;
+}
+
+.partAlt {
+  fill: var(--ill-panel);
+  stroke: var(--ill-ink);
+  stroke-width: 1.5;
+}
+
+.partBad {
+  fill: var(--danger-soft);
+  stroke: var(--danger);
+  stroke-width: 2;
+}
+
+.thin {
+  stroke: var(--ill-ink);
+  stroke-width: 1.5;
+}
+
+.dot {
+  fill: var(--ill-ink);
+}
+
+.cog {
+  fill: var(--action);
+  stroke: var(--surface);
+  stroke-width: 1.5;
+}
+
+.label {
+  font-size: 12px;
+  fill: var(--ill-label);
+}
+
+.big {
+  font-size: 18px;
+  font-weight: 700;
+  fill: var(--ill-ink);
+}
+
+.bad {
+  font-size: 13px;
+  font-weight: 700;
+  fill: var(--danger);
+}
+
+.arrow,
+.arrowOk {
+  stroke: var(--ill-ink);
+  stroke-width: 2.5;
+}
+
+.arrowOk {
+  stroke: var(--action);
+}
+
+.arrowHead {
+  fill: var(--ill-ink);
+}
+
+.beam {
+  stroke: var(--ill-chassis);
+  stroke-width: 8;
+  stroke-linecap: round;
+}
+
+.surface {
+  fill: var(--ill-soft);
+  stroke: var(--ill-ink);
+  stroke-width: 1.5;
+}
+
+.surfaceLine {
+  stroke: var(--ill-ink);
+  stroke-width: 1;
+}
+
+.plumb {
+  stroke: var(--action);
+  stroke-width: 1.5;
+  stroke-dasharray: 4 3;
+}
+
+.path {
+  fill: none;
+  stroke: var(--action);
+  stroke-width: 2.5;
+}
+
+.water {
+  fill: var(--accent-soft);
+  stroke: var(--action);
+  stroke-width: 1;
+}
+
+.tank {
+  fill: none;
+  stroke: var(--ill-ink);
+  stroke-width: 1.5;
+}
+
+.halo {
+  fill: var(--ill-led-halo);
+}
+
+.led {
+  fill: var(--ill-led);
+  stroke: var(--ill-ink);
+  stroke-width: 1.5;
+}
+
+.marker {
+  stroke: var(--ill-ink);
+  stroke-width: 3;
+}
+
+.beamIr {
+  stroke: var(--danger);
+  stroke-width: 2;
+  stroke-dasharray: 6 4;
+}
+
+.wave {
+  fill: none;
+  stroke: var(--action);
+  stroke-width: 2;
+}
+
+.coneFill {
+  fill: var(--accent-soft);
+  stroke: var(--action);
+  stroke-width: 1;
+}
+
+.reach {
+  fill: none;
+  stroke: var(--ill-grid-major);
+  stroke-dasharray: 4 4;
+}
+
+.link {
+  stroke: var(--ill-chassis);
+  stroke-width: 9;
+  stroke-linecap: round;
+}
+
+.link2 {
+  stroke: var(--ill-part);
+  stroke-width: 7;
+  stroke-linecap: round;
+}
+
+.target {
+  stroke: var(--danger);
+  stroke-width: 2.5;
+}

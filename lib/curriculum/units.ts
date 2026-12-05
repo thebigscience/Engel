@@ -1,0 +1,382 @@
+/**
+ * Unidades de concepto: el formato de autoría de la matriz curricular.
+ *
+ * Cada registro de la matriz se escribe UNA vez como `ConceptUnit`, con los 14 elementos de
+ * la sección 7 de la matriz (pregunta inicial, explicación, representación visual, fundamento,
+ * ejemplo aplicado, simulación, experimento, ejercicios, reto, errores frecuentes,
+ * implementación física, código, conexiones y registro). Un elemento que no aplica se marca
+ * `{ na: "razón" }`: la justificación queda en el catálogo de cobertura.
+ *
+ * `compileLesson` convierte un grupo de unidades en una lección del motor existente
+ * (lib/lessons/types.ts). Kids recibe pantallas cortas (descubre → comprueba) con la lectura
+ * técnica plegada; Engineering recibe un paso por concepto con todos los elementos visibles.
+ * El registro de aprendizaje (elemento 14) lo hace el reproductor: cada respuesta, intento,
+ * pista y parámetro del simulador genera un evento ligado a la lección y al bloque, y el
+ * bloque lleva el id del concepto.
+ */
+import type {
+  Block,
+  CodeBlock,
+  FormulaBlock,
+  InteractiveBlock,
+  InteractiveId,
+  LessonDefinition,
+  LessonStep,
+  RobotPart,
+  RouteId,
+  Track,
+  WorkedExampleBlock,
+} from "@/lib/lessons/types";
+import { getConcept, sectionOf, type Pathway } from "./catalog";
+
+/** Elemento que no aplica a un concepto, con su justificación. */
+export interface NA {
+  na: string;
+}
+
+export function isNA(value: unknown): value is NA {
+  return typeof value === "object" && value !== null && "na" in value && typeof (value as NA).na === "string";
+}
+
+export interface SimSpec {
+  engine: InteractiveId;
+  config: Record<string, unknown>;
+  instructions: string;
+  /** Objetivo que el MODELO debe cumplir; sin objetivo el interactivo es exploración libre. */
+  goal?: string;
+  modelNote: string;
+  hints?: string[];
+}
+
+export type ChoiceTuple = [id: string, label: string, explain: string];
+
+export type CheckSpec =
+  | { kind: "mc"; prompt: string; options: ChoiceTuple[]; correct: string[]; hints?: string[]; visual?: boolean }
+  | {
+      kind: "num";
+      prompt: string;
+      unit: string;
+      answer: number;
+      tol: number;
+      solution: string;
+      correct: string;
+      incorrect: string;
+      miscon?: [value: number, message: string][];
+      hints?: string[];
+    }
+  | { kind: "order"; prompt: string; items: string[]; correct: string; incorrect: string; hints?: string[] }
+  | { kind: "match"; prompt: string; pairs: [left: string, right: string][]; correct: string; incorrect: string; hints?: string[] }
+  | { kind: "sim"; sim: SimSpec & { goal: string } };
+
+export interface ExperimentSpec {
+  /** Predicción antes de manipular el simulador. */
+  prompt: string;
+  options: [id: string, label: string][];
+  expected: string;
+  /** Lo que el experimento muestra y por qué. */
+  reveal: string;
+}
+
+export interface ConceptUnit {
+  /** Identificador de la matriz, p. ej. «1.4-005». */
+  id: string;
+  /** Título corto del paso (si falta, se usa el nombre de la matriz). */
+  short?: string;
+  /** 1. Pregunta inicial. */
+  q: string;
+  /** 2. Explicación conceptual (Kids: 1 a 3 frases breves). */
+  explain: string[];
+  /** 3. Representación visual estática; si falta, la representa el simulador. */
+  visual?: { illustration: string; caption: string; alt: string };
+  /** 4. Fundamento científico. */
+  science: string;
+  /** Fórmula con variables, unidades y validez (parte del fundamento, Engineering). */
+  formula?: Omit<FormulaBlock, "kind" | "id">;
+  /** Ejemplo resuelto paso a paso. */
+  worked?: Omit<WorkedExampleBlock, "kind" | "id">;
+  /** 5. Ejemplo aplicado a un robot real. */
+  example: string;
+  /** 6. Simulación interactiva. */
+  sim: SimSpec | NA;
+  /** 7. Experimento guiado (predicción que la simulación confirma). */
+  experiment: ExperimentSpec | NA;
+  /** 8. Ejercicio de comprensión. */
+  check: CheckSpec;
+  /** 9. Reto práctico (situación distinta). */
+  challenge: (SimSpec & { goal: string }) | NA;
+  /** 10. Errores frecuentes: síntoma, causa y solución. */
+  mistakes: [symptom: string, cause: string, fix: string][];
+  /** 11. Implementación física. */
+  physical: string | NA;
+  /** 12. Implementación mediante código. */
+  code: Omit<CodeBlock, "kind" | "id"> | NA;
+  /** 13. Conexiones explícitas (ids de la matriz). Se completan con el orden de la ruta. */
+  links?: { before?: string[]; after?: string[] };
+  /** Aviso de seguridad cuando la práctica física tiene riesgo. */
+  safety?: string;
+}
+
+export interface CurriculumLessonSpec {
+  id: string;
+  title: string;
+  subtitle: string;
+  track: Track;
+  pathway: Pathway;
+  unit: { route: RouteId; code: string };
+  minutes: number;
+  prerequisites: string[];
+  /** Kids: misión inicial de la lección. */
+  mission?: { question: string; illustration: string; companionLine?: string };
+  units: ConceptUnit[];
+  /** Kids: pieza que se agrega al robot digital al terminar. */
+  reward?: { part: RobotPart; label: string };
+  references: { label: string; url?: string }[];
+  practice: "virtual" | "virtual-y-fisica";
+  competencies?: string[];
+  glossary?: string[];
+}
+
+export const slug = (conceptId: string) => `c${conceptId.replace(/[.]/g, "-")}`;
+
+function simBlock(id: string, sim: SimSpec, conceptId: string, gate?: "attempt" | "none"): InteractiveBlock {
+  return {
+    kind: "interactive",
+    id,
+    interactive: sim.engine,
+    config: { ...sim.config, concept: conceptId },
+    instructions: sim.instructions,
+    ...(sim.goal ? { goal: sim.goal } : {}),
+    modelNote: sim.modelNote,
+    ...(sim.hints ? { hints: sim.hints } : {}),
+    ...(gate ? { gate } : {}),
+  };
+}
+
+function checkBlocks(s: string, unit: ConceptUnit, kids: boolean): Block[] {
+  const c = unit.check;
+  const id = `${s}-check`;
+  switch (c.kind) {
+    case "mc":
+      return [
+        {
+          kind: "multiple-choice",
+          id,
+          prompt: c.prompt,
+          variant: c.visual || kids ? "visual" : "list",
+          options: c.options.map(([oid, label, explain]) => ({ id: oid, label, explain })),
+          correct: c.correct,
+          ...(c.hints ? { hints: c.hints } : {}),
+        },
+      ];
+    case "num":
+      return [
+        {
+          kind: "numeric",
+          id,
+          prompt: c.prompt,
+          unit: c.unit,
+          answer: c.answer,
+          relTolerance: c.tol,
+          feedback: { correct: c.correct, incorrect: c.incorrect },
+          solution: c.solution,
+          ...(c.miscon ? { misconceptions: c.miscon.map(([value, message]) => ({ value, relTolerance: c.tol, message })) } : {}),
+          ...(c.hints ? { hints: c.hints } : {}),
+        },
+      ];
+    case "order":
+      return [
+        {
+          kind: "ordering",
+          id,
+          prompt: c.prompt,
+          items: c.items.map((label, i) => ({ id: `${s}-o${i + 1}`, label })),
+          feedback: { correct: c.correct, incorrect: c.incorrect },
+          ...(c.hints ? { hints: c.hints } : {}),
+        },
+      ];
+    case "match":
+      return [
+        {
+          kind: "matching",
+          id,
+          prompt: c.prompt,
+          pairs: c.pairs.map(([left, right], i) => ({ id: `${s}-p${i + 1}`, left, right })),
+          feedback: { correct: c.correct, incorrect: c.incorrect },
+          ...(c.hints ? { hints: c.hints } : {}),
+        },
+      ];
+    case "sim":
+      return [simBlock(id, c.sim, unit.id)];
+  }
+}
+
+function mistakesText(unit: ConceptUnit): string[] {
+  return unit.mistakes.map(([symptom, cause, fix]) => `${symptom} Causa: ${cause} Solución: ${fix}`);
+}
+
+function conceptName(unit: ConceptUnit): string {
+  return unit.short ?? getConcept(unit.id)?.concepto ?? unit.id;
+}
+
+function linkNames(ids: readonly string[]): string {
+  return ids.map((i) => getConcept(i)?.concepto ?? i).join(", ");
+}
+
+/** Conexiones efectivas: las explícitas más el concepto anterior y el siguiente de la lección. */
+export function effectiveLinks(spec: CurriculumLessonSpec, index: number): { before: string[]; after: string[] } {
+  const unit = spec.units[index]!;
+  const before = new Set(unit.links?.before ?? []);
+  const after = new Set(unit.links?.after ?? []);
+  const prev = spec.units[index - 1];
+  const next = spec.units[index + 1];
+  if (prev) before.add(prev.id);
+  if (next) after.add(next.id);
+  return { before: [...before], after: [...after] };
+}
+
+function kidsSteps(spec: CurriculumLessonSpec, unit: ConceptUnit, index: number, isLast: boolean): LessonStep[] {
+  const s = slug(unit.id);
+  const name = conceptName(unit);
+  const discover: Block[] = [];
+  if (unit.visual) discover.push({ kind: "mission", id: `${s}-q`, question: unit.q, illustration: unit.visual.illustration });
+  else discover.push({ kind: "callout", id: `${s}-q`, tone: "idea", title: "Pregunta", body: unit.q });
+  if (!isNA(unit.experiment)) {
+    discover.push({
+      kind: "prediction",
+      id: `${s}-predict`,
+      prompt: unit.experiment.prompt,
+      options: unit.experiment.options.map(([id, label]) => ({ id, label })),
+      expected: unit.experiment.expected,
+      reveal: unit.experiment.reveal,
+    });
+  }
+  if (!isNA(unit.sim)) discover.push(simBlock(`${s}-sim`, unit.sim, unit.id));
+  discover.push({ kind: "text", id: `${s}-explain`, body: unit.explain });
+  discover.push({ kind: "more", id: `${s}-science`, title: "¿Por qué pasa?", body: [unit.science] });
+
+  const check: Block[] = [...checkBlocks(s, unit, true)];
+  if (!isNA(unit.challenge)) check.push(simBlock(`${s}-challenge`, unit.challenge, unit.id));
+  if (unit.safety) check.push({ kind: "callout", id: `${s}-safety`, tone: "safety", title: "Con un adulto", body: unit.safety });
+  const links = effectiveLinks(spec, index);
+  const robotBody = [unit.example, isNA(unit.physical) ? "" : unit.physical].filter(Boolean).join(" ");
+  check.push({
+    kind: "robot-link",
+    id: `${s}-robot`,
+    title: "En tu robot",
+    body: robotBody,
+    ...(isLast && spec.reward ? { reward: spec.reward } : {}),
+  });
+  const more: string[] = [...mistakesText(unit)];
+  if (!isNA(unit.code)) more.push(`Así se escribe en código: ${unit.code.purpose}`);
+  if (links.after.length) more.push(`Esto te servirá para: ${linkNames(links.after)}.`);
+  check.push({ kind: "more", id: `${s}-mistakes`, title: "Si algo sale mal", body: more });
+  if (!isNA(unit.code)) check.push({ kind: "code", id: `${s}-code`, ...unit.code });
+
+  return [
+    { id: `${s}-descubre`, title: name, label: "Descubre", concept: unit.id, blocks: discover },
+    { id: `${s}-comprueba`, title: `${name}: compruébalo`, label: "Comprueba", concept: unit.id, blocks: check },
+  ];
+}
+
+function engineeringStep(spec: CurriculumLessonSpec, unit: ConceptUnit, index: number): LessonStep {
+  const s = slug(unit.id);
+  const matrix = getConcept(unit.id);
+  const links = effectiveLinks(spec, index);
+  const blocks: Block[] = [
+    { kind: "callout", id: `${s}-q`, tone: "idea", title: "Pregunta inicial", body: unit.q },
+    {
+      kind: "concept",
+      id: `${s}-concept`,
+      term: matrix?.concepto ?? conceptName(unit),
+      definition: unit.explain[0] ?? matrix?.descripcion ?? "",
+      why: matrix?.importancia ?? "",
+      how: unit.science,
+      where: unit.example,
+      example: unit.explain.slice(1).join(" ") || unit.example,
+      ...(links.before.length ? { connects: `Se apoya en: ${linkNames(links.before)}.` } : {}),
+    },
+  ];
+  if (unit.visual) {
+    blocks.push({ kind: "illustration", id: `${s}-visual`, illustration: unit.visual.illustration, caption: unit.visual.caption, alt: unit.visual.alt });
+  }
+  if (unit.formula) blocks.push({ kind: "formula", id: `${s}-formula`, ...unit.formula });
+  if (unit.worked) blocks.push({ kind: "worked-example", id: `${s}-worked`, ...unit.worked });
+  if (!isNA(unit.experiment)) {
+    blocks.push({
+      kind: "prediction",
+      id: `${s}-predict`,
+      prompt: unit.experiment.prompt,
+      options: unit.experiment.options.map(([id, label]) => ({ id, label })),
+      expected: unit.experiment.expected,
+      reveal: unit.experiment.reveal,
+    });
+  }
+  if (!isNA(unit.sim)) blocks.push(simBlock(`${s}-sim`, unit.sim, unit.id));
+  blocks.push(...checkBlocks(s, unit, false));
+  if (!isNA(unit.challenge)) blocks.push(simBlock(`${s}-challenge`, unit.challenge, unit.id));
+  blocks.push({ kind: "more", id: `${s}-mistakes`, title: "Errores frecuentes", body: mistakesText(unit) });
+  if (unit.safety) blocks.push({ kind: "callout", id: `${s}-safety`, tone: "safety", title: "Seguridad", body: unit.safety });
+  if (!isNA(unit.physical)) blocks.push({ kind: "callout", id: `${s}-physical`, tone: "fact", title: "Implementación física", body: unit.physical });
+  if (!isNA(unit.code)) blocks.push({ kind: "code", id: `${s}-code`, ...unit.code });
+  if (links.after.length) {
+    blocks.push({ kind: "text", id: `${s}-links`, body: [`Después usarás esto en: ${linkNames(links.after)}.`] });
+  }
+  return { id: `${s}-paso`, title: matrix?.concepto ?? conceptName(unit), label: conceptName(unit), concept: unit.id, blocks };
+}
+
+export function compileLesson(spec: CurriculumLessonSpec): LessonDefinition {
+  const kids = spec.track === "kids";
+  const steps: LessonStep[] = [];
+  if (kids) {
+    const m = spec.mission ?? { question: spec.subtitle, illustration: "chispa-hello" };
+    steps.push({
+      id: "mision",
+      title: spec.title,
+      label: "Misión",
+      blocks: [{ kind: "mission", id: "mision", question: m.question, illustration: m.illustration, ...(m.companionLine ? { companionLine: m.companionLine } : {}) }],
+    });
+    spec.units.forEach((u, i) => steps.push(...kidsSteps(spec, u, i, i === spec.units.length - 1)));
+  } else {
+    spec.units.forEach((u, i) => steps.push(engineeringStep(spec, u, i)));
+  }
+  const section = sectionOf(spec.units[0]?.id ?? "")?.code ?? "";
+  return {
+    id: spec.id,
+    version: "1.0.0",
+    track: spec.track,
+    routes: [spec.unit.route],
+    unit: spec.unit,
+    title: spec.title,
+    subtitle: spec.subtitle,
+    minutes: spec.minutes,
+    prerequisites: spec.prerequisites,
+    competencies: spec.competencies ?? [],
+    glossary: spec.glossary ?? [],
+    steps,
+    references: spec.references,
+    practice: spec.practice,
+    curriculum: { pathway: spec.pathway, section, concepts: spec.units.map((u) => u.id) },
+    review: { status: "revision-tecnica", notes: "Compilada desde la matriz curricular; pendiente revisión del coach." },
+  };
+}
+
+/** Elementos de la sección 7 presentes (true), justificados como no pertinentes (texto) o ausentes (false). */
+export function unitElements(unit: ConceptUnit): Record<string, true | string | false> {
+  const opt = (v: unknown): true | string | false => (isNA(v) ? (v.na.trim().length >= 15 ? v.na : false) : v ? true : false);
+  return {
+    "7-001": unit.q.trim().length > 0,
+    "7-002": unit.explain.some((p) => p.trim().length > 0),
+    "7-003": Boolean(unit.visual) || !isNA(unit.sim) || unit.check.kind === "sim",
+    "7-004": unit.science.trim().length > 0,
+    "7-005": unit.example.trim().length > 0,
+    "7-006": opt(unit.sim),
+    "7-007": opt(unit.experiment),
+    "7-008": true,
+    "7-009": opt(unit.challenge),
+    "7-010": unit.mistakes.length > 0,
+    "7-011": opt(unit.physical),
+    "7-012": opt(unit.code),
+    "7-013": true,
+    "7-014": true,
+  };
+}

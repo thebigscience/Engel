@@ -66,6 +66,15 @@ export interface MissionBlock {
   companionLine?: string;
 }
 
+/** Lectura opcional plegable («Para saber más»): no interrumpe la secuencia principal. */
+export interface MoreBlock {
+  kind: "more";
+  id: string;
+  title: string;
+  /** Párrafos; cada uno admite la sintaxis de glosario. */
+  body: string[];
+}
+
 export interface IllustrationBlock {
   kind: "illustration";
   id: string;
@@ -253,13 +262,14 @@ export interface InteractiveBlock extends Assessed {
   modelNote: string;
 }
 
-export type InteractiveId = "kids-circuit" | "sense-think-act" | "ohm-explorer" | "led-resistor" | "kids-blocks" | "divider-designer" | "pwm-designer" | "ultrasonic-calibrator" | "gear-designer" | "diff-drive-designer" | "kids-wheels" | "kids-line-sensor" | "line-tuner" | "maze-explorer" | "kids-traffic-light" | "hbridge-designer";
+export type InteractiveId = "kids-circuit" | "sense-think-act" | "ohm-explorer" | "led-resistor" | "kids-blocks" | "divider-designer" | "pwm-designer" | "ultrasonic-calibrator" | "gear-designer" | "diff-drive-designer" | "kids-wheels" | "kids-line-sensor" | "line-tuner" | "maze-explorer" | "kids-traffic-light" | "hbridge-designer" | "model-lab";
 
 export type Block =
   | TextBlock
   | CalloutBlock
   | MissionBlock
   | IllustrationBlock
+  | MoreBlock
   | ConceptBlock
   | FormulaBlock
   | WorkedExampleBlock
@@ -309,6 +319,8 @@ export interface LessonStep {
   /** Etiqueta corta del paso (Kids: verbo de acción). */
   label: string;
   blocks: Block[];
+  /** Concepto de la matriz curricular que este paso desarrolla (p. ej. «1.4-005»). */
+  concept?: string;
 }
 
 export type RobotPart = "body" | "eyes" | "antenna" | "wheels" | "sensors" | "arm";
@@ -336,6 +348,8 @@ export interface LessonDefinition {
   references: { label: string; url?: string }[];
   /** Práctica virtual vs física y condiciones de seguridad. */
   practice: "virtual" | "virtual-y-fisica";
+  /** Lecciones compiladas desde la matriz curricular: ruta formativa, sección y conceptos. */
+  curriculum?: { pathway: "kids" | "line" | "maze" | "spec"; section: string; concepts: string[] };
   /** Revisión técnica del contenido (no aprobación del coach). */
   review: { status: "borrador" | "revision-tecnica" | "aprobado-coach"; notes?: string };
 }

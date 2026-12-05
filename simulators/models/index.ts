@@ -1,0 +1,29 @@
+/**
+ * Registro de modelos del laboratorio genérico `model-lab`.
+ */
+import { ADVANCED_MODELS } from "./advanced";
+import { COMMS_MODELS } from "./comms";
+import { CONTROL_MODELS } from "./control";
+import { ELECTRICITY_MODELS } from "./electricity";
+import { MECHANICS_MODELS } from "./mechanics";
+import { SENSOR_MODELS } from "./sensors";
+import { SPATIAL_MODELS } from "./spatial";
+import type { Model } from "./types";
+
+export const ALL_MODELS: readonly Model[] = [
+  ...MECHANICS_MODELS,
+  ...ELECTRICITY_MODELS,
+  ...SENSOR_MODELS,
+  ...CONTROL_MODELS,
+  ...COMMS_MODELS,
+  ...SPATIAL_MODELS,
+  ...ADVANCED_MODELS,
+];
+
+export const MODELS: ReadonlyMap<string, Model> = new Map(ALL_MODELS.map((m) => [m.id, m]));
+
+export function getModel(id: string): Model | undefined {
+  return MODELS.get(id);
+}
+
+export * from "./types";

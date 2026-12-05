@@ -27,6 +27,7 @@ import {
 } from "./interactive-goals";
 import { lineTunerReferenceWorks, mazeExplorerSolutions, readLineTunerGoal, readMazeExplorerGoal } from "./interactive-goals-arena";
 import { readTrafficGoal, trafficCheck, trafficReference } from "./interactive-goals-traffic";
+import { findSolution, goalMet, readModelLab } from "./model-goals";
 import { allBlocks, gateOf, type Block, type InteractiveId, type LessonDefinition } from "./types";
 
 export interface ContentIssue {
@@ -36,7 +37,7 @@ export interface ContentIssue {
   message: string;
 }
 
-export const INTERACTIVE_IDS: readonly InteractiveId[] = ["kids-circuit", "sense-think-act", "ohm-explorer", "led-resistor", "kids-blocks", "divider-designer", "pwm-designer", "ultrasonic-calibrator", "gear-designer", "diff-drive-designer", "kids-wheels", "kids-line-sensor", "line-tuner", "maze-explorer", "kids-traffic-light", "hbridge-designer"];
+export const INTERACTIVE_IDS: readonly InteractiveId[] = ["kids-circuit", "sense-think-act", "ohm-explorer", "led-resistor", "kids-blocks", "divider-designer", "pwm-designer", "ultrasonic-calibrator", "gear-designer", "diff-drive-designer", "kids-wheels", "kids-line-sensor", "line-tuner", "maze-explorer", "kids-traffic-light", "hbridge-designer", "model-lab"];
 const KIDS_CIRCUIT_GOALS = new Set(["lit", "toggle", "short"]);
 /** Longitud máxima recomendada de un párrafo Kids (una idea por pantalla). */
 export const KIDS_MAX_PARAGRAPH = 220;
@@ -65,6 +66,8 @@ function textsOf(block: Block): string[] {
       return block.body;
     case "callout":
       return [block.body];
+    case "more":
+      return block.title.trim() ? block.body : ["(lectura sin título)"];
     default:
       return [];
   }
@@ -162,6 +165,15 @@ export function validateLesson(lesson: LessonDefinition, knownLessonIds: Readonl
             if (typeof goal !== "string" || !KIDS_CIRCUIT_GOALS.has(goal)) err(where, "kids-circuit sin objetivo válido");
           }
           if (block.interactive === "kids-blocks" && !isKidsLevel(block.config.level)) err(where, "kids-blocks con nivel inexistente");
+          if (block.interactive === "model-lab") {
+            const r = readModelLab(block.config);
+            if (!r.ok) err(where, r.error);
+            else if (r.config.goal.length) {
+              if (!block.goal) err(where, "model-lab con condiciones de objetivo pero sin texto de objetivo");
+              if (goalMet(r.config.model.compute(r.config.initial), r.config.goal)) err(where, `model-lab (${r.config.model.id}): el objetivo ya se cumple con los valores iniciales`);
+              else if (!findSolution(r.config)) err(where, `model-lab (${r.config.model.id}): ninguna combinación de los controles visibles cumple el objetivo`);
+            } else if (block.goal) err(where, "model-lab con texto de objetivo pero sin condiciones");
+          }
           if (block.interactive === "divider-designer") {
             const g = readDividerGoal(block.config);
             if (!(g.target > 0 && g.target < g.vin)) err(where, "divider-designer: el objetivo debe estar entre 0 y Vin");
