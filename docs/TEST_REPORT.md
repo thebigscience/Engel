@@ -44,4 +44,8 @@ Cada ejecución registra comando, fecha, resultado y entorno. Nunca se anota un 
 | 2026-12-04 | `npm run build` | salida 0 | 13 lecciones SSG; 36 páginas estáticas |
 | 2026-12-04 | `npx tsc --noEmit`, `npx eslint .` | salida 0 | Sin avisos |
 
+| 2026-12-04 | `npx vitest run` | 251/251 (18 archivos) | Añade `route-path.test.ts`: orden del recorrido, prerrequisitos antes, contador y siguiente misión |
+| 2026-12-04 | `PORT=3001 PLAYWRIGHT_CHANNEL=chrome npx playwright test` | 54/54 | Añade `home-progress.spec.ts`: lección del motor a medias en el inicio de Line y Maze |
+| 2026-12-04 | `npm run build`, `npx tsc --noEmit`, `npx eslint .` | salida 0 | 36 páginas estáticas |
+
 **Cobertura añadida:** integración de base de datos (RLS) en PGlite; modelos de simulación; retos con solución de referencia; historial con datos corruptos; e2e de las tres arenas.

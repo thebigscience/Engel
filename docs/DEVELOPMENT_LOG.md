@@ -180,3 +180,14 @@ Dos lecciones de Engineering cuyos interactivos ejecutan los mismos simuladores 
 **Hallazgos y correcciones**
 1. La pista del sintonizador dejaba mucho espacio vacío en pistas anchas: el alto del dibujo ahora sigue la proporción de cada pista.
 2. En la e2e, las preguntas de opción múltiple son `fieldset` con nombre accesible, no formularios: la ayuda de pruebas las busca por su enunciado.
+
+## 2026-12-04 — Inicio Line/Maze: contador y siguiente misión con todo el recorrido
+El inicio decía «0 de 1 publicada» y siempre proponía la lección LED: solo contaba la lección de fase 1.
+
+- `content/lessons/route-path.ts` arma el recorrido publicado de cada ruta en orden curricular: unidades en el orden del mapa; dentro de cada una, la lección de fase 1 y después las del motor (por `unit` o `alsoIn`) en el orden del registro. Una prueba comprueba que cada prerrequisito aparece antes que la lección que lo pide.
+- El contador cuenta lecciones completadas de ambos almacenes de progreso (fase 1 y motor): hoy 8 en Line y 8 en Maze.
+- Siguiente misión: la primera lección a medias, para retomar lo que se dejó; si no hay, la primera sin empezar. Con todo completado, la tarjeta lo dice y lleva al mapa de la ruta.
+
+**Decisiones**
+- **La lección LED sigue primero en su unidad**, como hasta ahora, aunque la lección de Ohm del motor esté en la misma unidad. Cambiar ese orden es una decisión de currículo, no de este arreglo.
+- **Las competencias del inicio siguen siendo las de la lección LED.** El encabezado ahora lo dice («De la lección LED y resistencia») en lugar de «Ligadas a la lección actual».
