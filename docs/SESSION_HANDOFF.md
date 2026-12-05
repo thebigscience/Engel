@@ -1,6 +1,6 @@
 # Traspaso de sesión
 
-**Actualizado:** 2026-12-05 (cuentas administradas por el coach y seguridad de credenciales) · **Agente:** Claude Code · **Rama:** `main`, commits locales. Nada se ha subido (push) ni desplegado.
+**Actualizado:** 2026-12-05 (validación científica por pruebas de referencia y evidencia de experimentos) · **Agente:** Claude Code · **Rama:** `main`, commits locales. Nada se ha subido (push) ni desplegado.
 
 ## Estado verificable hoy
 
@@ -8,11 +8,11 @@
 |---|---|---|
 | Funcionalidades | `node scripts/completion.mjs` (fuente: `COMPLETION_MATRIX.md`) | 113; 36 VERIFIED, 53 TESTED, 4 IMPLEMENTED, 3 BLOCKED, 4 IN_PROGRESS, 13 NOT_STARTED |
 | Cobertura curricular | `node scripts/curriculum-coverage.mjs` | 399/399 conceptos en 105 lecciones (120 lecciones en total) |
-| Calidad por concepto | `node scripts/quality-matrix.mjs` → `CURRICULUM_QUALITY_MATRIX.json` | Estructural 100 %, funcional 100 %, científica 28,8 % (115), pedagógica 75,4 % (301), humana 0 % |
+| Calidad por concepto | `node scripts/quality-matrix.mjs` → `CURRICULUM_QUALITY_MATRIX.json` | Estructural 100 %, funcional 100 %, científica 94 % (375), pedagógica 75,2 % (300), humana 0 % |
 | Prerrequisitos tipados | misma matriz | 399/399 conceptos |
 | Ejemplos resueltos de 13 partes | misma matriz | 301 de 301 conceptos de Engineering; Kids 0 de 98 (tienen ejemplo breve, por decisión) |
-| Experimentos | misma matriz | 310 diseñados (176 con evidencia recalculada por prueba), 0 borradores, 89 no pertinentes |
-| Pruebas unitarias e integración | `npx vitest run` | 940 pasan, 1 omitida (compilación real con arduino-cli), 58 archivos |
+| Experimentos | misma matriz | 310 diseñados: 306 con evidencia recalculada por prueba, 4 con razón registrada; 0 borradores; 89 no pertinentes |
+| Pruebas unitarias e integración | `npx vitest run` | 1347 pasan, 1 omitida (compilación real con arduino-cli), 68 archivos |
 | E2E | `PORT=3002 PLAYWRIGHT_CHANNEL=chrome npx playwright test` sobre `npm run build` + `next start` | 244 pasan, 1 omitida (245), con `ROBOTICS_ACCESS=demo`; detalle en `TEST_REPORT.md` |
 
 Las cinco métricas de calidad son independientes a propósito. La validación humana es 0 % porque nadie ha revisado el contenido.
@@ -32,7 +32,8 @@ Las cinco métricas de calidad son independientes a propósito. La validación h
 | `ce806dc` | Los 176 borradores de experimento reescritos como experimentos diseñados con evidencia recalculable (`content/curriculum/experiments/`, `experiment-evidence.test.ts`); guardar y abrir programas de la Arena Kids (F4-EXPORT) |
 
 | `7d9d177` | Rediseño Engel y Axel: identidades Kids y Engineering con tokens propios, recursos del kit preparados y registrados, `LearningMascot`, Inicio Kids con Engel, mapa y lección con Engel por escena, Laboratorio como banco de instrumentos, Axel en pistas, Inicio, Laboratorio y Mis proyectos; mascota provisional retirada. Ver `docs/BRAND_IDENTITY.md` y `docs/MASCOT_INTEGRATION.md` |
-| (este commit) | Requisito 32: sin registro público; coach con correo autorizado; estudiantes creados por su coach con usuario y contraseña; «Mis estudiantes», «Equipos», fichas con QR; acceso por ruta en proxy, API y RLS; detección de secretos; `.env.example` vacío. Ver `docs/SUPABASE_SETUP.md` y `docs/SECURITY_AUDIT.md` |
+| `8c297be` | Requisito 32: sin registro público; coach con correo autorizado; estudiantes creados por su coach con usuario y contraseña; «Mis estudiantes», «Equipos», fichas con QR; acceso por ruta en proxy, API y RLS; detección de secretos; `.env.example` vacío. Ver `docs/SUPABASE_SETUP.md` y `docs/SECURITY_AUDIT.md` |
+| (este commit) | Pruebas de referencia científica por archivo de modelos (`tests/unit/science/`, esperados calculados a mano); 4 defectos de modelo corregidos (`gyro-drift`, error de régimen de `simulateLoop`, `img-perspective`, `prog-debug`); evidencia recalculada para 130 experimentos escritos en su unidad (`content/curriculum/experiments/evidence.ts`). Ver `docs/SIMULATOR_VALIDATION.md` |
 
 ## Decisiones vigentes
 
@@ -47,8 +48,8 @@ Las cinco métricas de calidad son independientes a propósito. La validación h
 - Todo archivo que el alumno abre (datos exportados, programas de bloques, programas de la Arena Kids) es entrada no confiable: se reconstruye campo por campo con lista blanca (`lib/local-data.ts`, `lib/codegen/program-file.ts`, `lib/codegen/kids-program-file.ts`).
 - El monitor serie interpreta los bloques, no el C++; la interfaz lo dice antes de ejecutar.
 - Los archivos generados (`CURRICULUM_COVERAGE.*`, `CURRICULUM_QUALITY_MATRIX.json`, `outlines.json`, `experiment-drafts.ts`) tienen prueba de sincronía. Después de cambiar contenido: `node scripts/draft-experiments.mjs`, `node scripts/lesson-outlines.mjs`, `node scripts/curriculum-coverage.mjs`, `node scripts/quality-matrix.mjs`.
-- Un concepto cuenta como científicamente verificado solo si una prueba de `SCIENCE_TEST_FILES` nombra su modelo o importa su motor.
-- Un experimento escrito en la unidad o en un registro de `content/curriculum/experiments/` cuenta como diseñado; el borrador del modelo, no. Los de registro declaran `evidence` (controles de partida, cambio y valores citados), que la prueba recalcula; un registro no puede pisar un experimento escrito en la unidad.
+- Un concepto cuenta como científicamente verificado solo si una prueba de `SCIENCE_TEST_FILES` nombra su modelo o importa su motor. En `tests/unit/science/` el esperado se calcula a mano, nunca llamando al modelo; las actividades conceptuales sin cantidades quedan pendientes de un especialista.
+- Un experimento escrito en la unidad o en un registro de `content/curriculum/experiments/` cuenta como diseñado; el borrador del modelo, no. Los de registro declaran `evidence` (controles de partida, cambio y valores citados), que la prueba recalcula; un registro no puede pisar un experimento escrito en la unidad. Los escritos en la unidad tienen su evidencia en `content/curriculum/experiments/evidence.ts` o una razón registrada para no tenerla; sin evidencia, la matriz los deja en «parcial».
 - No se simulan Raspberry Pi, ROS 2, compilación C++ ni tutor IA. OpenCV.js no se presenta como Python cv2.
 - Las capturas de evidencia salen del build de producción (puerto 3002).
 - No se ejecuta prettier sobre el repositorio.
@@ -67,7 +68,7 @@ Las cinco métricas de calidad son independientes a propósito. La validación h
 0. Rotar la clave expuesta; autorizar las migraciones y la clave secreta del servidor; registrar el primer correo de coach; verificar §5 de `SUPABASE_SETUP.md` con cuentas sintéticas.
 1. Revisar con el propietario las capturas de `docs/evidencia/engel-axel/despues/` frente a `antes/` y aprobar o ajustar la dirección de arte.
 2. Pedir a un coach que revise los manuales (`docs/manuals/`) y una muestra de experimentos y ejemplos resueltos; registrar solo revisiones que ocurran.
-3. Declarar `evidence` en los 134 experimentos diseñados antes, para que su respuesta también se recalcule.
+3. Revisión de especialista de los 24 conceptos sin cantidades que contrastar (12 sin modelo y 12 actividades conceptuales).
 4. Con autorización: repositorio privado, Supabase y Docker + arduino-cli (ver bloqueos).
 
 ## Notas de entorno

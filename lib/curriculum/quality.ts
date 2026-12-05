@@ -17,6 +17,8 @@ import { conceptCoverage, type ConceptCoverage } from "./coverage";
 import { buildGraphEdges, conceptPlaces, validateGraph } from "./graph";
 import { assessmentIssues, isNA, recordsLearning, unitElements, type ConceptUnit, type CurriculumLessonSpec } from "./units";
 import { LESSONS } from "@/content/lessons";
+import { ACTIVITY_MODELS } from "@/content/activities";
+import { WRITTEN_EXPERIMENT_WITHOUT_EVIDENCE } from "@/content/curriculum/experiments/evidence";
 import { validateLesson } from "@/lib/lessons/validate";
 import { workedMissingParts } from "@/lib/lessons/types";
 
@@ -80,6 +82,8 @@ const HARDWARE_PY = /\b(?:import|from)\s+(?:cv2|picamera2|RPi|gpiozero|rclpy|smb
 
 const ELEMENT_IDS_CONTENT = ["7-001", "7-002", "7-004", "7-005", "7-010"] as const;
 
+const ACTIVITY_IDS = new Set(ACTIVITY_MODELS.map((m) => m.id));
+
 function scientific(row: ConceptCoverage, ev: QualityEvidence): StateResult {
   if (!row.interactives.length) return st("pendiente", "Sin modelo calculable que contrastar: requiere revisión de un especialista.");
   const tested = row.interactives.filter((i) => ev.scienceTests.has(i));
@@ -87,6 +91,8 @@ function scientific(row: ConceptCoverage, ev: QualityEvidence): StateResult {
   if (tested.length === row.interactives.length) return ok(`${tested.join(", ")} contrastado con valores de referencia en ${files.join(", ")}.`);
   const missing = row.interactives.filter((i) => !ev.scienceTests.has(i));
   if (tested.length) return st("parcial", `Con prueba de referencia: ${tested.join(", ")}. Sin prueba: ${missing.join(", ")}.`);
+  if (missing.every((i) => ACTIVITY_IDS.has(i)))
+    return st("pendiente", `${missing.join(", ")} es una actividad conceptual sin cantidades ni datos técnicos que contrastar: requiere revisión de un especialista.`);
   return st("pendiente", `Ninguna prueba contrasta ${missing.join(", ")} con un valor de referencia.`);
 }
 
@@ -108,7 +114,9 @@ function example(unit: ConceptUnit): StateResult {
 function experiment(unit: ConceptUnit): StateResult {
   if (isNA(unit.experiment)) return st("no-aplica", unit.experiment.na);
   if (unit.experiment.origin === "borrador") return st("parcial", "Predicción en borrador generada desde el modelo del simulador; falta que la reescriba un autor.");
-  return ok("Predicción diseñada por un autor, con resultado esperado y explicación.");
+  if (unit.experiment.evidence) return ok("Predicción diseñada por un autor; su resultado se recalcula con el simulador de la unidad (tests/unit/experiment-evidence.test.ts).");
+  const why = WRITTEN_EXPERIMENT_WITHOUT_EVIDENCE[unit.id];
+  return st("parcial", `Predicción diseñada por un autor, sin comprobación en el simulador${why ? `: ${why}` : "."}`);
 }
 
 function integration(unit: ConceptUnit): StateResult {

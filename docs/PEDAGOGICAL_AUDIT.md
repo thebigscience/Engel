@@ -180,3 +180,14 @@ Límites:
 - Los 134 experimentos diseñados antes no declaran `evidence`; su respuesta no se recalcula automáticamente.
 - Los modelos son simplificados. Un experimento demuestra lo que hace el modelo, no lo que hará un robot real.
 - Los experimentos los escribió el agente de desarrollo. Ningún docente los ha revisado.
+
+### Validación científica y evidencia de experimentos (2026-12-05, después de `8c297be`)
+
+| Indicador | Antes | Después | Qué cambió |
+|---|---|---|---|
+| Verificación científica | 115 (28,8 %) | 375 (94 %) | Pruebas de referencia con esperados calculados a mano para todos los archivos de modelos (`tests/unit/science/`); 4 defectos de modelo corregidos |
+| Experimento verificado | 310 «cumple» sin evidencia en 134 | 306 con evidencia recalculada, 4 «parcial» con razón | Evidencia para 130 experimentos escritos en su unidad |
+| Calidad pedagógica revisada (automática) | 301 | 300 | Un concepto bajó porque su experimento no se puede comprobar en el simulador |
+| Validación humana | 0 | 0 | Sin cambios |
+
+Quedan 24 conceptos sin verificación científica: no tienen cantidades que contrastar y necesitan un especialista.

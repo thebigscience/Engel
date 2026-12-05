@@ -634,7 +634,7 @@ export const LINE_3: CurriculumLessonSpec[] = [
       {
         id: "2.3-019",
         short: "Depuración avanzada",
-        q: "El promedio de cuatro lecturas da 8569. ¿Dónde está el error?",
+        q: "El promedio de cuatro lecturas da 7877. ¿Dónde está el error?",
         explain: ["Depurar es encontrar la causa de un fallo: reproducirlo, aislarlo, observar el estado y corregir.", "Un breakpoint detiene la ejecución en una línea para inspeccionar variables."],
         science: "En Arduino se depura con impresiones por serie o con un depurador de hardware (por ejemplo en placas con SWD). Leer fuera de un arreglo no avisa: produce valores basura.",
         example: "El bucle for (i = 1; i <= 4; i++) se salta el primer elemento y lee uno de más.",

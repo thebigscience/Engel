@@ -1410,12 +1410,19 @@ function perspectiveScene(): Img {
     { x: 0, y: H },
   ];
   const Hinv = homography(dst, src); // de la imagen al piso
+  // Supermuestreo 4 × 4 por píxel: arriba los rieles miden menos de 2 px y, con una sola muestra,
+  // aparecían o desaparecían enteros y desplazaban su centro.
+  const S = 4;
   const d: number[] = [];
   for (let y = 0; y < H; y++)
     for (let x = 0; x < W; x++) {
-      const p = applyH(Hinv, x + 0.5, y + 0.5);
-      const onRail = p.x >= 0 && p.x <= W && (Math.abs(p.x - W * 0.3) < 2.5 || Math.abs(p.x - W * 0.7) < 2.5);
-      const v = onRail ? 30 : 220;
+      let rail = 0;
+      for (let j = 0; j < S; j++)
+        for (let i = 0; i < S; i++) {
+          const p = applyH(Hinv, x + (i + 0.5) / S, y + (j + 0.5) / S);
+          if (p.x >= 0 && p.x <= W && (Math.abs(p.x - W * 0.3) < 2.5 || Math.abs(p.x - W * 0.7) < 2.5)) rail++;
+        }
+      const v = 220 - (190 * rail) / (S * S);
       d.push(v, v, v);
     }
   return { w: W, h: H, c: 3, d };
@@ -1455,21 +1462,39 @@ export const perspective = defineModel({
         { x: 0, y: H },
       ],
     );
+    // Interpolación bilineal (como cv2.warpPerspective con INTER_LINEAR); fuera de la imagen, gris.
+    const at = (xi: number, yi: number) => img.d[3 * (Math.min(H - 1, Math.max(0, yi)) * W + Math.min(W - 1, Math.max(0, xi)))]!;
     const out1: number[] = [];
+    const outside: boolean[] = [];
     for (let y = 0; y < H; y++)
       for (let x = 0; x < W; x++) {
         const p = applyH(Hm, x + 0.5, y + 0.5);
-        const xi = Math.floor(p.x);
-        const yi = Math.floor(p.y);
-        out1.push(xi >= 0 && yi >= 0 && xi < W && yi < H ? img.d[3 * (yi * W + xi)]! : 128);
+        outside.push(p.x < 0 || p.y < 0 || p.x > W || p.y > H);
+        if (outside.at(-1)) {
+          out1.push(128);
+          continue;
+        }
+        const fx = p.x - 0.5;
+        const fy = p.y - 0.5;
+        const x0 = Math.floor(fx);
+        const y0 = Math.floor(fy);
+        const ax = fx - x0;
+        const ay = fy - y0;
+        out1.push((1 - ay) * ((1 - ax) * at(x0, y0) + ax * at(x0 + 1, y0)) + ay * ((1 - ax) * at(x0, y0 + 1) + ax * at(x0 + 1, y0 + 1)));
       }
+    // Centro de cada riel = centroide ponderado por lo oscuro (220 = piso, 30 = riel).
     const gap = (y: number) => {
-      const row = out1.slice(y * W, (y + 1) * W);
-      const dark = row.map((v, i) => (v < 100 ? i : -1)).filter((i) => i >= 0);
-      const left = dark.filter((i) => i < W / 2);
-      const right = dark.filter((i) => i >= W / 2);
-      if (!left.length || !right.length) return NaN;
-      return right.reduce((a, b) => a + b, 0) / right.length - left.reduce((a, b) => a + b, 0) / left.length;
+      const centre = (from: number, to: number) => {
+        let s = 0;
+        let n = 0;
+        for (let i = from; i < to; i++) {
+          const w = outside[y * W + i] ? 0 : Math.max(0, 200 - out1[y * W + i]!);
+          s += w * (i + 0.5);
+          n += w;
+        }
+        return n > 0 ? s / n : NaN;
+      };
+      return centre(W / 2, W) - centre(0, W / 2);
     };
     const gTop = gap(3);
     const gBot = gap(H - 4);

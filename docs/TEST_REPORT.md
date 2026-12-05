@@ -188,3 +188,22 @@ Commit de partida `7d9d177`; build de producción en el puerto 3002 con `ROBOTIC
 - Nada de esto corrió contra el proyecto Supabase real: faltan aplicar `20261206000100` y `20261206000200` y configurar `SUPABASE_SECRET_KEY` (requieren autorización). Las 20 pruebas obligatorias del requisito 32.12 están cubiertas con Postgres embebido y clientes simulados, no con Auth real.
 - La impresión de las fichas se revisó en pantalla, no en papel.
 - Los límites de intentos viven en la memoria del proceso: con varias instancias del servidor no se comparten.
+
+## Validación científica por pruebas de referencia y evidencia de experimentos (2026-12-05)
+
+Commit de partida `8c297be`.
+
+| Fecha | Comando | Resultado | Notas |
+|---|---|---|---|
+| 2026-12-05 | `npx vitest run tests/unit/science` | 276 pasan (10 archivos) | Electricidad 30, mecánica 35, sensores 35, Rescue Line 15, control 25, cuadrícula y comunicación 25, visión 34, especialización 21, programas 40, actividades 16. Esperados calculados a mano o desde la fuente citada; nunca llamando al modelo |
+| 2026-12-05 | `npx vitest run tests/unit/experiment-evidence.test.ts` | 308 pasan | 176 experimentos de registro + 130 escritos en su unidad, recalculados con el modelo y la configuración de la unidad; comprueba también que los 4 sin evidencia tienen su razón registrada |
+| 2026-12-05 | `node scripts/quality-matrix.mjs` | científica 375/399 (94 %) | Antes 115/399 (28,8 %). Experimento verificado: 306 cumple, 4 parcial (antes 310 cumple sin distinguir). Pedagógica 300/399 (antes 301) por ese cambio |
+| 2026-12-05 | `npx tsc --noEmit`, `npx eslint` sobre los archivos cambiados | salida 0 | |
+| 2026-12-05 | `npx vitest run` | 1347 pasan, 1 omitida (68 archivos) | |
+
+**Defectos de modelo encontrados por las pruebas** (detalle en `SIMULATOR_VALIDATION.md`): `gyro-drift` integraba un paso de más; `simulateLoop` medía el error de régimen después de aplicar la carga (20,5 en vez de 20 con P); `img-perspective` daba razón 1 cerca de 42 % en vez de 35 %; `prog-debug` mostraba un promedio (8569) imposible con un `int` de 16 bits. Se corrigieron los modelos, no las pruebas, y se actualizaron los textos que citaban los valores anteriores (experimentos 2.6-030 y 2.6-031, pregunta de 2.3-019).
+
+**Lo que no se ha probado:**
+- Ningún especialista revisó los modelos ni las fuentes transcritas en las pruebas: la verificación es automática.
+- 24 conceptos sin cantidades que contrastar siguen pendientes (12 sin modelo y 12 actividades conceptuales).
+- No hay contraste con mediciones de hardware real.

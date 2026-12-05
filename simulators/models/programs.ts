@@ -818,7 +818,9 @@ export const progDebug = traceModel({
   *run({ fix }) {
     const lecturas = [500, 520, 480, 510];
     // Fuera del arreglo C++ lee memoria ajena: aquí se representa con un valor arbitrario fijo.
-    const read = (i: number) => (i < 4 ? lecturas[i]! : 32_767);
+    // Se elige de modo que la suma (31 510) quepa en un int de 16 bits del UNO (máx. 32 767);
+    // con 32 767 la suma real se desbordaría y el promedio mostrado no sería el del UNO.
+    const read = (i: number) => (i < 4 ? lecturas[i]! : 30_000);
     let suma = 0;
     yield { l: 1, v: { suma } };
     const [a, b] = fix ? [0, 3] : [1, 4];

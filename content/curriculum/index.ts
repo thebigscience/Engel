@@ -5,7 +5,7 @@
 import { applyExperiment } from "@/lib/curriculum/experiments";
 import { getConcept } from "@/lib/curriculum/catalog";
 import { buildGraphEdges, conceptPlaces, connectionsOf } from "@/lib/curriculum/graph";
-import { compileLesson, type ConnectionResolver, type CurriculumLessonSpec, type ExperimentSpec, type LessonNeighbours } from "@/lib/curriculum/units";
+import { compileLesson, isNA, type ConnectionResolver, type CurriculumLessonSpec, type ExperimentSpec, type LessonNeighbours } from "@/lib/curriculum/units";
 import type { LessonDefinition, LessonStep } from "@/lib/lessons/types";
 import { KIDS_1 } from "./kids-1";
 import { KIDS_2 } from "./kids-2";
@@ -34,6 +34,7 @@ import { EXPERIMENTS_KIDS } from "./experiments/kids";
 import { EXPERIMENTS_LINE } from "./experiments/line";
 import { EXPERIMENTS_MAZE } from "./experiments/maze";
 import { EXPERIMENTS_SPEC } from "./experiments/spec";
+import { WRITTEN_EXPERIMENT_EVIDENCE, WRITTEN_EXPERIMENT_WITHOUT_EVIDENCE } from "./experiments/evidence";
 
 /**
  * Experimentos diseñados que viven en registros (content/curriculum/experiments/) en lugar de en
@@ -54,14 +55,22 @@ export const AUTHORED: readonly CurriculumLessonSpec[] = (() => {
     ...spec,
     units: spec.units.map((u) => {
       const designed = DESIGNED_EXPERIMENTS[u.id];
+      const evidence = WRITTEN_EXPERIMENT_EVIDENCE[u.id];
+      if (evidence) {
+        if (designed || u.experiment === NA_EXPERIMENT_DEF || isNA(u.experiment) || u.experiment.evidence) throw new Error(`${u.id}: evidencia registrada para un experimento que no está escrito en la unidad`);
+        used.add(u.id);
+        return { ...u, experiment: { ...u.experiment, evidence } };
+      }
       if (!designed) return u;
       if (u.experiment !== NA_EXPERIMENT_DEF) throw new Error(`${u.id}: experimento duplicado (unidad y registro)`);
       used.add(u.id);
       return { ...u, experiment: designed };
     }),
   }));
-  const orphan = Object.keys(DESIGNED_EXPERIMENTS).filter((id) => !used.has(id));
+  const orphan = [...Object.keys(DESIGNED_EXPERIMENTS), ...Object.keys(WRITTEN_EXPERIMENT_EVIDENCE)].filter((id) => !used.has(id));
   if (orphan.length) throw new Error(`Experimentos de registro sin unidad: ${orphan.join(", ")}`);
+  const both = Object.keys(WRITTEN_EXPERIMENT_WITHOUT_EVIDENCE).filter((id) => WRITTEN_EXPERIMENT_EVIDENCE[id]);
+  if (both.length) throw new Error(`Experimentos con evidencia y razón para no tenerla: ${both.join(", ")}`);
   return specs;
 })();
 

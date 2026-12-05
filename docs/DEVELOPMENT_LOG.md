@@ -336,3 +336,21 @@ Encargo: cubrir la matriz curricular (`content/curriculum/matriz.json`, 399 conc
 - Estado en la matriz: TESTED, nunca VERIFIED, hasta probar con el proyecto real.
 
 **Bloqueos (requieren al propietario):** rotar la clave expuesta; autorizar las migraciones `20261206000100` y `20261206000200`; configurar `SUPABASE_SECRET_KEY` solo en el servidor; autorizar el primer correo de coach.
+
+## 2026-12-05 · Validación científica por pruebas de referencia y evidencia de experimentos
+
+- **Pruebas de referencia por archivo de modelos** en `tests/unit/science/`. El esperado se escribe como número calculado a mano desde la ecuación o la fuente, con el cálculo en un comentario. Así una prueba detecta que el modelo se aparta de la física, no solo que cambió. Los modelos con ruido con semilla se prueban por propiedades estadísticas.
+- **Trazado de programas:** cada salida se contrastó ejecutando a mano el código que ve el alumno (int de 16 bits, división entera, Python, Git). Todos los trazados terminan dentro del deslizador de 120 pasos.
+- **Actividades:** los datos de hojas de datos y propiedades de materiales se contrastan con la fuente citada. Las actividades puramente conceptuales quedan pendientes de un especialista, y la matriz lo explica.
+- **Evidencia de experimentos:** 130 de los 134 experimentos escritos en su unidad declaran qué control cambia el alumno y qué muestra el simulador. Los 4 que no se pueden mostrar con un cambio de control tienen su razón y quedan en «parcial».
+- Resultado: científica 375/399 (antes 115). No se modificó ningún criterio del validador. Lo único que cambió en la matriz es que un experimento sin comprobación en el simulador ya no cuenta como «cumple».
+
+**Errores encontrados y corregidos**
+- `gyro-drift`: un paso de integración de más.
+- `simulateLoop` (`pid-lab` y lazos de control): error de régimen leído un paso tarde; se confirmó con una simulación continua independiente.
+- `img-perspective`: el cruce de la razón 1 estaba en 42 % y no en 35 %. Se corrigió con sobremuestreo, desdoblado bilineal y centroide ponderado.
+- `prog-debug`: valor basura que desbordaba un `int` de 16 bits.
+- `1.2-004` y `1.1-005`: la evidencia se escribió partiendo de un motor que gira, no bloqueado, para que muestre lo que dice la pregunta.
+
+**Decisiones**
+- Las actividades con datos técnicos cuentan como contrastadas porque cada dato coincide con la fuente transcrita en la prueba. Esto no sustituye que un especialista revise la fuente.

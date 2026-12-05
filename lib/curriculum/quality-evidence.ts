@@ -29,6 +29,18 @@ export const SCIENCE_TEST_FILES = [
   "tests/unit/vision.test.ts",
   "tests/unit/kids-robot.test.ts",
   "tests/unit/mechanics-models.test.ts",
+  // Pruebas de referencia por archivo de modelos: esperados calculados a mano (ver science/ref.ts).
+  "tests/unit/science/electricity.test.ts",
+  "tests/unit/science/mechanics.test.ts",
+  "tests/unit/science/sensors.test.ts",
+  "tests/unit/science/line.test.ts",
+  "tests/unit/science/control.test.ts",
+  "tests/unit/science/spatial-grid-comms.test.ts",
+  "tests/unit/science/vision.test.ts",
+  "tests/unit/science/advanced.test.ts",
+  "tests/unit/science/programs.test.ts",
+  // Datos de hojas de datos y propiedades de materiales que citan las actividades.
+  "tests/unit/science/activities.test.ts",
 ] as const;
 
 /** Motores interactivos propios y el módulo de simulación que usan (features/lesson-engine). */

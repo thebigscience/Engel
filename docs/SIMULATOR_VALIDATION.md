@@ -46,9 +46,24 @@ Todas las pruebas son deterministas: el ruido usa `simulators/random.ts` (mulber
 
 Hay 178 modelos registrados (parámetros, salidas, fórmulas, clasificaciones, diagramas y trazas) que las lecciones usan en sus laboratorios. Que un modelo exista no lo valida. La matriz de calidad cuenta un concepto como científicamente verificado solo si su modelo aparece en una prueba de referencia de `SCIENCE_TEST_FILES` (`lib/curriculum/quality-evidence.ts`). La prueba tiene que nombrar el modelo o importar su motor; `tests/unit/quality-matrix.test.ts` comprueba que la cita es real.
 
-- 44 modelos o motores tienen pruebas de referencia. Cubren 105 de los 399 conceptos (26,3 %, métrica «científica» de la matriz).
-- Los otros 292 conceptos están en «pendiente» de verificación científica, aunque su laboratorio funcione. `tests/unit/curriculum-coverage.test.ts` comprueba que cada meta de laboratorio es alcanzable y no viene resuelta, pero eso no es contrastar contra una referencia externa.
-- **Sin módulo probado:** `kids-wheels` y `kids-line-sensor` calculan dentro del componente (`features/lesson-engine/interactives-kids.tsx`). Su lógica debe extraerse a `simulators/` con pruebas (SCA-33).
+- **Pruebas de referencia por archivo de modelos** (`tests/unit/science/`, 2026-12-05): electricidad, mecánica, sensores, Rescue Line, control, cuadrícula/comunicación, visión, especialización, trazado de programas y datos técnicos de las actividades. Regla (documentada en `tests/unit/science/ref.ts`): el esperado es un número calculado a mano desde la ecuación o la fuente, con el cálculo en un comentario; nunca se obtiene llamando al propio modelo. Los modelos con ruido con semilla se prueban por propiedades estadísticas (media, σ, cotas), no por la serie exacta.
+- Con esas pruebas, **375 de 399 conceptos (94 %)** tienen todos sus modelos contrastados (antes 115, 28.8 %). La cifra la calcula `scripts/quality-matrix.mjs`; no se cambió ningún criterio del validador.
+- **Siguen pendientes 24 conceptos:** 12 sin modelo calculable y 12 actividades puramente conceptuales (qué es un robot, requisitos, símbolos, partes de una PCB, criterios de soldadura). No tienen cantidades que contrastar: necesitan revisión de un especialista y la matriz lo dice así.
+- Las actividades con datos técnicos (pines del UNO, TB6612FNG, L298, ATmega328P, Raspberry Pi, TCRT5000, resistividades) se contrastan en `tests/unit/science/activities.test.ts` con el valor de la hoja de datos o del CRC Handbook, transcrito en la prueba con su origen. Esto comprueba coherencia con la fuente citada; no sustituye que un especialista revise la fuente.
+- `tests/unit/curriculum-coverage.test.ts` sigue comprobando además que cada meta de laboratorio es alcanzable y no viene resuelta.
+
+### Defectos de modelo encontrados por las pruebas de referencia
+
+| Modelo | Defecto | Corrección | Efecto visible |
+|---|---|---|---|
+| `gyro-drift` (`sensors.ts`) | Integraba un paso de más: N + 1 pasos de Δt para T segundos | `N = round(T/Δt)` pasos exactos | El ángulo final con el robot quieto coincide con sesgo·T |
+| `pid-lab` y lazos de `control.ts` (`simulateLoop`) | El error de régimen «antes de la carga» se leía en el paso que ya incluía la carga: 20.5 en vez de 20 con P, 0.46 en vez de ≈ 0 con PI | Se lee el último estado antes de aplicar la carga | Error de régimen P = sp/(1 + Kp) exacto; PI ≈ 0, contrastado también con una simulación continua de paso fino independiente |
+| `img-perspective` (`vision.ts`) | La razón ancho arriba/abajo cruzaba 1 cerca de 42 % del ajuste, no en el 35 % real de la cámara; el muestreo por punto y el centroide sin ponderar sesgaban el ancho | Sobremuestreo 4×4 por píxel, desdoblado bilineal y centroide ponderado por oscuridad que excluye píxeles fuera de la imagen | Razón 1.018 en 35 %. Los experimentos 2.6-030 y 2.6-031 citan los nuevos valores |
+| `prog-debug` (`programs.ts`) | El valor basura fijo (32 767) hacía que la suma (34 277) no cupiera en un `int` de 16 bits del UNO: el promedio mostrado (8569) no podía darse en la placa | Valor basura 30 000: la suma 31 510 cabe; promedio 7877 | La pregunta de 2.3-019 cita 7877 |
+
+### Experimentos con evidencia recalculada
+
+Los 310 experimentos diseñados por un autor declaran qué control visible cambia el alumno y qué muestran las salidas antes y después; `tests/unit/experiment-evidence.test.ts` lo recalcula con el modelo y la configuración de la unidad. 176 viven en los registros de `content/curriculum/experiments/` y 130 de los escritos dentro de su unidad tienen la evidencia en `content/curriculum/experiments/evidence.ts`. Los 4 restantes (1.3-009, 1.4-002, 1.5-002, 3.7-003) no se pueden mostrar con un solo cambio de control; su razón está registrada y la matriz los deja en «parcial».
 
 ## Corrección de esta sesión
 
@@ -57,6 +72,6 @@ Hay 178 modelos registrados (parámetros, salidas, fórmulas, clasificaciones, d
 ## Pendiente
 
 - Revisión de cada modelo por un especialista: física, control y visión. Hoy la verificación es automática, no humana.
+- Revisión de especialista de los 24 conceptos sin cantidades que contrastar.
 - Contraste de ultrasonido, reflectancia y motores con mediciones de hardware real del equipo.
-- Extraer y probar `kids-wheels` y `kids-line-sensor`.
 - Instalar arduino-cli (o un servicio aislado autorizado) para verificar el C++ de los 69 conceptos bloqueados.

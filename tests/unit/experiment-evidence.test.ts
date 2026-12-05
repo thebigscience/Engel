@@ -6,6 +6,7 @@
 import { describe, expect, it } from "vitest";
 import { AUTHORED, CURRICULUM_SPECS, DESIGNED_EXPERIMENTS } from "@/content/curriculum";
 import { EXPERIMENT_DRAFTS } from "@/content/curriculum/experiment-drafts";
+import { WRITTEN_EXPERIMENT_EVIDENCE, WRITTEN_EXPERIMENT_WITHOUT_EVIDENCE } from "@/content/curriculum/experiments/evidence";
 import { isNA, type ConceptUnit } from "@/lib/curriculum/units";
 import { getModel } from "@/lib/lessons/model-registry";
 import { defaults, type ParamSpec } from "@/simulators/models";
@@ -19,20 +20,30 @@ function inRange(p: ParamSpec, v: number): boolean {
 }
 
 describe("experimentos diseñados de los registros", () => {
-  const ids = Object.keys(DESIGNED_EXPERIMENTS);
+  const ids = [...Object.keys(DESIGNED_EXPERIMENTS), ...Object.keys(WRITTEN_EXPERIMENT_EVIDENCE)];
+
+  it("los experimentos escritos en su unidad tienen evidencia o una razón registrada para no tenerla", () => {
+    const written = AUTHORED.flatMap((s) => s.units).filter((u) => !isNA(u.experiment) && !DESIGNED_EXPERIMENTS[u.id]);
+    expect(written.length).toBe(134);
+    const missing = written.filter((u) => isNA(u.experiment) || !u.experiment.evidence).map((u) => u.id);
+    expect(missing.sort()).toEqual(Object.keys(WRITTEN_EXPERIMENT_WITHOUT_EVIDENCE).sort());
+    expect(Object.keys(WRITTEN_EXPERIMENT_EVIDENCE)).toHaveLength(130);
+  });
 
   it("cubren las 176 unidades que tenían borrador y ya no queda ninguno", () => {
-    expect(ids.length).toBe(176);
+    expect(Object.keys(DESIGNED_EXPERIMENTS).length).toBe(176);
     expect(Object.keys(EXPERIMENT_DRAFTS)).toEqual([]);
     const published = CURRICULUM_SPECS.flatMap((s) => s.units).filter((u) => !isNA(u.experiment) && u.experiment.origin === "borrador");
     expect(published.map((u) => u.id)).toEqual([]);
   });
 
   it.each(ids)("%s: la evidencia coincide con el simulador de la unidad", (id) => {
-    const exp = DESIGNED_EXPERIMENTS[id]!;
     const unit = units.get(id);
     expect(unit, "la unidad existe").toBeDefined();
-    expect(unit!.experiment).toBe(exp);
+    const designed = DESIGNED_EXPERIMENTS[id];
+    if (designed) expect(unit!.experiment).toBe(designed);
+    if (!unit || isNA(unit.experiment)) throw new Error(`${id}: la unidad no tiene experimento`);
+    const exp = unit.experiment;
     expect(exp.origin).toBeUndefined();
     expect(exp.options.map(([o]) => o)).toContain(exp.expected);
     expect(new Set(exp.options.map(([o]) => o)).size).toBe(exp.options.length);

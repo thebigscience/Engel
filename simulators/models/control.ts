@@ -270,7 +270,8 @@ export function simulateLoop(opts: { kind: "onoff" | "pid"; kp: number; ki: numb
     }
   }
   res.settle = settleIdx >= 0 && settleIdx <= half ? res.t[settleIdx]! : settleIdx < 0 ? 0 : NaN;
-  res.sse = opts.sp - res.y[half]!;
+  // Último estado antes de que actúe la carga (el paso k = half ya la incluye).
+  res.sse = opts.sp - res.y[Math.max(0, half - 1)]!;
   return res;
 }
 

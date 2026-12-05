@@ -369,9 +369,11 @@ export const gyroDrift = defineModel({
     let th = 0;
     const pts: Point[] = [];
     const dt = 0.01;
-    for (let i = 0; i <= T / dt; i++) {
+    // N pasos de Δt cubren exactamente T segundos (antes se integraba un paso de más).
+    const N = Math.round(T / dt);
+    for (let i = 0; i <= N; i++) {
       if (i % 50 === 0) pts.push({ x: i * dt, y: th });
-      th += (bias + noise * gaussian(rnd, 1)) * dt;
+      if (i < N) th += (bias + noise * gaussian(rnd, 1)) * dt;
     }
     return { outputs: [out("final", "Ángulo integrado al final", "°", th, 2), out("pred", "Deriva esperada por sesgo (b·t)", "°", bias * T, 2)], series: [{ id: "th", label: "ángulo integrado", xLabel: "t", xUnit: "s", yLabel: "θ", yUnit: "°", points: pts }] };
   },
