@@ -442,7 +442,8 @@ export const stabilityLab = defineModel({
     const r = simulateLoop({ kind: "pid", kp, ki: 0, kd: 0, sp: 40, uMax: 1e6, tau: 0.3, gain: 1, disturbance: 0, delaySteps: delay / 10, T: 3 });
     const a1 = Math.max(...r.e.slice(100, 150).map(Math.abs));
     const a2 = Math.max(...r.e.slice(250, 300).map(Math.abs));
-    const growing = a2 > a1 * 1.05 && a2 > 1;
+    // Creciente, o ya enorme: con mucha ganancia la oscilación llega al tope numérico y deja de crecer, pero sigue siendo inestable.
+    const growing = !Number.isFinite(a2) || a2 > 4 * 40 || (a2 > a1 * 1.05 && a2 > 1);
     const clip = (v: number) => Math.max(-200, Math.min(240, v));
     const s = loopSeries(r, 40, null).map((x) => ({ ...x, points: x.points.map((p) => ({ x: p.x, y: clip(p.y) })) }));
     return { outputs: [flag("stable", "Comportamiento", !growing, "Estable", "Inestable (oscilación creciente)"), out("ratio", "Amplitud final / amplitud intermedia", "", a1 > 0 ? a2 / a1 : 0, 2)], series: s, status: growing ? "bad" : "ok" };

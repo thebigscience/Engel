@@ -134,6 +134,20 @@ describe("física y matemáticas de referencia", () => {
   });
 });
 
+describe("estabilidad del lazo con retardo", () => {
+  const stable = (kp: number, delay: number) => getModel("stability-lab")!.compute({ kp, delay }).outputs.find((o) => o.id === "stable")!.value;
+  it("sin retardo, un lazo P de primer orden es estable con cualquier ganancia del rango", () => {
+    for (const kp of [0.5, 5, 20]) expect(stable(kp, 0)).toBe(1);
+  });
+  it("con 50 ms de retardo existe una ganancia crítica (entre 8 y 10 para τ = 0.3 s)", () => {
+    expect(stable(8, 50)).toBe(1);
+    expect(stable(10, 50)).toBe(0);
+  });
+  it("una oscilación que ya llegó al tope numérico sigue contando como inestable", () => {
+    expect(stable(20, 50)).toBe(0);
+  });
+});
+
 describe("configuración y objetivos de model-lab", () => {
   it("lee configuración válida y rechaza errores", () => {
     expect(readModelLab({ model: "ohm-law" }).ok).toBe(true);

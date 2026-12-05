@@ -11,7 +11,8 @@ import { KIDS_4 } from "./kids-4";
 import { LINE_1 } from "./line-1";
 import { LINE_2 } from "./line-2";
 import { LINE_3 } from "./line-3";
+import { LINE_4 } from "./line-4";
 
-export const CURRICULUM_SPECS: readonly CurriculumLessonSpec[] = [...KIDS_1, ...KIDS_2, ...KIDS_3, ...KIDS_4, ...LINE_1, ...LINE_2, ...LINE_3];
+export const CURRICULUM_SPECS: readonly CurriculumLessonSpec[] = [...KIDS_1, ...KIDS_2, ...KIDS_3, ...KIDS_4, ...LINE_1, ...LINE_2, ...LINE_3, ...LINE_4];
 
 export const CURRICULUM_LESSONS: readonly LessonDefinition[] = CURRICULUM_SPECS.map(compileLesson);
