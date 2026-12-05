@@ -13,10 +13,10 @@ import { readManyProgress } from "@/lib/lessons/progress";
 import { allBlocks, type LessonDefinition } from "@/lib/lessons/types";
 import { CheckGlyph } from "../feedback";
 import { LessonLoading, LessonNotices, ResetControl } from "../core/LessonNotices";
-import { SceneRenderer } from "../core/SceneRenderer";
 import { useLessonController, type LessonController } from "../core/useLessonController";
 import { LessonRuntimeProvider } from "../runtime";
 import styles from "../engine.module.css";
+import { ConceptRenderer } from "./ConceptRenderer";
 
 export function EngineeringLessonPlayer({ lesson }: { lesson: LessonDefinition }) {
   const headingRef = useRef<HTMLHeadingElement>(null);
@@ -68,7 +68,7 @@ export function EngineeringLessonPlayer({ lesson }: { lesson: LessonDefinition }
                   <h2 id="step-heading" ref={headingRef} tabIndex={-1} className={styles.stepHeading}>
                     {c.step.title}
                   </h2>
-                  <SceneRenderer lessonId={lesson.id} step={c.step} />
+                  <ConceptRenderer lessonId={lesson.id} step={c.step} />
                   <BottomNav lesson={lesson} c={c} />
                 </>
               )}

@@ -4,12 +4,11 @@
  * los ejemplos usan medidas hipotéticas y lo dicen.
  */
 import type { CurriculumLessonSpec } from "@/lib/curriculum/units";
-import { formula, lab, mc, na, NA_CODE_CONCEPT, NA_EXPERIMENT_DEF, num, order, task, worked } from "./author";
+import { formula, lab, mc, na, NA_CODE_CONCEPT, NA_EXPERIMENT_DEF, num, order, task } from "./author";
 
 const REF = { label: "Matriz curricular The Big Science, sección 3.1" };
 const RULES_REF = { label: "Reglas oficiales vigentes de RoboCupJunior Rescue Maze (consultar la edición del año)" };
 const BASE = { track: "engineering" as const, pathway: "maze" as const, practice: "virtual-y-fisica" as const };
-const HYPO = "Las medidas de este ejemplo son hipotéticas: confirma las del laberinto en las reglas vigentes.";
 
 export const MAZE_1: CurriculumLessonSpec[] = [
   {
@@ -98,17 +97,6 @@ export const MAZE_1: CurriculumLessonSpec[] = [
         q: "¿Cuánto espacio necesita tu robot para dar media vuelta en un callejón?",
         explain: ["Girar en el lugar (ruedas en sentidos opuestos) necesita el menor espacio.", "El robot barre un círculo cuyo diámetro es su diagonal, no su ancho."],
         science: "Al girar sobre su centro, cada punto del robot describe un círculo; el más lejano es una esquina. El diámetro barrido es √(ancho² + largo²) si el centro de giro está en el centro del rectángulo.",
-        worked: worked(
-          "Media vuelta en un pasillo",
-          "Robot de 16 × 18 cm que gira sobre su centro. " + HYPO,
-          ["ancho = 16 cm", "largo = 18 cm"],
-          [
-            ["Diagonal", "√(16² + 18²) = √580 ≈ 24.1 cm", "La esquina más lejana del centro."],
-            ["Comparar con el pasillo", "24.1 cm < 30 cm", "Cabe con 2.9 cm de margen por lado."],
-          ],
-          "Gira en un pasillo hipotético de 30 cm con unos 3 cm de margen por lado.",
-          "Si el centro de giro no está en el centro del robot, la esquina más lejana barre más.",
-        ),
         example: "Con ruedas a −10 y 10 cm/s el robot gira en el lugar: el radio de giro es 0.",
         sim: lab("turn-radius", { show: ["vl", "vr", "w"], text: "Haz que el robot gire en el lugar y compara el espacio barrido con el de una curva.", note: "El simulador aproxima el robot por su ancho; las esquinas reales barren un círculo mayor (su diagonal)." }),
         experiment: NA_EXPERIMENT_DEF,
@@ -252,17 +240,6 @@ export const MAZE_1: CurriculumLessonSpec[] = [
         q: "¿Qué tan alto debe estar el chasis para pasar sobre un escalón pequeño?",
         explain: ["El despeje es la distancia entre la parte más baja del robot y el suelo.", "Con poco despeje el chasis se atora en escalones o al pasar de una rampa al piso."],
         science: "Al cruzar un cambio de pendiente, el punto medio entre ejes queda más cerca del suelo. El despeje necesario crece con la distancia entre ejes y con el cambio de ángulo: h ≈ (L/2)·tan(Δθ/2).",
-        worked: worked(
-          "Paso de rampa a piso",
-          "Distancia entre ejes de 12 cm y cambio de pendiente de 20°. " + HYPO,
-          ["L = 12 cm", "Δθ = 20°"],
-          [
-            ["Mitad de la distancia entre ejes", "L/2 = 6 cm", "El punto crítico está a la mitad."],
-            ["Despeje necesario", "6 · tan(10°) ≈ 1.06 cm", "Aproximación geométrica del ángulo de quiebre."],
-          ],
-          "El chasis necesita más de 1.1 cm de despeje en el centro.",
-          "Agrega margen por los tornillos y cables que cuelgan.",
-        ),
         example: "Los tornillos o cables que cuelgan bajo el chasis reducen el despeje real.",
         visual: { illustration: "ground-clearance", caption: "Al pasar de la rampa al piso, el punto entre ejes queda más cerca del suelo.", alt: "Robot de lado sobre el cambio de rampa a piso con el despeje h marcado entre las ruedas." },
         sim: na("La plataforma no incluye un simulador de terreno tridimensional; el despeje se calcula con el ejemplo resuelto y se comprueba en una rampa física."),

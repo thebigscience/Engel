@@ -3,7 +3,7 @@
  * Los límites de componentes reales se citan de sus hojas de datos.
  */
 import type { CurriculumLessonSpec } from "@/lib/curriculum/units";
-import { code, diagram, formula, lab, mc, na, NA_CODE_CONCEPT, NA_EXPERIMENT_DEF, num, sorter, task, worked } from "./author";
+import { code, diagram, formula, lab, mc, na, NA_CODE_CONCEPT, NA_EXPERIMENT_DEF, num, sorter, task } from "./author";
 
 const REF = { label: "Matriz curricular The Big Science, sección 2.2" };
 const BASE = { track: "engineering" as const, pathway: "line" as const, practice: "virtual-y-fisica" as const };
@@ -79,19 +79,6 @@ export const LINE_2: CurriculumLessonSpec[] = [
           "Gustav Kirchhoff (1845); conservación de la carga y de la energía.",
           "Permiten plantear una ecuación por nodo y por malla y resolver el circuito.",
           ["Circuitos de parámetros concentrados (dimensiones pequeñas frente a la longitud de onda).", "Corrientes estables (sin acoplamientos inductivos importantes)."],
-        ),
-        worked: worked(
-          "Resistencia en serie con un paralelo",
-          "9 V alimentan R1 = 100 Ω seguida de R2 = 200 Ω en paralelo con R3 = 300 Ω.",
-          ["V = 9 V", "R1 = 100 Ω", "R2 = 200 Ω", "R3 = 300 Ω"],
-          [
-            ["Paralelo", "R23 = 200·300/(200+300) = 120 Ω"],
-            ["Corriente total", "I1 = 9/(100 + 120) ≈ 40.9 mA", "R1 y R23 están en serie."],
-            ["Voltaje del paralelo", "V2 = 40.9 mA · 120 Ω ≈ 4.91 V"],
-            ["Ramas", "I2 = 4.91/200 ≈ 24.5 mA ;  I3 = 4.91/300 ≈ 16.4 mA", "KCL: 24.5 + 16.4 = 40.9 mA."],
-          ],
-          "I1 ≈ 40.9 mA, I2 ≈ 24.5 mA, I3 ≈ 16.4 mA",
-          "KVL: 4.09 V + 4.91 V = 9 V.",
         ),
         example: "La corriente de la batería se reparte entre el Arduino, los sensores y el driver; la suma es lo que entrega la batería.",
         sim: lab("kirchhoff", { show: ["V", "R1", "R2", "R3"], text: "Cambia el voltaje y las resistencias. Comprueba que la suma de corrientes en el nodo y la de voltajes en la malla dan cero." }),

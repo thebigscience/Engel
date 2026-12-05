@@ -97,18 +97,23 @@ ${table(
 
 ## 5. Grafo de conocimiento
 
-El grafo completo está en \`docs/CURRICULUM_COVERAGE.json\` (\`graph.nodes\`, \`graph.edges\`, \`graph.lessons\`). Cada arista va del concepto base al concepto que lo usa.
+El grafo completo está en \`docs/CURRICULUM_COVERAGE.json\` (\`graph.nodes\`, \`graph.edges\`, \`graph.lessons\`). Cada arista va del concepto base al concepto que lo usa. Las relaciones explícitas se escriben en \`content/curriculum/prerequisites.ts\`; \`lib/curriculum/graph.ts\` las valida (referencias, ciclos, orden de la ruta y reglas entre rutas).
 
 ${table(
   ["Dato", "Valor"],
   [
     ["Nodos (conceptos)", r.graph.nodes.length],
-    ["Aristas de prerrequisito (explícitas)", byKind.prerrequisito ?? 0],
-    ["Aristas de aplicación posterior (explícitas)", byKind.aplicacion ?? 0],
+    ["Aristas «requiere» (prerrequisito duro)", byKind.requiere ?? 0],
+    ["Aristas «recomienda» (repaso útil)", byKind.recomienda ?? 0],
+    ["Aristas «relaciona» (sin orden)", byKind.relaciona ?? 0],
     ["Aristas de secuencia dentro de una lección", byKind.secuencia ?? 0],
+    ["Conceptos con al menos un «requiere»", new Set(r.graph.edges.filter((e) => e.kind === "requiere").map((e) => e.to)).size],
+    ["Requisitos de Maze o especialización que viven en Rescue Line", issues.crossRoute.length],
     ["Lecciones con prerrequisitos", r.graph.lessons.filter((l) => l.prerequisites.length > 0).length],
     ["Aristas hacia conceptos inexistentes", issues.dangling.length],
     ["Ciclos", issues.cycles.length],
+    ["Lazos y relaciones duplicadas", issues.selfLoops.length + issues.duplicates.length],
+    ["Requisitos fuera de orden o de ruta", issues.order.length],
     ["Conceptos aislados", issues.isolated.length],
     ["Prerrequisitos de lección inexistentes", issues.unknownLessonPrerequisites.length],
   ],

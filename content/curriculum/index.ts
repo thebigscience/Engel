@@ -3,7 +3,9 @@
  * Cada archivo agrupa las lecciones de una o varias secciones; aquí solo se compilan.
  */
 import { withExperiment } from "@/lib/curriculum/experiments";
-import { compileLesson, type CurriculumLessonSpec } from "@/lib/curriculum/units";
+import { getConcept } from "@/lib/curriculum/catalog";
+import { buildGraphEdges, conceptPlaces, connectionsOf } from "@/lib/curriculum/graph";
+import { compileLesson, type ConnectionResolver, type CurriculumLessonSpec } from "@/lib/curriculum/units";
 import type { LessonDefinition } from "@/lib/lessons/types";
 import { KIDS_1 } from "./kids-1";
 import { KIDS_2 } from "./kids-2";
@@ -25,6 +27,8 @@ import { MAZE_6 } from "./maze-6";
 import { MAZE_7 } from "./maze-7";
 import { NA_EXPERIMENT_DEF } from "./author";
 import { SPEC_1 } from "./spec-1";
+import { RECOMIENDA, RELACIONA, REQUIERE } from "./prerequisites";
+import { WORKED } from "./worked";
 
 const AUTHORED: readonly CurriculumLessonSpec[] = [...KIDS_1, ...KIDS_2, ...KIDS_3, ...KIDS_4, ...LINE_1, ...LINE_2, ...LINE_3, ...LINE_4, ...LINE_5, ...LINE_6, ...LINE_7, ...MAZE_1, ...MAZE_2, ...MAZE_3, ...MAZE_4, ...MAZE_5, ...MAZE_6, ...MAZE_7, ...SPEC_1];
 
@@ -35,7 +39,28 @@ const AUTHORED: readonly CurriculumLessonSpec[] = [...KIDS_1, ...KIDS_2, ...KIDS
  */
 export const CURRICULUM_SPECS: readonly CurriculumLessonSpec[] = AUTHORED.map((spec) => ({
   ...spec,
-  units: spec.units.map((u) => withExperiment(u, spec.track === "kids", NA_EXPERIMENT_DEF)),
+  units: spec.units.map((u) => {
+    const worked = WORKED[u.id];
+    if (worked && u.worked) throw new Error(`${u.id}: ejemplo resuelto duplicado (unidad y registro)`);
+    return withExperiment(worked ? { ...u, worked: worked.block } : u, spec.track === "kids", NA_EXPERIMENT_DEF);
+  }),
 }));
 
-export const CURRICULUM_LESSONS: readonly LessonDefinition[] = CURRICULUM_SPECS.map(compileLesson);
+const PLACES = conceptPlaces(CURRICULUM_SPECS);
+const EDGES = buildGraphEdges(CURRICULUM_SPECS, { requiere: REQUIERE, recomienda: RECOMIENDA, relaciona: RELACIONA });
+
+function resolverFor(spec: CurriculumLessonSpec): ConnectionResolver {
+  return (id) =>
+    connectionsOf(id, EDGES, PLACES).map((c) => ({
+      kind: c.kind,
+      concept: c.concept,
+      label: getConcept(c.concept)?.concepto ?? c.concept,
+      lesson: c.lesson,
+      lessonTitle: c.lessonTitle,
+      sameLesson: c.lesson === spec.id,
+      otherRoute: c.otherRoute,
+      pathway: c.pathway,
+    }));
+}
+
+export const CURRICULUM_LESSONS: readonly LessonDefinition[] = CURRICULUM_SPECS.map((spec) => compileLesson(spec, resolverFor(spec)));

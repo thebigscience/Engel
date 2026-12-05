@@ -123,15 +123,82 @@ export interface FormulaBlock {
   validity: string[];
 }
 
+/**
+ * Ejemplo resuelto en 13 partes (sección 7 de la matriz, «ejemplo resuelto paso a paso»):
+ * 1 enunciado, 2 contexto en el robot, 3 datos, 4 incógnita, 5 supuestos, 6 modelo o principio,
+ * 7 estrategia, 8 desarrollo, 9 resultado con unidades, 10 verificación, 11 interpretación,
+ * 12 error común y 13 variación para transferir. Los campos 1, 4, 5, 6, 7, 11, 12 y 13 son
+ * opcionales solo para compatibilidad; el validador exige las 13 partes en Engineering.
+ */
 export interface WorkedExampleBlock {
   kind: "worked-example";
   id: string;
   title: string;
+  /** 1. Enunciado del problema. */
+  problem?: string;
+  /** 2. Contexto: dónde aparece en el robot. */
   context: string;
+  /** 3. Datos con unidades. */
   given: string[];
+  /** 4. Qué se busca. */
+  unknown?: string;
+  /** 5. Supuestos del modelo. */
+  assumptions?: string[];
+  /** 6. Modelo o principio que se aplica. */
+  principle?: string;
+  /** 7. Estrategia antes de calcular. */
+  plan?: string;
+  /** 8. Desarrollo. */
   steps: { label: string; work: string; why?: string }[];
+  /** 9. Resultado con unidades. */
   result: string;
+  /** 10. Verificación: unidades, orden de magnitud o caso límite. */
   check?: string;
+  /** 11. Qué significa el resultado para el robot. */
+  meaning?: string;
+  /** 12. Error común en este cálculo. */
+  pitfall?: string;
+  /** 13. Variación para transferir, con su respuesta. */
+  variation?: { prompt: string; answer: string };
+}
+
+/** Partes que faltan para que un ejemplo resuelto tenga las 13 partes. */
+export function workedMissingParts(b: Omit<WorkedExampleBlock, "kind" | "id">): string[] {
+  const has = (v: unknown) => (Array.isArray(v) ? v.length > 0 : typeof v === "string" ? v.trim().length > 0 : Boolean(v));
+  const parts: [string, unknown][] = [
+    ["enunciado", b.problem],
+    ["contexto", b.context],
+    ["datos", b.given],
+    ["incógnita", b.unknown],
+    ["supuestos", b.assumptions],
+    ["modelo", b.principle],
+    ["estrategia", b.plan],
+    ["desarrollo", b.steps],
+    ["resultado", b.result],
+    ["verificación", b.check],
+    ["interpretación", b.meaning],
+    ["error común", b.pitfall],
+    ["variación", b.variation && has(b.variation.prompt) && has(b.variation.answer)],
+  ];
+  return parts.filter(([, v]) => !has(v)).map(([k]) => k);
+}
+
+/** Conexiones tipadas del concepto con otros conceptos (grafo de prerrequisitos). */
+export interface ConnectionsBlock {
+  kind: "connections";
+  id: string;
+  items: {
+    kind: "requiere" | "recomienda" | "relaciona" | "habilita";
+    concept: string;
+    label: string;
+    lesson: string;
+    lessonTitle: string;
+    /** El concepto está en esta misma lección. */
+    sameLesson: boolean;
+    /** El concepto vive en otra ruta formativa (p. ej., un fundamento de Rescue Line usado en Maze). */
+    otherRoute: boolean;
+    pathway: "kids" | "line" | "maze" | "spec";
+  }[];
 }
 
 export interface CodeLine {
@@ -277,6 +344,7 @@ export type Block =
   | ConceptBlock
   | FormulaBlock
   | WorkedExampleBlock
+  | ConnectionsBlock
   | CodeBlock
   | ComponentCardsBlock
   | RobotLinkBlock

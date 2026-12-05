@@ -2,7 +2,7 @@
  * Secundaria · Rescue Line · sección 2.4 (matemáticas y sistemas de control).
  */
 import type { CurriculumLessonSpec } from "@/lib/curriculum/units";
-import { code, formula, lab, mc, NA_CODE_CONCEPT, NA_EXPERIMENT_DEF, num, task, worked } from "./author";
+import { code, formula, lab, mc, NA_CODE_CONCEPT, NA_EXPERIMENT_DEF, num, task } from "./author";
 
 const REF = { label: "Matriz curricular The Big Science, sección 2.4" };
 const CONTROL_REF = { label: "K. J. Åström y R. M. Murray, Feedback Systems, 2.ª ed. (Princeton University Press)" };
@@ -359,16 +359,6 @@ export const LINE_4: CurriculumLessonSpec[] = [
           "Transformación lineal a un intervalo común.",
           "Permite combinar sensores distintos en un mismo cálculo.",
           ["Respuesta del sensor aproximadamente lineal.", "Recalibrar si cambia la iluminación."],
-        ),
-        worked: worked(
-          "Dos sensores sobre la misma mitad de línea",
-          "A se calibró entre 100 y 900; B entre 300 y 600. Ambos ven media línea.",
-          ["A: 100–900, lectura 500", "B: 300–600, lectura 450"],
-          [
-            ["A", "n_A = (500 − 100)/(900 − 100) = 0.5"],
-            ["B", "n_B = (450 − 300)/(600 − 300) = 0.5", "Las lecturas crudas difieren, las normalizadas coinciden."],
-          ],
-          "n_A = n_B = 0.5",
         ),
         example: "Sin normalizar, un sensor más sensible domina la posición calculada.",
         sim: lab("normalization", { show: ["minA", "maxA", "minB", "maxB", "frac"], text: "Cambia la calibración de cada sensor y cuánto ven de la línea; compara lecturas crudas y normalizadas." }),

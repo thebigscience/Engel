@@ -3,7 +3,7 @@
  * Convención: x hacia el este, y hacia el norte, ángulos en sentido antihorario desde el eje x.
  */
 import type { CurriculumLessonSpec } from "@/lib/curriculum/units";
-import { code, formula, lab, mc, NA_CODE_CONCEPT, NA_EXPERIMENT_DEF, num, task, worked } from "./author";
+import { code, formula, lab, mc, NA_CODE_CONCEPT, NA_EXPERIMENT_DEF, num, task } from "./author";
 
 const REF = { label: "Matriz curricular The Big Science, sección 3.3" };
 const PR = { label: "S. Thrun, W. Burgard, D. Fox, Probabilistic Robotics" };
@@ -128,17 +128,6 @@ export const MAZE_3: CurriculumLessonSpec[] = [
         q: "¿Qué tres números describen por completo dónde está el robot en el plano?",
         explain: ["La pose combina posición (x, y) y orientación θ.", "Dos robots en la misma baldosa pero mirando a lados distintos tienen poses distintas."],
         science: "En el plano la pose tiene 3 grados de libertad. Cada movimiento cambia la pose: avanzar d suma (d·cos θ, d·sin θ); girar suma Δθ.",
-        worked: worked(
-          "Actualizar la pose",
-          "Robot en (0, 0, 90°) avanza 30 cm y gira 90° a la derecha.",
-          ["pose inicial (0, 0, 90°)", "d = 30 cm", "Δθ = −90°"],
-          [
-            ["Avanzar", "x = 0 + 30·cos 90° = 0 ; y = 0 + 30·sin 90° = 30", "Se mueve en la dirección en que mira."],
-            ["Girar", "θ = 90° − 90° = 0°", "Girar a la derecha resta en la convención antihoraria."],
-          ],
-          "Pose final (0, 30, 0°).",
-          "Si giras antes de avanzar, la pose final es otra: el orden importa.",
-        ),
         example: "La pose (20, 10, 90°) es un robot en x = 20, y = 10 que mira al norte.",
         sim: lab("pose-frames", { show: ["x", "y", "th"], text: "Mueve y gira el robot; observa su pose en el mapa." }),
         experiment: NA_EXPERIMENT_DEF,

@@ -10,8 +10,10 @@ import { CURRICULUM_SPECS } from "@/content/curriculum";
 import { LESSONS } from "@/content/lessons";
 import { DIFFERENTIATION_EVIDENCE } from "@/content/curriculum/differentiation";
 import { PLATFORM_RESOURCES, type ResourceStatus } from "@/content/resources";
+import { RECOMIENDA, RELACIONA, REQUIERE } from "@/content/curriculum/prerequisites";
 import { CONCEPT_SECTIONS, CONCEPTS, DIFFERENTIATION, RESOURCES, STRUCTURE_ELEMENTS, type Pathway } from "./catalog";
-import { effectiveLinks, isNA, unitElements, type ConceptUnit, type CurriculumLessonSpec, type SimSpec } from "./units";
+import { buildGraphEdges, conceptPlaces, validateGraph, type GraphEdge, type GraphValidation } from "./graph";
+import { isNA, unitElements, type ConceptUnit, type CurriculumLessonSpec, type SimSpec } from "./units";
 
 export interface ConceptCoverage {
   id: string;
@@ -239,13 +241,7 @@ export function differentiationCoverage(): DifferentiationCoverage[] {
 
 /* ---------------------------------------------------------------- Grafo de conocimiento */
 
-export type EdgeKind = "prerrequisito" | "aplicacion" | "secuencia";
-
-export interface GraphEdge {
-  from: string;
-  to: string;
-  kind: EdgeKind;
-}
+export type { EdgeKind, GraphEdge } from "./graph";
 
 export interface KnowledgeGraph {
   nodes: { id: string; label: string; section: string; pathway: Pathway; lesson: string }[];
@@ -253,42 +249,16 @@ export interface KnowledgeGraph {
   lessons: { id: string; title: string; pathway: Pathway; concepts: string[]; prerequisites: string[] }[];
 }
 
-/**
- * Aristas orientadas del concepto base al que lo usa:
- * - «prerrequisito»: conexión explícita `links.before` del concepto.
- * - «aplicacion»: conexión explícita `links.after` (el concepto se aplica en otro posterior).
- * - «secuencia»: concepto anterior dentro de la misma lección.
- */
+/** Grafo tipado: relaciones escritas en content/curriculum/prerequisites.ts más la secuencia de cada lección. */
 export function knowledgeGraph(rows = conceptCoverage()): KnowledgeGraph {
-  const edges = new Map<string, GraphEdge>();
-  const add = (from: string, to: string, kind: EdgeKind) => {
-    if (from === to) return;
-    const key = `${from}>${to}`;
-    const prev = edges.get(key);
-    // Una conexión explícita describe mejor la relación que la simple secuencia.
-    if (!prev || prev.kind === "secuencia") edges.set(key, { from, to, kind });
-  };
-  for (const spec of CURRICULUM_SPECS) {
-    spec.units.forEach((u, i) => {
-      for (const b of u.links?.before ?? []) add(b, u.id, "prerrequisito");
-      for (const a of u.links?.after ?? []) add(u.id, a, "aplicacion");
-      const { before } = effectiveLinks(spec, i);
-      const prev = spec.units[i - 1];
-      if (prev && before.includes(prev.id) && !(u.links?.before ?? []).includes(prev.id)) add(prev.id, u.id, "secuencia");
-    });
-  }
   return {
     nodes: rows.map((r) => ({ id: r.id, label: r.concept, section: r.section, pathway: r.pathway, lesson: r.lesson })),
-    edges: [...edges.values()].sort((a, b) => a.from.localeCompare(b.from) || a.to.localeCompare(b.to)),
+    edges: buildGraphEdges(CURRICULUM_SPECS, { requiere: REQUIERE, recomienda: RECOMIENDA, relaciona: RELACIONA }),
     lessons: CURRICULUM_SPECS.map((s) => ({ id: s.id, title: s.title, pathway: s.pathway, concepts: s.units.map((u) => u.id), prerequisites: [...s.prerequisites] })),
   };
 }
 
-export interface GraphIssues {
-  /** Aristas cuyo extremo no es un concepto de la matriz. */
-  dangling: GraphEdge[];
-  /** Ciclos (ids en orden) en el grafo de conceptos. */
-  cycles: string[][];
+export interface GraphIssues extends GraphValidation {
   /** Conceptos sin ninguna conexión. */
   isolated: string[];
   /** Prerrequisitos de lección que no existen como lección publicada. */
@@ -296,30 +266,9 @@ export interface GraphIssues {
 }
 
 export function graphIssues(graph: KnowledgeGraph, knownLessonIds: ReadonlySet<string>): GraphIssues {
-  const ids = new Set(graph.nodes.map((n) => n.id));
-  const dangling = graph.edges.filter((e) => !ids.has(e.from) || !ids.has(e.to));
-  const adj = new Map<string, string[]>();
-  for (const e of graph.edges) if (ids.has(e.from) && ids.has(e.to)) adj.set(e.from, [...(adj.get(e.from) ?? []), e.to]);
-
-  const cycles: string[][] = [];
-  const state = new Map<string, 1 | 2>();
-  const stack: string[] = [];
-  const visit = (n: string) => {
-    state.set(n, 1);
-    stack.push(n);
-    for (const m of adj.get(n) ?? []) {
-      if (state.get(m) === 1) cycles.push([...stack.slice(stack.indexOf(m)), m]);
-      else if (!state.has(m)) visit(m);
-    }
-    stack.pop();
-    state.set(n, 2);
-  };
-  for (const n of graph.nodes) if (!state.has(n.id)) visit(n.id);
-
   const linked = new Set(graph.edges.flatMap((e) => [e.from, e.to]));
   return {
-    dangling,
-    cycles,
+    ...validateGraph(graph.edges, conceptPlaces(CURRICULUM_SPECS)),
     isolated: graph.nodes.filter((n) => !linked.has(n.id)).map((n) => n.id),
     unknownLessonPrerequisites: graph.lessons.flatMap((l) => l.prerequisites.filter((p) => !knownLessonIds.has(p)).map((p) => ({ lesson: l.id, prerequisite: p }))),
   };

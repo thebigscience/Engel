@@ -123,24 +123,29 @@ Los recursos se integran en el contexto de cada lección; los que existen como e
 | Con simulador o interactivo | 98 % | 97 % |
 | Caracteres promedio de la explicación conceptual | 110 | 156 |
 | Con fórmula explícita | 0 % | 40 % |
-| Con ejemplo resuelto | 0 % | 3 % |
+| Con ejemplo resuelto | 0 % | 41 % |
 | Controles promedio por simulador de modelo | 1.9 | 2.1 |
 | Comprobaciones numéricas con diagnóstico de errores frecuentes | 3 | 127 |
 | Código mostrado por lenguaje | arduino: 14 | cpp: 18, arduino: 24, python: 27, shell: 1 |
 
 ## 5. Grafo de conocimiento
 
-El grafo completo está en `docs/CURRICULUM_COVERAGE.json` (`graph.nodes`, `graph.edges`, `graph.lessons`). Cada arista va del concepto base al concepto que lo usa.
+El grafo completo está en `docs/CURRICULUM_COVERAGE.json` (`graph.nodes`, `graph.edges`, `graph.lessons`). Cada arista va del concepto base al concepto que lo usa. Las relaciones explícitas se escriben en `content/curriculum/prerequisites.ts`; `lib/curriculum/graph.ts` las valida (referencias, ciclos, orden de la ruta y reglas entre rutas).
 
 | Dato | Valor |
 | --- | --- |
 | Nodos (conceptos) | 399 |
-| Aristas de prerrequisito (explícitas) | 0 |
-| Aristas de aplicación posterior (explícitas) | 0 |
-| Aristas de secuencia dentro de una lección | 294 |
+| Aristas «requiere» (prerrequisito duro) | 309 |
+| Aristas «recomienda» (repaso útil) | 9 |
+| Aristas «relaciona» (sin orden) | 20 |
+| Aristas de secuencia dentro de una lección | 193 |
+| Conceptos con al menos un «requiere» | 254 |
+| Requisitos de Maze o especialización que viven en Rescue Line | 40 |
 | Lecciones con prerrequisitos | 98 |
 | Aristas hacia conceptos inexistentes | 0 |
 | Ciclos | 0 |
+| Lazos y relaciones duplicadas | 0 |
+| Requisitos fuera de orden o de ruta | 0 |
 | Conceptos aislados | 0 |
 | Prerrequisitos de lección inexistentes | 0 |
 

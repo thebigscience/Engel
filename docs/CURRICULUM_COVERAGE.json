@@ -7,7 +7,7 @@
     "resources": 28,
     "differentiation": 12,
     "structureElements": 14,
-    "edges": 294
+    "edges": 531
   },
   "sections": [
     {
@@ -910,7 +910,7 @@
       "interactivePct": 97,
       "explainChars": 156,
       "formulaPct": 40,
-      "workedPct": 3,
+      "workedPct": 41,
       "controlsPerSim": 2.1,
       "numericWithMisconceptions": 127,
       "codeLanguages": {
@@ -923,7 +923,212 @@
   },
   "graphIssues": {
     "dangling": [],
+    "selfLoops": [],
+    "duplicates": [],
     "cycles": [],
+    "order": [],
+    "crossRoute": [
+      {
+        "from": "2.1-009",
+        "to": "4.1-006",
+        "kind": "requiere"
+      },
+      {
+        "from": "2.1-011",
+        "to": "3.1-010",
+        "kind": "requiere"
+      },
+      {
+        "from": "2.1-012",
+        "to": "3.1-004",
+        "kind": "requiere"
+      },
+      {
+        "from": "2.1-012",
+        "to": "3.5-009",
+        "kind": "requiere"
+      },
+      {
+        "from": "2.1-016",
+        "to": "3.1-009",
+        "kind": "requiere"
+      },
+      {
+        "from": "2.1-022",
+        "to": "3.1-014",
+        "kind": "requiere"
+      },
+      {
+        "from": "2.2-005",
+        "to": "3.7-009",
+        "kind": "requiere"
+      },
+      {
+        "from": "2.2-007",
+        "to": "3.2-021",
+        "kind": "requiere"
+      },
+      {
+        "from": "2.2-015",
+        "to": "4.1-005",
+        "kind": "requiere"
+      },
+      {
+        "from": "2.2-017",
+        "to": "4.1-011",
+        "kind": "requiere"
+      },
+      {
+        "from": "2.2-017",
+        "to": "4.1-012",
+        "kind": "requiere"
+      },
+      {
+        "from": "2.2-022",
+        "to": "4.1-010",
+        "kind": "requiere"
+      },
+      {
+        "from": "2.2-024",
+        "to": "3.2-022",
+        "kind": "requiere"
+      },
+      {
+        "from": "2.2-025",
+        "to": "3.2-013",
+        "kind": "requiere"
+      },
+      {
+        "from": "2.2-025",
+        "to": "4.1-008",
+        "kind": "requiere"
+      },
+      {
+        "from": "2.2-025",
+        "to": "4.1-009",
+        "kind": "requiere"
+      },
+      {
+        "from": "2.3-006",
+        "to": "3.4-002",
+        "kind": "requiere"
+      },
+      {
+        "from": "2.3-007",
+        "to": "3.4-001",
+        "kind": "requiere"
+      },
+      {
+        "from": "2.3-008",
+        "to": "3.4-011",
+        "kind": "requiere"
+      },
+      {
+        "from": "2.3-012",
+        "to": "4.1-020",
+        "kind": "requiere"
+      },
+      {
+        "from": "2.3-013",
+        "to": "3.4-013",
+        "kind": "requiere"
+      },
+      {
+        "from": "2.3-013",
+        "to": "4.1-014",
+        "kind": "recomienda"
+      },
+      {
+        "from": "2.3-016",
+        "to": "3.4-015",
+        "kind": "requiere"
+      },
+      {
+        "from": "2.3-021",
+        "to": "4.1-019",
+        "kind": "recomienda"
+      },
+      {
+        "from": "2.4-002",
+        "to": "4.1-015",
+        "kind": "requiere"
+      },
+      {
+        "from": "2.4-003",
+        "to": "3.3-003",
+        "kind": "requiere"
+      },
+      {
+        "from": "2.4-003",
+        "to": "4.1-003",
+        "kind": "requiere"
+      },
+      {
+        "from": "2.4-004",
+        "to": "3.3-007",
+        "kind": "requiere"
+      },
+      {
+        "from": "2.4-005",
+        "to": "3.2-008",
+        "kind": "requiere"
+      },
+      {
+        "from": "2.4-005",
+        "to": "3.3-012",
+        "kind": "requiere"
+      },
+      {
+        "from": "2.4-013",
+        "to": "3.5-002",
+        "kind": "requiere"
+      },
+      {
+        "from": "2.4-016",
+        "to": "3.7-008",
+        "kind": "requiere"
+      },
+      {
+        "from": "2.6-012",
+        "to": "3.6-002",
+        "kind": "requiere"
+      },
+      {
+        "from": "2.6-018",
+        "to": "3.6-001",
+        "kind": "requiere"
+      },
+      {
+        "from": "2.6-020",
+        "to": "3.6-005",
+        "kind": "requiere"
+      },
+      {
+        "from": "2.6-024",
+        "to": "3.6-004",
+        "kind": "requiere"
+      },
+      {
+        "from": "2.6-033",
+        "to": "3.6-012",
+        "kind": "requiere"
+      },
+      {
+        "from": "2.6-036",
+        "to": "3.6-003",
+        "kind": "requiere"
+      },
+      {
+        "from": "2.7-001",
+        "to": "3.7-001",
+        "kind": "requiere"
+      },
+      {
+        "from": "2.7-012",
+        "to": "3.7-012",
+        "kind": "requiere"
+      }
+    ],
     "isolated": [],
     "unknownLessonPrerequisites": []
   },
@@ -12306,6 +12511,11 @@
         "kind": "secuencia"
       },
       {
+        "from": "1.4-001",
+        "to": "2.5-001",
+        "kind": "recomienda"
+      },
+      {
         "from": "1.4-002",
         "to": "1.4-003",
         "kind": "secuencia"
@@ -12486,14 +12696,39 @@
         "kind": "secuencia"
       },
       {
+        "from": "2.1-001",
+        "to": "2.1-018",
+        "kind": "requiere"
+      },
+      {
+        "from": "2.1-001",
+        "to": "2.1-022",
+        "kind": "requiere"
+      },
+      {
         "from": "2.1-002",
         "to": "2.1-003",
         "kind": "secuencia"
       },
       {
+        "from": "2.1-002",
+        "to": "2.1-016",
+        "kind": "requiere"
+      },
+      {
+        "from": "2.1-003",
+        "to": "2.1-004",
+        "kind": "requiere"
+      },
+      {
         "from": "2.1-004",
         "to": "2.1-005",
-        "kind": "secuencia"
+        "kind": "requiere"
+      },
+      {
+        "from": "2.1-004",
+        "to": "2.1-012",
+        "kind": "requiere"
       },
       {
         "from": "2.1-005",
@@ -12503,12 +12738,37 @@
       {
         "from": "2.1-006",
         "to": "2.1-007",
-        "kind": "secuencia"
+        "kind": "requiere"
+      },
+      {
+        "from": "2.1-006",
+        "to": "2.1-008",
+        "kind": "requiere"
+      },
+      {
+        "from": "2.1-006",
+        "to": "2.1-011",
+        "kind": "requiere"
+      },
+      {
+        "from": "2.1-007",
+        "to": "2.1-014",
+        "kind": "requiere"
       },
       {
         "from": "2.1-008",
         "to": "2.1-009",
-        "kind": "secuencia"
+        "kind": "requiere"
+      },
+      {
+        "from": "2.1-008",
+        "to": "2.1-011",
+        "kind": "requiere"
+      },
+      {
+        "from": "2.1-008",
+        "to": "2.1-019",
+        "kind": "requiere"
       },
       {
         "from": "2.1-009",
@@ -12516,19 +12776,54 @@
         "kind": "secuencia"
       },
       {
+        "from": "2.1-009",
+        "to": "4.1-006",
+        "kind": "requiere"
+      },
+      {
         "from": "2.1-010",
         "to": "2.1-011",
         "kind": "secuencia"
       },
       {
+        "from": "2.1-010",
+        "to": "2.1-012",
+        "kind": "requiere"
+      },
+      {
+        "from": "2.1-011",
+        "to": "3.1-010",
+        "kind": "requiere"
+      },
+      {
         "from": "2.1-012",
         "to": "2.1-013",
-        "kind": "secuencia"
+        "kind": "requiere"
+      },
+      {
+        "from": "2.1-012",
+        "to": "2.4-004",
+        "kind": "relaciona"
+      },
+      {
+        "from": "2.1-012",
+        "to": "3.1-004",
+        "kind": "requiere"
+      },
+      {
+        "from": "2.1-012",
+        "to": "3.5-009",
+        "kind": "requiere"
       },
       {
         "from": "2.1-014",
         "to": "2.1-015",
-        "kind": "secuencia"
+        "kind": "requiere"
+      },
+      {
+        "from": "2.1-015",
+        "to": "2.4-003",
+        "kind": "relaciona"
       },
       {
         "from": "2.1-016",
@@ -12536,9 +12831,14 @@
         "kind": "secuencia"
       },
       {
+        "from": "2.1-016",
+        "to": "3.1-009",
+        "kind": "requiere"
+      },
+      {
         "from": "2.1-017",
         "to": "2.1-018",
-        "kind": "secuencia"
+        "kind": "relaciona"
       },
       {
         "from": "2.1-018",
@@ -12556,9 +12856,64 @@
         "kind": "secuencia"
       },
       {
+        "from": "2.1-020",
+        "to": "2.2-022",
+        "kind": "relaciona"
+      },
+      {
+        "from": "2.1-020",
+        "to": "2.7-008",
+        "kind": "requiere"
+      },
+      {
+        "from": "2.1-021",
+        "to": "2.6-006",
+        "kind": "relaciona"
+      },
+      {
+        "from": "2.1-022",
+        "to": "3.1-014",
+        "kind": "requiere"
+      },
+      {
         "from": "2.2-001",
         "to": "2.2-002",
-        "kind": "secuencia"
+        "kind": "requiere"
+      },
+      {
+        "from": "2.2-001",
+        "to": "2.2-003",
+        "kind": "requiere"
+      },
+      {
+        "from": "2.2-001",
+        "to": "2.2-007",
+        "kind": "requiere"
+      },
+      {
+        "from": "2.2-001",
+        "to": "2.2-010",
+        "kind": "requiere"
+      },
+      {
+        "from": "2.2-001",
+        "to": "2.2-012",
+        "kind": "requiere"
+      },
+      {
+        "from": "2.2-001",
+        "to": "2.2-013",
+        "kind": "requiere"
+      },
+      {
+        "from": "2.2-001",
+        "to": "2.2-027",
+        "kind": "requiere"
+      },
+      {
+        "from": "2.2-001",
+        "to": "2.2-032",
+        "kind": "requiere"
       },
       {
         "from": "2.2-002",
@@ -12568,12 +12923,27 @@
       {
         "from": "2.2-003",
         "to": "2.2-004",
-        "kind": "secuencia"
+        "kind": "requiere"
+      },
+      {
+        "from": "2.2-003",
+        "to": "2.2-007",
+        "kind": "requiere"
+      },
+      {
+        "from": "2.2-004",
+        "to": "2.2-005",
+        "kind": "requiere"
       },
       {
         "from": "2.2-005",
         "to": "2.2-006",
-        "kind": "secuencia"
+        "kind": "requiere"
+      },
+      {
+        "from": "2.2-005",
+        "to": "3.7-009",
+        "kind": "requiere"
       },
       {
         "from": "2.2-006",
@@ -12583,7 +12953,17 @@
       {
         "from": "2.2-007",
         "to": "2.2-008",
-        "kind": "secuencia"
+        "kind": "requiere"
+      },
+      {
+        "from": "2.2-007",
+        "to": "2.2-009",
+        "kind": "requiere"
+      },
+      {
+        "from": "2.2-007",
+        "to": "3.2-021",
+        "kind": "requiere"
       },
       {
         "from": "2.2-008",
@@ -12593,7 +12973,7 @@
       {
         "from": "2.2-010",
         "to": "2.2-011",
-        "kind": "secuencia"
+        "kind": "requiere"
       },
       {
         "from": "2.2-011",
@@ -12601,34 +12981,104 @@
         "kind": "secuencia"
       },
       {
+        "from": "2.2-011",
+        "to": "2.2-016",
+        "kind": "requiere"
+      },
+      {
         "from": "2.2-012",
         "to": "2.2-013",
         "kind": "secuencia"
       },
       {
+        "from": "2.2-012",
+        "to": "2.2-028",
+        "kind": "requiere"
+      },
+      {
         "from": "2.2-013",
         "to": "2.2-014",
-        "kind": "secuencia"
+        "kind": "requiere"
+      },
+      {
+        "from": "2.2-014",
+        "to": "2.2-015",
+        "kind": "requiere"
       },
       {
         "from": "2.2-015",
         "to": "2.2-016",
-        "kind": "secuencia"
+        "kind": "requiere"
+      },
+      {
+        "from": "2.2-015",
+        "to": "4.1-005",
+        "kind": "requiere"
+      },
+      {
+        "from": "2.2-016",
+        "to": "2.2-022",
+        "kind": "relaciona"
       },
       {
         "from": "2.2-017",
         "to": "2.2-018",
-        "kind": "secuencia"
+        "kind": "requiere"
+      },
+      {
+        "from": "2.2-017",
+        "to": "2.2-019",
+        "kind": "requiere"
+      },
+      {
+        "from": "2.2-017",
+        "to": "2.2-020",
+        "kind": "requiere"
+      },
+      {
+        "from": "2.2-017",
+        "to": "2.2-022",
+        "kind": "requiere"
+      },
+      {
+        "from": "2.2-017",
+        "to": "2.2-024",
+        "kind": "requiere"
+      },
+      {
+        "from": "2.2-017",
+        "to": "4.1-011",
+        "kind": "requiere"
+      },
+      {
+        "from": "2.2-017",
+        "to": "4.1-012",
+        "kind": "requiere"
       },
       {
         "from": "2.2-018",
         "to": "2.2-019",
-        "kind": "secuencia"
+        "kind": "requiere"
+      },
+      {
+        "from": "2.2-018",
+        "to": "2.6-035",
+        "kind": "requiere"
       },
       {
         "from": "2.2-020",
         "to": "2.2-021",
-        "kind": "secuencia"
+        "kind": "requiere"
+      },
+      {
+        "from": "2.2-020",
+        "to": "2.4-006",
+        "kind": "requiere"
+      },
+      {
+        "from": "2.2-020",
+        "to": "2.5-002",
+        "kind": "requiere"
       },
       {
         "from": "2.2-021",
@@ -12638,17 +13088,67 @@
       {
         "from": "2.2-022",
         "to": "2.2-023",
-        "kind": "secuencia"
+        "kind": "requiere"
+      },
+      {
+        "from": "2.2-022",
+        "to": "2.4-017",
+        "kind": "recomienda"
+      },
+      {
+        "from": "2.2-022",
+        "to": "4.1-010",
+        "kind": "requiere"
       },
       {
         "from": "2.2-024",
         "to": "2.2-025",
-        "kind": "secuencia"
+        "kind": "requiere"
+      },
+      {
+        "from": "2.2-024",
+        "to": "2.2-026",
+        "kind": "requiere"
+      },
+      {
+        "from": "2.2-024",
+        "to": "2.2-027",
+        "kind": "relaciona"
+      },
+      {
+        "from": "2.2-024",
+        "to": "2.3-016",
+        "kind": "requiere"
+      },
+      {
+        "from": "2.2-024",
+        "to": "3.2-022",
+        "kind": "requiere"
       },
       {
         "from": "2.2-025",
         "to": "2.2-026",
         "kind": "secuencia"
+      },
+      {
+        "from": "2.2-025",
+        "to": "2.5-008",
+        "kind": "requiere"
+      },
+      {
+        "from": "2.2-025",
+        "to": "3.2-013",
+        "kind": "requiere"
+      },
+      {
+        "from": "2.2-025",
+        "to": "4.1-008",
+        "kind": "requiere"
+      },
+      {
+        "from": "2.2-025",
+        "to": "4.1-009",
+        "kind": "requiere"
       },
       {
         "from": "2.2-026",
@@ -12663,7 +13163,12 @@
       {
         "from": "2.2-029",
         "to": "2.2-030",
-        "kind": "secuencia"
+        "kind": "requiere"
+      },
+      {
+        "from": "2.2-029",
+        "to": "2.2-031",
+        "kind": "requiere"
       },
       {
         "from": "2.2-030",
@@ -12681,6 +13186,11 @@
         "kind": "secuencia"
       },
       {
+        "from": "2.3-001",
+        "to": "2.3-003",
+        "kind": "requiere"
+      },
+      {
         "from": "2.3-002",
         "to": "2.3-003",
         "kind": "secuencia"
@@ -12688,17 +13198,37 @@
       {
         "from": "2.3-003",
         "to": "2.3-004",
-        "kind": "secuencia"
+        "kind": "requiere"
       },
       {
         "from": "2.3-004",
         "to": "2.3-005",
-        "kind": "secuencia"
+        "kind": "requiere"
+      },
+      {
+        "from": "2.3-004",
+        "to": "2.3-008",
+        "kind": "requiere"
+      },
+      {
+        "from": "2.3-005",
+        "to": "2.3-006",
+        "kind": "requiere"
       },
       {
         "from": "2.3-006",
         "to": "2.3-007",
-        "kind": "secuencia"
+        "kind": "requiere"
+      },
+      {
+        "from": "2.3-006",
+        "to": "2.3-018",
+        "kind": "requiere"
+      },
+      {
+        "from": "2.3-006",
+        "to": "3.4-002",
+        "kind": "requiere"
       },
       {
         "from": "2.3-007",
@@ -12706,9 +13236,49 @@
         "kind": "secuencia"
       },
       {
+        "from": "2.3-007",
+        "to": "2.6-010",
+        "kind": "requiere"
+      },
+      {
+        "from": "2.3-007",
+        "to": "2.6-031",
+        "kind": "requiere"
+      },
+      {
+        "from": "2.3-007",
+        "to": "3.4-001",
+        "kind": "requiere"
+      },
+      {
         "from": "2.3-008",
         "to": "2.3-009",
-        "kind": "secuencia"
+        "kind": "requiere"
+      },
+      {
+        "from": "2.3-008",
+        "to": "2.3-010",
+        "kind": "requiere"
+      },
+      {
+        "from": "2.3-008",
+        "to": "2.3-013",
+        "kind": "requiere"
+      },
+      {
+        "from": "2.3-008",
+        "to": "2.3-017",
+        "kind": "requiere"
+      },
+      {
+        "from": "2.3-008",
+        "to": "2.3-021",
+        "kind": "requiere"
+      },
+      {
+        "from": "2.3-008",
+        "to": "3.4-011",
+        "kind": "requiere"
       },
       {
         "from": "2.3-009",
@@ -12718,7 +13288,17 @@
       {
         "from": "2.3-010",
         "to": "2.3-011",
-        "kind": "secuencia"
+        "kind": "requiere"
+      },
+      {
+        "from": "2.3-010",
+        "to": "2.3-012",
+        "kind": "requiere"
+      },
+      {
+        "from": "2.3-010",
+        "to": "2.3-020",
+        "kind": "requiere"
       },
       {
         "from": "2.3-011",
@@ -12726,14 +13306,44 @@
         "kind": "secuencia"
       },
       {
+        "from": "2.3-012",
+        "to": "4.1-020",
+        "kind": "requiere"
+      },
+      {
         "from": "2.3-013",
         "to": "2.3-014",
-        "kind": "secuencia"
+        "kind": "requiere"
+      },
+      {
+        "from": "2.3-013",
+        "to": "2.5-011",
+        "kind": "requiere"
+      },
+      {
+        "from": "2.3-013",
+        "to": "2.5-016",
+        "kind": "requiere"
+      },
+      {
+        "from": "2.3-013",
+        "to": "2.7-011",
+        "kind": "requiere"
+      },
+      {
+        "from": "2.3-013",
+        "to": "3.4-013",
+        "kind": "requiere"
+      },
+      {
+        "from": "2.3-013",
+        "to": "4.1-014",
+        "kind": "recomienda"
       },
       {
         "from": "2.3-014",
         "to": "2.3-015",
-        "kind": "secuencia"
+        "kind": "requiere"
       },
       {
         "from": "2.3-015",
@@ -12744,6 +13354,16 @@
         "from": "2.3-016",
         "to": "2.3-017",
         "kind": "secuencia"
+      },
+      {
+        "from": "2.3-016",
+        "to": "2.3-019",
+        "kind": "requiere"
+      },
+      {
+        "from": "2.3-016",
+        "to": "3.4-015",
+        "kind": "requiere"
       },
       {
         "from": "2.3-018",
@@ -12761,19 +13381,54 @@
         "kind": "secuencia"
       },
       {
+        "from": "2.3-021",
+        "to": "4.1-019",
+        "kind": "recomienda"
+      },
+      {
         "from": "2.4-001",
         "to": "2.4-002",
-        "kind": "secuencia"
+        "kind": "requiere"
+      },
+      {
+        "from": "2.4-001",
+        "to": "2.4-013",
+        "kind": "requiere"
       },
       {
         "from": "2.4-002",
         "to": "2.4-003",
-        "kind": "secuencia"
+        "kind": "requiere"
+      },
+      {
+        "from": "2.4-002",
+        "to": "2.4-009",
+        "kind": "requiere"
+      },
+      {
+        "from": "2.4-002",
+        "to": "4.1-015",
+        "kind": "requiere"
       },
       {
         "from": "2.4-003",
         "to": "2.4-004",
-        "kind": "secuencia"
+        "kind": "requiere"
+      },
+      {
+        "from": "2.4-003",
+        "to": "3.3-003",
+        "kind": "requiere"
+      },
+      {
+        "from": "2.4-003",
+        "to": "4.1-003",
+        "kind": "requiere"
+      },
+      {
+        "from": "2.4-004",
+        "to": "3.3-007",
+        "kind": "requiere"
       },
       {
         "from": "2.4-005",
@@ -12781,14 +13436,39 @@
         "kind": "secuencia"
       },
       {
+        "from": "2.4-005",
+        "to": "2.4-008",
+        "kind": "requiere"
+      },
+      {
+        "from": "2.4-005",
+        "to": "2.6-015",
+        "kind": "requiere"
+      },
+      {
+        "from": "2.4-005",
+        "to": "2.6-021",
+        "kind": "recomienda"
+      },
+      {
+        "from": "2.4-005",
+        "to": "3.2-008",
+        "kind": "requiere"
+      },
+      {
+        "from": "2.4-005",
+        "to": "3.3-012",
+        "kind": "requiere"
+      },
+      {
         "from": "2.4-006",
         "to": "2.4-007",
-        "kind": "secuencia"
+        "kind": "requiere"
       },
       {
         "from": "2.4-007",
         "to": "2.4-008",
-        "kind": "secuencia"
+        "kind": "requiere"
       },
       {
         "from": "2.4-008",
@@ -12796,9 +13476,29 @@
         "kind": "secuencia"
       },
       {
+        "from": "2.4-009",
+        "to": "2.5-004",
+        "kind": "requiere"
+      },
+      {
         "from": "2.4-010",
         "to": "2.4-011",
-        "kind": "secuencia"
+        "kind": "relaciona"
+      },
+      {
+        "from": "2.4-010",
+        "to": "2.4-012",
+        "kind": "requiere"
+      },
+      {
+        "from": "2.4-010",
+        "to": "2.4-013",
+        "kind": "requiere"
+      },
+      {
+        "from": "2.4-010",
+        "to": "2.6-029",
+        "kind": "requiere"
       },
       {
         "from": "2.4-011",
@@ -12811,19 +13511,74 @@
         "kind": "secuencia"
       },
       {
+        "from": "2.4-013",
+        "to": "2.4-014",
+        "kind": "requiere"
+      },
+      {
+        "from": "2.4-013",
+        "to": "2.4-015",
+        "kind": "requiere"
+      },
+      {
+        "from": "2.4-013",
+        "to": "2.4-016",
+        "kind": "requiere"
+      },
+      {
+        "from": "2.4-013",
+        "to": "2.5-014",
+        "kind": "requiere"
+      },
+      {
+        "from": "2.4-013",
+        "to": "2.7-007",
+        "kind": "requiere"
+      },
+      {
+        "from": "2.4-013",
+        "to": "3.5-002",
+        "kind": "requiere"
+      },
+      {
         "from": "2.4-014",
         "to": "2.4-015",
         "kind": "secuencia"
       },
       {
+        "from": "2.4-014",
+        "to": "2.4-016",
+        "kind": "requiere"
+      },
+      {
         "from": "2.4-015",
         "to": "2.4-016",
-        "kind": "secuencia"
+        "kind": "requiere"
       },
       {
         "from": "2.4-016",
         "to": "2.4-017",
-        "kind": "secuencia"
+        "kind": "requiere"
+      },
+      {
+        "from": "2.4-016",
+        "to": "2.4-018",
+        "kind": "requiere"
+      },
+      {
+        "from": "2.4-016",
+        "to": "2.4-019",
+        "kind": "requiere"
+      },
+      {
+        "from": "2.4-016",
+        "to": "2.5-015",
+        "kind": "requiere"
+      },
+      {
+        "from": "2.4-016",
+        "to": "3.7-008",
+        "kind": "requiere"
       },
       {
         "from": "2.4-017",
@@ -12833,22 +13588,42 @@
       {
         "from": "2.4-018",
         "to": "2.4-019",
-        "kind": "secuencia"
+        "kind": "requiere"
       },
       {
         "from": "2.5-001",
         "to": "2.5-002",
-        "kind": "secuencia"
+        "kind": "requiere"
       },
       {
         "from": "2.5-002",
         "to": "2.5-003",
-        "kind": "secuencia"
+        "kind": "requiere"
+      },
+      {
+        "from": "2.5-002",
+        "to": "2.5-004",
+        "kind": "requiere"
+      },
+      {
+        "from": "2.5-003",
+        "to": "2.5-006",
+        "kind": "requiere"
+      },
+      {
+        "from": "2.5-003",
+        "to": "2.5-007",
+        "kind": "requiere"
       },
       {
         "from": "2.5-004",
         "to": "2.5-005",
-        "kind": "secuencia"
+        "kind": "requiere"
+      },
+      {
+        "from": "2.5-004",
+        "to": "2.5-006",
+        "kind": "requiere"
       },
       {
         "from": "2.5-005",
@@ -12857,8 +13632,28 @@
       },
       {
         "from": "2.5-006",
+        "to": "2.5-009",
+        "kind": "requiere"
+      },
+      {
+        "from": "2.5-006",
+        "to": "2.5-013",
+        "kind": "requiere"
+      },
+      {
+        "from": "2.5-006",
         "to": "2.5-014",
-        "kind": "secuencia"
+        "kind": "requiere"
+      },
+      {
+        "from": "2.5-006",
+        "to": "2.5-015",
+        "kind": "requiere"
+      },
+      {
+        "from": "2.5-006",
+        "to": "2.7-002",
+        "kind": "requiere"
       },
       {
         "from": "2.5-007",
@@ -12873,7 +13668,7 @@
       {
         "from": "2.5-010",
         "to": "2.5-011",
-        "kind": "secuencia"
+        "kind": "requiere"
       },
       {
         "from": "2.5-011",
@@ -12893,17 +13688,37 @@
       {
         "from": "2.6-001",
         "to": "2.6-002",
-        "kind": "secuencia"
+        "kind": "requiere"
       },
       {
         "from": "2.6-002",
         "to": "2.6-003",
-        "kind": "secuencia"
+        "kind": "requiere"
+      },
+      {
+        "from": "2.6-002",
+        "to": "2.6-005",
+        "kind": "requiere"
+      },
+      {
+        "from": "2.6-002",
+        "to": "2.6-008",
+        "kind": "requiere"
+      },
+      {
+        "from": "2.6-002",
+        "to": "2.6-035",
+        "kind": "requiere"
       },
       {
         "from": "2.6-003",
         "to": "2.6-004",
-        "kind": "secuencia"
+        "kind": "requiere"
+      },
+      {
+        "from": "2.6-003",
+        "to": "2.6-010",
+        "kind": "requiere"
       },
       {
         "from": "2.6-004",
@@ -12911,14 +13726,34 @@
         "kind": "secuencia"
       },
       {
+        "from": "2.6-005",
+        "to": "2.6-038",
+        "kind": "requiere"
+      },
+      {
         "from": "2.6-006",
         "to": "2.6-007",
-        "kind": "secuencia"
+        "kind": "requiere"
+      },
+      {
+        "from": "2.6-006",
+        "to": "2.6-030",
+        "kind": "requiere"
       },
       {
         "from": "2.6-007",
         "to": "2.6-008",
         "kind": "secuencia"
+      },
+      {
+        "from": "2.6-007",
+        "to": "2.6-032",
+        "kind": "recomienda"
+      },
+      {
+        "from": "2.6-007",
+        "to": "2.6-033",
+        "kind": "requiere"
       },
       {
         "from": "2.6-008",
@@ -12931,14 +13766,39 @@
         "kind": "secuencia"
       },
       {
+        "from": "2.6-009",
+        "to": "2.6-011",
+        "kind": "relaciona"
+      },
+      {
         "from": "2.6-010",
         "to": "2.6-011",
-        "kind": "secuencia"
+        "kind": "requiere"
+      },
+      {
+        "from": "2.6-010",
+        "to": "2.6-019",
+        "kind": "requiere"
+      },
+      {
+        "from": "2.6-010",
+        "to": "2.6-020",
+        "kind": "requiere"
       },
       {
         "from": "2.6-011",
         "to": "2.6-012",
-        "kind": "secuencia"
+        "kind": "requiere"
+      },
+      {
+        "from": "2.6-011",
+        "to": "2.6-013",
+        "kind": "requiere"
+      },
+      {
+        "from": "2.6-011",
+        "to": "2.6-014",
+        "kind": "requiere"
       },
       {
         "from": "2.6-012",
@@ -12946,9 +13806,34 @@
         "kind": "secuencia"
       },
       {
+        "from": "2.6-012",
+        "to": "2.7-005",
+        "kind": "requiere"
+      },
+      {
+        "from": "2.6-012",
+        "to": "3.6-002",
+        "kind": "requiere"
+      },
+      {
         "from": "2.6-013",
         "to": "2.6-014",
         "kind": "secuencia"
+      },
+      {
+        "from": "2.6-014",
+        "to": "2.6-015",
+        "kind": "requiere"
+      },
+      {
+        "from": "2.6-014",
+        "to": "2.6-016",
+        "kind": "requiere"
+      },
+      {
+        "from": "2.6-014",
+        "to": "2.6-020",
+        "kind": "requiere"
       },
       {
         "from": "2.6-015",
@@ -12958,7 +13843,22 @@
       {
         "from": "2.6-016",
         "to": "2.6-017",
-        "kind": "secuencia"
+        "kind": "requiere"
+      },
+      {
+        "from": "2.6-016",
+        "to": "2.6-018",
+        "kind": "requiere"
+      },
+      {
+        "from": "2.6-016",
+        "to": "2.6-022",
+        "kind": "requiere"
+      },
+      {
+        "from": "2.6-016",
+        "to": "2.6-025",
+        "kind": "requiere"
       },
       {
         "from": "2.6-017",
@@ -12971,9 +13871,29 @@
         "kind": "secuencia"
       },
       {
+        "from": "2.6-018",
+        "to": "2.6-026",
+        "kind": "requiere"
+      },
+      {
+        "from": "2.6-018",
+        "to": "3.6-001",
+        "kind": "requiere"
+      },
+      {
         "from": "2.6-020",
         "to": "2.6-021",
-        "kind": "secuencia"
+        "kind": "requiere"
+      },
+      {
+        "from": "2.6-020",
+        "to": "2.6-024",
+        "kind": "requiere"
+      },
+      {
+        "from": "2.6-020",
+        "to": "3.6-005",
+        "kind": "requiere"
       },
       {
         "from": "2.6-021",
@@ -12983,7 +13903,7 @@
       {
         "from": "2.6-022",
         "to": "2.6-023",
-        "kind": "secuencia"
+        "kind": "requiere"
       },
       {
         "from": "2.6-023",
@@ -12991,14 +13911,39 @@
         "kind": "secuencia"
       },
       {
+        "from": "2.6-024",
+        "to": "2.6-028",
+        "kind": "requiere"
+      },
+      {
+        "from": "2.6-024",
+        "to": "3.6-004",
+        "kind": "requiere"
+      },
+      {
         "from": "2.6-025",
         "to": "2.6-026",
         "kind": "secuencia"
       },
       {
+        "from": "2.6-025",
+        "to": "2.6-036",
+        "kind": "requiere"
+      },
+      {
+        "from": "2.6-025",
+        "to": "2.6-037",
+        "kind": "requiere"
+      },
+      {
         "from": "2.6-026",
         "to": "2.6-027",
-        "kind": "secuencia"
+        "kind": "requiere"
+      },
+      {
+        "from": "2.6-026",
+        "to": "2.6-029",
+        "kind": "requiere"
       },
       {
         "from": "2.6-027",
@@ -13018,17 +13963,27 @@
       {
         "from": "2.6-030",
         "to": "2.6-031",
-        "kind": "secuencia"
+        "kind": "requiere"
       },
       {
         "from": "2.6-032",
         "to": "2.6-033",
-        "kind": "secuencia"
+        "kind": "relaciona"
+      },
+      {
+        "from": "2.6-033",
+        "to": "3.6-012",
+        "kind": "requiere"
       },
       {
         "from": "2.6-034",
         "to": "2.6-035",
         "kind": "secuencia"
+      },
+      {
+        "from": "2.6-034",
+        "to": "3.6-005",
+        "kind": "relaciona"
       },
       {
         "from": "2.6-035",
@@ -13041,14 +13996,19 @@
         "kind": "secuencia"
       },
       {
+        "from": "2.6-036",
+        "to": "3.6-003",
+        "kind": "requiere"
+      },
+      {
         "from": "2.6-038",
         "to": "2.6-039",
-        "kind": "secuencia"
+        "kind": "requiere"
       },
       {
         "from": "2.6-039",
         "to": "2.6-040",
-        "kind": "secuencia"
+        "kind": "requiere"
       },
       {
         "from": "2.7-001",
@@ -13056,14 +14016,39 @@
         "kind": "secuencia"
       },
       {
+        "from": "2.7-001",
+        "to": "2.7-004",
+        "kind": "requiere"
+      },
+      {
+        "from": "2.7-001",
+        "to": "2.7-011",
+        "kind": "requiere"
+      },
+      {
+        "from": "2.7-001",
+        "to": "3.7-001",
+        "kind": "requiere"
+      },
+      {
         "from": "2.7-002",
         "to": "2.7-011",
         "kind": "secuencia"
       },
       {
+        "from": "2.7-002",
+        "to": "3.2-016",
+        "kind": "relaciona"
+      },
+      {
         "from": "2.7-003",
         "to": "2.7-004",
         "kind": "secuencia"
+      },
+      {
+        "from": "2.7-003",
+        "to": "3.3-011",
+        "kind": "relaciona"
       },
       {
         "from": "2.7-004",
@@ -13076,6 +14061,11 @@
         "kind": "secuencia"
       },
       {
+        "from": "2.7-005",
+        "to": "3.6-010",
+        "kind": "relaciona"
+      },
+      {
         "from": "2.7-006",
         "to": "2.7-007",
         "kind": "secuencia"
@@ -13083,27 +14073,42 @@
       {
         "from": "2.7-008",
         "to": "2.7-009",
-        "kind": "secuencia"
+        "kind": "requiere"
       },
       {
         "from": "2.7-009",
         "to": "2.7-010",
-        "kind": "secuencia"
+        "kind": "requiere"
       },
       {
         "from": "2.7-011",
         "to": "2.7-012",
-        "kind": "secuencia"
+        "kind": "requiere"
+      },
+      {
+        "from": "2.7-012",
+        "to": "3.7-012",
+        "kind": "requiere"
       },
       {
         "from": "3.1-001",
         "to": "3.1-002",
-        "kind": "secuencia"
+        "kind": "requiere"
       },
       {
         "from": "3.1-002",
         "to": "3.1-003",
-        "kind": "secuencia"
+        "kind": "requiere"
+      },
+      {
+        "from": "3.1-002",
+        "to": "3.1-011",
+        "kind": "requiere"
+      },
+      {
+        "from": "3.1-002",
+        "to": "3.1-012",
+        "kind": "requiere"
       },
       {
         "from": "3.1-003",
@@ -13113,17 +14118,22 @@
       {
         "from": "3.1-004",
         "to": "3.1-005",
-        "kind": "secuencia"
+        "kind": "requiere"
+      },
+      {
+        "from": "3.1-004",
+        "to": "3.1-008",
+        "kind": "requiere"
       },
       {
         "from": "3.1-005",
         "to": "3.1-006",
-        "kind": "secuencia"
+        "kind": "requiere"
       },
       {
         "from": "3.1-006",
         "to": "3.1-007",
-        "kind": "secuencia"
+        "kind": "requiere"
       },
       {
         "from": "3.1-007",
@@ -13151,24 +14161,39 @@
         "kind": "secuencia"
       },
       {
+        "from": "3.1-013",
+        "to": "3.7-005",
+        "kind": "requiere"
+      },
+      {
         "from": "3.2-001",
         "to": "3.2-002",
-        "kind": "secuencia"
+        "kind": "requiere"
       },
       {
         "from": "3.2-002",
         "to": "3.2-003",
-        "kind": "secuencia"
+        "kind": "requiere"
+      },
+      {
+        "from": "3.2-002",
+        "to": "3.2-004",
+        "kind": "requiere"
+      },
+      {
+        "from": "3.2-003",
+        "to": "3.2-006",
+        "kind": "requiere"
       },
       {
         "from": "3.2-003",
         "to": "3.2-007",
-        "kind": "secuencia"
+        "kind": "requiere"
       },
       {
         "from": "3.2-004",
         "to": "3.2-005",
-        "kind": "secuencia"
+        "kind": "requiere"
       },
       {
         "from": "3.2-005",
@@ -13183,7 +14208,12 @@
       {
         "from": "3.2-008",
         "to": "3.2-009",
-        "kind": "secuencia"
+        "kind": "requiere"
+      },
+      {
+        "from": "3.2-008",
+        "to": "3.2-023",
+        "kind": "requiere"
       },
       {
         "from": "3.2-010",
@@ -13191,14 +14221,39 @@
         "kind": "secuencia"
       },
       {
+        "from": "3.2-010",
+        "to": "3.2-012",
+        "kind": "requiere"
+      },
+      {
+        "from": "3.2-010",
+        "to": "3.2-016",
+        "kind": "requiere"
+      },
+      {
         "from": "3.2-011",
         "to": "3.2-012",
-        "kind": "secuencia"
+        "kind": "requiere"
+      },
+      {
+        "from": "3.2-011",
+        "to": "3.2-015",
+        "kind": "requiere"
+      },
+      {
+        "from": "3.2-011",
+        "to": "3.2-016",
+        "kind": "requiere"
       },
       {
         "from": "3.2-012",
         "to": "3.2-013",
-        "kind": "secuencia"
+        "kind": "requiere"
+      },
+      {
+        "from": "3.2-012",
+        "to": "3.7-007",
+        "kind": "requiere"
       },
       {
         "from": "3.2-013",
@@ -13213,12 +14268,22 @@
       {
         "from": "3.2-015",
         "to": "3.2-016",
-        "kind": "secuencia"
+        "kind": "requiere"
+      },
+      {
+        "from": "3.2-016",
+        "to": "3.7-008",
+        "kind": "requiere"
       },
       {
         "from": "3.2-017",
         "to": "3.2-018",
         "kind": "secuencia"
+      },
+      {
+        "from": "3.2-017",
+        "to": "3.7-006",
+        "kind": "requiere"
       },
       {
         "from": "3.2-018",
@@ -13228,7 +14293,12 @@
       {
         "from": "3.2-019",
         "to": "3.2-020",
-        "kind": "secuencia"
+        "kind": "requiere"
+      },
+      {
+        "from": "3.2-019",
+        "to": "3.5-009",
+        "kind": "requiere"
       },
       {
         "from": "3.2-020",
@@ -13243,7 +14313,17 @@
       {
         "from": "3.3-001",
         "to": "3.3-002",
-        "kind": "secuencia"
+        "kind": "requiere"
+      },
+      {
+        "from": "3.3-001",
+        "to": "3.3-005",
+        "kind": "requiere"
+      },
+      {
+        "from": "3.3-001",
+        "to": "3.3-006",
+        "kind": "requiere"
       },
       {
         "from": "3.3-002",
@@ -13251,9 +14331,24 @@
         "kind": "secuencia"
       },
       {
+        "from": "3.3-002",
+        "to": "3.3-004",
+        "kind": "requiere"
+      },
+      {
+        "from": "3.3-002",
+        "to": "3.3-009",
+        "kind": "requiere"
+      },
+      {
         "from": "3.3-003",
         "to": "3.3-004",
-        "kind": "secuencia"
+        "kind": "requiere"
+      },
+      {
+        "from": "3.3-003",
+        "to": "3.3-008",
+        "kind": "requiere"
       },
       {
         "from": "3.3-004",
@@ -13261,9 +14356,19 @@
         "kind": "secuencia"
       },
       {
+        "from": "3.3-004",
+        "to": "3.5-010",
+        "kind": "requiere"
+      },
+      {
         "from": "3.3-005",
         "to": "3.3-006",
         "kind": "secuencia"
+      },
+      {
+        "from": "3.3-005",
+        "to": "3.3-010",
+        "kind": "requiere"
       },
       {
         "from": "3.3-006",
@@ -13271,9 +14376,14 @@
         "kind": "secuencia"
       },
       {
+        "from": "3.3-006",
+        "to": "3.5-021",
+        "kind": "requiere"
+      },
+      {
         "from": "3.3-008",
         "to": "3.3-009",
-        "kind": "secuencia"
+        "kind": "requiere"
       },
       {
         "from": "3.3-009",
@@ -13281,14 +14391,54 @@
         "kind": "secuencia"
       },
       {
+        "from": "3.3-009",
+        "to": "3.6-011",
+        "kind": "requiere"
+      },
+      {
+        "from": "3.3-009",
+        "to": "3.6-012",
+        "kind": "requiere"
+      },
+      {
         "from": "3.3-011",
         "to": "3.3-012",
-        "kind": "secuencia"
+        "kind": "requiere"
+      },
+      {
+        "from": "3.3-011",
+        "to": "3.5-011",
+        "kind": "requiere"
+      },
+      {
+        "from": "3.3-011",
+        "to": "3.5-014",
+        "kind": "requiere"
       },
       {
         "from": "3.3-012",
         "to": "3.3-013",
-        "kind": "secuencia"
+        "kind": "requiere"
+      },
+      {
+        "from": "3.3-012",
+        "to": "3.5-025",
+        "kind": "recomienda"
+      },
+      {
+        "from": "3.3-012",
+        "to": "3.5-026",
+        "kind": "requiere"
+      },
+      {
+        "from": "3.3-013",
+        "to": "3.5-024",
+        "kind": "requiere"
+      },
+      {
+        "from": "3.3-013",
+        "to": "3.5-026",
+        "kind": "requiere"
       },
       {
         "from": "3.4-001",
@@ -13296,9 +14446,39 @@
         "kind": "secuencia"
       },
       {
+        "from": "3.4-001",
+        "to": "3.5-008",
+        "kind": "requiere"
+      },
+      {
+        "from": "3.4-001",
+        "to": "3.5-014",
+        "kind": "requiere"
+      },
+      {
+        "from": "3.4-002",
+        "to": "3.4-003",
+        "kind": "requiere"
+      },
+      {
+        "from": "3.4-002",
+        "to": "3.4-004",
+        "kind": "requiere"
+      },
+      {
         "from": "3.4-002",
         "to": "3.4-006",
-        "kind": "secuencia"
+        "kind": "requiere"
+      },
+      {
+        "from": "3.4-002",
+        "to": "3.4-007",
+        "kind": "requiere"
+      },
+      {
+        "from": "3.4-002",
+        "to": "3.4-008",
+        "kind": "requiere"
       },
       {
         "from": "3.4-003",
@@ -13306,9 +14486,29 @@
         "kind": "secuencia"
       },
       {
+        "from": "3.4-003",
+        "to": "3.4-012",
+        "kind": "requiere"
+      },
+      {
+        "from": "3.4-003",
+        "to": "3.5-018",
+        "kind": "requiere"
+      },
+      {
         "from": "3.4-004",
         "to": "3.4-005",
-        "kind": "secuencia"
+        "kind": "requiere"
+      },
+      {
+        "from": "3.4-004",
+        "to": "3.5-019",
+        "kind": "requiere"
+      },
+      {
+        "from": "3.4-005",
+        "to": "3.5-020",
+        "kind": "requiere"
       },
       {
         "from": "3.4-006",
@@ -13316,9 +14516,39 @@
         "kind": "secuencia"
       },
       {
+        "from": "3.4-006",
+        "to": "3.4-010",
+        "kind": "requiere"
+      },
+      {
         "from": "3.4-008",
         "to": "3.4-009",
-        "kind": "secuencia"
+        "kind": "requiere"
+      },
+      {
+        "from": "3.4-008",
+        "to": "3.4-010",
+        "kind": "requiere"
+      },
+      {
+        "from": "3.4-008",
+        "to": "3.5-013",
+        "kind": "requiere"
+      },
+      {
+        "from": "3.4-008",
+        "to": "3.5-017",
+        "kind": "requiere"
+      },
+      {
+        "from": "3.4-008",
+        "to": "3.5-018",
+        "kind": "requiere"
+      },
+      {
+        "from": "3.4-008",
+        "to": "3.5-019",
+        "kind": "requiere"
       },
       {
         "from": "3.4-009",
@@ -13326,9 +14556,19 @@
         "kind": "secuencia"
       },
       {
+        "from": "3.4-009",
+        "to": "3.5-020",
+        "kind": "requiere"
+      },
+      {
         "from": "3.4-011",
         "to": "3.4-012",
-        "kind": "secuencia"
+        "kind": "requiere"
+      },
+      {
+        "from": "3.4-011",
+        "to": "3.5-022",
+        "kind": "recomienda"
       },
       {
         "from": "3.4-012",
@@ -13343,7 +14583,22 @@
       {
         "from": "3.5-001",
         "to": "3.5-002",
-        "kind": "secuencia"
+        "kind": "requiere"
+      },
+      {
+        "from": "3.5-001",
+        "to": "3.5-005",
+        "kind": "requiere"
+      },
+      {
+        "from": "3.5-001",
+        "to": "3.5-006",
+        "kind": "requiere"
+      },
+      {
+        "from": "3.5-002",
+        "to": "3.5-003",
+        "kind": "requiere"
       },
       {
         "from": "3.5-002",
@@ -13353,7 +14608,7 @@
       {
         "from": "3.5-003",
         "to": "3.5-004",
-        "kind": "secuencia"
+        "kind": "requiere"
       },
       {
         "from": "3.5-004",
@@ -13368,22 +14623,37 @@
       {
         "from": "3.5-006",
         "to": "3.5-007",
-        "kind": "secuencia"
+        "kind": "requiere"
+      },
+      {
+        "from": "3.5-008",
+        "to": "3.5-012",
+        "kind": "requiere"
       },
       {
         "from": "3.5-008",
         "to": "3.5-015",
-        "kind": "secuencia"
+        "kind": "requiere"
+      },
+      {
+        "from": "3.5-008",
+        "to": "3.5-022",
+        "kind": "requiere"
       },
       {
         "from": "3.5-009",
         "to": "3.5-010",
-        "kind": "secuencia"
+        "kind": "requiere"
       },
       {
         "from": "3.5-010",
         "to": "3.5-011",
-        "kind": "secuencia"
+        "kind": "requiere"
+      },
+      {
+        "from": "3.5-011",
+        "to": "3.5-012",
+        "kind": "requiere"
       },
       {
         "from": "3.5-011",
@@ -13391,9 +14661,34 @@
         "kind": "secuencia"
       },
       {
+        "from": "3.5-011",
+        "to": "3.5-025",
+        "kind": "requiere"
+      },
+      {
+        "from": "3.5-011",
+        "to": "3.5-026",
+        "kind": "requiere"
+      },
+      {
+        "from": "3.5-011",
+        "to": "3.7-011",
+        "kind": "requiere"
+      },
+      {
         "from": "3.5-012",
         "to": "3.5-013",
-        "kind": "secuencia"
+        "kind": "requiere"
+      },
+      {
+        "from": "3.5-012",
+        "to": "3.5-014",
+        "kind": "requiere"
+      },
+      {
+        "from": "3.5-012",
+        "to": "3.5-024",
+        "kind": "relaciona"
       },
       {
         "from": "3.5-013",
@@ -13403,7 +14698,32 @@
       {
         "from": "3.5-014",
         "to": "3.5-016",
-        "kind": "secuencia"
+        "kind": "requiere"
+      },
+      {
+        "from": "3.5-014",
+        "to": "3.5-025",
+        "kind": "requiere"
+      },
+      {
+        "from": "3.5-014",
+        "to": "3.6-013",
+        "kind": "requiere"
+      },
+      {
+        "from": "3.5-014",
+        "to": "3.7-003",
+        "kind": "requiere"
+      },
+      {
+        "from": "3.5-015",
+        "to": "3.5-016",
+        "kind": "requiere"
+      },
+      {
+        "from": "3.5-016",
+        "to": "3.7-002",
+        "kind": "requiere"
       },
       {
         "from": "3.5-017",
@@ -13411,19 +14731,34 @@
         "kind": "secuencia"
       },
       {
+        "from": "3.5-017",
+        "to": "3.5-023",
+        "kind": "requiere"
+      },
+      {
         "from": "3.5-018",
         "to": "3.5-019",
         "kind": "secuencia"
       },
       {
+        "from": "3.5-018",
+        "to": "3.7-002",
+        "kind": "recomienda"
+      },
+      {
         "from": "3.5-019",
         "to": "3.5-022",
-        "kind": "secuencia"
+        "kind": "requiere"
       },
       {
         "from": "3.5-020",
         "to": "3.5-021",
-        "kind": "secuencia"
+        "kind": "requiere"
+      },
+      {
+        "from": "3.5-020",
+        "to": "3.7-011",
+        "kind": "requiere"
       },
       {
         "from": "3.5-021",
@@ -13431,9 +14766,14 @@
         "kind": "secuencia"
       },
       {
+        "from": "3.5-024",
+        "to": "3.5-025",
+        "kind": "requiere"
+      },
+      {
         "from": "3.5-025",
         "to": "3.5-026",
-        "kind": "secuencia"
+        "kind": "relaciona"
       },
       {
         "from": "3.6-001",
@@ -13451,6 +14791,16 @@
         "kind": "secuencia"
       },
       {
+        "from": "3.6-004",
+        "to": "3.6-006",
+        "kind": "requiere"
+      },
+      {
+        "from": "3.6-004",
+        "to": "3.6-007",
+        "kind": "requiere"
+      },
+      {
         "from": "3.6-005",
         "to": "3.6-006",
         "kind": "secuencia"
@@ -13458,17 +14808,17 @@
       {
         "from": "3.6-007",
         "to": "3.6-008",
-        "kind": "secuencia"
+        "kind": "requiere"
       },
       {
         "from": "3.6-008",
         "to": "3.6-009",
-        "kind": "secuencia"
+        "kind": "requiere"
       },
       {
         "from": "3.6-009",
         "to": "3.6-010",
-        "kind": "secuencia"
+        "kind": "requiere"
       },
       {
         "from": "3.6-011",
@@ -13478,12 +14828,27 @@
       {
         "from": "3.6-012",
         "to": "3.6-013",
-        "kind": "secuencia"
+        "kind": "requiere"
+      },
+      {
+        "from": "3.6-013",
+        "to": "3.7-004",
+        "kind": "requiere"
       },
       {
         "from": "3.7-001",
         "to": "3.7-009",
         "kind": "secuencia"
+      },
+      {
+        "from": "3.7-001",
+        "to": "3.7-010",
+        "kind": "requiere"
+      },
+      {
+        "from": "3.7-001",
+        "to": "3.7-013",
+        "kind": "requiere"
       },
       {
         "from": "3.7-002",
@@ -13494,6 +14859,11 @@
         "from": "3.7-003",
         "to": "3.7-004",
         "kind": "secuencia"
+      },
+      {
+        "from": "3.7-004",
+        "to": "3.7-005",
+        "kind": "relaciona"
       },
       {
         "from": "3.7-004",
@@ -13523,17 +14893,27 @@
       {
         "from": "4.1-001",
         "to": "4.1-002",
-        "kind": "secuencia"
+        "kind": "requiere"
+      },
+      {
+        "from": "4.1-001",
+        "to": "4.1-018",
+        "kind": "requiere"
       },
       {
         "from": "4.1-002",
         "to": "4.1-003",
-        "kind": "secuencia"
+        "kind": "requiere"
+      },
+      {
+        "from": "4.1-002",
+        "to": "4.1-007",
+        "kind": "requiere"
       },
       {
         "from": "4.1-003",
         "to": "4.1-004",
-        "kind": "secuencia"
+        "kind": "requiere"
       },
       {
         "from": "4.1-005",
@@ -13561,6 +14941,11 @@
         "kind": "secuencia"
       },
       {
+        "from": "4.1-011",
+        "to": "4.1-013",
+        "kind": "requiere"
+      },
+      {
         "from": "4.1-012",
         "to": "4.1-013",
         "kind": "secuencia"
@@ -13573,17 +14958,22 @@
       {
         "from": "4.1-015",
         "to": "4.1-016",
-        "kind": "secuencia"
+        "kind": "relaciona"
       },
       {
         "from": "4.1-016",
         "to": "4.1-017",
-        "kind": "secuencia"
+        "kind": "requiere"
       },
       {
         "from": "4.1-018",
         "to": "4.1-019",
         "kind": "secuencia"
+      },
+      {
+        "from": "4.1-019",
+        "to": "2.7-001",
+        "kind": "relaciona"
       },
       {
         "from": "4.1-019",
@@ -13598,7 +14988,7 @@
       {
         "from": "4.1-021",
         "to": "4.1-022",
-        "kind": "secuencia"
+        "kind": "relaciona"
       }
     ],
     "lessons": [

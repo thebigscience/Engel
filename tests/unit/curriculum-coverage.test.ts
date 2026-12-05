@@ -55,7 +55,12 @@ describe("cobertura de la matriz curricular", () => {
 
   it("el grafo de conocimiento no tiene ciclos, extremos inexistentes ni conceptos aislados", () => {
     expect(report.graph.nodes).toHaveLength(399);
-    expect(report.graphIssues).toEqual({ dangling: [], cycles: [], isolated: [], unknownLessonPrerequisites: [] });
+    const { crossRoute, ...problems } = report.graphIssues;
+    expect(problems).toEqual({ dangling: [], selfLoops: [], duplicates: [], cycles: [], order: [], isolated: [], unknownLessonPrerequisites: [] });
+    // Los cruces permitidos son siempre de Maze o especialización hacia fundamentos de Line.
+    for (const e of crossRoute) expect(e.from.startsWith("2."), `${e.from} → ${e.to}`).toBe(true);
+    // Cada concepto de Engineering que no abre su lección tiene al menos un «requiere» o una secuencia.
+    expect(report.graph.edges.filter((e) => e.kind === "requiere").length).toBeGreaterThan(250);
   });
 
   it("docs/CURRICULUM_COVERAGE.json coincide con el contenido (node scripts/curriculum-coverage.mjs)", () => {

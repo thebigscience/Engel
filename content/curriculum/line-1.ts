@@ -3,7 +3,7 @@
  * Cada unidad cuantitativa muestra su fórmula con variables, unidades y validez.
  */
 import type { CurriculumLessonSpec } from "@/lib/curriculum/units";
-import { diagram, formula, lab, mc, na, NA_CODE_CONCEPT, NA_EXPERIMENT_DEF, num, sorter, task, worked } from "./author";
+import { diagram, formula, lab, mc, na, NA_CODE_CONCEPT, NA_EXPERIMENT_DEF, num, sorter, task } from "./author";
 
 const REF = { label: "Matriz curricular The Big Science, sección 2.1" };
 const BASE = { track: "engineering" as const, pathway: "line" as const, practice: "virtual-y-fisica" as const };
@@ -242,17 +242,6 @@ export const LINE_1: CurriculumLessonSpec[] = [
           "Con la misma fuerza neta, un robot más pesado acelera menos.",
           ["Masa constante.", "Velocidades muy inferiores a la de la luz (mecánica clásica)."],
           ["a = F_neta / m"],
-        ),
-        worked: worked(
-          "Aceleración de un robot",
-          "Un robot de 0.8 kg recibe 1.0 N de las ruedas y pierde 0.4 N por resistencias.",
-          ["m = 0.8 kg", "F = 1.0 N", "resistencias = 0.4 N"],
-          [
-            ["Fuerza neta", "F_neta = 1.0 − 0.4 = 0.6 N", "Las resistencias se oponen al movimiento."],
-            ["Aceleración", "a = 0.6 / 0.8 = 0.75 m/s²"],
-          ],
-          "a = 0.75 m/s²",
-          "Unidades: N/kg = m/s².",
         ),
         example: "En hielo, el robot gira sus ruedas sin avanzar: no hay reacción suficiente del piso.",
         sim: lab("push-force", { show: ["F", "m", "mu"], text: "Cambia la fuerza, la masa y la fricción; mira la fuerza neta y la aceleración." }),

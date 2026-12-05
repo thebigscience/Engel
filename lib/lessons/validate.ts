@@ -8,6 +8,7 @@ import { GLOSSARY, termRefs } from "@/content/glossary";
 import { isIllustrationId } from "@/content/illustrations";
 import { ROUTES } from "@/content/routes";
 import { withinRel } from "./grading";
+import { workedMissingParts } from "./types";
 import {
   diffSolutions,
   dividerSolutions,
@@ -229,6 +230,19 @@ export function validateLesson(lesson: LessonDefinition, knownLessonIds: Readonl
           if (block.variables.length === 0) err(where, "fórmula sin variables definidas");
           if (block.validity.length === 0) err(where, "fórmula sin condiciones de validez");
           break;
+        case "connections":
+          for (const c of block.items) {
+            if (!knownLessonIds.has(c.lesson)) err(where, `conexión hacia una lección inexistente: ${c.lesson}`);
+            if (c.sameLesson && c.lesson !== lesson.id) err(where, `conexión marcada como de esta lección pero apunta a ${c.lesson}`);
+          }
+          break;
+        case "worked-example": {
+          // Engineering exige las 13 partes; Kids no usa ejemplos resueltos formales.
+          const missing = workedMissingParts(block);
+          if (lesson.track === "engineering" && missing.length) err(where, `ejemplo resuelto incompleto, falta: ${missing.join(", ")}`);
+          if (block.steps.length < 2) err(where, "ejemplo resuelto con menos de dos pasos de desarrollo");
+          break;
+        }
         case "code": {
           const lineCount = block.source.split("\n").length;
           for (const l of block.lines) if (l.line < 1 || l.line > lineCount) err(where, `explicación de línea inexistente: ${l.line}`);

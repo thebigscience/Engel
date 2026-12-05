@@ -5,7 +5,7 @@
  * Las reglas de la zona de evacuación cambian cada temporada: se remite a las reglas oficiales vigentes.
  */
 import type { CurriculumLessonSpec } from "@/lib/curriculum/units";
-import { code, formula, lab, mc, NA_CODE_CONCEPT, NA_EXPERIMENT_DEF, num, order, task, worked } from "./author";
+import { code, formula, lab, mc, NA_CODE_CONCEPT, NA_EXPERIMENT_DEF, num, order, task } from "./author";
 
 const REF = { label: "Matriz curricular The Big Science, sección 2.7" };
 const RULES_REF = { label: "Reglas oficiales vigentes de RoboCupJunior Rescue Line (consultar la edición del año)" };
@@ -116,17 +116,6 @@ export const LINE_7: CurriculumLessonSpec[] = [
         q: "Si el robot ve la línea y a la vez un obstáculo, ¿qué hace primero?",
         explain: ["Los comportamientos compiten: seguir la línea, evadir, rescatar, evitar caídas.", "Una jerarquía de prioridades decide: la seguridad gana a todo lo demás."],
         science: "En una arquitectura por prioridades (subsunción), un comportamiento de mayor nivel inhibe a los de menor nivel mientras está activo. El comportamiento de seguridad debe activarse con margen suficiente para frenar.",
-        worked: worked(
-          "Distancia de frenado",
-          "Robot a 40 cm/s, sensor a 10 Hz, desaceleración de 150 cm/s².",
-          ["v = 40 cm/s", "periodo de lectura 0.1 s", "a = 150 cm/s²"],
-          [
-            ["Avance hasta la siguiente lectura", "40 · 0.1 = 4 cm", "El obstáculo puede aparecer justo después de una lectura."],
-            ["Distancia de frenado", "v²/(2a) = 1600/300 ≈ 5.3 cm", "Movimiento uniformemente desacelerado."],
-            ["Umbral mínimo", "4 + 5.3 ≈ 9.3 cm", "Un umbral de 8 cm no alcanza."],
-          ],
-          "El comportamiento de paro debe activarse a más de 9.3 cm.",
-        ),
         example: "Con umbral de 8 cm el robot choca; con 15 cm se detiene con 5.7 cm de margen.",
         sim: lab("obstacle-stop", { show: ["v", "thr", "rate", "dec"], text: "Ajusta la velocidad, el umbral y la frecuencia de lectura; observa si el paro de seguridad llega a tiempo." }),
         experiment: NA_EXPERIMENT_DEF,

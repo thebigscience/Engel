@@ -762,7 +762,7 @@ button:disabled {
   border-bottom: 1px solid var(--border);
 }
 
-.conceptHead h3 {
+.conceptHead :is(h3, h4) {
   margin: 0;
   font-size: 1.25rem;
 }
@@ -897,7 +897,7 @@ button:disabled {
   gap: var(--space-4);
 }
 
-.formulaNotes h4 {
+.formulaNotes :is(h4, h5) {
   margin: 0 0 var(--space-1);
   font-size: 0.9375rem;
   color: var(--text-2);
@@ -971,6 +971,192 @@ button:disabled {
   padding: var(--space-3) var(--space-4);
   border-radius: var(--radius-md);
   background: var(--success-soft);
+}
+
+.exProblem {
+  font-size: 1.0625rem;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.exContext {
+  color: var(--text-2);
+}
+
+.exFrame {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: var(--space-3) var(--space-5);
+  padding: var(--space-3) 0;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+.exFrame :is(h4, h5),
+.exAfter dt {
+  margin: 0 0 var(--space-1);
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: var(--text-2);
+}
+
+.exFrame ul {
+  margin: 0;
+  padding-left: 1.1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.exFrame .math {
+  white-space: normal;
+}
+
+.exPlan {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.exAfter {
+  display: grid;
+  gap: var(--space-3);
+  margin: 0;
+}
+
+.exAfter dd {
+  margin: 0;
+}
+
+.exVariation {
+  padding: var(--space-3) var(--space-4);
+  border: 1px dashed var(--border-strong);
+  border-radius: var(--radius-md);
+}
+
+.exVariation summary {
+  cursor: pointer;
+}
+
+.exVariation[open] summary {
+  margin-bottom: var(--space-2);
+}
+
+.exVariationLabel {
+  font-weight: 700;
+}
+
+/* Anatomía del paso de Engineering (ConceptRenderer) */
+.conceptParts {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-7);
+}
+
+.partNav ol {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: part;
+}
+
+.partNav li {
+  counter-increment: part;
+}
+
+.partNav a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 0 var(--space-3);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  color: var(--text);
+  font-size: 0.9375rem;
+  text-decoration: none;
+}
+
+.partNav a::before {
+  content: counter(part);
+  font-variant-numeric: tabular-nums;
+  color: var(--text-3);
+  font-size: 0.8125rem;
+}
+
+.partNav a:hover {
+  border-color: var(--border-strong);
+  background: var(--surface-2);
+}
+
+.part {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  scroll-margin-top: 96px;
+}
+
+.partTitle {
+  margin: 0;
+  padding-bottom: var(--space-2);
+  border-bottom: 1px solid var(--border);
+  font-size: 1.0625rem;
+  font-weight: 700;
+  color: var(--text-2);
+}
+
+/* Conexiones del concepto */
+.connections {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-4) var(--space-5);
+  border-left: 3px solid var(--border-strong);
+  background: var(--surface-2);
+  border-radius: 0 var(--radius-md) var(--radius-md) 0;
+}
+
+.connGroups {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: var(--space-3) var(--space-5);
+}
+
+.connGroup :is(h4, h5) {
+  margin: 0 0 var(--space-1);
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: var(--text-2);
+}
+
+.connGroup ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.connGroup[data-kind="requiere"] :is(h4, h5) {
+  color: var(--text);
+}
+
+.connConcept {
+  font-weight: 600;
+}
+
+.connWhere {
+  color: var(--text-2);
+  font-size: 0.9375rem;
+}
+
+a.connWhere {
+  color: var(--link, var(--action));
+  text-underline-offset: 2px;
 }
 
 /* Código */

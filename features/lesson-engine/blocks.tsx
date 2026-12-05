@@ -1,6 +1,7 @@
 "use client";
 
-import { useId, useState, type FormEvent, type ReactNode } from "react";
+import Link from "next/link";
+import { createContext, useContext, useId, useState, type FormEvent, type ReactNode } from "react";
 import { GLOSSARY, parseRich } from "@/content/glossary";
 import {
   gradeChoice,
@@ -16,6 +17,7 @@ import type {
   Block,
   CalloutBlock,
   CodeBlock,
+  ConnectionsBlock,
   ComponentCardsBlock,
   ConceptBlock,
   FormulaBlock,
@@ -41,6 +43,28 @@ import { InteractiveHost } from "./interactives";
 import { CheckGlyph, AlertGlyph, InfoGlyph, FeedbackLine, type Tone } from "./feedback";
 import { useRuntime } from "./runtime";
 import styles from "./engine.module.css";
+
+/**
+ * Nivel de los títulos de bloque. En un paso simple los bloques cuelgan del título del paso
+ * (h2) y usan h3; dentro del ConceptRenderer cuelgan de una parte (h3) y bajan a h4.
+ */
+export const BlockHeadingLevel = createContext<3 | 4>(3);
+
+function BlockTitle({ id, className, children }: { id: string; className?: string; children: ReactNode }) {
+  const level = useContext(BlockHeadingLevel);
+  const Tag = level === 4 ? "h4" : "h3";
+  return (
+    <Tag id={id} className={className}>
+      {children}
+    </Tag>
+  );
+}
+
+function SubTitle({ className, children }: { className?: string; children: ReactNode }) {
+  const level = useContext(BlockHeadingLevel);
+  const Tag = level === 4 ? "h5" : "h4";
+  return <Tag className={className}>{children}</Tag>;
+}
 
 // ---------------------------------------------------------------------------
 // Piezas comunes
@@ -221,7 +245,7 @@ function ConceptView({ block }: { block: ConceptBlock }) {
   return (
     <section className={styles.concept} aria-labelledby={`${block.id}-t`}>
       <header className={styles.conceptHead}>
-        <h3 id={`${block.id}-t`}>{block.term}</h3>
+        <BlockTitle id={`${block.id}-t`}>{block.term}</BlockTitle>
         {block.symbol || block.unit ? (
           <p className={styles.conceptMeta}>
             {block.symbol ? (
@@ -254,9 +278,9 @@ function ConceptView({ block }: { block: ConceptBlock }) {
 function FormulaView({ block }: { block: FormulaBlock }) {
   return (
     <section className={styles.formula} aria-labelledby={`${block.id}-t`}>
-      <h3 id={`${block.id}-t`} className={styles.blockTitle}>
+      <BlockTitle id={`${block.id}-t`} className={styles.blockTitle}>
         {block.name}
-      </h3>
+      </BlockTitle>
       <p className={styles.formulaMain}>
         <span className={styles.math}>{block.expression}</span>
       </p>
@@ -293,15 +317,15 @@ function FormulaView({ block }: { block: FormulaBlock }) {
       </table>
       <div className={styles.formulaNotes}>
         <div>
-          <h4>De dónde surge</h4>
+          <SubTitle>De dónde surge</SubTitle>
           <p>{block.origin}</p>
         </div>
         <div>
-          <h4>Interpretación física</h4>
+          <SubTitle>Interpretación física</SubTitle>
           <p>{block.interpretation}</p>
         </div>
         <div>
-          <h4>Cuándo es válida</h4>
+          <SubTitle>Cuándo es válida</SubTitle>
           <ul>
             {block.validity.map((v) => (
               <li key={v}>{v}</li>
@@ -314,21 +338,61 @@ function FormulaView({ block }: { block: FormulaBlock }) {
 }
 
 function WorkedExampleView({ block }: { block: WorkedExampleBlock }) {
+  const after: [string, string | undefined][] = [
+    ["Verificación", block.check],
+    ["Qué significa para el robot", block.meaning],
+    ["Error común", block.pitfall],
+  ];
   return (
     <section className={styles.example} aria-labelledby={`${block.id}-t`}>
-      <h3 id={`${block.id}-t`} className={styles.blockTitle}>
-        {block.title}
-      </h3>
-      <p>{block.context}</p>
-      <p className={styles.given}>
-        <span className={styles.givenLabel}>Datos</span>
-        {block.given.map((g) => (
-          <span key={g} className={styles.math}>
-            {g}
-          </span>
-        ))}
-      </p>
-      <ol className={styles.exampleSteps}>
+      <BlockTitle id={`${block.id}-t`} className={styles.blockTitle}>
+        Ejemplo resuelto: {block.title}
+      </BlockTitle>
+      {block.problem ? <p className={styles.exProblem}>{block.problem}</p> : null}
+      <p className={styles.exContext}>{block.context}</p>
+      <div className={styles.exFrame}>
+        <div>
+          <SubTitle>Datos</SubTitle>
+          <ul>
+            {block.given.map((g) => (
+              <li key={g} className={styles.math}>
+                {g}
+              </li>
+            ))}
+          </ul>
+        </div>
+        {block.unknown ? (
+          <div>
+            <SubTitle>Se busca</SubTitle>
+            <p>{block.unknown}</p>
+          </div>
+        ) : null}
+        {block.assumptions?.length ? (
+          <div>
+            <SubTitle>Supuestos</SubTitle>
+            <ul>
+              {block.assumptions.map((a) => (
+                <li key={a}>{a}</li>
+              ))}
+            </ul>
+          </div>
+        ) : null}
+      </div>
+      {block.principle || block.plan ? (
+        <div className={styles.exPlan}>
+          {block.principle ? (
+            <p>
+              <strong>Modelo.</strong> {block.principle}
+            </p>
+          ) : null}
+          {block.plan ? (
+            <p>
+              <strong>Estrategia.</strong> {block.plan}
+            </p>
+          ) : null}
+        </div>
+      ) : null}
+      <ol className={styles.exampleSteps} aria-label="Desarrollo">
         {block.steps.map((s) => (
           <li key={s.label}>
             <span className={styles.stepLabel}>{s.label}</span>
@@ -340,7 +404,85 @@ function WorkedExampleView({ block }: { block: WorkedExampleBlock }) {
       <p className={styles.result}>
         <strong>Resultado:</strong> {block.result}
       </p>
-      {block.check ? <p className={styles.muted}>{block.check}</p> : null}
+      {after.some(([, v]) => v) ? (
+        <dl className={styles.exAfter}>
+          {after
+            .filter((r): r is [string, string] => Boolean(r[1]))
+            .map(([k, v]) => (
+              <div key={k}>
+                <dt>{k}</dt>
+                <dd>{v}</dd>
+              </div>
+            ))}
+        </dl>
+      ) : null}
+      {block.variation ? (
+        <details className={styles.exVariation}>
+          <summary>
+            <span className={styles.exVariationLabel}>Ahora tú:</span> {block.variation.prompt}
+          </summary>
+          <p>{block.variation.answer}</p>
+        </details>
+      ) : null}
+    </section>
+  );
+}
+
+const CONNECTION_GROUPS: { kind: ConnectionsBlock["items"][number]["kind"]; title: string }[] = [
+  { kind: "requiere", title: "Antes necesitas" },
+  { kind: "recomienda", title: "Conviene repasar" },
+  { kind: "habilita", title: "Lo usarás en" },
+  { kind: "relaciona", title: "Relacionado" },
+];
+
+const PATHWAY_NAME: Record<ConnectionsBlock["items"][number]["pathway"], string> = {
+  kids: "RoboLine Kids",
+  line: "Rescue Line",
+  maze: "Rescue Maze",
+  spec: "Especializaciones",
+};
+
+function ConnectionsView({ block }: { block: ConnectionsBlock }) {
+  // Dentro de la parte «Conexiones» del ConceptRenderer el título de la parte ya nombra el bloque:
+  // no se repite, y los grupos quedan un nivel por debajo de ese título.
+  const nested = useContext(BlockHeadingLevel) === 4;
+  const groups = (
+    <BlockHeadingLevel.Provider value={3}>
+      <div className={styles.connGroups}>
+        {CONNECTION_GROUPS.map(({ kind, title }) => {
+          const items = block.items.filter((i) => i.kind === kind);
+          if (!items.length) return null;
+          return (
+            <div key={kind} className={styles.connGroup} data-kind={kind}>
+              <SubTitle>{title}</SubTitle>
+              <ul>
+                {items.map((i) => (
+                  <li key={i.concept}>
+                    <span className={styles.connConcept}>{i.label}</span>{" "}
+                    {i.sameLesson ? (
+                      <span className={styles.connWhere}>en esta lección</span>
+                    ) : (
+                      <Link className={styles.connWhere} href={`/lecciones/${i.lesson}`} prefetch={false}>
+                        {i.lessonTitle}
+                        {i.otherRoute ? ` (${PATHWAY_NAME[i.pathway]})` : ""}
+                      </Link>
+                    )}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          );
+        })}
+      </div>
+    </BlockHeadingLevel.Provider>
+  );
+  if (nested) return <div className={styles.connections}>{groups}</div>;
+  return (
+    <section className={styles.connections} aria-labelledby={`${block.id}-t`}>
+      <BlockTitle id={`${block.id}-t`} className={styles.blockTitle}>
+        Conexiones de este concepto
+      </BlockTitle>
+      {groups}
     </section>
   );
 }
@@ -367,9 +509,9 @@ function CodeView({ block }: { block: CodeBlock }) {
   const explanation = block.lines.find((l) => l.line === active);
   return (
     <section className={styles.code} aria-labelledby={`${block.id}-t`}>
-      <h3 id={`${block.id}-t`} className={styles.blockTitle}>
+      <BlockTitle id={`${block.id}-t`} className={styles.blockTitle}>
         {block.title}
-      </h3>
+      </BlockTitle>
       <p>
         <strong>Propósito:</strong> {block.purpose}
       </p>
@@ -428,7 +570,7 @@ function CodeView({ block }: { block: CodeBlock }) {
       ) : null}
       {block.pitfalls?.length ? (
         <div>
-          <h4 className={styles.h4}>Errores frecuentes</h4>
+          <SubTitle className={styles.h4}>Errores frecuentes</SubTitle>
           <ul className={styles.plainList}>
             {block.pitfalls.map((p) => (
               <li key={p}>{p}</li>
@@ -486,9 +628,9 @@ function RobotLinkView({ block }: { block: RobotLinkBlock }) {
         </div>
       ) : null}
       <div>
-        <h3 id={`${block.id}-t`} className={styles.blockTitle}>
+        <BlockTitle id={`${block.id}-t`} className={styles.blockTitle}>
           {block.title}
-        </h3>
+        </BlockTitle>
         <p>
           <RichText text={block.body} />
         </p>
@@ -912,6 +1054,8 @@ export function BlockView({ block }: { block: Block }) {
       return <FormulaView block={block} />;
     case "worked-example":
       return <WorkedExampleView block={block} />;
+    case "connections":
+      return <ConnectionsView block={block} />;
     case "code":
       return <CodeView block={block} />;
     case "component-cards":

@@ -4,7 +4,7 @@
  * corregir su posición y lidiar con sensores ruidosos. SLAM y Kalman se presentan como contenido avanzado.
  */
 import type { CurriculumLessonSpec } from "@/lib/curriculum/units";
-import { code, formula, lab, mc, na, NA_CODE_CONCEPT, NA_EXPERIMENT_DEF, num, order, task, worked } from "./author";
+import { code, formula, lab, mc, na, NA_CODE_CONCEPT, NA_EXPERIMENT_DEF, num, order, task } from "./author";
 
 const REF = { label: "Matriz curricular The Big Science, sección 3.5" };
 const PR = { label: "S. Thrun, W. Burgard, D. Fox, Probabilistic Robotics" };
@@ -242,17 +242,6 @@ export const MAZE_5: CurriculumLessonSpec[] = [
         q: "¿Cómo se asegura el robot de avanzar exactamente una baldosa?",
         explain: ["Navegar por celdas divide el laberinto en baldosas y mueve al robot de centro a centro.", "Cada avance usa los encoders para recorrer una baldosa y las paredes para corregir."],
         science: "Pulsos por baldosa = L / (mm por pulso). Al llegar al centro, el robot puede corregir su posición midiendo la distancia a la pared frontal.",
-        worked: worked(
-          "Pulsos para una baldosa",
-          "Baldosa hipotética de 30 cm, rueda de 42 mm y 360 pulsos por vuelta de rueda. Confirma la medida de la baldosa en las reglas vigentes.",
-          ["L = 300 mm", "π·d = 131.9 mm", "360 pulsos por vuelta"],
-          [
-            ["Distancia por pulso", "131.9 / 360 ≈ 0.366 mm", "Una vuelta recorre π·d."],
-            ["Pulsos por baldosa", "300 / 0.366 ≈ 818", "Distancia entre resolución."],
-          ],
-          "Unos 818 pulsos por baldosa.",
-          "Calibra con un recorrido real: el deslizamiento cambia el número.",
-        ),
         example: "Con ruedas más pequeñas, una baldosa necesita más pulsos.",
         sim: lab("encoder-ticks", { params: { dist: 30 }, show: ["cpr", "ratio", "d", "dist"], text: "Cambia la rueda y el encoder; observa los pulsos necesarios para recorrer una baldosa." }),
         experiment: NA_EXPERIMENT_DEF,

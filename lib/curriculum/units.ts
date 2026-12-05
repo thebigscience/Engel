@@ -17,6 +17,7 @@
 import type {
   Block,
   CodeBlock,
+  ConnectionsBlock,
   FormulaBlock,
   InteractiveBlock,
   InteractiveId,
@@ -118,8 +119,7 @@ export interface ConceptUnit {
   physical: string | NA;
   /** 12. Implementación mediante código. */
   code: Omit<CodeBlock, "kind" | "id"> | NA;
-  /** 13. Conexiones explícitas (ids de la matriz). Se completan con el orden de la ruta. */
-  links?: { before?: string[]; after?: string[] };
+  /* 13. Conexiones: se escriben en content/curriculum/prerequisites.ts (grafo tipado). */
   /** Aviso de seguridad cuando la práctica física tiene riesgo. */
   safety?: string;
 }
@@ -233,17 +233,15 @@ function linkNames(ids: readonly string[]): string {
   return ids.map((i) => getConcept(i)?.concepto ?? i).join(", ");
 }
 
-/** Conexiones efectivas: las explícitas más el concepto anterior y el siguiente de la lección. */
+/** Secuencia dentro de la lección: el concepto anterior y el siguiente. */
 export function effectiveLinks(spec: CurriculumLessonSpec, index: number): { before: string[]; after: string[] } {
-  const unit = spec.units[index]!;
-  const before = new Set(unit.links?.before ?? []);
-  const after = new Set(unit.links?.after ?? []);
   const prev = spec.units[index - 1];
   const next = spec.units[index + 1];
-  if (prev) before.add(prev.id);
-  if (next) after.add(next.id);
-  return { before: [...before], after: [...after] };
+  return { before: prev ? [prev.id] : [], after: next ? [next.id] : [] };
 }
+
+/** Conexiones tipadas de un concepto (las resuelve content/curriculum con el grafo). */
+export type ConnectionResolver = (conceptId: string) => ConnectionsBlock["items"];
 
 /** Escena de la pantalla «Descubre»: según lo que el niño manipula (circuito, bloques, experimento…). */
 function discoverScene(unit: ConceptUnit): string {
@@ -300,7 +298,7 @@ function kidsSteps(spec: CurriculumLessonSpec, unit: ConceptUnit, index: number,
   ];
 }
 
-function engineeringStep(spec: CurriculumLessonSpec, unit: ConceptUnit, index: number): LessonStep {
+function engineeringStep(spec: CurriculumLessonSpec, unit: ConceptUnit, index: number, connect?: ConnectionResolver): LessonStep {
   const s = slug(unit.id);
   const matrix = getConcept(unit.id);
   const links = effectiveLinks(spec, index);
@@ -315,7 +313,7 @@ function engineeringStep(spec: CurriculumLessonSpec, unit: ConceptUnit, index: n
       how: unit.science,
       where: unit.example,
       example: unit.explain.slice(1).join(" ") || unit.example,
-      ...(links.before.length ? { connects: `Se apoya en: ${linkNames(links.before)}.` } : {}),
+      ...(links.before.length ? { connects: `En esta lección viene después de: ${linkNames(links.before)}.` } : {}),
     },
   ];
   if (unit.visual) {
@@ -340,13 +338,13 @@ function engineeringStep(spec: CurriculumLessonSpec, unit: ConceptUnit, index: n
   if (unit.safety) blocks.push({ kind: "callout", id: `${s}-safety`, tone: "safety", title: "Seguridad", body: unit.safety });
   if (!isNA(unit.physical)) blocks.push({ kind: "callout", id: `${s}-physical`, tone: "fact", title: "Implementación física", body: unit.physical });
   if (!isNA(unit.code)) blocks.push({ kind: "code", id: `${s}-code`, ...unit.code });
-  if (links.after.length) {
-    blocks.push({ kind: "text", id: `${s}-links`, body: [`Después usarás esto en: ${linkNames(links.after)}.`] });
-  }
+  const items = connect?.(unit.id) ?? [];
+  if (items.length) blocks.push({ kind: "connections", id: `${s}-links`, items });
+  else if (links.after.length) blocks.push({ kind: "text", id: `${s}-links`, body: [`Después usarás esto en: ${linkNames(links.after)}.`] });
   return { id: `${s}-paso`, title: matrix?.concepto ?? conceptName(unit), label: conceptName(unit), concept: unit.id, blocks };
 }
 
-export function compileLesson(spec: CurriculumLessonSpec): LessonDefinition {
+export function compileLesson(spec: CurriculumLessonSpec, connect?: ConnectionResolver): LessonDefinition {
   const kids = spec.track === "kids";
   const steps: LessonStep[] = [];
   if (kids) {
@@ -360,7 +358,7 @@ export function compileLesson(spec: CurriculumLessonSpec): LessonDefinition {
     });
     spec.units.forEach((u, i) => steps.push(...kidsSteps(spec, u, i, i === spec.units.length - 1)));
   } else {
-    spec.units.forEach((u, i) => steps.push(engineeringStep(spec, u, i)));
+    spec.units.forEach((u, i) => steps.push(engineeringStep(spec, u, i, connect)));
   }
   const section = sectionOf(spec.units[0]?.id ?? "")?.code ?? "";
   return {
