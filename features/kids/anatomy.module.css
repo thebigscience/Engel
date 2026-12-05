@@ -1,0 +1,70 @@
+/* Dibujos de anatomía de componentes (features/kids/anatomy.tsx). */
+.svg {
+  width: 100%;
+  max-width: 520px;
+  height: auto;
+  display: block;
+  margin-inline: auto;
+}
+
+.part {
+  transition: opacity 180ms ease;
+}
+
+.part[data-state="off"] {
+  opacity: 0.28;
+}
+
+.part[data-state="on"] {
+  filter: drop-shadow(0 0 6px color-mix(in srgb, var(--k-sun) 85%, transparent));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .part {
+    transition: none;
+  }
+}
+
+:global([data-motion="reduce"]) .part {
+  transition: none;
+}
+
+.body { fill: var(--k-metal); stroke: var(--k-ink); stroke-width: 2; }
+.dark { fill: var(--k-ink); }
+.light { fill: var(--k-paper); }
+.battery { fill: var(--k-mechanics); stroke: var(--k-ink); stroke-width: 2; }
+.pcb { fill: var(--k-pcb); stroke: var(--k-ink); stroke-width: 2; }
+.pcbBoard { fill: color-mix(in srgb, var(--k-robots) 78%, var(--k-ink)); stroke: var(--k-ink); stroke-width: 2; }
+.chip { fill: #1f2937; stroke: var(--k-ink); stroke-width: 1.5; }
+.pins { fill: var(--k-ink); }
+.tire { fill: #2b2f38; stroke: var(--k-ink); stroke-width: 2; }
+.hub { fill: var(--k-sun); }
+.motor { fill: var(--k-sun); stroke: var(--k-ink); stroke-width: 2; }
+.shell { fill: var(--k-metal); stroke: var(--k-ink); stroke-width: 2.5; }
+.magnetN { fill: #d94a3d; stroke: var(--k-ink); stroke-width: 2; }
+.magnetS { fill: var(--k-robots); stroke: var(--k-ink); stroke-width: 2; }
+.mark { font: 700 18px var(--font-kids-display, sans-serif); fill: #fff; text-anchor: middle; }
+.copper { fill: var(--k-copper); stroke: var(--k-ink); stroke-width: 2; }
+.wire { stroke: color-mix(in srgb, var(--k-copper) 60%, var(--k-ink)); stroke-width: 2; }
+.gap { stroke: var(--k-ink); stroke-width: 2; }
+.lead { stroke: var(--k-ink); stroke-width: 3; stroke-linecap: round; fill: none; }
+.metal { fill: #b9c3cf; stroke: var(--k-ink); stroke-width: 1.5; }
+.lens { fill: color-mix(in srgb, #e5484d 45%, transparent); stroke: var(--k-ink); stroke-width: 2; }
+.chipLit { fill: var(--k-sun); }
+.flat { stroke: var(--k-ink); stroke-width: 4; }
+.small { font: 700 16px var(--font-kids-display, sans-serif); fill: var(--k-ink); }
+.board { fill: #f4f1ea; stroke: var(--k-ink); stroke-width: 2; }
+.railPos { stroke: #d94a3d; stroke-width: 2; }
+.railNeg { stroke: var(--k-robots); stroke-width: 2; }
+.hole { fill: #5b6476; }
+.strip { fill: color-mix(in srgb, var(--k-sun) 30%, transparent); }
+.channel { fill: #d8d2c3; }
+.header { fill: #20252e; stroke: var(--k-ink); stroke-width: 1.5; }
+.pinHole { fill: #b9c3cf; }
+.button { fill: #d94a3d; }
+.tag { font: 700 18px var(--font-kids-display, sans-serif); fill: #fff; }
+.irEmitter { fill: #5a8dee; stroke: var(--k-ink); stroke-width: 2; }
+.irReceiver { fill: #2b2f38; stroke: var(--k-ink); stroke-width: 2; }
+.beam { stroke: color-mix(in srgb, var(--k-sensors) 75%, transparent); stroke-width: 3; stroke-dasharray: 6 5; fill: none; }
+.beamBack { stroke: color-mix(in srgb, var(--k-sensors) 45%, transparent); stroke-width: 3; stroke-dasharray: 6 5; fill: none; }
+.floor { fill: #f4f1ea; stroke: var(--k-ink); stroke-width: 1.5; }

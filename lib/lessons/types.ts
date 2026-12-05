@@ -294,6 +294,31 @@ export interface MatchingBlock extends Assessed {
   feedback: Feedback;
 }
 
+/**
+ * Clasificar (Kids): cada elemento va en una de varias categorías. Se responde eligiendo la
+ * categoría de cada elemento con botones, sin arrastrar (alternativa accesible).
+ */
+export interface SortBlock extends Assessed {
+  kind: "sort";
+  id: string;
+  prompt: string;
+  bins: { id: string; label: string }[];
+  items: { id: string; label: string; bin: string }[];
+  feedback: Feedback;
+}
+
+/**
+ * Anatomía de un componente: dibujo de la pieza con sus partes. Tocar una parte la resalta en
+ * el dibujo y dice qué hace. Los dibujos viven en features/kids/anatomy.tsx.
+ */
+export interface AnatomyBlock {
+  kind: "anatomy";
+  id: string;
+  component: string;
+  prompt: string;
+  parts: { id: string; label: string; does: string }[];
+}
+
 export interface NumericBlock extends Assessed {
   kind: "numeric";
   id: string;
@@ -352,13 +377,15 @@ export type Block =
   | PredictionBlock
   | OrderingBlock
   | MatchingBlock
+  | SortBlock
+  | AnatomyBlock
   | NumericBlock
   | OpenResponseBlock
   | InteractiveBlock;
 
 export type BlockKind = Block["kind"];
 
-export const GRADED_KINDS = ["multiple-choice", "ordering", "matching", "numeric", "interactive"] as const;
+export const GRADED_KINDS = ["multiple-choice", "ordering", "matching", "sort", "numeric", "interactive"] as const;
 export type GradedBlock = Extract<Block, { kind: (typeof GRADED_KINDS)[number] }>;
 
 export function isGraded(block: Block): block is GradedBlock {

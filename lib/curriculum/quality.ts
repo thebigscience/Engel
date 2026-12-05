@@ -166,7 +166,7 @@ export function qualityMatrix(ev: QualityEvidence): ConceptQuality[] {
     const lesson = lessons.get(spec.id);
     const human = (reviews.get(c.id) ?? []).filter((r) => r.role !== "coach");
     const coach = (reviews.get(c.id) ?? []).filter((r) => r.role === "coach" && r.verdict === "aprobado");
-    const graded = steps.flatMap((s) => s.blocks).filter((b) => ["multiple-choice", "numeric", "ordering", "matching", "interactive"].includes(b.kind)).length;
+    const graded = steps.flatMap((s) => s.blocks).filter((b) => ["multiple-choice", "numeric", "ordering", "matching", "sort", "interactive"].includes(b.kind)).length;
 
     const states: Record<QualityStateKey, StateResult> = {
       registrado: ok(`Sección ${row.section} de la matriz curricular.`),

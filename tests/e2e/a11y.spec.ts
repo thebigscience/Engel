@@ -1,6 +1,7 @@
 import { readFileSync, writeFileSync } from "node:fs";
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
+import { evidence } from "./evidence";
 
 /**
  * Revisión automática de accesibilidad con axe-core (WCAG 2.0/2.1 A y AA).
@@ -85,6 +86,21 @@ test("con movimiento reducido las animaciones desaparecen o duran prácticamente
   }
   // La prueba no es vacía: sin la preferencia sí hay animaciones (p. ej. la entrada de la mascota).
   expect(withMotion).toBeGreaterThan(0);
+});
+
+test("pantalla interior Kids: explorar las partes del motor (SCA-04)", async ({ page }, info) => {
+  await page.goto("/lecciones/kids-motores-y-engranes");
+  await page.getByRole("button", { name: "Siguiente", exact: true }).click();
+  await expect(page.getByText("Conoce la pieza")).toBeVisible();
+  const coil = page.getByRole("button", { name: "Bobina (rotor)" });
+  await coil.click();
+  await expect(coil).toHaveAttribute("aria-pressed", "true");
+  await expect(page.getByText(/al pasar corriente se vuelve un imán/)).toBeVisible();
+  await page.keyboard.press("Tab");
+  await page.keyboard.press("Enter");
+  await expect(page.getByText(/2 de 5 partes descubiertas/)).toBeVisible();
+  expect(await audit(page)).toEqual([]);
+  await evidence(page, `docs/evidencia/${info.project.name}-kids-anatomia-motor.png`, { scale: "css", fullPage: true });
 });
 
 test("barrido: pantalla inicial de cada lección del currículo", async ({ page }, info) => {

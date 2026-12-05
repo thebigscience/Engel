@@ -8,8 +8,8 @@
  * `{ na: "razón" }`: la justificación queda en el catálogo de cobertura.
  *
  * `compileLesson` convierte un grupo de unidades en una lección del motor existente
- * (lib/lessons/types.ts). Kids recibe pantallas cortas (descubre → comprueba) con la lectura
- * técnica plegada; Engineering recibe un paso por concepto con todos los elementos visibles.
+ * (lib/lessons/types.ts). Kids recibe pantallas cortas compuestas según el tipo de experiencia
+ * del concepto (lib/curriculum/kids-compose.ts) con la lectura técnica plegada; Engineering recibe un paso por concepto con todos los elementos visibles.
  * El registro de aprendizaje (elemento 14) lo hace el reproductor: cada respuesta, intento,
  * pista y parámetro del simulador genera un evento ligado a la lección y al bloque, y el
  * bloque lleva el id del concepto.
@@ -30,6 +30,8 @@ import type {
 } from "@/lib/lessons/types";
 import { isGraded } from "@/lib/lessons/types";
 import { getConcept, sectionOf, type Pathway } from "./catalog";
+import { composeKidsSteps } from "./kids-compose";
+import { KIDS_EXPERIENCE_OF } from "@/content/curriculum/kids-experiences";
 
 /** Elemento que no aplica a un concepto, con su justificación. */
 export interface NA {
@@ -249,65 +251,48 @@ export function effectiveLinks(spec: CurriculumLessonSpec, index: number): { bef
 /** Conexiones tipadas de un concepto (las resuelve content/curriculum con el grafo). */
 export type ConnectionResolver = (conceptId: string) => ConnectionsBlock["items"];
 
-/** Escena de la pantalla «Descubre»: según lo que el niño manipula (circuito, bloques, experimento…). */
-function discoverScene(unit: ConceptUnit): string {
-  if (isNA(unit.sim)) return isNA(unit.experiment) ? "explorar" : "experimentar";
-  const e = unit.sim.engine;
-  const model = typeof unit.sim.config.model === "string" ? unit.sim.config.model : "";
-  if (e === "kids-circuit" || e === "kids-wheels" || model === "assembly") return "construir";
-  if (e === "kids-blocks" || e === "kids-traffic-light" || model === "trace") return "programar";
-  if (model === "sorter") return "clasificar";
-  return isNA(unit.experiment) ? "explorar" : "experimentar";
-}
-
 function kidsSteps(spec: CurriculumLessonSpec, unit: ConceptUnit, index: number, isLast: boolean, neighbours?: LessonNeighbours): LessonStep[] {
   const s = slug(unit.id);
   const name = conceptName(unit);
-  const discover: Block[] = [];
-  if (unit.visual) discover.push({ kind: "mission", id: `${s}-q`, question: unit.q, illustration: unit.visual.illustration });
-  else discover.push({ kind: "callout", id: `${s}-q`, tone: "idea", title: "Pregunta", body: unit.q });
-  if (!isNA(unit.experiment)) {
-    discover.push({
-      kind: "prediction",
-      id: `${s}-predict`,
-      prompt: unit.experiment.prompt,
-      options: unit.experiment.options.map(([id, label]) => ({ id, label })),
-      expected: unit.experiment.expected,
-      reveal: unit.experiment.reveal,
-    });
-  }
-  if (!isNA(unit.sim)) discover.push(simBlock(`${s}-sim`, unit.sim, unit.id));
-  discover.push({ kind: "text", id: `${s}-explain`, body: unit.explain });
-  discover.push({ kind: "more", id: `${s}-science`, title: "¿Por qué pasa?", body: [unit.science] });
-
-  const check: Block[] = [...checkBlocks(s, unit, true)];
-  if (!isNA(unit.challenge)) check.push(simBlock(`${s}-challenge`, unit.challenge, unit.id));
-  if (unit.safety) check.push({ kind: "callout", id: `${s}-safety`, tone: "safety", title: "Con un adulto", body: unit.safety });
+  const experience = KIDS_EXPERIENCE_OF[unit.id];
+  if (!experience) throw new Error(`El concepto Kids ${unit.id} no tiene tipo de experiencia (content/curriculum/kids-experiences.ts).`);
+  const question: Block = unit.visual
+    ? { kind: "mission", id: `${s}-q`, question: unit.q, illustration: unit.visual.illustration }
+    : { kind: "callout", id: `${s}-q`, tone: "idea", title: "Pregunta", body: unit.q };
+  const predict: Block | undefined = isNA(unit.experiment)
+    ? undefined
+    : {
+        kind: "prediction",
+        id: `${s}-predict`,
+        prompt: unit.experiment.prompt,
+        options: unit.experiment.options.map(([id, label]) => ({ id, label })),
+        expected: unit.experiment.expected,
+        reveal: unit.experiment.reveal,
+      };
   const links = effectiveLinks(spec, index);
   const robotBody = [unit.example, isNA(unit.physical) ? "" : unit.physical].filter(Boolean).join(" ");
-  check.push({
-    kind: "robot-link",
-    id: `${s}-robot`,
-    title: "En tu robot",
-    body: robotBody,
-    ...(isLast && spec.reward ? { reward: spec.reward } : {}),
-  });
   const more: string[] = [...mistakesText(unit)];
   if (!isNA(unit.code)) more.push(`Así se escribe en código: ${unit.code.purpose}`);
-  check.push({ kind: "more", id: `${s}-mistakes`, title: "Si algo sale mal", body: more });
-  if (!isNA(unit.code)) check.push({ kind: "code", id: `${s}-code`, ...unit.code });
   // De dónde viene y a dónde va: el concepto anterior o la misión previa, y el siguiente o la misión que lo usa.
   const relations: string[] = [];
   if (links.before.length) relations.push(`Antes viste: ${linkNames(links.before)}.`);
   else if (neighbours?.previous.length) relations.push(`Viene de la misión: ${neighbours.previous.join(", ")}.`);
   if (links.after.length) relations.push(`Esto te servirá para: ${linkNames(links.after)}.`);
   else if (neighbours?.next.length) relations.push(`Lo usarás en la misión: ${neighbours.next.join(", ")}.`);
-  if (relations.length) check.push({ kind: "more", id: `${s}-links`, title: "De dónde viene y a dónde va", body: relations });
-
-  return [
-    { id: `${s}-descubre`, title: name, label: "Descubre", concept: unit.id, scene: discoverScene(unit), blocks: discover },
-    { id: `${s}-comprueba`, title: `${name}: compruébalo`, label: "Comprueba", concept: unit.id, scene: "comprobar", blocks: check },
-  ];
+  return composeKidsSteps(unit.id, s, name, experience, {
+    question,
+    explain: { kind: "text", id: `${s}-explain`, body: unit.explain },
+    science: { kind: "more", id: `${s}-science`, title: "¿Por qué pasa?", body: [unit.science] },
+    ...(predict ? { predict } : {}),
+    ...(isNA(unit.sim) ? {} : { sim: simBlock(`${s}-sim`, unit.sim, unit.id) }),
+    checks: checkBlocks(s, unit, true),
+    ...(isNA(unit.challenge) ? {} : { challenge: simBlock(`${s}-challenge`, unit.challenge, unit.id) }),
+    ...(unit.safety ? { safety: { kind: "callout", id: `${s}-safety`, tone: "safety", title: "Con un adulto", body: unit.safety } as Block } : {}),
+    robot: { kind: "robot-link", id: `${s}-robot`, title: "En tu robot", body: robotBody, ...(isLast && spec.reward ? { reward: spec.reward } : {}) },
+    mistakes: { kind: "more", id: `${s}-mistakes`, title: "Si algo sale mal", body: more },
+    ...(isNA(unit.code) ? {} : { code: { kind: "code", id: `${s}-code`, ...unit.code } as Block }),
+    ...(relations.length ? { relations: { kind: "more", id: `${s}-links`, title: "De dónde viene y a dónde va", body: relations } as Block } : {}),
+  });
 }
 
 function engineeringStep(spec: CurriculumLessonSpec, unit: ConceptUnit, index: number, connect?: ConnectionResolver): LessonStep {
@@ -381,7 +366,8 @@ export function compileLesson(spec: CurriculumLessonSpec, connect?: ConnectionRe
   const section = sectionOf(spec.units[0]?.id ?? "")?.code ?? "";
   return {
     id: spec.id,
-    version: "1.0.0",
+    // Kids 2.0.0: las pantallas se componen por tipo de experiencia (SCA-04); el progreso 1.x no se aplica.
+    version: kids ? "2.0.0" : "1.0.0",
     track: spec.track,
     routes: [spec.unit.route, ...(spec.alsoIn ?? []).map((u) => u.route).filter((r) => r !== spec.unit.route)],
     unit: spec.unit,

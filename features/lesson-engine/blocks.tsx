@@ -10,10 +10,12 @@ import {
   gradeOpen,
   gradeOrdering,
   gradePrediction,
+  gradeSort,
   seededShuffle,
   type Verdict,
 } from "@/lib/lessons/grading";
 import type {
+  AnatomyBlock,
   Block,
   CalloutBlock,
   CodeBlock,
@@ -32,10 +34,13 @@ import type {
   OrderingBlock,
   PredictionBlock,
   RobotLinkBlock,
+  SortBlock,
   TextBlock,
   WorkedExampleBlock,
 } from "@/lib/lessons/types";
 import { Chispa } from "@/features/kids/Chispa";
+import { Anatomy } from "@/features/kids/anatomy";
+import type { AnatomyId } from "@/content/curriculum/kids-experiences";
 import { ACTIVE_MASCOT } from "@/content/mascot";
 import { parseDecimal } from "@/features/lesson/format";
 import { Illustration } from "./illustrations";
@@ -1053,6 +1058,109 @@ function InteractiveView({ block }: { block: InteractiveBlock }) {
 }
 
 // ---------------------------------------------------------------------------
+// Kids: explorar una pieza y clasificar (SCA-04)
+// ---------------------------------------------------------------------------
+
+function AnatomyView({ block }: { block: AnatomyBlock }) {
+  const [active, setActive] = useState<string | null>(null);
+  const [seen, setSeen] = useState<string[]>([]);
+  const current = block.parts.find((p) => p.id === active) ?? null;
+  return (
+    <section className={styles.anatomy} aria-labelledby={`${block.id}-t`}>
+      <BlockTitle id={`${block.id}-t`} className={styles.prompt}>
+        {block.prompt}
+      </BlockTitle>
+      <div className={styles.anatomyGrid}>
+        <div className={styles.anatomyArt}>
+          <Anatomy component={block.component as AnatomyId} active={active} title={current ? `Parte resaltada: ${current.label}` : `Dibujo: ${block.parts.map((p) => p.label).join(", ")}`} />
+        </div>
+        <div>
+          <ul className={styles.anatomyParts}>
+            {block.parts.map((p) => (
+              <li key={p.id}>
+                <button
+                  type="button"
+                  className={styles.anatomyBtn}
+                  aria-pressed={active === p.id}
+                  data-seen={seen.includes(p.id) ? "true" : undefined}
+                  onClick={() => {
+                    setActive(active === p.id ? null : p.id);
+                    setSeen((x) => (x.includes(p.id) ? x : [...x, p.id]));
+                  }}
+                >
+                  {p.label}
+                </button>
+              </li>
+            ))}
+          </ul>
+          <p className={styles.anatomyDoes} aria-live="polite">
+            {current ? (
+              <>
+                <strong>{current.label}:</strong> {current.does}
+              </>
+            ) : (
+              "Toca una parte para ver qué hace."
+            )}
+          </p>
+          <p className={styles.muted}>{seen.length === block.parts.length ? "¡Ya conoces todas las partes!" : `${seen.length} de ${block.parts.length} partes descubiertas`}</p>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function SortView({ block }: { block: SortBlock }) {
+  const { stateOf, respond } = useRuntime();
+  const saved = stateOf(block.id)?.last;
+  const [answer, setAnswer] = useState<Record<string, string>>(saved?.kind === "sort" ? saved.value : {});
+  const [verdict, setVerdict] = useState<Verdict | null>(null);
+  const items = useMemo(() => seededShuffle(block.items, `${block.id}-items`), [block.items, block.id]);
+  const done = block.items.every((i) => answer[i.id]);
+
+  function choose(itemId: string, bin: string) {
+    setAnswer((a) => ({ ...a, [itemId]: bin }));
+    setVerdict(null);
+  }
+
+  function check() {
+    const v = gradeSort(block, answer);
+    setVerdict(v);
+    respond(block, { kind: "sort", value: answer }, v);
+  }
+
+  return (
+    <div className={styles.exercise} role="group" aria-labelledby={`${block.id}-p`}>
+      <p id={`${block.id}-p`} className={styles.prompt}>
+        {block.prompt} <SolvedBadge blockId={block.id} />
+      </p>
+      <ul className={styles.sortList}>
+        {items.map((it) => (
+          <li key={it.id} className={styles.sortItem}>
+            <span className={styles.sortLabel} id={`${block.id}-${it.id}`}>
+              {it.label}
+            </span>
+            <span className={styles.sortBins} role="radiogroup" aria-labelledby={`${block.id}-${it.id}`}>
+              {block.bins.map((b) => (
+                <button key={b.id} type="button" role="radio" aria-checked={answer[it.id] === b.id} className={styles.sortBin} onClick={() => choose(it.id, b.id)}>
+                  {b.label}
+                </button>
+              ))}
+            </span>
+          </li>
+        ))}
+      </ul>
+      <div className={styles.actions}>
+        <button type="button" className={styles.primaryBtn} onClick={check} disabled={!done}>
+          Comprobar
+        </button>
+      </div>
+      <VerdictView verdict={verdict} />
+      <Hints block={block} hints={block.hints} />
+    </div>
+  );
+}
+
+// ---------------------------------------------------------------------------
 
 export function BlockView({ block }: { block: Block }) {
   switch (block.kind) {
@@ -1088,6 +1196,10 @@ export function BlockView({ block }: { block: Block }) {
       return <OrderingView block={block} />;
     case "matching":
       return <MatchingView block={block} />;
+    case "sort":
+      return <SortView block={block} />;
+    case "anatomy":
+      return <AnatomyView block={block} />;
     case "numeric":
       return <NumericView block={block} />;
     case "open-response":

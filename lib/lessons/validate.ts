@@ -3,6 +3,7 @@
  * inexistentes, ejercicios sin respuesta válida y lecciones incompletas ANTES de publicar.
  * Se ejecuta en las pruebas sobre todo el registro; un error rompe el build de pruebas.
  */
+import { ANATOMY_IDS } from "@/content/curriculum/kids-experiences";
 import { hbridgeReference, readHBridgeGoal } from "./interactive-goals-hbridge";
 import { GLOSSARY, termRefs } from "@/content/glossary";
 import { isIllustrationId } from "@/content/illustrations";
@@ -150,6 +151,22 @@ export function validateLesson(lesson: LessonDefinition, knownLessonIds: Readonl
           if (block.pairs.length < 2) err(where, "asociación con menos de dos parejas");
           for (const d of dupes(block.pairs.map((p) => p.id))) err(where, `pareja duplicada: ${d}`);
           for (const d of dupes(block.pairs.map((p) => p.right))) err(where, `lado derecho ambiguo: ${d}`);
+          break;
+        case "sort": {
+          if (block.bins.length < 2) err(where, "clasificación con menos de dos categorías");
+          if (block.items.length < 3) err(where, "clasificación con menos de tres elementos");
+          for (const d of dupes(block.items.map((i) => i.id))) err(where, `elemento duplicado: ${d}`);
+          for (const d of dupes(block.bins.map((b) => b.id))) err(where, `categoría duplicada: ${d}`);
+          for (const i of block.items) if (!block.bins.some((b) => b.id === i.bin)) err(where, `categoría inexistente en ${i.id}: ${i.bin}`);
+          const used = new Set(block.items.map((i) => i.bin));
+          if (used.size < 2) err(where, "todos los elementos van en la misma categoría");
+          break;
+        }
+        case "anatomy":
+          if (!(ANATOMY_IDS as readonly string[]).includes(block.component)) err(where, `anatomía sin dibujo: ${block.component}`);
+          if (block.parts.length < 2) err(where, "anatomía con menos de dos partes");
+          for (const d of dupes(block.parts.map((p) => p.id))) err(where, `parte duplicada: ${d}`);
+          for (const p of block.parts) if (p.does.trim().length < 10) err(where, `parte sin explicación: ${p.id}`);
           break;
         case "numeric":
           if (!Number.isFinite(block.answer)) err(where, "respuesta numérica inválida");

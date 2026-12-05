@@ -89,7 +89,7 @@ function isDateOrNull(v: unknown): boolean {
   return v === null || (typeof v === "string" && !Number.isNaN(Date.parse(v)));
 }
 
-const RESPONSE_KINDS = new Set(["choice", "ordering", "matching", "numeric", "prediction", "open", "interactive"]);
+const RESPONSE_KINDS = new Set(["choice", "ordering", "matching", "sort", "numeric", "prediction", "open", "interactive"]);
 
 function validResponse(v: unknown): boolean {
   if (v === null) return true;
@@ -99,6 +99,7 @@ function validResponse(v: unknown): boolean {
     case "ordering":
       return Array.isArray(v.value) && v.value.length <= 50 && v.value.every((x) => typeof x === "string");
     case "matching":
+    case "sort":
       return isRecord(v.value) && Object.values(v.value).every((x) => typeof x === "string");
     case "numeric":
       return typeof v.value === "number" && Number.isFinite(v.value);

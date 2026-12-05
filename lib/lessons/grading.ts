@@ -5,6 +5,7 @@
 import type {
   MatchingBlock,
   MultipleChoiceBlock,
+  SortBlock,
   NumericBlock,
   OrderingBlock,
   PredictionBlock,
@@ -15,6 +16,7 @@ export type BlockResponse =
   | { kind: "choice"; value: string[] }
   | { kind: "ordering"; value: string[] }
   | { kind: "matching"; value: Record<string, string> }
+  | { kind: "sort"; value: Record<string, string> }
   | { kind: "numeric"; value: number }
   | { kind: "prediction"; value: string }
   | { kind: "open"; value: string }
@@ -68,6 +70,16 @@ export function gradeMatching(block: MatchingBlock, answer: Record<string, strin
     correct: false,
     message: `${block.feedback.incorrect} (${wrong} ${wrong === 1 ? "pareja no coincide" : "parejas no coinciden"}).`,
   };
+}
+
+/** `answer` mapea id de elemento → id de categoría elegida. */
+export function gradeSort(block: SortBlock, answer: Record<string, string>): Verdict {
+  const bins = new Set(block.bins.map((b) => b.id));
+  const complete = block.items.every((i) => bins.has(answer[i.id] ?? ""));
+  if (!complete) return { correct: false, invalid: true, message: "Elige una categoría para cada elemento." };
+  const wrong = block.items.filter((i) => answer[i.id] !== i.bin).length;
+  if (wrong === 0) return { correct: true, message: block.feedback.correct };
+  return { correct: false, message: `${block.feedback.incorrect} (${wrong} ${wrong === 1 ? "elemento está" : "elementos están"} en otra categoría).` };
 }
 
 export function withinRel(value: number, target: number, rel: number): boolean {
