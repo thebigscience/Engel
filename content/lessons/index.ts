@@ -20,6 +20,7 @@ import { kidsProgramaAlRobot } from "./kids-programa-al-robot";
 import { kidsQueEsUnRobot } from "./kids-que-es-un-robot";
 import { kidsRuedas } from "./kids-ruedas";
 import { kidsSensores } from "./kids-sensores";
+import { CURRICULUM_LESSONS } from "@/content/curriculum";
 
 export const LESSONS: readonly LessonDefinition[] = [
   kidsQueEsUnRobot,
@@ -37,6 +38,7 @@ export const LESSONS: readonly LessonDefinition[] = [
   engRobotDiferencial,
   engControlLinea,
   engNavegacionLaberinto,
+  ...CURRICULUM_LESSONS,
 ];
 
 /** Lecciones de fase 1 que viven fuera del motor y pueden citarse como prerrequisito. */

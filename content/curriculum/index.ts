@@ -1,0 +1,13 @@
+/**
+ * Lecciones compiladas desde las unidades de concepto de la matriz curricular.
+ * Cada archivo agrupa las lecciones de una o varias secciones; aquí solo se compilan.
+ */
+import { compileLesson, type CurriculumLessonSpec } from "@/lib/curriculum/units";
+import type { LessonDefinition } from "@/lib/lessons/types";
+import { KIDS_1 } from "./kids-1";
+import { KIDS_2 } from "./kids-2";
+import { KIDS_3 } from "./kids-3";
+
+export const CURRICULUM_SPECS: readonly CurriculumLessonSpec[] = [...KIDS_1, ...KIDS_2, ...KIDS_3];
+
+export const CURRICULUM_LESSONS: readonly LessonDefinition[] = CURRICULUM_SPECS.map(compileLesson);
