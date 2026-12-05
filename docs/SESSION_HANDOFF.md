@@ -1,38 +1,60 @@
 # Traspaso de sesión
 
-**Actualizado:** 2026-12-04 · **Agente:** Claude Code
+**Actualizado:** 2026-12-05 · **Agente:** Claude Code · **Rama:** `main` (sin remoto: nada se ha subido ni desplegado)
 
-## Estado actual
-- Avance verificado: `node scripts/completion.mjs` (fuente: COMPLETION_MATRIX.md). Hoy: 108 funcionalidades, 36 VERIFIED.
-- Cobertura curricular: `node scripts/curriculum-coverage.mjs` → 399/399 conceptos de la matriz en 105 lecciones, 294 aristas, 0 ciclos. Detalle en `docs/CURRICULUM_COVERAGE.md`.
-- Pruebas: 430 unitarias e integración (27 archivos); 99 e2e (78 de funciones + 21 recorridos de persona en escritorio, tableta y móvil); validador 120 lecciones sin hallazgos; build, tipos y lint en verde.
-- Commits de la reingeniería curricular: `d09b932` (catálogo y motor de modelo) a `68633b8` (cobertura y grafo), `5093744` (personas y correcciones), `07290d2` (capturas). Nada se ha subido (push) ni desplegado.
+## Estado verificable hoy
 
-## Qué cambió en esta sesión
-- Matriz de The Big Science como catálogo: `content/curriculum/matriz.json`, `lib/curriculum/*`, unidades en `content/curriculum/{kids,line,maze,spec}-*.ts`.
-- Navegación Kids (Inicio, Misiones, Mi robot) y Engineering (Inicio, Aprender, Laboratorio, Mis proyectos). La ruta activa sale de `?ruta=` y, si no hay, de la guardada (`lib/experience.ts`).
-- Atlas con capa de enseñanza (`content/atlas.ts`, `app/biblioteca/[id]`).
-- Experimentos derivados del modelo (`lib/curriculum/experiments.ts`).
-- Recorridos por persona (`tests/e2e/personas.spec.ts`), proyecto Playwright `tablet-chromium`, configuración `robotics-academy-prod` (`next start` en 3002) en `.claude/launch.json`.
+| Qué | Cómo se obtiene | Valor |
+|---|---|---|
+| Funcionalidades | `node scripts/completion.mjs` (fuente: `COMPLETION_MATRIX.md`) | 108; 36 VERIFIED, 39 TESTED, 3 IMPLEMENTED, 3 BLOCKED, 4 IN_PROGRESS, 23 NOT_STARTED |
+| Cobertura curricular | `node scripts/curriculum-coverage.mjs` | 399/399 conceptos en 105 lecciones (120 lecciones en total) |
+| Calidad por concepto | `node scripts/quality-matrix.mjs` → `CURRICULUM_QUALITY_MATRIX.json` | Estructural 100 %, funcional 100 %, científica 26,3 %, pedagógica 8,5 %, humana 0 % |
+| Pruebas unitarias e integración | `npx vitest run` | 554 pasan, 1 omitida (compilación real con arduino-cli) |
+| E2E | `PORT=3002 PLAYWRIGHT_CHANNEL=chrome npx playwright test` sobre `npm run build` + `next start` | 198 pasan, 1 omitida (barrido de lecciones en móvil, por diseño) |
+| Accesibilidad automática | `tests/e2e/a11y.spec.ts` | 0 violaciones WCAG 2.1 A/AA (`ACCESSIBILITY_REPORT.md`) |
 
-## Persistencia
-Todo el avance del alumno vive en `localStorage` de este navegador: progreso de lecciones, predicciones, bitácora Kids, bitácora de ingeniería (Mis proyectos), robots del constructor, historial de arenas y preferencias. No hay sincronización: el esquema y las políticas RLS de la fase 2 están probados en PGlite, pero no hay proyecto Supabase conectado. El panel del coach usa datos sintéticos con seudónimos.
+Las cinco métricas de calidad son independientes a propósito. Tener 399 conceptos registrados no equivale a calidad del 100 %: la validación humana es 0 % porque nadie ha revisado el contenido.
+
+## Qué se hizo en la reingeniería (2026-12-05)
+
+Detalle por hallazgo en `docs/REENGINEERING_TASKS.md` y commits `d9adeef` a `6aef680`, más el commit de cierre:
+
+- Shell Kids sin opciones de coach, mascota provisional en capa propia, reproductor dividido y mapa de misiones ilustrado.
+- Taller 3D «Mi robot» con lógica de montaje probada.
+- Ejemplos resueltos de 13 partes, grafo de prerrequisitos tipado y `ConceptRenderer`.
+- Bancos de convolución, PID, Kalman y SLAM en cuadrícula.
+- Protoboard con multímetro, Vision Studio (OpenCV.js real), Python (Pyodide real en Worker aislado) y bloques Arduino a C++ (no compilado).
+- Matriz de calidad de 14 estados por concepto con evidencia.
+- Eventos por concepto, deduplicación y migración (sin aplicar).
+- axe en pantallas clave y lecciones; esquemas de lección que bajan Inicio, Misiones, Academia y Coach de unos 690 a unos 240 KB.
+- Informes: `SOURCE_CODE_AUDIT`, `REENGINEERING_TASKS`, `DESIGN_SYSTEM`, `VISUAL_ASSET_REGISTRY`, `SCIENTIFIC_REFERENCES`, `SIMULATOR_VALIDATION`, `ACCESSIBILITY_REPORT`, `PERFORMANCE_REPORT`, `TEST_REPORT`, `COMPLETION_MATRIX`, `PRODUCTION_READINESS`.
 
 ## Decisiones vigentes
-- Lecciones como datos, un solo reproductor; las unidades de la matriz se compilan a lecciones con el mismo motor.
-- Ninguna cifra de cobertura se escribe a mano; la prueba `curriculum-coverage` compara el archivo generado con el contenido.
-- Raspberry Pi, OpenCV, ROS 2, compilación real y tutor IA no se simulan como si existieran.
-- Si se agrega una lección con el servidor de desarrollo encendido, hay que reiniciarlo (`dynamicParams = false`).
-- Las capturas de evidencia se toman del build de producción (`PORT=3002`), sin el indicador del servidor de desarrollo.
 
-## Bloqueos (requieren autorización o recursos externos)
-- Proyecto Supabase y claves (sincronización, cuentas reales, coach con datos reales).
-- Compilación Arduino/ESP32 real: servicio aislado externo.
-- Tutor IA: credenciales de API en servidor.
-- Validación con estudiantes reales: participantes y consentimientos.
+- Lecciones como datos y un solo motor. Las páginas ligeras usan `content/lessons/outlines.json`, nunca el catálogo completo (lo vigila `lesson-outline.test.ts`).
+- Los archivos generados (`CURRICULUM_COVERAGE.json`, `CURRICULUM_QUALITY_MATRIX.json`, `outlines.json`) tienen una prueba que falla si no coinciden con el contenido. Después de cambiar contenido hay que regenerarlos con su script.
+- El barrido de accesibilidad escribe `docs/evidencia/a11y-lecciones.json`, que alimenta la matriz. Si cambia, hay que volver a correr `node scripts/quality-matrix.mjs`.
+- Un concepto cuenta como científicamente verificado solo si una prueba de `SCIENCE_TEST_FILES` nombra su modelo o importa su motor (`ENGINE_MODULES`).
+- No se simulan Raspberry Pi, ROS 2, compilación C++ ni tutor IA. OpenCV.js no se presenta como Python cv2.
+- Las capturas de evidencia salen del build de producción (puerto 3002).
+- No se ejecuta prettier sobre el repositorio.
+
+## Bloqueos (requieren al propietario)
+
+1. **Supabase:** el propietario escribirá `.env.local`. Las migraciones, incluida `20261205000100_event_concepts`, se aplican solo con su confirmación.
+2. **arduino-cli:** no está instalado. La instalación con winget quedó colgada en esta máquina. Mientras falte, 69 conceptos C++ siguen «bloqueados».
+3. **Repositorio remoto:** no hay `origin`. Para hacer push hace falta la URL o la autorización para crear un repositorio privado.
+4. **Revisión humana:** coach y especialistas (`content/curriculum/reviews.ts` está vacío).
 
 ## Próxima acción concreta
-1. Revisión del coach por sección de la matriz (empezar por Kids 1.1–1.3 y Line 2.5).
-2. Aristas de prerrequisito entre conceptos de lecciones distintas (hoy solo hay secuencia dentro de cada lección).
-3. Auditoría automática de accesibilidad con axe en las pantallas de los recorridos.
-4. Ejemplos resueltos paso a paso en Engineering (hoy 3 % de las unidades).
+
+1. SCA-34: eliminar el parpadeo del shell Kids en `/?ruta=kids`.
+2. SCA-33: extraer `kids-wheels` y `kids-line-sensor` a `simulators/` con pruebas.
+3. SCA-14: espacio por usuario y versión para los valores de los laboratorios.
+4. Ejemplos resueltos y experimentos diseñados para los conceptos de cálculo en parcial (Line 2.2–2.4).
+
+## Notas de entorno
+
+- Windows: una captura de evidencia puede fallar con «UNKNOWN: open» (SCA-39). Se resuelve con `npx playwright test --last-failed`.
+- Si se agrega una lección con el servidor de desarrollo encendido, hay que reiniciarlo (`dynamicParams = false`).
+- Archivos del usuario sin seguimiento que no se tocan ni se incluyen en commits: `content/curriculum.zip` y `docs.zip`.

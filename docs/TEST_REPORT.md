@@ -90,3 +90,25 @@ Cada ejecución registra comando, fecha, resultado y entorno. Nunca se anota un 
 | 2026-12-04 | `PORT=3002 PLAYWRIGHT_CHANNEL=chrome npx playwright test` | 99/99 | Suite completa: 78 anteriores (actualizadas a la nueva navegación) + 21 de personas |
 
 **Qué comprueban los recorridos:** que la acción siguiente sea visible, que el progreso y las bitácoras sobrevivan a una recarga, un solo `h1`, cero desplazamiento horizontal y ningún error de consola. No miden comprensión ni aprendizaje.
+
+## Reingeniería de producto, pasos 2 a 12 (2026-12-05)
+
+| Fecha | Comando | Resultado | Notas |
+|---|---|---|---|
+| 2026-12-05 | `npx vitest run` | 554 pasan, 1 omitida (38 archivos) | La omitida compila de verdad los ejemplos con arduino-cli y solo corre si el compilador está instalado y habilitado (`it.skipIf`). Hoy no lo está: **la compilación real no se ha verificado** |
+| 2026-12-05 | `PORT=3002 PLAYWRIGHT_CHANNEL=chrome npx playwright test` | 198 pasan, 1 omitida (199) | Build de producción. Proyectos: escritorio 1440×900, móvil Pixel 7 y tableta (solo personas). La omitida es el barrido de las 105 lecciones en móvil; por diseño solo corre en escritorio |
+| 2026-12-05 | `playwright test tests/e2e/a11y.spec.ts` | 81/81 | axe WCAG 2.1 A/AA en 20 pantallas × 2 temas × 2 dispositivos, movimiento reducido y barrido de 105 lecciones (0 violaciones) |
+| 2026-12-05 | `playwright test tests/e2e/personas.spec.ts --repeat-each=2` | 42/42 | Tras ajustar la espera del shell Kids (SCA-34) |
+| 2026-12-05 | `npx tsc --noEmit`, `npx eslint .` | salida 0 | — |
+| 2026-12-05 | `npm run build` | salida 0 | — |
+| 2026-12-05 | `node scripts/quality-matrix.mjs` | 14 estados × 399 conceptos | Estructural 100 %, funcional 100 %, científica 26,3 %, pedagógica 8,5 %, humana 0 % |
+
+**Archivos de prueba nuevos en esta reingeniería:** `quality-matrix.test.ts` (11), `events-persistence.test.ts` (9), `lesson-outline.test.ts` (3), `workbenches.test.ts` (21), `breadboard.test.ts` (17), `vision.test.ts` (8), `python-exercises.test.ts`, `arduino-codegen.test.ts`, `kids-assembly.test.ts` (7), `worked-examples.test.ts`; e2e `a11y`, `workbenches`, `protoboard`, `vision`, `code-lab` y `kids-robot3d`.
+
+**Intermitencia conocida (SCA-39):** en Windows, la escritura de una captura de evidencia falla a veces con «UNKNOWN: open» porque otro proceso tiene el archivo abierto. Repetir con `--last-failed` pasa. No se ha modificado ninguna prueba para ocultarlo.
+
+**Lo que las pruebas no demuestran:**
+- Que los alumnos aprendan.
+- Que el contenido sea correcto para un especialista: la validación humana está en 0 %.
+- Que la sincronización funcione contra un Supabase real: se probó con un cliente simulado y las políticas RLS en PGlite.
+- Que el C++ compile.

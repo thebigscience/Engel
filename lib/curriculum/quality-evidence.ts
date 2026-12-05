@@ -44,6 +44,9 @@ export const ENGINE_MODULES: Readonly<Record<string, string>> = {
   "diff-drive-designer": "@/simulators/diff-drive",
   "line-tuner": "@/simulators/line-follower",
   "maze-explorer": "@/simulators/maze",
+  // Bancos de trabajo: sus pruebas importan el motor en vez de nombrar el id del modelo.
+  "conv-bench": "@/simulators/workbench/convolution",
+  "kalman-bench": "@/simulators/workbench/kalman",
   // kids-wheels y kids-line-sensor calculan dentro del componente: no hay módulo que probar.
 };
 
