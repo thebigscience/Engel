@@ -216,3 +216,15 @@ La estación «Tu primer Arduino» del mapa Kids era «próximamente». Ahora es
 - **Reflectancias de ejemplo, no de un sensor comercial:** piso 0.85, cinta 0.08 y acoplamiento k = 0.9 están declarados en la ficha; el TCRT5000 se menciona como tipo de sensor, sin atribuirle curvas.
 - **El juego de sensores inicial (semilla 3) es uno donde, con luz 0.5 y 50 % de variación, ningún umbral único funciona;** una prueba unitaria lo comprueba para que la sugerencia «Prueba esto» siga siendo cierta.
 - **El disparo busca en la señal sin ruido:** no se muestra el temblor del disparo real; está en los límites del modelo.
+
+## 2026-12-04 — Biblioteca de componentes
+- `content/components.ts`: seis fichas (Arduino UNO R3, ESP32-WROOM-32, HC-SR04, TCRT5000, TCS34725, TB6612FNG). Cada especificación cita documento y sección; cada fuente da fabricante, revisión o fecha y URL. Señales por nombre, qué dice la fuente del orden de pines, precauciones y la lista de datos que la ficha no afirma.
+- Tabla de verdad del TB6612FNG tal como está en la hoja, con `tb6612Row()` para el futuro laboratorio de puente H.
+- `/biblioteca`: búsqueda sin acentos (nombre, fabricante, etiquetas y nombres de señal) y filtro por tipo, con estado vacío. `/biblioteca/[id]`: especificaciones con su sección, señales, tabla de verdad, precauciones con supervisión adulta, orden de pines, fuentes, «Consulta en la hoja de datos» y enlaces a lecciones y laboratorios.
+- «Biblioteca» pasa de «Próximamente» a la navegación principal.
+
+**Decisiones**
+- **Solo datos leídos en la fuente:** los PDF se extrajeron con `pdftotext`; los valores ilegibles (rangos de operación del TB6612FNG, cuya copia pierde los dígitos) no se publican y quedan en «Consulta en la hoja de datos». El MPU-6050 se excluyó porque no se pudo leer su hoja.
+- **Sin pinouts dibujados:** los módulos cambian según el fabricante. Se dan nombres de señal y, cuando la hoja lo muestra (HC-SR04, TCRT5000), el orden impreso.
+- **Errores de la fuente a la vista:** la tabla del HC-SR04 dice «40Hz» y el texto 40 kHz; la ficha lo señala. La tabla del TB6612FNG no lista IN1 = IN2 = L con PWM = L, y la ficha lo dice.
+- **5 V contra ESP32:** la ficha deduce el riesgo del VIH máximo (VDD + 0,3 V) en lugar de citar una frase que la hoja no contiene.

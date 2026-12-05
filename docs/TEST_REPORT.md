@@ -59,3 +59,7 @@ Cada ejecución registra comando, fecha, resultado y entorno. Nunca se anota un 
 | 2026-12-04 | `PORT=3001 PLAYWRIGHT_CHANNEL=chrome npx playwright test` | 59/60, luego 60/60 | Añade `sensor-labs.spec.ts`. Un fallo aislado en `lesson-engine.spec.ts` (mapa Kids, escritorio) no se reprodujo en 24 repeticiones ni en la segunda ejecución completa |
 | 2026-12-04 | `npm run build` | salida 0 | 39 páginas estáticas |
 | 2026-12-04 | `npx tsc --noEmit`, `npx eslint .` | salida 0 | — |
+| 2026-12-04 | `npx vitest run` | 318/318 (21 archivos) | Añade `component-library.test.ts` (15): fuente y sección por dato, URLs https, enlaces relacionados existentes, valores clave, búsqueda (acentos, señales, varias palabras, tipo), tabla de verdad del TB6612FNG sin contradicciones, listado con estado vacío |
+| 2026-12-04 | `PORT=3001 PLAYWRIGHT_CHANNEL=chrome npx playwright test` | 66/66 | Añade `library.spec.ts`: búsqueda por señal, ficha con cita, estado vacío, tabla de verdad, enlace a laboratorio, navegación; sin desplazamiento horizontal |
+| 2026-12-04 | `npm run build` | salida 0 | 46 páginas estáticas |
+| 2026-12-04 | `npx tsc --noEmit`, `npx eslint .` | salida 0 | — |

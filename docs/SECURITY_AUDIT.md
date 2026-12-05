@@ -10,4 +10,5 @@ Plataforma para menores: negar por defecto, minimizar datos, nada de secretos en
 | RLS y autorización | Pendiente | F2-RLS |
 | Ejecución de código del alumno | No existe todavía | Cualquier ejecución futura debe ir aislada (worker sin red) |
 | Tutor IA | No existe | Sin clave configurada; no se simula |
+| Enlaces externos | OK | La biblioteca enlaza a hojas de datos con `target="_blank"` y `rel="noopener noreferrer"`; no se carga ningún recurso externo |
 | Storage de evidencias | Pendiente | F2-EVIDENCE: bucket privado, URLs firmadas |

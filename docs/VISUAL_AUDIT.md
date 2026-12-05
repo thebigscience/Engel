@@ -34,3 +34,5 @@ Pendiente: auditoría automática de accesibilidad (axe), revisión del modo osc
 | 2026-12-04 | Laboratorio de reflectancia, móvil | La tabla de 7 columnas ensanchaba la página a 596 px | Contenedor con `max-width: 100%` y desplazamiento propio | `mobile-chromium-lab-reflectancia.png` |
 | 2026-12-04 | Laboratorio de reflectancia | El texto del cableado se cortaba en la columna de parámetros | Opciones cortas: «Negro lee alto (R a Vcc)» | Navegador 1440 px |
 | 2026-12-04 | Osciloscopio | La leyenda bajo la pantalla quedaba recortada | viewBox más alto | `desktop-chromium-lab-osciloscopio.png` |
+| 2026-12-04 | Ficha de componente | El título completo del documento se repetía en cada fila de especificaciones | Con una fuente, solo la sección; con varias, un nombre corto | `desktop-chromium-biblioteca-tb6612.png` |
+| 2026-12-04 | Listado de la biblioteca | Los datos en monoespaciada se partían mal; el placeholder se cortaba en móvil | Tipografía normal y placeholder corto | `mobile-chromium-biblioteca.png` |
