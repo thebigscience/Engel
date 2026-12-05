@@ -21,7 +21,8 @@ import { MAZE_3 } from "./maze-3";
 import { MAZE_4 } from "./maze-4";
 import { MAZE_5 } from "./maze-5";
 import { MAZE_6 } from "./maze-6";
+import { MAZE_7 } from "./maze-7";
 
-export const CURRICULUM_SPECS: readonly CurriculumLessonSpec[] = [...KIDS_1, ...KIDS_2, ...KIDS_3, ...KIDS_4, ...LINE_1, ...LINE_2, ...LINE_3, ...LINE_4, ...LINE_5, ...LINE_6, ...LINE_7, ...MAZE_1, ...MAZE_2, ...MAZE_3, ...MAZE_4, ...MAZE_5, ...MAZE_6];
+export const CURRICULUM_SPECS: readonly CurriculumLessonSpec[] = [...KIDS_1, ...KIDS_2, ...KIDS_3, ...KIDS_4, ...LINE_1, ...LINE_2, ...LINE_3, ...LINE_4, ...LINE_5, ...LINE_6, ...LINE_7, ...MAZE_1, ...MAZE_2, ...MAZE_3, ...MAZE_4, ...MAZE_5, ...MAZE_6, ...MAZE_7];
 
 export const CURRICULUM_LESSONS: readonly LessonDefinition[] = CURRICULUM_SPECS.map(compileLesson);
