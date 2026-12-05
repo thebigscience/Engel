@@ -1277,6 +1277,7 @@ export const LINE_6: CurriculumLessonSpec[] = [
         explain: ["Picamera2 es la biblioteca oficial de Python para las cámaras de Raspberry Pi, basada en libcamera.", "Permite fijar resolución, formato, exposición y balance de blancos."],
         science: "capture_array() entrega el cuadro como arreglo de NumPy, listo para OpenCV. Configurar un formato RGB888 a baja resolución reduce la latencia.",
         example: "Una configuración de vista previa de 320 × 240 con exposición fija entrega cuadros estables para seguir la línea.",
+        visual: { illustration: "camera-frames", caption: "Picamera2 entrega cada cuadro como un arreglo de NumPy listo para OpenCV.", alt: "Cámara, luego capture_array() de Picamera2 y un arreglo de 240 por 320 por 3." },
         sim: na("La plataforma no controla una cámara real ni emula Picamera2: la captura se practica en una Raspberry Pi con su módulo de cámara."),
         experiment: NA_EXPERIMENT_DEF,
         check: mc(

@@ -318,6 +318,7 @@ export const LINE_3: CurriculumLessonSpec[] = [
         explain: ["La programación modular divide el software en partes con una responsabilidad clara: sensores, control, motores.", "Cada módulo expone pocas funciones y oculta sus detalles."],
         science: "En Arduino, un módulo es un par .h (declaraciones) y .cpp (implementación). Las dependencias deben ir en un solo sentido: el control usa a los sensores, no al revés.",
         example: "sensores.h ofrece leerPosicion(); motores.h ofrece mover(izq, der); el archivo principal solo los combina.",
+        visual: { illustration: "code-modules", caption: "El archivo principal usa los módulos; control usa sensores, nunca al revés.", alt: "Diagrama: robot.ino con flechas hacia control.h y motores.h, y control.h con flecha hacia sensores.h." },
         sim: na("La división en archivos se practica en un proyecto real del IDE; la plataforma no edita proyectos de varios archivos."),
         experiment: NA_EXPERIMENT_DEF,
         check: mc(
@@ -343,6 +344,7 @@ export const LINE_3: CurriculumLessonSpec[] = [
         explain: ["Una librería es código reutilizable que se incluye en el programa.", "Antes de usarla conviene leer su documentación, su licencia y sus ejemplos."],
         science: "#include copia las declaraciones de la librería; el enlazador une su código compilado con el tuyo. Cada librería ocupa flash y RAM.",
         example: "Servo.h, Wire.h (I²C) y EEPROM.h vienen con el IDE de Arduino.",
+        visual: { illustration: "library-stack", caption: "Una librería es la capa entre tu programa y el hardware.", alt: "Tres capas apiladas: tu programa, la librería Wire.h y los pines SDA y SCL." },
         sim: na("Las librerías se instalan y ejecutan en el IDE con una placa real; la plataforma no las ejecuta."),
         experiment: NA_EXPERIMENT_DEF,
         check: mc(

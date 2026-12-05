@@ -6,6 +6,7 @@
 import type { ReactElement } from "react";
 import type { IllustrationId } from "@/content/illustrations";
 import { Chispa } from "@/features/kids/Chispa";
+import { CONCEPT_ILLUSTRATIONS } from "./illustrations-concepts";
 
 const S = { fill: "none", stroke: "var(--ill-ink)", strokeWidth: 2.5, strokeLinecap: "round", strokeLinejoin: "round" } as const;
 const ACCENT = "var(--kids)";
@@ -65,6 +66,7 @@ function Wheel({ cx, cy, r = 9 }: { cx: number; cy: number; r?: number }) {
 }
 
 const ILLUSTRATIONS: Record<IllustrationId, () => ReactElement> = {
+  ...CONCEPT_ILLUSTRATIONS,
   "chispa-hello": () => <Chispa parts={["body"]} wave size={220} />,
   "chispa-dark-eyes": () => <Chispa parts={["body"]} eyesLit={false} size={220} />,
   "card-sensor": () => (

@@ -818,6 +818,7 @@ export const KIDS_1: CurriculumLessonSpec[] = [
         explain: ["Ensamblar es unir piezas con tornillos y soportes.", "Seguir un orden evita tapar tornillos que necesitas después."],
         science: "Primero se fijan las piezas de abajo (motores), luego las de en medio (batería) y al final las de arriba (placa y cables).",
         example: "Si atornillas la placa antes que los motores, la placa tapa los tornillos de los motores.",
+        visual: { illustration: "assembly-order", caption: "Se arma de abajo hacia arriba: motores, batería, placa y al final los cables.", alt: "Robot de lado con motores abajo, batería en medio y placa arriba, numerados del 1 al 4." },
         sim: na("El ensamble se practica con las piezas reales del kit: un simulador no enseña a apretar un tornillo ni a pasar un cable."),
         experiment: NA_EXPERIMENT_DEF,
         check: order(

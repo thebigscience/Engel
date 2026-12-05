@@ -264,6 +264,7 @@ export const MAZE_1: CurriculumLessonSpec[] = [
           "Agrega margen por los tornillos y cables que cuelgan.",
         ),
         example: "Los tornillos o cables que cuelgan bajo el chasis reducen el despeje real.",
+        visual: { illustration: "ground-clearance", caption: "Al pasar de la rampa al piso, el punto entre ejes queda más cerca del suelo.", alt: "Robot de lado sobre el cambio de rampa a piso con el despeje h marcado entre las ruedas." },
         sim: na("La plataforma no incluye un simulador de terreno tridimensional; el despeje se calcula con el ejemplo resuelto y se comprueba en una rampa física."),
         experiment: NA_EXPERIMENT_DEF,
         check: num("L = 10 cm, Δθ = 30°. Despeje mínimo ≈ ?", "cm", 1.34, "5 · tan(15°) ≈ 1.34 cm.", { tol: 0.03, miscon: [[2.68, "Usaste L completo en lugar de L/2."]] }),
@@ -494,6 +495,7 @@ export const MAZE_1: CurriculumLessonSpec[] = [
         explain: ["Un robot mantenible permite llegar a cada componente sin desarmar todo.", "Conectores en lugar de soldaduras directas, tornillos accesibles y cables etiquetados ahorran minutos críticos."],
         science: "El tiempo de reparación suma el acceso, la sustitución y la verificación. Diseñar módulos independientes reduce el acceso y permite tener repuestos listos.",
         example: "Con la batería en una bandeja con conector, el cambio tarda 30 s; atornillada bajo las placas, varios minutos.",
+        visual: { illustration: "service-access", caption: "Batería en bandeja con conector y sensores con conectores: se cambian sin desarmar.", alt: "Robot visto desde arriba con la batería deslizándose hacia afuera y conectores junto a la placa." },
         sim: na("El mantenimiento se evalúa sobre el robot físico: no hay un simulador de desmontaje en la plataforma."),
         experiment: NA_EXPERIMENT_DEF,
         check: order(

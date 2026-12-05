@@ -1,0 +1,106 @@
+import { existsSync, readFileSync } from "node:fs";
+import { join } from "node:path";
+import { describe, expect, it } from "vitest";
+import { CURRICULUM_SPECS } from "@/content/curriculum";
+import { NA_EXPERIMENT_DEF } from "@/content/curriculum/author";
+import { DIFFERENTIATION_EVIDENCE } from "@/content/curriculum/differentiation";
+import { PLATFORM_RESOURCES } from "@/content/resources";
+import { CONCEPTS, DIFFERENTIATION, RESOURCES, STRUCTURE_ELEMENTS } from "@/lib/curriculum/catalog";
+import { publishedCoverageReport } from "@/lib/curriculum/coverage";
+import { deriveExperiment } from "@/lib/curriculum/experiments";
+import { isNA } from "@/lib/curriculum/units";
+import { getModel } from "@/lib/lessons/model-registry";
+import { INTERACTIVE_IDS } from "@/lib/lessons/validate";
+import { defaults } from "@/simulators/models";
+
+const report = publishedCoverageReport();
+const root = process.cwd();
+
+describe("cobertura de la matriz curricular", () => {
+  it("los 399 conceptos tienen unidad publicada y ninguna sección queda incompleta", () => {
+    expect(CONCEPTS).toHaveLength(399);
+    expect(report.totals.covered).toBe(399);
+    for (const s of report.sections) expect(s.missing, s.code).toEqual([]);
+  });
+
+  it("cada concepto tiene los 14 elementos presentes o justificados", () => {
+    expect(report.elements).toHaveLength(14);
+    for (const e of report.elements) expect(e.missing, `${e.id} ${e.element}`).toBe(0);
+    for (const c of report.concepts) expect(c.present + c.notApplicable.length, c.id).toBe(14);
+  });
+
+  it("registra los 28 recursos y las 12 filas de diferenciación, cada uno con estado y faltantes", () => {
+    expect(RESOURCES).toHaveLength(28);
+    expect(PLATFORM_RESOURCES.map((r) => r.id)).toEqual(RESOURCES.map((r) => r.id));
+    for (const r of PLATFORM_RESOURCES) {
+      expect(r.summary.length, r.id).toBeGreaterThan(20);
+      if (r.status !== "integrado") expect(r.gaps.length, `${r.id} debe decir qué falta`).toBeGreaterThan(0);
+    }
+    expect(DIFFERENTIATION).toHaveLength(12);
+    expect(DIFFERENTIATION_EVIDENCE.map((d) => d.id)).toEqual(DIFFERENTIATION.map((d) => d.id));
+    expect(STRUCTURE_ELEMENTS).toHaveLength(14);
+  });
+
+  it("los recursos apuntan a modelos, interactivos y páginas que existen", () => {
+    const interactive = new Set<string>(INTERACTIVE_IDS);
+    for (const r of PLATFORM_RESOURCES) {
+      for (const id of r.uses) expect(Boolean(getModel(id)) || interactive.has(id), `${r.id}: ${id}`).toBe(true);
+      for (const w of r.where) {
+        const path = w.href.split("?")[0]!.replace(/^\//, "");
+        const candidates = [join(root, "app", path, "page.tsx"), join(root, "app", path.split("/")[0]!, "[id]", "page.tsx"), join(root, "app", path.split("/")[0]!, "[ruta]", "[slug]", "page.tsx"), join(root, "app", path.split("/")[0]!, "[ruta]", "page.tsx")];
+        expect(candidates.some((c) => existsSync(c)), `${r.id}: ${w.href}`).toBe(true);
+      }
+    }
+  });
+
+  it("el grafo de conocimiento no tiene ciclos, extremos inexistentes ni conceptos aislados", () => {
+    expect(report.graph.nodes).toHaveLength(399);
+    expect(report.graphIssues).toEqual({ dangling: [], cycles: [], isolated: [], unknownLessonPrerequisites: [] });
+  });
+
+  it("docs/CURRICULUM_COVERAGE.json coincide con el contenido (node scripts/curriculum-coverage.mjs)", () => {
+    const saved = JSON.parse(readFileSync(join(root, "docs", "CURRICULUM_COVERAGE.json"), "utf8"));
+    expect(saved).toEqual(JSON.parse(JSON.stringify(report)));
+    expect(existsSync(join(root, "docs", "CURRICULUM_COVERAGE.md"))).toBe(true);
+  });
+});
+
+describe("experimentos guiados derivados del modelo", () => {
+  const units = CURRICULUM_SPECS.flatMap((s) => s.units.map((u) => ({ u, kids: s.track === "kids" })));
+
+  it("ninguna unidad conserva la razón genérica de «definición» por defecto", () => {
+    for (const { u } of units) expect(u.experiment, u.id).not.toBe(NA_EXPERIMENT_DEF);
+  });
+
+  it("la respuesta esperada coincide con evaluar el mismo modelo en ambos valores", () => {
+    let checked = 0;
+    for (const { u, kids } of units) {
+      if (isNA(u.sim) || isNA(u.experiment)) continue;
+      const d = deriveExperiment(u.sim, kids);
+      if (!d || d.prompt !== u.experiment.prompt) continue;
+      const model = getModel(d.source.model)!;
+      const cfg = u.sim.config as { params?: Record<string, number>; show?: string[] };
+      const base = { ...defaults(model), ...(cfg.params ?? {}) };
+      const step = model.params.find((p) => ["step", "wave"].includes(p.id) && (cfg.show ?? []).includes(p.id));
+      const states = step ? [base, { ...base, [step.id]: step.max }] : [base];
+      const ok = states.some((s) => {
+        const before = model.compute({ ...s, [d.source.param]: d.source.from }).outputs.find((o) => o.id === d.source.output)!;
+        const after = model.compute({ ...s, [d.source.param]: d.source.to }).outputs.find((o) => o.id === d.source.output)!;
+        if (d.expected === "despues") return before.text !== after.text && d.options.some(([, label]) => label === after.text);
+        return d.expected === (after.value > before.value ? "sube" : "baja");
+      });
+      expect(ok, u.id).toBe(true);
+      expect(d.options.map(([id]) => id)).toContain(d.expected);
+      checked++;
+    }
+    expect(checked).toBeGreaterThan(150);
+  });
+
+  it("solo se deriva de laboratorios de modelo con cantidades, no de clasificaciones, diagramas ni trazas", () => {
+    for (const { u, kids } of units) {
+      if (isNA(u.sim) || u.sim.engine !== "model-lab") continue;
+      const model = getModel((u.sim.config as { model: string }).model)!;
+      if (model.visual === "sorter" || model.visual === "diagram" || model.id.startsWith("prog-")) expect(deriveExperiment(u.sim, kids), u.id).toBeNull();
+    }
+  });
+});

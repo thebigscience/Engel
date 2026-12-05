@@ -1168,6 +1168,7 @@ export const KIDS_4: CurriculumLessonSpec[] = [
         explain: ["Documentar es anotar diseños, pruebas y descubrimientos.", "Tu bitácora es la memoria del proyecto."],
         science: "Una buena nota dice la fecha, qué cambiaste, qué esperabas y qué pasó. Así otros pueden repetir tu prueba.",
         example: "«10 de marzo: subí la velocidad a 150. Esperaba 10 s; tardó 9.2 s pero se salió en la curva 2.»",
+        visual: { illustration: "log-page", caption: "Una nota de bitácora: fecha, qué construí, qué probé, qué falló y cómo lo mejoré.", alt: "Página de cuaderno con la fecha y cuatro renglones: Construí, Probé, Falló, Lo mejoré." },
         sim: na("La documentación se hace en la bitácora del estudiante; un simulador no sustituye escribir lo que observaste."),
         experiment: NA_EXPERIMENT_DEF,
         check: order(

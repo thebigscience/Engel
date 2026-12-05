@@ -638,6 +638,7 @@ export const SPEC_1: CurriculumLessonSpec[] = [
         explain: ["ROS 2 es un conjunto de herramientas y middleware: el software se divide en nodos que se comunican por tópicos, servicios y acciones.", "Un nodo publica mensajes en un tópico y otros se suscriben sin conocerse entre sí."],
         science: "La publicación/suscripción desacopla a quien produce datos de quien los usa: se puede reemplazar el nodo de la cámara sin cambiar el de navegación, mientras el tipo de mensaje sea el mismo.",
         example: "Un nodo de cámara publica en /imagen; el nodo de visión se suscribe y publica /victimas; el de navegación se suscribe a /victimas.",
+        visual: { illustration: "ros-topics", caption: "Los nodos no se conocen entre sí: se comunican por tópicos.", alt: "Tres nodos, cámara, visión y navegación, conectados por los tópicos /imagen y /victimas." },
         sim: na("Esta plataforma no ejecuta ROS 2 ni simula su middleware; se practica instalando ROS 2 en Linux o en un contenedor."),
         experiment: NA_EXPERIMENT_DEF,
         check: order(
@@ -662,6 +663,7 @@ export const SPEC_1: CurriculumLessonSpec[] = [
         explain: ["Quien diseña, programa y opera un robot tiene responsabilidades sobre su uso.", "La ética analiza seguridad, privacidad, equidad y consecuencias de las decisiones técnicas."],
         science: "Las decisiones de diseño tienen efectos: una cámara que graba guarda datos de personas; un robot autónomo que falla puede dañar. Se analizan los riesgos antes de construir y se documentan.",
         example: "Un robot de reparto con cámara debe informar que graba, guardar lo mínimo y borrar lo que no necesita.",
+        visual: { illustration: "ethics-questions", caption: "Cuatro preguntas antes de construir: seguridad, privacidad, equidad y responsabilidad.", alt: "Robot con cámara junto a cuatro preguntas sobre seguridad, privacidad, equidad y responsabilidad." },
         sim: na("Es un análisis de casos y decisiones; no hay un fenómeno físico que simular."),
         experiment: NA_EXPERIMENT_DEF,
         check: mc(

@@ -87,6 +87,7 @@ export const MAZE_4: CurriculumLessonSpec[] = [
         explain: ["Un diccionario asocia claves con valores: mapa[(x, y)] = 'pared norte'.", "Solo guarda las celdas conocidas y la búsqueda por clave es rápida."],
         science: "En Python, dict usa una tabla hash: buscar, insertar y borrar toman en promedio tiempo constante. Las claves deben ser inmutables: una tupla (x, y) sirve, una lista no.",
         example: "visitas[(2, 3)] = 4 guarda que la celda (2, 3) se visitó 4 veces.",
+        visual: { illustration: "dict-map", caption: "Solo se guardan las celdas conocidas, con la tupla (x, y) como clave.", alt: "Cuadrícula con tres celdas conocidas y una tabla que asocia (1, 1), (2, 1) y (2, 2) con lo encontrado." },
         sim: na("La plataforma no incluye un editor de diccionarios; el concepto se practica con el código de ejemplo en Python."),
         experiment: NA_EXPERIMENT_DEF,
         check: mc(
@@ -477,6 +478,7 @@ export const MAZE_4: CurriculumLessonSpec[] = [
         explain: ["La memoria RAM se borra al apagar; la persistencia guarda datos en un almacenamiento no volátil.", "En una Raspberry Pi se usa un archivo; en un ESP32, su memoria flash."],
         science: "Escribir un archivo JSON con el mapa permite recuperarlo después. La memoria flash tiene un número limitado de ciclos de escritura: no se escribe en cada iteración, sino en momentos clave. Revisa en las reglas vigentes qué se permite conservar entre rondas.",
         example: "Al llegar a cada nueva baldosa, el robot guarda el mapa; tras un reinicio lo carga y continúa.",
+        visual: { illustration: "ram-vs-flash", caption: "La RAM se borra al apagar; un archivo o la flash conservan el mapa.", alt: "Dos cajas: RAM con borde punteado que se borra y archivo mapa.json que se conserva." },
         sim: na("La plataforma no simula almacenamiento en la Raspberry Pi ni en el ESP32; el concepto se practica con el código de ejemplo."),
         experiment: NA_EXPERIMENT_DEF,
         check: mc(

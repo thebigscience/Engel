@@ -26,6 +26,7 @@ export const LINE_1: CurriculumLessonSpec[] = [
         explain: ["El diseño asistido por computadora (CAD) modela piezas en 3D con medidas exactas y las une en un ensamble.", "En el ensamble se comprueban choques, holguras y posiciones antes de fabricar."],
         science: "Un modelo CAD paramétrico guarda las medidas como restricciones: si cambias el ancho del chasis, los agujeros que dependen de él se recalculan. El ensamble detecta interferencias entre volúmenes.",
         example: "El equipo modela el chasis, los motores TT y el soporte de sensores; el ensamble muestra que el soporte choca con la rueda loca y se corrige antes de imprimir.",
+        visual: { illustration: "cad-part", caption: "En CAD cada medida es exacta y se acota sobre ejes de coordenadas.", alt: "Soporte de sensores dibujado sobre una cuadrícula con cotas de 80 mm de ancho y 60 mm entre agujeros." },
         sim: na("La plataforma no incluye un editor CAD: se usa una herramienta externa (FreeCAD, Onshape o Fusion) y aquí se practican las decisiones que el CAD verifica, como las tolerancias."),
         experiment: NA_EXPERIMENT_DEF,
         check: mc(

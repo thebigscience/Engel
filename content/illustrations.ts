@@ -24,6 +24,18 @@ export const ILLUSTRATION_IDS = [
   "mini-reversed",
   "line-follow",
   "traffic-light",
+  "assembly-order",
+  "log-page",
+  "cad-part",
+  "code-modules",
+  "library-stack",
+  "camera-frames",
+  "ground-clearance",
+  "service-access",
+  "dict-map",
+  "ram-vs-flash",
+  "ros-topics",
+  "ethics-questions",
 ] as const;
 
 export type IllustrationId = (typeof ILLUSTRATION_IDS)[number];

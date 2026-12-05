@@ -2,6 +2,7 @@
  * Lecciones compiladas desde las unidades de concepto de la matriz curricular.
  * Cada archivo agrupa las lecciones de una o varias secciones; aquí solo se compilan.
  */
+import { withExperiment } from "@/lib/curriculum/experiments";
 import { compileLesson, type CurriculumLessonSpec } from "@/lib/curriculum/units";
 import type { LessonDefinition } from "@/lib/lessons/types";
 import { KIDS_1 } from "./kids-1";
@@ -22,8 +23,19 @@ import { MAZE_4 } from "./maze-4";
 import { MAZE_5 } from "./maze-5";
 import { MAZE_6 } from "./maze-6";
 import { MAZE_7 } from "./maze-7";
+import { NA_EXPERIMENT_DEF } from "./author";
 import { SPEC_1 } from "./spec-1";
 
-export const CURRICULUM_SPECS: readonly CurriculumLessonSpec[] = [...KIDS_1, ...KIDS_2, ...KIDS_3, ...KIDS_4, ...LINE_1, ...LINE_2, ...LINE_3, ...LINE_4, ...LINE_5, ...LINE_6, ...LINE_7, ...MAZE_1, ...MAZE_2, ...MAZE_3, ...MAZE_4, ...MAZE_5, ...MAZE_6, ...MAZE_7, ...SPEC_1];
+const AUTHORED: readonly CurriculumLessonSpec[] = [...KIDS_1, ...KIDS_2, ...KIDS_3, ...KIDS_4, ...LINE_1, ...LINE_2, ...LINE_3, ...LINE_4, ...LINE_5, ...LINE_6, ...LINE_7, ...MAZE_1, ...MAZE_2, ...MAZE_3, ...MAZE_4, ...MAZE_5, ...MAZE_6, ...MAZE_7, ...SPEC_1];
+
+/**
+ * Especificaciones publicadas. Donde una unidad no tiene experimento escrito a mano, se
+ * deriva del modelo de su simulador (lib/curriculum/experiments.ts) o se da la razón concreta
+ * por la que no aplica.
+ */
+export const CURRICULUM_SPECS: readonly CurriculumLessonSpec[] = AUTHORED.map((spec) => ({
+  ...spec,
+  units: spec.units.map((u) => withExperiment(u, spec.track === "kids", NA_EXPERIMENT_DEF)),
+}));
 
 export const CURRICULUM_LESSONS: readonly LessonDefinition[] = CURRICULUM_SPECS.map(compileLesson);
