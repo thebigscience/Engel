@@ -328,6 +328,14 @@ function MathText({ text }: { text: string }) {
   );
 }
 
+/** Separa las ecuaciones de una expresión; «F = τ / r  ≤  μ · N» (dos espacios) sigue siendo una. */
+export function formulaLines(expression: string): string[] {
+  return expression
+    .split(/\s*;\s+|\s{3,}/)
+    .map((x) => x.trim())
+    .filter(Boolean);
+}
+
 function FormulaView({ block }: { block: FormulaBlock }) {
   return (
     <section className={styles.formula} aria-labelledby={`${block.id}-t`}>
@@ -335,9 +343,12 @@ function FormulaView({ block }: { block: FormulaBlock }) {
         {block.name}
       </BlockTitle>
       <p className={styles.formulaMain}>
-        <span className={styles.math}>
-          <MathText text={block.expression} />
-        </span>
+        {/* Varias ecuaciones («a = …;  b = …» o separadas por 3+ espacios): una por línea. */}
+        {formulaLines(block.expression).map((eq, i) => (
+          <span key={i} className={styles.math}>
+            <MathText text={eq} />
+          </span>
+        ))}
       </p>
       {block.rearranged?.length ? (
         <p className={styles.formulaAlt}>

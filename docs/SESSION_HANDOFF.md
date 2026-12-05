@@ -1,6 +1,6 @@
 # Traspaso de sesión
 
-**Actualizado:** 2026-12-05 (ejemplos con dibujos de los 98 conceptos Kids) · **Agente:** Claude Code · **Rama:** `main`, commits locales. Nada se ha subido (push) ni desplegado.
+**Actualizado:** 2026-12-05 (ejemplos con dibujos Kids; Engineering en móvil y orden de los laboratorios) · **Agente:** Claude Code · **Rama:** `main`, commits locales. Nada se ha subido (push) ni desplegado.
 
 ## Estado verificable hoy
 
@@ -12,7 +12,7 @@
 | Prerrequisitos tipados | misma matriz | 399/399 conceptos |
 | Ejemplos | misma matriz | Engineering: 301 de 301 resueltos de 13 partes. Kids: 98 de 98 con ejemplo con dibujos de 2 o 3 cuadros (79 dibujados por el modelo de la unidad con los números que calcula, 19 con ilustraciones) |
 | Experimentos | misma matriz | 310 diseñados: 306 con evidencia recalculada por prueba, 4 con razón registrada; 0 borradores; 89 no pertinentes |
-| Pruebas unitarias e integración | `npx vitest run` | 1547 pasan, 1 omitida (compilación real con arduino-cli), 70 archivos |
+| Pruebas unitarias e integración | `npx vitest run` | 1550 pasan, 1 omitida (compilación real con arduino-cli), 71 archivos |
 | E2E | `PORT=3002 PLAYWRIGHT_CHANNEL=chrome npx playwright test` sobre `npm run build` + `next start` | 244 pasan, 1 omitida (245), con `ROBOTICS_ACCESS=demo`; detalle en `TEST_REPORT.md` |
 
 Las cinco métricas de calidad son independientes a propósito. La validación humana es 0 % porque nadie ha revisado el contenido.

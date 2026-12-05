@@ -824,8 +824,16 @@ button:disabled {
 
 /*
  * Expresiones en bloque: pueden partirse entre términos si no caben (en un teléfono una
- * línea de 2rem no cabe). pre-wrap conserva los espacios dobles que separan dos ecuaciones.
+ * línea de 2rem no cabe). En la fórmula principal cada ecuación va en su propia línea.
  */
+.formulaMain .math {
+  display: block;
+}
+
+.formulaMain .math + .math {
+  margin-top: var(--space-2);
+}
+
 .formulaMain .math,
 .formulaAlt .math,
 .exampleSteps .math,
@@ -1034,12 +1042,78 @@ button:disabled {
   gap: var(--space-7);
 }
 
-.partNav ol {
+/* Índice plegable de secciones (pantallas angostas): fijo bajo la barra superior. */
+.partNav {
+  position: sticky;
+  top: calc(var(--topbar-h, 56px) + var(--space-2));
+  z-index: 5;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md, 12px);
+  background: var(--surface);
+  box-shadow: 0 1px 0 var(--border);
+}
+
+.partNav summary {
   display: flex;
-  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  min-height: 48px;
+  padding: 0 var(--space-3);
+  cursor: pointer;
+  list-style: none;
+}
+
+.partNav summary::-webkit-details-marker {
+  display: none;
+}
+
+.partNav summary::after {
+  content: "";
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-right: 2px solid var(--text-2);
+  border-bottom: 2px solid var(--text-2);
+  transform: translateY(-2px) rotate(45deg);
+}
+
+.partNav[open] summary::after {
+  transform: translateY(2px) rotate(-135deg);
+}
+
+.partNav summary:focus-visible {
+  outline: 3px solid var(--focus, var(--action));
+  outline-offset: 2px;
+  border-radius: inherit;
+}
+
+.partNavHere {
+  display: inline-flex;
+  align-items: center;
   gap: var(--space-2);
+  min-width: 0;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.partNavNum {
+  color: var(--route, var(--action));
+  font-variant-numeric: tabular-nums;
+}
+
+.partNavCount {
+  margin-left: auto;
+  flex: none;
+  font-size: 0.8125rem;
+  color: var(--text-2);
+}
+
+.partNav ol {
+  display: grid;
+  gap: 2px;
   margin: 0;
-  padding: 0;
+  padding: 0 var(--space-2) var(--space-2);
   list-style: none;
   counter-reset: part;
 }
@@ -1049,35 +1123,44 @@ button:disabled {
 }
 
 .partNav a {
-  display: inline-flex;
+  display: flex;
   align-items: center;
-  gap: 6px;
-  min-height: 36px;
-  padding: 0 var(--space-3);
-  border: 1px solid var(--border);
-  border-radius: 999px;
+  gap: var(--space-2);
+  min-height: 44px;
+  padding: 0 var(--space-2);
+  border-radius: var(--radius-sm, 8px);
   color: var(--text);
-  font-size: 0.9375rem;
   text-decoration: none;
 }
 
 .partNav a::before {
   content: counter(part);
+  min-width: 1.5ch;
   font-variant-numeric: tabular-nums;
   color: var(--text-3);
-  font-size: 0.8125rem;
 }
 
 .partNav a:hover {
-  border-color: var(--border-strong);
   background: var(--surface-2);
+}
+
+.partNav a[aria-current="location"] {
+  background: var(--surface-2);
+  font-weight: 700;
 }
 
 .part {
   display: flex;
   flex-direction: column;
   gap: var(--space-4);
-  scroll-margin-top: 96px;
+  /* Barra superior + índice plegable fijo (48 px) + aire: el título queda a la vista al saltar. */
+  scroll-margin-top: calc(var(--topbar-h, 56px) + 48px + var(--space-5));
+}
+
+@media (min-width: 1024px) {
+  .part {
+    scroll-margin-top: 96px;
+  }
 }
 
 .partTitle {
@@ -3020,6 +3103,15 @@ button.lineNo {
 [data-discipline="matematicas"] [data-part="derivacion"] .formulaMain,
 [data-discipline="control"] [data-part="modelo"] .formulaMain {
   font-size: 2.375rem;
+}
+
+/* En teléfono, una ecuación de 2rem o más se parte en cada término: se baja a un tamaño legible. */
+@media (max-width: 640px) {
+  .eng .formulaMain,
+  [data-discipline] [data-part] .formulaMain {
+    padding: var(--space-3) 0;
+    font-size: 1.375rem;
+  }
 }
 
 [data-discipline="electronica"] [data-part="diagnostico"] .more {

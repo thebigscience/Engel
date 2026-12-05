@@ -22,6 +22,8 @@ export default async function LabPage({ params }: { params: Promise<{ id: string
     <div className="page page--wide">
       <Breadcrumbs items={[{ label: "Laboratorios", href: "/labs" }, { label: lab.title }]} />
       <PageHeader title={lab.title} lead={lab.lead} />
+      {/* Primero el laboratorio: se viene a experimentar. El modelo queda después, como referencia. */}
+      <LabRunner id={lab.id} />
       <section className="lab-theory" aria-labelledby="modelo">
         <h2 id="modelo" className="section-heading">
           El modelo
@@ -52,7 +54,6 @@ export default async function LabPage({ params }: { params: Promise<{ id: string
           </tbody>
         </table>
       </section>
-      <LabRunner id={lab.id} />
       <details className="lab-limits">
         <summary>Supuestos y límites del modelo</summary>
         <ul>

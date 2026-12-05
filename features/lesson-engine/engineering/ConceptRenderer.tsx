@@ -7,11 +7,13 @@
  * del margen (EngineeringLessonPlayer) enlaza a cada una. Si el paso no sigue la anatomía
  * (lecciones escritas a mano), se dibuja tal cual con SceneRenderer.
  */
+import { useRef } from "react";
 import type { Block, LessonStep } from "@/lib/lessons/types";
 import { BlockHeadingLevel, BlockView, RichText, StepTitleContext } from "../blocks";
 import { SceneRenderer } from "../core/SceneRenderer";
 import styles from "../engine.module.css";
 import { layoutFor, type LayoutPart } from "./layouts";
+import { useActiveSection } from "./useActiveSection";
 
 export type StepPart = { part: LayoutPart; blocks: Block[] };
 
@@ -39,16 +41,7 @@ export function ConceptRenderer({ lessonId, step }: { lessonId: string; step: Le
   return (
     <StepTitleContext.Provider value={step.title}>
       <div className={styles.conceptParts} data-discipline={step.discipline ?? "general"}>
-        {/* En pantallas angostas el índice del margen no se ve: este lo reemplaza. */}
-        <nav aria-label="Secciones de este paso" className={styles.partNav}>
-          <ol>
-            {parts.map(({ part }) => (
-              <li key={part.id}>
-                <a href={`#${partAnchor(step, part.id)}`}>{part.title}</a>
-              </li>
-            ))}
-          </ol>
-        </nav>
+        <PartIndex step={step} parts={parts} />
         {parts.map(({ part, blocks }, i) => (
           <section key={part.id} id={partAnchor(step, part.id)} className={styles.part} data-part={part.id} aria-labelledby={`${partAnchor(step, part.id)}-t`}>
             <h3 id={`${partAnchor(step, part.id)}-t`} className={styles.partTitle}>
@@ -76,5 +69,42 @@ export function ConceptRenderer({ lessonId, step }: { lessonId: string; step: Le
         ))}
       </div>
     </StepTitleContext.Provider>
+  );
+}
+
+/**
+ * Índice de secciones para pantallas angostas (en escritorio lo reemplaza el índice del margen).
+ * Va plegado y fijo bajo la barra superior: muestra en qué sección vas y se abre para saltar a otra.
+ */
+function PartIndex({ step, parts }: { step: LessonStep; parts: StepPart[] }) {
+  const ref = useRef<HTMLDetailsElement>(null);
+  const anchors = parts.map(({ part }) => partAnchor(step, part.id));
+  const active = useActiveSection(anchors);
+  const at = Math.max(0, anchors.indexOf(active ?? ""));
+  return (
+    <details ref={ref} className={styles.partNav}>
+      <summary>
+        <span className={styles.partNavHere}>
+          <span className={styles.partNavNum} aria-hidden="true">
+            {at + 1}
+          </span>
+          {parts[at]?.part.title}
+        </span>
+        <span className={styles.partNavCount}>
+          Sección {at + 1} de {parts.length}
+        </span>
+      </summary>
+      <nav aria-label="Secciones de este paso">
+        <ol>
+          {parts.map(({ part }, i) => (
+            <li key={part.id}>
+              <a href={`#${anchors[i]}`} aria-current={i === at ? "location" : undefined} onClick={() => ref.current?.removeAttribute("open")}>
+                {part.title}
+              </a>
+            </li>
+          ))}
+        </ol>
+      </nav>
+    </details>
   );
 }

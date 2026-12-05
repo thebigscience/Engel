@@ -223,3 +223,16 @@ Commit de partida `8c297be`.
 - 5 modelos no dibujaban nada; ahora tienen escena.
 - La vista de código tenía un `<pre tabindex=0>` dentro de un contenedor `aria-hidden`. Ahora el dibujo es `inert`.
 - La etiqueta «1 vuelta = …» del dibujo de rueda tapaba la rueda; ahora va debajo de la flecha.
+
+### Engineering en móvil y laboratorios (2026-12-05)
+
+| Fecha | Comando | Resultado | Notas |
+|---|---|---|---|
+| 2026-12-05 | `npx vitest run tests/unit/formula-lines.test.ts` | 3 pasan | Separa por «;» o por tres o más espacios; «F = τ / r  ≤  μ · N» no se parte |
+| 2026-12-05 | `npx tsc --noEmit`, `npx eslint .` | salida 0 | |
+| 2026-12-05 | `npx vitest run` | 1550 pasan, 1 omitida (71 archivos) | |
+| 2026-12-05 | `PORT=3002 PLAYWRIGHT_CHANNEL=chrome npx playwright test` sobre `next build` + `next start` | 244 pasan, 1 omitida (245) en 1,6 min | Las capturas de `docs/evidencia` se regeneraron |
+| 2026-12-05 | Revisión en navegador a 375 px | `line-calibracion-y-color` | El índice plegable se abre, salta a «Cálculo», se cierra y muestra «Sección 2 de 6»; cada ecuación va en su renglón. `/labs/reflectancia`: el laboratorio aparece antes del modelo |
+
+**No probado:** las otras siete disciplinas de Engineering en móvil; el protoboard con el dedo (agujeros de unos 8 px).
+

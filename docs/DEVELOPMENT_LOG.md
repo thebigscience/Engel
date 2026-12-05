@@ -371,3 +371,14 @@ Encargo: cubrir la matriz curricular (`content/curriculum/matriz.json`, 399 conc
 **Decisiones**
 - Para Kids, el ejemplo es visual de 2 o 3 cuadros y no de 13 partes; se documenta como criterio distinto en la matriz.
 - El dibujo del ejemplo es `inert`: el texto del cuadro cuenta lo mismo para el lector de pantalla.
+
+## 2026-12-05 · Engineering en móvil y orden de los laboratorios
+
+- **Índice de secciones en pantallas angostas** (`ConceptRenderer.tsx`). Antes eran seis fichas siempre abiertas y ocupaban tres renglones. Ahora es un `<details>` plegado y fijo bajo la barra superior: muestra la sección en lectura («2 Cálculo · Sección 2 de 6»), se abre para saltar y se cierra al elegir. La detección de la sección en lectura (`useActiveSection`) se movió a su módulo y la comparten este índice y el del margen.
+- **Fórmulas en móvil.** `.eng .formulaMain` (2,125 rem) ganaba a la regla móvil de 1,5 rem, y cada ecuación se partía en cada término. Ahora, en pantallas angostas, la fórmula mide 1,375 rem y cada ecuación va en su propio renglón (`formulaLines`: separa por «;» o por tres o más espacios; «F = τ / r  ≤  μ · N» sigue siendo una sola).
+- **Anclas de sección:** `scroll-margin-top` cuenta la barra y el índice fijo, para que el título no quede tapado al saltar.
+- **Páginas de laboratorio** (`app/labs/[id]/page.tsx`): primero el laboratorio y después el modelo (ecuación, origen y variables), como referencia. En móvil el alumno ya no recorre la teoría antes de llegar a la simulación.
+
+**Pendiente**
+- Protoboard en móvil: el tablero mide 520 px dentro de un contenedor con desplazamiento de 310 px, y los agujeros miden unos 8 px. Para usarlo con el dedo hace falta rediseñar el laboratorio para pantalla táctil.
+- Falta la revisión visual en móvil de las otras siete disciplinas de Engineering.

@@ -7,7 +7,7 @@
  * con Kids (core/useLessonController).
  */
 import Link from "next/link";
-import { useEffect, useRef, useState, type RefObject } from "react";
+import { useRef, type RefObject } from "react";
 import { DISCIPLINE_NAME } from "@/content/curriculum/disciplines";
 import { COMPETENCY_LABELS } from "@/content/lessons/competencies";
 import { ROUTES } from "@/content/routes";
@@ -20,6 +20,7 @@ import { useLessonController, type LessonController } from "../core/useLessonCon
 import { LessonRuntimeProvider } from "../runtime";
 import styles from "../engine.module.css";
 import { ConceptRenderer, conceptParts, partAnchor } from "./ConceptRenderer";
+import { useActiveSection } from "./useActiveSection";
 
 export function EngineeringLessonPlayer({ lesson }: { lesson: LessonDefinition }) {
   const headingRef = useRef<HTMLHeadingElement>(null);
@@ -121,37 +122,6 @@ function BottomNav({ lesson, c }: { lesson: LessonDefinition; c: LessonControlle
       </div>
     </div>
   );
-}
-
-/** Sección visible ahora: la última cuyo título ya pasó la parte alta de la ventana. */
-function useActiveSection(ids: readonly string[]): string | null {
-  const [active, setActive] = useState<string | null>(null);
-  const key = ids.join("|");
-  useEffect(() => {
-    const list = key ? key.split("|") : [];
-    if (!list.length || typeof window === "undefined") return;
-    let frame = 0;
-    const update = () => {
-      frame = 0;
-      let current = list[0] ?? null;
-      for (const id of list) {
-        const el = document.getElementById(id);
-        if (el && el.getBoundingClientRect().top <= window.innerHeight * 0.3) current = id;
-      }
-      setActive(current);
-    };
-    const onScroll = () => {
-      if (!frame) frame = window.requestAnimationFrame(update);
-    };
-    window.addEventListener("scroll", onScroll, { passive: true });
-    onScroll();
-    return () => {
-      window.removeEventListener("scroll", onScroll);
-      if (frame) window.cancelAnimationFrame(frame);
-    };
-  }, [key]);
-  // Al cambiar de paso, mientras no se mide, vale la primera sección.
-  return active !== null && ids.includes(active) ? active : (ids[0] ?? null);
 }
 
 function StepNav({ lesson, c }: { lesson: LessonDefinition; c: LessonController }) {
