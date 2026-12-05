@@ -1,0 +1,59 @@
+import { describe, expect, it } from "vitest";
+import { getLesson } from "@/content/lessons";
+import { LEGACY_PATH_ID, ROUTE_PATHS, pathProgress } from "@/content/lessons/route-path";
+
+describe("recorrido publicado de cada ruta", () => {
+  it("Line: la lección de fase 1 primero y después las del motor por unidad", () => {
+    expect(ROUTE_PATHS.line.items.map((i) => i.id)).toEqual([
+      LEGACY_PATH_ID,
+      "eng-ley-de-ohm",
+      "eng-divisor-de-voltaje",
+      "eng-pwm",
+      "eng-engranajes",
+      "eng-robot-diferencial",
+      "eng-ultrasonido",
+      "eng-control-linea",
+    ]);
+    expect(ROUTE_PATHS.line.items[0]!.href).toBe("/academia/line/led-resistencia");
+    expect(ROUTE_PATHS.line.items[1]!.href).toBe("/lecciones/eng-ley-de-ohm");
+  });
+  it("Maze incluye las lecciones publicadas con alsoIn y su lección propia de la unidad 7", () => {
+    const ids = ROUTE_PATHS.maze.items.map((i) => i.id);
+    expect(ids).toHaveLength(8);
+    expect(ids.at(-1)).toBe("eng-navegacion-laberinto");
+    expect(ids).toContain("eng-pwm");
+  });
+  it("sin duplicados y cada prerrequisito aparece antes en el recorrido", () => {
+    for (const route of ["line", "maze"] as const) {
+      const ids = ROUTE_PATHS[route].items.map((i) => i.id);
+      expect(new Set(ids).size, route).toBe(ids.length);
+      ids.forEach((id, i) => {
+        if (id === LEGACY_PATH_ID) return;
+        for (const pre of getLesson(id)!.prerequisites) {
+          if (pre.startsWith("legacy:")) continue;
+          expect(ids.indexOf(pre), `${route}: ${pre} antes de ${id}`).toBeGreaterThanOrEqual(0);
+          expect(ids.indexOf(pre), `${route}: ${pre} antes de ${id}`).toBeLessThan(i);
+        }
+      });
+    }
+  });
+  it("la lista de lecciones del motor tiene identidad estable", () => {
+    expect(ROUTE_PATHS.line.engineLessons).toBe(ROUTE_PATHS.line.engineLessons);
+    expect(ROUTE_PATHS.line.engineLessons).toHaveLength(7);
+  });
+});
+
+describe("contador y siguiente misión", () => {
+  it("sin avance: 0 completadas y la primera lección", () => {
+    expect(pathProgress(["nueva", "nueva", "nueva"])).toEqual({ done: 0, total: 3, next: 0 });
+  });
+  it("una lección a medias tiene prioridad sobre una anterior sin empezar", () => {
+    expect(pathProgress(["completada", "nueva", "en-curso"])).toEqual({ done: 1, total: 3, next: 2 });
+  });
+  it("con la primera completada sigue la siguiente sin empezar", () => {
+    expect(pathProgress(["completada", "nueva", "nueva"]).next).toBe(1);
+  });
+  it("todo completado: sin siguiente misión", () => {
+    expect(pathProgress(["completada", "completada"])).toEqual({ done: 2, total: 2, next: -1 });
+  });
+});

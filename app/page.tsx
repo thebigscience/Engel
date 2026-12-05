@@ -1,4 +1,5 @@
 import { unitStatus } from "@/content/lessons";
+import { ROUTE_PATHS } from "@/content/lessons/route-path";
 import Link from "next/link";
 import { Icon } from "@/components/icons";
 import { RobotBlueprint } from "@/components/illustrations/RobotBlueprint";
@@ -16,7 +17,6 @@ import {
   firstParam,
   isRouteId,
   lessonHref,
-  lessonUnit,
   type RouteId,
 } from "@/content/routes";
 
@@ -43,9 +43,7 @@ export default async function HomePage({
   }
 
   const route = ROUTES[routeId];
-  const unit = lessonUnit(routeId);
-  const lesson = unit?.lesson;
-  const publishedLessons = route.units.filter((u) => u.lesson).length;
+  const hasLessons = ROUTE_PATHS[routeId].items.length > 0;
   const unitsWithContent = route.units.filter((u) => unitStatus(routeId, u) === "disponible").length;
   const tasks = tasksForRoute(routeId).filter((t) => t.state === "abierta");
 
@@ -63,7 +61,7 @@ export default async function HomePage({
           </h1>
           <p className="hero__lead">{route.tagline}</p>
 
-          <RouteProgressSummary route={routeId} publishedLessons={publishedLessons} />
+          <RouteProgressSummary route={routeId} />
 
           <p className="hero__meta">
             <Icon name="academy" size={16} />
@@ -79,15 +77,8 @@ export default async function HomePage({
         hero, a la derecha, sin duplicar contenido ni alterar el orden de foco.
       */}
       <div className="home-mission">
-        {unit && lesson ? (
-          <NextMissionCard
-            route={routeId}
-            href={lessonHref(routeId)}
-            unitLabel={`${unit.label} · ${unit.title}`}
-            title={lesson.title}
-            objective={lesson.objective}
-            minutes={lesson.minutes}
-          />
+        {hasLessons ? (
+          <NextMissionCard route={routeId} />
         ) : (
           <EmptyState icon="academy" title="Esta ruta aún no tiene lecciones publicadas" />
         )}
@@ -99,7 +90,7 @@ export default async function HomePage({
       </figure>
 
       <section className="card home-competencies" aria-labelledby="competencias">
-        <SectionTitle id="competencias" aside={<span className="muted small">Ligadas a la lección actual</span>}>
+        <SectionTitle id="competencias" aside={<span className="muted small">De la lección LED y resistencia</span>}>
           Competencias
         </SectionTitle>
         <CompetencyList route={routeId} competencies={route.lessonCompetencies} />

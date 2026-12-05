@@ -1,7 +1,9 @@
 "use client";
 
 /**
- * Vistas de progreso de la lección publicada en fase 1.
+ * Vistas de progreso del inicio: el contador y la siguiente misión cuentan todo el
+ * recorrido publicado (lección de fase 1 + lecciones del motor, content/lessons/route-path.ts);
+ * la insignia y las competencias siguen ligadas a la lección de fase 1.
  * Contrato consumido (implementado en otra tarea): useProgress(ruta) → { completed, step, maxStep }.
  * `step` y `maxStep` son índices base cero; los rótulos muestran el paso en base uno.
  * Supuesto documentado: maxStep > 0 indica que la lección se empezó (volver al objetivo no
@@ -10,6 +12,9 @@
  */
 
 import Link from "next/link";
+import { ROUTE_PATHS, pathProgress, type PathStatus } from "@/content/lessons/route-path";
+import type { RouteId } from "@/content/routes";
+import { useManyProgress } from "@/lib/lessons/progress";
 import { useProgress } from "@/lib/progress";
 import { Icon } from "@/components/icons";
 import { StatusBadge } from "@/components/ui";
@@ -36,10 +41,23 @@ export function LessonStatusBadge({ route }: { route: string }) {
   return <StatusBadge tone="neutral">Sin empezar</StatusBadge>;
 }
 
-export function RouteProgressSummary({ route, publishedLessons }: { route: string; publishedLessons: number }) {
-  const { state } = useLessonState(route);
-  const done = state === "completada" ? 1 : 0;
-  const pct = publishedLessons > 0 ? Math.round((done / publishedLessons) * 100) : 0;
+/** Estado de cada lección del recorrido publicado de la ruta (fase 1 + motor). */
+function useRoutePath(route: RouteId) {
+  const path = ROUTE_PATHS[route];
+  const legacy = useProgress(route);
+  const engine = useManyProgress(path.engineLessons);
+  const byId = new Map(engine.map((p) => [p.lessonId, p]));
+  const statuses: PathStatus[] = path.items.map((item) => {
+    if (item.kind === "legacy") return legacy.completed ? "completada" : legacy.maxStep > 0 ? "en-curso" : "nueva";
+    const p = byId.get(item.id);
+    return p?.completedAt ? "completada" : p?.startedAt ? "en-curso" : "nueva";
+  });
+  return { items: path.items, statuses, ...pathProgress(statuses) };
+}
+
+export function RouteProgressSummary({ route }: { route: RouteId }) {
+  const { done, total, next, statuses } = useRoutePath(route);
+  const pct = total > 0 ? Math.round((done / total) * 100) : 0;
 
   return (
     <div className="route-progress">
@@ -48,7 +66,7 @@ export function RouteProgressSummary({ route, publishedLessons }: { route: strin
           Lecciones completadas
         </span>
         <span className="route-progress__value">
-          {done} <span className="muted">de {publishedLessons} publicada{publishedLessons === 1 ? "" : "s"}</span>
+          {done} <span className="muted">de {total} publicada{total === 1 ? "" : "s"}</span>
         </span>
       </div>
       <div
@@ -56,14 +74,14 @@ export function RouteProgressSummary({ route, publishedLessons }: { route: strin
         role="progressbar"
         aria-labelledby={`progreso-${route}`}
         aria-valuemin={0}
-        aria-valuemax={publishedLessons}
+        aria-valuemax={total}
         aria-valuenow={done}
-        aria-valuetext={`${done} de ${publishedLessons}`}
+        aria-valuetext={`${done} de ${total}`}
       >
         <span className="meter__fill" style={{ width: `${pct}%` }} />
       </div>
       <p className="route-progress__note">
-        {state === "en-curso"
+        {next >= 0 && statuses[next] === "en-curso"
           ? "Tienes una lección a medias; el avance se cuenta al completarla."
           : "Se calcula solo con lecciones completadas en este navegador."}
       </p>
@@ -71,66 +89,77 @@ export function RouteProgressSummary({ route, publishedLessons }: { route: strin
   );
 }
 
-export function NextMissionCard({
-  route,
-  href,
-  unitLabel,
-  title,
-  objective,
-  minutes,
-}: {
-  route: string;
-  href: string;
-  unitLabel: string;
-  title: string;
-  objective: string;
-  minutes: string;
-}) {
-  const { state, step } = useLessonState(route);
-  const cta = state === "completada" ? "Repasar lección" : state === "en-curso" ? "Continuar lección" : "Empezar misión";
-  const kicker =
-    state === "completada"
-      ? "Misión completada"
-      : state === "en-curso"
-        ? `Continúa donde lo dejaste · paso ${step}`
-        : "Tu próxima misión";
+const STATUS_BADGE: Record<PathStatus, { tone: "success" | "info" | "neutral"; text: string }> = {
+  completada: { tone: "success", text: "Completada" },
+  "en-curso": { tone: "info", text: "En curso" },
+  nueva: { tone: "neutral", text: "Sin empezar" },
+};
+
+export function NextMissionCard({ route }: { route: RouteId }) {
+  const { items, statuses, next, total } = useRoutePath(route);
+
+  if (next < 0) {
+    return (
+      <article className="mission card" aria-labelledby="mision-titulo">
+        <div className="mission__top">
+          <p className="eyebrow">Ruta al día</p>
+          <StatusBadge tone="success">Completada</StatusBadge>
+        </div>
+        <h2 id="mision-titulo" className="mission__title">
+          Completaste las {total} lecciones publicadas
+        </h2>
+        <p className="mission__objective">Las siguientes unidades se publicarán pronto. Mientras tanto, repasa en el mapa o practica en las arenas.</p>
+        <div className="mission__actions">
+          <Link href={`/academia/${route}`} className="btn btn--primary">
+            Ver mapa de la ruta
+            <Icon name="arrow-right" size={18} />
+          </Link>
+        </div>
+      </article>
+    );
+  }
+
+  const item = items[next]!;
+  const state = statuses[next]!;
+  const cta = state === "en-curso" ? "Continuar lección" : "Empezar misión";
+  const kicker = state === "en-curso" ? "Continúa donde lo dejaste" : "Tu próxima misión";
+  const badge = STATUS_BADGE[state];
 
   return (
     <article className="mission card" aria-labelledby="mision-titulo">
       <div className="mission__top">
         <p className="eyebrow">{kicker}</p>
-        <LessonStatusBadge route={route} />
+        <StatusBadge tone={badge.tone} icon={state === "en-curso" ? "progress" : undefined}>
+          {badge.text}
+        </StatusBadge>
       </div>
       <h2 id="mision-titulo" className="mission__title">
-        {title}
+        {item.title}
       </h2>
-      <p className="mission__objective">{objective}</p>
+      <p className="mission__objective">{item.objective}</p>
       <dl className="mission__meta">
         <div>
           <dt>Unidad</dt>
-          <dd>{unitLabel}</dd>
+          <dd>{item.unitLabel}</dd>
         </div>
         <div>
           <dt>Duración</dt>
           <dd>
-            <Icon name="clock" size={15} /> {minutes}
+            <Icon name="clock" size={15} /> {item.minutes}
           </dd>
         </div>
         <div>
           <dt>Práctica</dt>
           <dd>
-            <Icon name="bolt" size={15} /> Simulador LED virtual
+            <Icon name="bolt" size={15} /> {item.practice}
           </dd>
         </div>
       </dl>
       <div className="mission__actions">
-        <Link href={href} className="btn btn--primary">
+        <Link href={item.href} className="btn btn--primary">
           {cta}
           <Icon name="arrow-right" size={18} />
         </Link>
-        {state === "completada" ? (
-          <p className="mission__note">Las siguientes lecciones de esta ruta se publicarán en la fase 3.</p>
-        ) : null}
       </div>
     </article>
   );
