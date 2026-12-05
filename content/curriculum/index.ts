@@ -5,7 +5,7 @@
 import { applyExperiment } from "@/lib/curriculum/experiments";
 import { getConcept } from "@/lib/curriculum/catalog";
 import { buildGraphEdges, conceptPlaces, connectionsOf } from "@/lib/curriculum/graph";
-import { compileLesson, type ConnectionResolver, type CurriculumLessonSpec, type LessonNeighbours } from "@/lib/curriculum/units";
+import { compileLesson, type ConnectionResolver, type CurriculumLessonSpec, type ExperimentSpec, type LessonNeighbours } from "@/lib/curriculum/units";
 import type { LessonDefinition, LessonStep } from "@/lib/lessons/types";
 import { KIDS_1 } from "./kids-1";
 import { KIDS_2 } from "./kids-2";
@@ -30,9 +30,40 @@ import { SPEC_1 } from "./spec-1";
 import { RECOMIENDA, RELACIONA, REQUIERE } from "./prerequisites";
 import { WORKED } from "./worked";
 import { EXPERIMENT_DRAFTS } from "./experiment-drafts";
+import { EXPERIMENTS_KIDS } from "./experiments/kids";
+import { EXPERIMENTS_LINE } from "./experiments/line";
+import { EXPERIMENTS_MAZE } from "./experiments/maze";
+import { EXPERIMENTS_SPEC } from "./experiments/spec";
 
-/** Especificaciones tal como las escriben los autores (antes de registros y borradores). */
-export const AUTHORED: readonly CurriculumLessonSpec[] = [...KIDS_1, ...KIDS_2, ...KIDS_3, ...KIDS_4, ...LINE_1, ...LINE_2, ...LINE_3, ...LINE_4, ...LINE_5, ...LINE_6, ...LINE_7, ...MAZE_1, ...MAZE_2, ...MAZE_3, ...MAZE_4, ...MAZE_5, ...MAZE_6, ...MAZE_7, ...SPEC_1];
+/**
+ * Experimentos diseñados que viven en registros (content/curriculum/experiments/) en lugar de en
+ * la unidad: cada uno declara su evidencia, que tests/unit/experiment-evidence.test.ts recalcula.
+ */
+export const DESIGNED_EXPERIMENTS: Readonly<Record<string, ExperimentSpec>> = { ...EXPERIMENTS_KIDS, ...EXPERIMENTS_LINE, ...EXPERIMENTS_MAZE, ...EXPERIMENTS_SPEC };
+
+const WRITTEN: readonly CurriculumLessonSpec[] = [...KIDS_1, ...KIDS_2, ...KIDS_3, ...KIDS_4, ...LINE_1, ...LINE_2, ...LINE_3, ...LINE_4, ...LINE_5, ...LINE_6, ...LINE_7, ...MAZE_1, ...MAZE_2, ...MAZE_3, ...MAZE_4, ...MAZE_5, ...MAZE_6, ...MAZE_7, ...SPEC_1];
+
+/**
+ * Especificaciones tal como las escriben los autores, con los experimentos diseñados de los
+ * registros (antes de ejemplos resueltos registrados y borradores). Un experimento de registro
+ * solo reemplaza el «no pertinente» por defecto; si la unidad ya tiene otro, es un duplicado.
+ */
+export const AUTHORED: readonly CurriculumLessonSpec[] = (() => {
+  const used = new Set<string>();
+  const specs = WRITTEN.map((spec) => ({
+    ...spec,
+    units: spec.units.map((u) => {
+      const designed = DESIGNED_EXPERIMENTS[u.id];
+      if (!designed) return u;
+      if (u.experiment !== NA_EXPERIMENT_DEF) throw new Error(`${u.id}: experimento duplicado (unidad y registro)`);
+      used.add(u.id);
+      return { ...u, experiment: designed };
+    }),
+  }));
+  const orphan = Object.keys(DESIGNED_EXPERIMENTS).filter((id) => !used.has(id));
+  if (orphan.length) throw new Error(`Experimentos de registro sin unidad: ${orphan.join(", ")}`);
+  return specs;
+})();
 
 /**
  * Especificaciones publicadas: con el ejemplo resuelto del registro y, donde la unidad no

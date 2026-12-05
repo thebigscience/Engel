@@ -6,7 +6,7 @@
 // content/curriculum/experiment-drafts.ts. La lección la publica marcada como «borrador».
 //
 // Para convertir un borrador en un experimento diseñado, escríbelo en la unidad (campo
-// `experiment`): desde ese momento el borrador deja de usarse y este script ya no lo genera.
+// `experiment`) o en un registro de content/curriculum/experiments/ con su `evidence`: desde ese momento el borrador deja de usarse y este script ya no lo genera.
 // tests/unit/curriculum-coverage.test.ts comprueba que cada borrador sigue siendo cierto en su
 // modelo; si un modelo cambia, vuelve a ejecutar este script.
 import { writeFileSync } from "node:fs";
@@ -33,7 +33,7 @@ const ids = Object.keys(drafts).sort((a, b) => a.localeCompare(b, "en", { numeri
 const body = ids.map((id) => `  ${JSON.stringify(id)}: ${JSON.stringify(drafts[id])},`).join("\n");
 const out = `// Generado por scripts/draft-experiments.mjs. Se reemplaza al volver a ejecutarlo.
 // Borradores de experimentos de predicción calculados con el modelo de cada simulador. Para
-// diseñar uno, escríbelo en la unidad: el borrador deja de usarse.
+// diseñar uno, escríbelo en la unidad o en content/curriculum/experiments/: el borrador deja de usarse.
 import type { ExperimentDraft } from "@/lib/curriculum/experiments";
 
 export const EXPERIMENT_DRAFTS: Readonly<Record<string, ExperimentDraft>> = {

@@ -147,3 +147,19 @@ Commit de partida `a9696aa`; build de producción en el puerto 3002.
 | 2026-12-05 | `PORT=3002 PLAYWRIGHT_CHANNEL=chrome npx playwright test` | 230 pasan, 1 omitida (231), 1,4 min | Mismo conjunto que la tanda anterior; incluye el barrido de lecciones en escritorio, que abre cada lección con los ejemplos nuevos. Sin reintentos |
 
 Los manuales (`docs/manuals/`) se contrastaron con las etiquetas reales de la interfaz; no tienen prueba propia ni revisión de un coach.
+
+## Experimentos diseñados y programas de la Arena Kids (2026-12-05)
+
+Commit de partida `784b996`; build de producción en el puerto 3002.
+
+| Fecha | Comando | Resultado | Notas |
+|---|---|---|---|
+| 2026-12-05 | `npx tsc --noEmit`, `npx eslint .`, `npm run build` | salida 0 | — |
+| 2026-12-05 | `npx vitest run` | 857 pasan, 1 omitida (51 archivos) | Nuevos: `experiment-evidence.test.ts` (177: uno por experimento de registro y uno de conteo; recalcula la evidencia con el modelo de la unidad) y `kids-program-file.test.ts` (7). En `curriculum-coverage.test.ts`, «cada borrador sigue siendo cierto» exigía más de 150 borradores comprobados; ahora exige que se compruebe cada borrador que exista, y hoy no queda ninguno. La omitida sigue siendo la compilación real con arduino-cli |
+| 2026-12-05 | `PORT=3002 PLAYWRIGHT_CHANNEL=chrome npx playwright test` | 232 pasan, 1 omitida (233), 1,3 min | Nuevo en `arenas.spec.ts`, escritorio y móvil: guardar un programa de la Arena Kids, recargar, abrirlo desde el archivo y llegar a la meta; un archivo con un bloque que el nivel no tiene se rechaza sin cambiar el programa. En la primera corrida esta prueba falló en los dos proyectos porque `getByRole("alert")` también encontraba el anunciador de rutas de Next.js (vacío). Se acotó el localizador al aviso de la arena; el texto esperado no cambió. Sin reintentos |
+
+**Lo que sigue sin demostrarse:**
+- Que los experimentos enseñen mejor que los borradores: no hay datos de alumnos.
+- Que sean correctos para un docente o especialista: la validación humana sigue en 0 %.
+- Los 134 experimentos diseñados antes no declaran evidencia recalculable.
+

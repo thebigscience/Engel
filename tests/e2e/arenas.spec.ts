@@ -62,6 +62,46 @@ test("Arena Kids: programa correcto llega, uno incorrecto choca", async ({ page 
   expect(errors).toEqual([]);
 });
 
+test("Arena Kids: guardar el programa y abrirlo después; un archivo ajeno se rechaza", async ({ page }) => {
+  const errors = trackErrors(page);
+  await page.goto("/arena/kids");
+  await page.getByRole("button", { name: /Nivel 3/ }).click();
+  await expect(page.getByRole("button", { name: "Guardar mi programa" })).toBeDisabled();
+  await expect(async () => {
+    await block(page, "Avanzar").click();
+    await expect(page.getByLabel(/1 bloque usado/)).toBeVisible({ timeout: 1000 });
+  }).toPass();
+  await block(page, "Repetir").click();
+  await page.getByRole("button", { name: "Toca aquí para meter bloques" }).click();
+  for (const b of ["Girar derecha", "Avanzar", "Girar izquierda", "Avanzar"]) await block(page, b).click();
+  await page.getByRole("button", { name: "Una vez más" }).click();
+  await expect(page.getByLabel(/6 bloques usados/)).toBeVisible();
+
+  const [download] = await Promise.all([page.waitForEvent("download"), page.getByRole("button", { name: "Guardar mi programa" }).click()]);
+  expect(download.suggestedFilename()).toMatch(/^arena-kids_k3-escalera_\d{4}-\d{2}-\d{2}\.json$/);
+  const saved = await download.path();
+
+  // Otra visita: el programa ya no está en el editor; se abre desde el archivo.
+  await page.reload();
+  await expect(page.getByText("Toca un bloque de arriba para empezar.")).toBeVisible();
+  await page.getByLabel("Archivo de programa de la Arena Kids").setInputFiles(saved);
+  await expect(page.getByText("Abierto: nivel 3, «Escalera».")).toBeVisible();
+  await expect(page.getByRole("button", { name: /Nivel 3: Escalera/ })).toHaveAttribute("aria-current", "step");
+  await expect(page.getByLabel(/6 bloques usados/)).toBeVisible();
+  await page.getByRole("button", { name: "Ir", exact: true }).click();
+  await expect(page.getByText("¡Llegaste!")).toBeVisible({ timeout: 10_000 });
+
+  await page.getByLabel("Archivo de programa de la Arena Kids").setInputFiles({
+    name: "ajeno.json",
+    mimeType: "application/json",
+    buffer: Buffer.from(JSON.stringify({ format: "robotics-academy/programa-kids", version: 1, level: "k1-recto", program: [{ op: "derecha" }] })),
+  });
+  // Next.js tiene su propio anunciador de rutas con role="alert": se toma el aviso de la arena.
+  await expect(page.getByRole("alert").filter({ hasText: "No se abrió" })).toHaveText("No se abrió ajeno.json: El nivel «Camino recto» no tiene el bloque «derecha».");
+  await expect(page.getByLabel(/6 bloques usados/)).toBeVisible();
+  expect(errors).toEqual([]);
+});
+
 test("Arena Line: una vuelta real se registra en historial y retos", async ({ page }, info) => {
   const errors = trackErrors(page);
   await page.goto("/arena/linea");

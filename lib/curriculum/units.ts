@@ -93,6 +93,18 @@ export interface ExperimentSpec {
    * (content/curriculum/experiment-drafts.ts) que aún no reescribe un autor. Sin origen: diseñada.
    */
   origin?: "borrador";
+  /**
+   * Cómo se comprueba en el simulador de la unidad: con los controles visibles en `from` (si
+   * falta, los valores iniciales del laboratorio) se cambia a `to`, y cada salida pasa de
+   * `before` a `after`. tests/unit/experiment-evidence.test.ts lo recalcula con el modelo.
+   */
+  evidence?: ExperimentEvidence;
+}
+
+export interface ExperimentEvidence {
+  from?: Record<string, number>;
+  to: Record<string, number>;
+  outputs: Record<string, [before: number | string, after: number | string]>;
 }
 
 export interface ConceptUnit {

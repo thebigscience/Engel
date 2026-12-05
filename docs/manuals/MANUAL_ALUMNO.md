@@ -44,8 +44,12 @@ Prueba: `tests/e2e/learner-profiles.spec.ts`.
 1. En **Inicio**, pulsa el botón de tu siguiente misión.
 2. El mapa de **Misiones** muestra los capítulos. El actual aparece abierto.
 3. En **Mi robot** ves las piezas que ganaste, la arena de bloques y tu bitácora.
+4. En la **Arena Kids** (`/arena/kids`) puedes guardar tu programa:
+   - **Guardar mi programa** descarga los bloques del nivel en un archivo `.json`. El nombre lleva el nivel y la fecha, no tu nombre.
+   - **Abrir un programa guardado** lo vuelve a cargar en su nivel, en esta u otra computadora.
+   - Un archivo que no guardó la Arena Kids, o que usa bloques que el nivel no tiene, se rechaza con un aviso y no cambia tu programa.
 
-Prueba: `tests/e2e/lesson-engine.spec.ts`, `tests/e2e/led-lesson.spec.ts`, `tests/e2e/kids-lessons.spec.ts`, `tests/e2e/home-progress.spec.ts`.
+Prueba: `tests/e2e/lesson-engine.spec.ts`, `tests/e2e/led-lesson.spec.ts`, `tests/e2e/kids-lessons.spec.ts`, `tests/e2e/home-progress.spec.ts`, `tests/e2e/arenas.spec.ts`.
 
 ## 4. Laboratorio y simuladores
 
@@ -128,4 +132,5 @@ Prueba: `tests/e2e/a11y.spec.ts`.
 | «Ese código no existe» al unirme a un equipo | Pide el código otra vez a tu coach y revisa que esté completo. |
 | El monitor serie dice que se detuvo | Tu programa llegó al límite de líneas o de pasos, o tiene un ciclo sin espera. Agrega una espera dentro del ciclo. |
 | La importación se rechaza | El archivo no fue exportado por la academia o se modificó. Usa el archivo original. |
+| «No se abrió…» en la Arena Kids | El archivo no es un programa guardado por la Arena Kids o se modificó. El aviso dice qué falló; usa el archivo original. |
 | Dudas de contenido | Pregúntale a tu coach. La aplicación no tiene tutor automático. |

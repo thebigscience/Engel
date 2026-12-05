@@ -6,8 +6,15 @@
  * reproduce paso a paso, resaltando el bloque que se ejecuta. El robot hace exactamente
  * lo que dice el programa, incluso chocar.
  */
+import {
+  MAX_KIDS_PROGRAM_BYTES,
+  kidsProgramFileName,
+  kidsProgramToFile,
+  parseKidsProgramFile,
+} from "@/lib/codegen/kids-program-file";
+import { downloadText, readTextFile } from "@/lib/download";
 import { learnerStorage } from "@/lib/storage";
-import { useEffect, useMemo, useState, type ReactNode } from "react";
+import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import {
   KIDS_LEVELS,
   countBlocks,
@@ -122,6 +129,13 @@ export function KidsBlocksArena({
   const [result, setResult] = useState<RunResult | null>(null);
   const [cursor, setCursor] = useState(-1);
   const [solved, setSolved] = useState<string[]>([]);
+  const [fileMessage, setFileMessage] = useState<{
+    tone: "ok" | "error";
+    text: string;
+  } | null>(null);
+  const fileRef = useRef<HTMLInputElement>(null);
+  /** Guardar y abrir archivos solo en la arena completa; una lección usa un nivel fijo. */
+  const withFiles = !levels;
 
   // Niveles resueltos guardados en el navegador (se leen al montar, no en el render del servidor).
   useEffect(() => {
@@ -159,6 +173,7 @@ export function KidsBlocksArena({
 
   function chooseLevel(i: number) {
     setLevelIdx(i);
+    setFileMessage(null);
     setProgram([]);
     setSlot([]);
     setResult(null);
@@ -189,6 +204,41 @@ export function KidsBlocksArena({
         ),
       ),
     );
+  }
+  function saveFile() {
+    const text = kidsProgramToFile(level, program);
+    // Se guarda solo lo que la arena puede volver a abrir.
+    const check = parseKidsProgramFile(text, LEVELS);
+    if (!check.ok)
+      return setFileMessage({
+        tone: "error",
+        text: `No se guardó: ${check.error}`,
+      });
+    const name = kidsProgramFileName(level);
+    downloadText(name, text, "application/json");
+    setFileMessage({ tone: "ok", text: `Guardado como ${name}.` });
+  }
+  async function openFile(file: File | undefined) {
+    setFileMessage(null);
+    if (!file) return;
+    const read = await readTextFile(file, MAX_KIDS_PROGRAM_BYTES);
+    if (!read.ok) return setFileMessage({ tone: "error", text: read.error });
+    const parsed = parseKidsProgramFile(read.text, LEVELS);
+    if (!parsed.ok)
+      return setFileMessage({
+        tone: "error",
+        text: `No se abrió ${file.name}: ${parsed.error}`,
+      });
+    const i = LEVELS.findIndex((l) => l.id === parsed.level.id);
+    setLevelIdx(i);
+    setProgram(parsed.program);
+    setSlot([]);
+    setResult(null);
+    setCursor(-1);
+    setFileMessage({
+      tone: "ok",
+      text: `Abierto: nivel ${i + 1}, «${parsed.level.title}».`,
+    });
   }
   function go() {
     setResult(runProgram(level, program));
@@ -311,6 +361,47 @@ export function KidsBlocksArena({
             {level.par ? <span className={k.par}> / {level.par}</span> : null}
           </span>
         </div>
+        {withFiles ? (
+          <div className={k.files}>
+            <button
+              type="button"
+              className="btn btn--secondary"
+              onClick={saveFile}
+              disabled={program.length === 0 || playing}
+            >
+              Guardar mi programa
+            </button>
+            <button
+              type="button"
+              className="btn btn--ghost"
+              onClick={() => fileRef.current?.click()}
+              disabled={playing}
+            >
+              Abrir un programa guardado
+            </button>
+            <input
+              ref={fileRef}
+              type="file"
+              accept="application/json,.json"
+              className="visually-hidden"
+              aria-label="Archivo de programa de la Arena Kids"
+              tabIndex={-1}
+              onChange={(e) => {
+                void openFile(e.target.files?.[0]);
+                e.target.value = "";
+              }}
+            />
+            {fileMessage ? (
+              <p
+                className={k.fileMessage}
+                data-tone={fileMessage.tone}
+                role={fileMessage.tone === "error" ? "alert" : "status"}
+              >
+                {fileMessage.text}
+              </p>
+            ) : null}
+          </div>
+        ) : null}
         {slot.length > 0 ? (
           <p className={k.into}>
             Los bloques nuevos entran en «{LABEL[getParentOp(program, slot)]}».{" "}

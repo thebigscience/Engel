@@ -138,3 +138,45 @@ Cómo se calcularon:
 - **Kids.** Los 98 conceptos Kids conservan su ejemplo breve en el robot. No se forzó el formato de 13 partes en primaria.
 
 Los ejemplos los escribió el agente de desarrollo. Ningún docente los ha revisado.
+
+### Experimentos diseñados (2026-12-05, después de `784b996`)
+
+| Indicador | Antes | Después | Qué cambió |
+|---|---|---|---|
+| Experimento diseñado | 134 | 310 | Los 176 borradores del modelo se reescribieron como experimentos de predicción: Kids 15, Line 75, Maze 73, Spec 13 (`content/curriculum/experiments/`) |
+| Borrador del modelo | 176 | 0 | `scripts/draft-experiments.mjs` ya no encuentra unidades sin experimento |
+| No pertinente con razón | 89 | 89 | Sin cambios |
+| Calidad pedagógica revisada (automática) | 140 (35,1 %) | 301 (75,4 %) | Mismo criterio. Los 301 conceptos de Engineering cumplen. Los 98 de Kids siguen fuera porque su ejemplo es breve, por decisión, y no de 13 partes |
+| Validación humana | 0 | 0 | Sin cambios |
+
+Cómo se hicieron:
+
+- **Cada número sale del simulador de la unidad.** El enunciado cita lo que el alumno ve con los valores iniciales del laboratorio; la explicación cita lo que ve después del cambio. Los dos textos y la evidencia salieron del mismo cálculo con el modelo de la unidad, sin cifras escritas a mano.
+- **Evidencia que se recalcula.** Cada experimento declara en `evidence` los controles de partida (`from`), el cambio (`to`) y el valor antes y después de cada salida que cita. `tests/unit/experiment-evidence.test.ts` comprueba, para los 176:
+  - que la unidad existe y publica ese experimento;
+  - que solo se mueven controles visibles, dentro de su rango;
+  - que solo se citan salidas visibles;
+  - que cada valor coincide con el modelo;
+  - que algo cambia, salvo cuando la respuesta esperada es «igual». Solo hay uno así: 2.6-012, donde la clasificación por tono no cambia con la lámpara.
+- **Ideas previas.** Muchas opciones recogen errores comunes, y la explicación muestra por qué fallan. Ejemplos:
+  - el encoder cuenta giros de rueda, no avance real, y el deslizamiento lo engaña;
+  - con una creencia previa baja, una sola lectura de «pared» deja la probabilidad en 50 %;
+  - Otsu no siempre supera al umbral fijo;
+  - DFS no da la ruta más corta;
+  - la altitud barométrica cambia con el clima;
+  - una S girada 90° no se reconoce como S.
+- **Resultados del modelo que no eran los esperados.** Se reportan tal como salieron:
+  - Con sombra, Otsu clasifica peor que el umbral fijo (358 frente a 147 píxeles mal clasificados).
+  - La H girada 90° se sigue reconociendo, pero por descarte: su similitud baja de 0,99 a 0,52.
+  - En el modelo de conjunto, «sacar» quita el menor; el enunciado lo dice.
+  - Ajustar solo k en el gemelo digital baja el error, pero el modelo aún no coincide.
+  - Con tres paredes el enlace Wi-Fi se mantiene, con 5 dB de margen.
+- **Afirmaciones quitadas.** Cuando el modelo no mostraba lo que el texto iba a decir, se cambió el experimento o se quitó la afirmación. Ejemplos:
+  - una ganancia alta que «oscila»: el modelo de error lateral no oscila con Kp = 100;
+  - cambios de parámetros que no producían una diferencia visible.
+
+Límites:
+
+- Los 134 experimentos diseñados antes no declaran `evidence`; su respuesta no se recalcula automáticamente.
+- Los modelos son simplificados. Un experimento demuestra lo que hace el modelo, no lo que hará un robot real.
+- Los experimentos los escribió el agente de desarrollo. Ningún docente los ha revisado.

@@ -110,7 +110,8 @@ describe("experimentos de predicción: diseñados y borradores del modelo", () =
       expect(d.options.map(([id]) => id)).toContain(d.expected);
       checked++;
     }
-    expect(checked).toBeGreaterThan(150);
+    // Todos los borradores se comprueban (desde la segunda reingeniería no queda ninguno).
+    expect(checked).toBe(Object.keys(EXPERIMENT_DRAFTS).length);
   });
 
   it("el registro de borradores coincide con lo que propone hoy la ayuda de autoría", () => {

@@ -33,8 +33,8 @@ Estado de cada hallazgo. «Resuelto» significa que el cambio está en un commit
 | SCA-04 | Todos los conceptos Kids con los mismos dos pasos | Resuelto `6d63e43` | Diez tipos de experiencia con secuencia propia de pantallas (descubrimiento visual, experimentación, construcción, ensamble, exploración de componente, programación, clasificación, misión, diagnóstico, mecanismo); interactivos nuevos de anatomía y clasificación. `kids-experiences.test.ts` comprueba que cada tipo tiene una secuencia distinta y que ningún bloque se pierde |
 | SCA-05 | Un paso por concepto en Engineering | Resuelto `64e4329` | Ocho disciplinas con composición propia (`layouts.ts`), cada concepto con disciplina y razón cuando se aparta de su sección; formato de libro con índice del margen. `engineering-layouts.test.ts` comprueba que cada disciplina tiene su secuencia y que todos los bloques quedan agrupados |
 | SCA-06 | Prerrequisitos deducidos de la secuencia | Resuelto `3f73b50`, `4b8390f` | Grafo tipado con validación de ciclos, orden y referencias. Los 399 conceptos tienen al menos una relación tipada (antes 296) |
-| SCA-07 | Experimentos generados sin diseño | **Parcial** `9a57ae6`, `4b8390f` | Lo derivado se publica como «borrador». 134 conceptos con experimento diseñado (antes 99), 176 borradores, 89 no pertinentes con razón |
-| SCA-08 | 8 ejemplos resueltos sin estructura | **Parcial** `3f73b50`, `4b8390f` | 174 conceptos con ejemplo de 13 partes calculado en código (Line 110, Maze 55, Spec 9; antes 124). Quedan 127 de Engineering en parcial; los 98 de Kids tienen ejemplo breve en el robot, no ejemplo resuelto |
+| SCA-07 | Experimentos generados sin diseño | Resuelto `9a57ae6`, `4b8390f` y la tanda de experimentos | 310 conceptos con experimento diseñado (antes 134), 0 borradores, 89 no pertinentes con razón. Los 176 nuevos viven en `content/curriculum/experiments/` y declaran su evidencia, que `experiment-evidence.test.ts` recalcula con el modelo. Falta revisión docente |
+| SCA-08 | 8 ejemplos resueltos sin estructura | Resuelto `3f73b50`, `4b8390f`, `a9696aa`, `784b996` | 301 de 301 conceptos de Engineering con ejemplo de 13 partes calculado en código. Los 98 de Kids tienen ejemplo breve en el robot por decisión, no ejemplo resuelto. Falta revisión docente |
 | SCA-09 | «Volver al mapa» llevaba al inicio | Resuelto `d9adeef` | e2e personas |
 | SCA-10 | Scroll suave sin movimiento reducido | Resuelto `d9adeef` | e2e a11y (movimiento reducido) |
 | SCA-11 | `LessonPlayer` monolítico | Resuelto `d9adeef` | Núcleo común y reproductores Kids y Engineering |
@@ -70,7 +70,7 @@ Estado de cada hallazgo. «Resuelto» significa que el cambio está en un commit
 
 ## Prioridad sugerida para la siguiente sesión
 
-1. **SCA-08** y **SCA-07**: 127 conceptos de Engineering sin ejemplo resuelto y 176 experimentos en borrador. Empezar por los de cálculo que quedan (2.6 visión, 3.5 navegación, 4.1).
+1. Revisión docente de los experimentos y ejemplos resueltos escritos por el agente (SCA-07, SCA-08). Registrar solo revisiones que ocurran.
 2. Con autorización del propietario: Supabase (SCA-25, SCA-30) y Docker + arduino-cli (SCA-23).
 3. Revisión humana: coach, especialistas y revisión manual de accesibilidad. Hoy la métrica humana es 0 %.
 4. Antes y después visual de la segunda reingeniería en `docs/evidencia/segunda-reingenieria/`.

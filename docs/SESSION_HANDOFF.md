@@ -8,12 +8,12 @@
 |---|---|---|
 | Funcionalidades | `node scripts/completion.mjs` (fuente: `COMPLETION_MATRIX.md`) | 111; 36 VERIFIED, 46 TESTED, 4 IMPLEMENTED, 3 BLOCKED, 5 IN_PROGRESS, 17 NOT_STARTED |
 | Cobertura curricular | `node scripts/curriculum-coverage.mjs` | 399/399 conceptos en 105 lecciones (120 lecciones en total) |
-| Calidad por concepto | `node scripts/quality-matrix.mjs` → `CURRICULUM_QUALITY_MATRIX.json` | Estructural 100 %, funcional 100 %, científica 28,8 % (115), pedagógica 35,1 % (140), humana 0 % |
+| Calidad por concepto | `node scripts/quality-matrix.mjs` → `CURRICULUM_QUALITY_MATRIX.json` | Estructural 100 %, funcional 100 %, científica 28,8 % (115), pedagógica 75,4 % (301), humana 0 % |
 | Prerrequisitos tipados | misma matriz | 399/399 conceptos |
 | Ejemplos resueltos de 13 partes | misma matriz | 301 de 301 conceptos de Engineering; Kids 0 de 98 (tienen ejemplo breve, por decisión) |
-| Experimentos | misma matriz | 134 diseñados, 176 borradores del modelo, 89 no pertinentes |
-| Pruebas unitarias e integración | `npx vitest run` | 673 pasan, 1 omitida (compilación real con arduino-cli), 49 archivos |
-| E2E | `PORT=3002 PLAYWRIGHT_CHANNEL=chrome npx playwright test` sobre `npm run build` + `next start` | 230 pasan, 1 omitida (231); detalle en `TEST_REPORT.md` |
+| Experimentos | misma matriz | 310 diseñados (176 con evidencia recalculada por prueba), 0 borradores, 89 no pertinentes |
+| Pruebas unitarias e integración | `npx vitest run` | 857 pasan, 1 omitida (compilación real con arduino-cli), 51 archivos |
+| E2E | `PORT=3002 PLAYWRIGHT_CHANNEL=chrome npx playwright test` sobre `npm run build` + `next start` | 232 pasan, 1 omitida (233); detalle en `TEST_REPORT.md` |
 
 Las cinco métricas de calidad son independientes a propósito. La validación humana es 0 % porque nadie ha revisado el contenido.
 
@@ -28,17 +28,18 @@ Las cinco métricas de calidad son independientes a propósito. La validación h
 | `4b8390f` | Prerrequisitos para los 399 conceptos; 50 ejemplos resueltos; 35 experimentos diseñados |
 | `05ec5ca`, `c169a0a` | Pruebas de referencia de mecánica, informes sincronizados, recursos corregidos, corrida completa de pruebas |
 | `a9696aa` | Exportar, importar y borrar datos locales (F2-RETENTION, parte local); archivos de programa .json/.ino/.py (F4-EXPORT); monitor serie del robot virtual (F4-SERIAL); laboratorio de tracción y chasis (`/labs/traccion`); 30 ejemplos resueltos de Line 2.1, 2.2, 2.3 y 2.5 |
-| (tanda siguiente) | 97 ejemplos resueltos: visión y autonomía de Line (2.6, 2.7), laberinto 3.1–3.7, especializaciones 4.1; manuales del alumno, coach y administración (F8-MANUALS, IMPLEMENTED) |
+| `784b996` | 97 ejemplos resueltos: visión y autonomía de Line (2.6, 2.7), laberinto 3.1–3.7, especializaciones 4.1; manuales del alumno, coach y administración (F8-MANUALS, IMPLEMENTED) |
+| (tanda siguiente) | Los 176 borradores de experimento reescritos como experimentos diseñados con evidencia recalculable (`content/curriculum/experiments/`, `experiment-evidence.test.ts`); guardar y abrir programas de la Arena Kids (F4-EXPORT) |
 
 ## Decisiones vigentes
 
 - Lecciones como datos y un solo motor. Kids compone sus pantallas por tipo de experiencia (`lib/curriculum/kids-compose.ts`); Engineering, por disciplina (`features/lesson-engine/engineering/layouts.ts`).
 - Las páginas ligeras usan `content/lessons/outlines.json`, nunca el catálogo completo.
-- Todo archivo que el alumno abre (datos exportados, programas de bloques) es entrada no confiable: se reconstruye campo por campo con lista blanca (`lib/local-data.ts`, `lib/codegen/program-file.ts`).
+- Todo archivo que el alumno abre (datos exportados, programas de bloques, programas de la Arena Kids) es entrada no confiable: se reconstruye campo por campo con lista blanca (`lib/local-data.ts`, `lib/codegen/program-file.ts`, `lib/codegen/kids-program-file.ts`).
 - El monitor serie interpreta los bloques, no el C++; la interfaz lo dice antes de ejecutar.
 - Los archivos generados (`CURRICULUM_COVERAGE.*`, `CURRICULUM_QUALITY_MATRIX.json`, `outlines.json`, `experiment-drafts.ts`) tienen prueba de sincronía. Después de cambiar contenido: `node scripts/draft-experiments.mjs`, `node scripts/lesson-outlines.mjs`, `node scripts/curriculum-coverage.mjs`, `node scripts/quality-matrix.mjs`.
 - Un concepto cuenta como científicamente verificado solo si una prueba de `SCIENCE_TEST_FILES` nombra su modelo o importa su motor.
-- Un experimento escrito en la unidad cuenta como diseñado; el borrador del modelo, no.
+- Un experimento escrito en la unidad o en un registro de `content/curriculum/experiments/` cuenta como diseñado; el borrador del modelo, no. Los de registro declaran `evidence` (controles de partida, cambio y valores citados), que la prueba recalcula; un registro no puede pisar un experimento escrito en la unidad.
 - No se simulan Raspberry Pi, ROS 2, compilación C++ ni tutor IA. OpenCV.js no se presenta como Python cv2.
 - Las capturas de evidencia salen del build de producción (puerto 3002).
 - No se ejecuta prettier sobre el repositorio.
@@ -53,9 +54,9 @@ Las cinco métricas de calidad son independientes a propósito. La validación h
 
 ## Próxima acción concreta
 
-1. Reescribir los 176 experimentos en borrador (es lo que más separa la calidad pedagógica, 35,1 %, del 75,4 % que permitirían los 301 conceptos Engineering).
-2. Exportar los programas de la arena Kids de bloques.
-3. Pedir a un coach que revise los manuales (`docs/manuals/`) y una muestra de ejemplos resueltos; registrar solo revisiones que ocurran.
+1. Pedir a un coach que revise los manuales (`docs/manuals/`) y una muestra de experimentos y ejemplos resueltos; registrar solo revisiones que ocurran.
+2. Declarar `evidence` en los 134 experimentos diseñados antes, para que su respuesta también se recalcule.
+3. Con autorización: repositorio privado, Supabase y Docker + arduino-cli (ver bloqueos).
 
 ## Notas de entorno
 
