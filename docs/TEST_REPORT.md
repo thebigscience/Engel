@@ -33,4 +33,9 @@ Cada ejecución registra comando, fecha, resultado y entorno. Nunca se anota un 
 | 2026-12-04 | `PORT=3001 PLAYWRIGHT_CHANNEL=chrome npx playwright test` | 44/44 | Añade `design-lessons.spec.ts` con comprobación de desplazamiento horizontal |
 | 2026-12-04 | `npm run build` | salida 0 | 9 lecciones SSG; 32 páginas estáticas |
 
+| 2026-12-04 | `npx vitest run` | 228/228 (16 archivos) | Añade `lesson-content-kids.test.ts`: clasificación de movimiento, pistas que llevan a la meta, lecturas del sensor, umbrales válidos, nivel k5, validador y mapa |
+| 2026-12-04 | `PORT=3001 PLAYWRIGHT_CHANNEL=chrome npx playwright test` | 48/48 | Añade `kids-lessons.spec.ts`; mapa Kids con 6 misiones |
+| 2026-12-04 | `npm run build` | salida 0 | 11 lecciones SSG; 34 páginas estáticas |
+| 2026-12-04 | `npx tsc --noEmit`, `npx eslint .` | salida 0 | — |
+
 **Cobertura añadida:** integración de base de datos (RLS) en PGlite; modelos de simulación; retos con solución de referencia; historial con datos corruptos; e2e de las tres arenas.

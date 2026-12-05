@@ -14,11 +14,15 @@ import { engUltrasonido } from "./eng-ultrasonido";
 import { kidsCircuitoCerrado } from "./kids-circuito-cerrado";
 import { kidsProgramaAlRobot } from "./kids-programa-al-robot";
 import { kidsQueEsUnRobot } from "./kids-que-es-un-robot";
+import { kidsRuedas } from "./kids-ruedas";
+import { kidsSensores } from "./kids-sensores";
 
 export const LESSONS: readonly LessonDefinition[] = [
   kidsQueEsUnRobot,
   kidsCircuitoCerrado,
   kidsProgramaAlRobot,
+  kidsRuedas,
+  kidsSensores,
   engLeyDeOhm,
   engDivisorDeVoltaje,
   engPwm,
@@ -56,6 +60,10 @@ export const COMPETENCY_LABELS: Record<string, string> = {
   "kids-polaridad": "Coloca un LED con la polaridad correcta",
   "kids-secuencia": "Ordena instrucciones en una secuencia",
   "kids-bucle": "Usa una repetición para acortar un programa",
+  "kids-ruedas": "Explica cómo las ruedas hacen avanzar, curvar y girar",
+  "kids-friccion": "Relaciona engranes y agarre con la fuerza para moverse",
+  "kids-sensor-luz": "Usa un umbral para distinguir la línea del piso",
+  "kids-obstaculo": "Programa una decisión con un sensor de obstáculo",
   "eng-unidades": "Convierte unidades y prefijos del SI",
   "eng-magnitudes": "Define y mide V, I y R",
   "eng-ohm": "Aplica la ley de Ohm y sus límites",

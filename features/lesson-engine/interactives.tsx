@@ -4,7 +4,7 @@
  * Interactivos registrados del motor. Cada uno usa un modelo puro de simulators/ y reporta
  * al reproductor solo cuando el MODELO cumple el objetivo (no por tiempo ni por clics).
  */
-import { useEffect, useId, useRef, useState, useSyncExternalStore } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import { LedSimulator } from "@/features/lesson/LedSimulator";
 import { formatOhms, parseDecimal } from "@/features/lesson/format";
 import type { InteractiveBlock } from "@/lib/lessons/types";
@@ -23,6 +23,8 @@ import { Battery, LedGlyph } from "./illustrations";
 import { FeedbackLine } from "./feedback";
 import { DiffDriveDesigner, GearDesigner, PwmDesigner, UltrasonicCalibrator } from "./interactives-design";
 import { DividerDesigner, KidsBlocks } from "./interactives-sim";
+import { KidsLineSensor, KidsWheels } from "./interactives-kids";
+import { usePrefersReducedMotion } from "./useReducedMotion";
 import { useRuntime } from "./runtime";
 import styles from "./engine.module.css";
 
@@ -46,25 +48,13 @@ export function InteractiveHost({ block }: { block: InteractiveBlock }) {
       return <GearDesigner block={block} />;
     case "diff-drive-designer":
       return <DiffDriveDesigner block={block} />;
+    case "kids-wheels":
+      return <KidsWheels block={block} />;
+    case "kids-line-sensor":
+      return <KidsLineSensor block={block} />;
     case "divider-designer":
       return <DividerDesigner block={block} />;
   }
-}
-
-const REDUCED_QUERY = "(prefers-reduced-motion: reduce)";
-
-function subscribeReduced(cb: () => void): () => void {
-  const m = window.matchMedia(REDUCED_QUERY);
-  m.addEventListener("change", cb);
-  return () => m.removeEventListener("change", cb);
-}
-
-function usePrefersReducedMotion(): boolean {
-  return useSyncExternalStore(
-    subscribeReduced,
-    () => window.matchMedia(REDUCED_QUERY).matches,
-    () => false,
-  );
 }
 
 // ---------------------------------------------------------------------------

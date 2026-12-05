@@ -12,6 +12,10 @@ import {
   dividerSolutions,
   gearSolutions,
   isKidsLevel,
+  kidsThresholdSolutions,
+  kidsWheelsSolutions,
+  readKidsSensorGoal,
+  readKidsWheelsGoal,
   pwmSolutions,
   readDiffGoal,
   readDividerGoal,
@@ -29,7 +33,7 @@ export interface ContentIssue {
   message: string;
 }
 
-export const INTERACTIVE_IDS: readonly InteractiveId[] = ["kids-circuit", "sense-think-act", "ohm-explorer", "led-resistor", "kids-blocks", "divider-designer", "pwm-designer", "ultrasonic-calibrator", "gear-designer", "diff-drive-designer"];
+export const INTERACTIVE_IDS: readonly InteractiveId[] = ["kids-circuit", "sense-think-act", "ohm-explorer", "led-resistor", "kids-blocks", "divider-designer", "pwm-designer", "ultrasonic-calibrator", "gear-designer", "diff-drive-designer", "kids-wheels", "kids-line-sensor"];
 const KIDS_CIRCUIT_GOALS = new Set(["lit", "toggle", "short"]);
 /** Longitud máxima recomendada de un párrafo Kids (una idea por pantalla). */
 export const KIDS_MAX_PARAGRAPH = 220;
@@ -173,6 +177,14 @@ export function validateLesson(lesson: LessonDefinition, knownLessonIds: Readonl
           }
           if (block.interactive === "diff-drive-designer" && diffSolutions(readDiffGoal(block.config)).length === 0) {
             err(where, "diff-drive-designer: ninguna combinación de velocidades alcanza la pose");
+          }
+          if (block.interactive === "kids-wheels") {
+            const g = readKidsWheelsGoal(block.config);
+            if (!g) err(where, "kids-wheels sin movimiento objetivo válido");
+            else if (kidsWheelsSolutions(g).length === 0) err(where, "kids-wheels: ninguna combinación de ruedas da ese movimiento");
+          }
+          if (block.interactive === "kids-line-sensor" && kidsThresholdSolutions(readKidsSensorGoal(block.config)).length === 0) {
+            err(where, "kids-line-sensor: ningún umbral separa la línea del piso");
           }
           if (gateOf(block) === "correct" && !block.goal) err(where, "exige acierto pero no define objetivo");
           break;

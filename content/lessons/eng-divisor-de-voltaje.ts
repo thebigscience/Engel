@@ -166,7 +166,7 @@ export const engDivisorDeVoltaje: LessonDefinition = {
           misconceptions: [{ value: 2.5, relTolerance: 0.01, message: "Ese es Vout SIN carga. La carga queda en paralelo con R2: calcula primero R2 ∥ RL." }],
           feedback: { correct: "Correcto: R2 ∥ RL = 5 kΩ y Vout = 5 × 5/15 ≈ 1.67 V.", incorrect: "Sustituye R2 por R2 ∥ RL y aplica la fórmula del divisor." },
           solution: "R2' = 10k·10k/(10k+10k) = 5 kΩ; Vout = 5 V · 5 kΩ / (10 kΩ + 5 kΩ) ≈ 1.667 V",
-          competencies: ["eng-divisor"],
+          competencies: ["eng-divisor", "eng-ohm"],
         },
         {
           kind: "interactive",

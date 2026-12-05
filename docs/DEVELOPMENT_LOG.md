@@ -140,3 +140,22 @@ Las metas viven en `lib/lessons/interactive-goals.ts`. El validador exige que ca
 2. La tabla de calibración desbordaba en móvil.
 3. «−0.0 %» en lecturas casi nulas.
 4. En la e2e móvil, la insignia de Next.js (solo en desarrollo) tapa la esquina inferior izquierda. Los clics de prueba centran el botón antes de pulsar.
+
+## 2026-12-04 — Kids 4 (ruedas) y Kids 5 (sensores)
+Dos misiones Kids con interactivos manipulables nuevos (`features/lesson-engine/interactives-kids.tsx`):
+
+| Lección | Unidad | Interactivo | Meta |
+|---|---|---|---|
+| Ruedas que deciden | Kids 4 | `kids-wheels` (×3) | Ir derecho, curvar a la derecha, girar en su lugar a la izquierda |
+| Ojos para la línea | Kids 5 | `kids-line-sensor`, `kids-blocks` (nivel k5) | Umbral que separa la cinta negra del piso y de una mancha gris; salir del laberinto con «si hay camino» |
+
+- **`kids-wheels`:** cada rueda tiene 5 velocidades en botones grandes. El tipo de movimiento lo decide `classifyMotion`, que usa la cinemática diferencial de `simulators/diff-drive.ts`; la trayectoria se anima 1.5 s, o se muestra al instante con movimiento reducido.
+- **`kids-line-sensor`:** lectura por cobertura de la mancha del sensor sobre la cinta, como en `simulators/line-follower.ts`, así que la orilla da valores intermedios. La regla «más oscuro que el umbral es línea» se comprueba en las tres superficies.
+- Las lecturas 15/45/85 se declaran de ejemplo en la nota del modelo: no se atribuyen a un sensor comercial.
+- El mapa de misiones pasa a 6 misiones; los sensores son la recompensa de la unidad 5.
+- Glosario: motor, fricción, umbral.
+
+**Hallazgos y correcciones**
+1. El mensaje de error de las ruedas decía «La misión pide que va derecho» (indicativo en lugar de subjuntivo). Como la meta ya se muestra arriba, ahora dice «Esa no es la misión: prueba otra combinación».
+2. El umbral 45 también es válido: el gris lee 45, que no es «más oscuro que 45». La prueba lo fija explícitamente.
+3. El aviso del validador «eng-divisor-de-voltaje competencia sin evidencia vinculada: eng-ohm» se corrigió: el ejercicio de carga en paralelo evidencia también `eng-ohm`.

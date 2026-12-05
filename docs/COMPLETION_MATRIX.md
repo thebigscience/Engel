@@ -40,8 +40,8 @@ Una fila `VERIFIED` puede tener aún una revisión de Codex o del coach pendient
 | K1 | 3 | Kids 1 · Electricidad | — | F11-ENGINE | TESTED | content/lessons/kids-circuito-cerrado.ts, features/lesson/* | Circuito virtual seguro | e2e misión completa | Revisión del coach; botón y resistencia | Pendiente coach |
 | K2 | 3 | Kids 2 · Pensamiento computacional | — | F4-BLOCKS | TESTED | content/lessons/kids-programa-al-robot.ts, features/lesson-engine/interactives-sim.tsx | Programar recorrido con bloques | unit lesson-content-sim; e2e sim-lessons | Revisión del coach; condicionales | Pendiente coach |
 | K3 | 3 | Kids 3 · Arduino | — | F4-BLOCKS | NOT_STARTED | — | Semáforo interactivo | — | — | — |
-| K4 | 3 | Kids 4 · Movimiento | — | F5-MECH | NOT_STARTED | — | Comparar configuraciones de ruedas | — | — | — |
-| K5 | 3 | Kids 5 · Sensores | — | F4-SENSORS | NOT_STARTED | — | Detectar línea y obstáculo | — | — | — |
+| K4 | 3 | Kids 4 · Movimiento | — | F5-DIFF | TESTED | content/lessons/kids-ruedas.ts, features/lesson-engine/interactives-kids.tsx | Comparar configuraciones de ruedas | unit lesson-content-kids; e2e kids-lessons | Revisión del coach; rampas y tracción manipulables | Pendiente coach |
+| K5 | 3 | Kids 5 · Sensores | — | F4-BLOCKS | TESTED | content/lessons/kids-sensores.ts, features/lesson-engine/interactives-kids.tsx | Detectar línea y obstáculo | unit lesson-content-kids; e2e kids-lessons | Revisión del coach; sensor de color y de luz ambiente | Pendiente coach |
 | K6 | 3 | Kids 6 · Control | — | F6-KIDS | NOT_STARTED | — | Seguidor de línea por bloques | — | — | — |
 | K7 | 3 | Kids 7 · Construcción | — | F5-BUILDER | NOT_STARTED | — | Robot digital modular | — | — | — |
 | K8 | 3 | Kids 8 · Competencia | — | F6-KIDS | NOT_STARTED | — | Misiones de pista | — | — | — |

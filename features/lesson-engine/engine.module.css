@@ -2007,3 +2007,146 @@ button.lineNo {
     white-space: nowrap;
   }
 }
+
+/* ---------------------------------------------------------------------------
+ * Interactivos Kids de movimiento y sensores. El tapete usa colores fijos (como el
+ * tablero de la Arena Kids) para que blanco, gris y negro signifiquen lo mismo en
+ * ambos temas: son superficies físicas, no colores de la interfaz.
+ * ------------------------------------------------------------------------- */
+.mat {
+  fill: #f8fafc;
+  stroke: #cbd5e1;
+  stroke-width: 2;
+}
+
+.trail {
+  fill: none;
+  stroke: #1d4ed8;
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-dasharray: 2 8;
+}
+
+.botBody {
+  fill: #c2410c;
+  stroke: #1e293b;
+  stroke-width: 2;
+}
+
+.botWheel {
+  fill: #1e293b;
+}
+
+.botNose {
+  fill: #1e293b;
+}
+
+.wheelControls {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-3);
+}
+
+.wheelPicker {
+  margin: 0;
+  padding: var(--space-3);
+  border: 2px solid var(--border);
+  border-radius: 14px;
+  min-width: 0;
+}
+
+.wheelPicker legend {
+  padding: 0 var(--space-2);
+  font-weight: 700;
+  font-size: 1.0625rem;
+}
+
+.wheelOptions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.wheelOptions .bigBtn {
+  width: 100%;
+  min-height: 48px;
+  padding: 0 var(--space-2);
+}
+
+.matWhite {
+  fill: #f8fafc;
+  stroke: #cbd5e1;
+  stroke-width: 2;
+}
+
+.matGray {
+  fill: #9ca3af;
+}
+
+.matBlack {
+  fill: #111827;
+}
+
+.sensorBeam {
+  stroke: #1e293b;
+  stroke-width: 3;
+}
+
+.sensorSpot {
+  fill: color-mix(in srgb, #dc2626 35%, transparent);
+  stroke: #dc2626;
+  stroke-width: 2;
+}
+
+.sensorMeter {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.sensorBar {
+  position: relative;
+  height: 28px;
+  border: 2px solid var(--border-strong);
+  border-radius: 14px;
+  background: linear-gradient(90deg, #f8fafc, #111827);
+  overflow: hidden;
+}
+
+.sensorFill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  border-right: 4px solid #dc2626;
+  background: color-mix(in srgb, #dc2626 18%, transparent);
+}
+
+.sensorThreshold {
+  position: absolute;
+  top: -2px;
+  bottom: -2px;
+  width: 4px;
+  margin-left: -2px;
+  background: #1d4ed8;
+}
+
+.sensorText {
+  margin: 0;
+  font-size: 1.125rem;
+}
+
+.sensorChecks {
+  margin: 0;
+  padding-left: var(--space-5);
+  font-size: 1.0625rem;
+}
+
+.sensorChecks li[data-right="false"] {
+  color: var(--danger);
+  font-weight: 700;
+}
+
+@media (max-width: 480px) {
+  .wheelControls {
+    gap: var(--space-2);
+  }
+}

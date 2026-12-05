@@ -180,6 +180,28 @@ export const GLOSSARY: Record<string, GlossaryTerm> = {
     unit: "V",
     taughtIn: "eng-divisor-de-voltaje",
   },
+  motor: {
+    id: "motor",
+    term: "Motor",
+    kids: "Pieza que convierte la electricidad en giro para mover las ruedas.",
+    technical: "Actuador electromecánico que convierte energía eléctrica en rotación; en robots pequeños suele ser de corriente directa con reductor de engranes.",
+    taughtIn: "kids-ruedas",
+  },
+  friccion: {
+    id: "friccion",
+    term: "Fricción",
+    kids: "El agarre entre la rueda y el piso. Sin agarre, la rueda patina.",
+    technical: "Fuerza que se opone al deslizamiento entre dos superficies en contacto; su valor máximo se modela como μ·N.",
+    unit: "N",
+    taughtIn: "kids-ruedas",
+  },
+  umbral: {
+    id: "umbral",
+    term: "Umbral",
+    kids: "Número frontera: de un lado es una cosa y del otro lado es otra.",
+    technical: "Valor de referencia con el que se compara una lectura para convertirla en una decisión binaria (por ejemplo, línea / piso).",
+    taughtIn: "kids-sensores",
+  },
   pwm: {
     id: "pwm",
     term: "PWM (modulación por ancho de pulso)",

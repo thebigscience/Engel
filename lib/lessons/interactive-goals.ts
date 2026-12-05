@@ -6,6 +6,7 @@ import { KIDS_LEVELS } from "@/simulators/blocks";
 import { bodyVelocity, integrate, type Pose } from "@/simulators/diff-drive";
 import { computeDivider } from "@/simulators/divider";
 import { transmit, wheelSpeed, type GearStage } from "@/simulators/gears";
+import { coverage } from "@/simulators/line-follower";
 import { dutyFromAnalogWrite, pwmAverage } from "@/simulators/pwm";
 import { echoMicros } from "@/simulators/ultrasonic";
 
@@ -225,6 +226,88 @@ export function diffSolutions(goal: DiffGoal): { vL: number; vR: number }[] {
   const n = Math.round((DIFF_SPEED.max - DIFF_SPEED.min) / DIFF_SPEED.step);
   const at = (i: number) => Math.round((DIFF_SPEED.min + i * DIFF_SPEED.step) * 100) / 100;
   for (let i = 0; i <= n; i++) for (let j = 0; j <= n; j++) if (diffMeetsGoal(goal, at(i), at(j)).ok) out.push({ vL: at(i), vR: at(j) });
+  return out;
+}
+
+// ---------------------------------------------------------------------------
+// Kids · ruedas: elegir la velocidad de cada rueda y nombrar el movimiento que resulta.
+// ---------------------------------------------------------------------------
+
+/** Niveles de cada rueda: −2 atrás rápido … 0 quieta … 2 adelante rápido. */
+export const KIDS_WHEEL_LEVELS = [-2, -1, 0, 1, 2] as const;
+export const KIDS_WHEEL_STEP = 0.1; // m/s por nivel
+export const KIDS_WHEEL_BASE = 0.12; // m
+export const KIDS_MOTIONS = ["quieto", "recto", "atras", "gira-izquierda", "gira-derecha", "curva-izquierda", "curva-derecha", "curva-atras"] as const;
+export type KidsMotion = (typeof KIDS_MOTIONS)[number];
+/** Movimientos que una lección puede pedir. */
+export const KIDS_MOTION_GOALS: readonly KidsMotion[] = ["recto", "gira-izquierda", "gira-derecha", "curva-izquierda", "curva-derecha"];
+
+/** Clasificación hecha con la cinemática del modelo (v y ω), no con reglas de la interfaz. */
+export function classifyMotion(levelL: number, levelR: number): KidsMotion {
+  const { v, omega } = bodyVelocity(levelL * KIDS_WHEEL_STEP, levelR * KIDS_WHEEL_STEP, KIDS_WHEEL_BASE);
+  const eps = 1e-9;
+  if (Math.abs(v) < eps && Math.abs(omega) < eps) return "quieto";
+  if (Math.abs(v) < eps) return omega > 0 ? "gira-izquierda" : "gira-derecha";
+  if (Math.abs(omega) < eps) return v > 0 ? "recto" : "atras";
+  if (v < 0) return "curva-atras";
+  return omega > 0 ? "curva-izquierda" : "curva-derecha";
+}
+
+export function readKidsWheelsGoal(config: Record<string, unknown>): KidsMotion | null {
+  const g = config.goal;
+  return typeof g === "string" && (KIDS_MOTION_GOALS as readonly string[]).includes(g) ? (g as KidsMotion) : null;
+}
+
+export function kidsWheelsSolutions(goal: KidsMotion): { left: number; right: number }[] {
+  return KIDS_WHEEL_LEVELS.flatMap((left) => KIDS_WHEEL_LEVELS.map((right) => ({ left, right }))).filter((p) => classifyMotion(p.left, p.right) === goal);
+}
+
+export function kidsWheelsPath(levelL: number, levelR: number, seconds = 3, samples = 60): Pose[] {
+  const out: Pose[] = [DIFF_START];
+  const dt = seconds / samples;
+  for (let i = 0; i < samples; i++) out.push(integrate(out[i]!, levelL * KIDS_WHEEL_STEP, levelR * KIDS_WHEEL_STEP, KIDS_WHEEL_BASE, dt));
+  return out;
+}
+
+// ---------------------------------------------------------------------------
+// Kids · sensor de línea: medir piso blanco, mancha gris y cinta negra; elegir el umbral.
+// ---------------------------------------------------------------------------
+
+export interface KidsSensorGoal {
+  /** «Oscuridad» que lee el sensor (0–100) sobre cada superficie: valores de ejemplo, no medidos. */
+  white: number;
+  gray: number;
+  black: number;
+}
+
+/** Tapete del ejercicio (cm): blanco, mancha gris, blanco, cinta negra de 2 cm, blanco. */
+export const KIDS_MAT = { length: 24, gray: [5, 10] as const, tapeCenter: 16, tapeWidth: 2, spot: 0.5 } as const;
+export const KIDS_THRESHOLD = { min: 0, max: 100, step: 5 } as const;
+
+export function readKidsSensorGoal(config: Record<string, unknown>): KidsSensorGoal {
+  return { white: num(config, "white", 15), gray: num(config, "gray", 45), black: num(config, "black", 85) };
+}
+
+/** Lectura en una posición: la cinta se mezcla con el fondo según la fracción de la mancha que cubre (modelo del seguidor). */
+export function kidsSensorReading(goal: KidsSensorGoal, xCm: number): number {
+  const base = xCm >= KIDS_MAT.gray[0] && xCm <= KIDS_MAT.gray[1] ? goal.gray : goal.white;
+  const c = coverage(Math.abs(xCm - KIDS_MAT.tapeCenter), KIDS_MAT.tapeWidth, KIDS_MAT.spot);
+  return base + (goal.black - base) * c;
+}
+
+/** Con el umbral T el robot dice «línea» si la lectura es mayor que T. */
+export function kidsThresholdCheck(goal: KidsSensorGoal, threshold: number) {
+  const cases = [
+    { surface: "blanco", reading: goal.white, expected: false },
+    { surface: "gris", reading: goal.gray, expected: false },
+    { surface: "negro", reading: goal.black, expected: true },
+  ].map((c) => ({ ...c, saysLine: c.reading > threshold, right: c.reading > threshold === c.expected }));
+  return { ok: cases.every((c) => c.right), cases };
+}
+
+export function kidsThresholdSolutions(goal: KidsSensorGoal): number[] {
+  const out: number[] = [];
+  for (let t = KIDS_THRESHOLD.min; t <= KIDS_THRESHOLD.max; t += KIDS_THRESHOLD.step) if (kidsThresholdCheck(goal, t).ok) out.push(t);
   return out;
 }
 

@@ -23,3 +23,5 @@ Pendiente: auditoría automática de accesibilidad (axe), revisión del modo osc
 | 2026-12-04 | Calibración ultrasónica, móvil | La tabla de 4 columnas desbordaba | Encabezados que se parten, celdas más compactas y contenedor con desplazamiento propio | `mobile-chromium-ultrasonido-calibracion.png` |
 | 2026-12-04 | Lecturas con signo | Aparecía «−0.0 %» y «−0.0 cm» | Formateador `signed` que no muestra el signo cuando el valor redondea a cero | Prueba unitaria |
 | 2026-12-04 | Mapa de rutas | Unidades con lecciones del motor seguían como «Próximamente» | Estado efectivo `unitStatus`: disponible si hay lecciones | Captura en navegador (Line 3) |
+| 2026-12-04 | Ruedas Kids | El mensaje de error repetía la meta con un verbo mal conjugado | Mensaje corto que remite a la meta ya visible | Navegador y e2e |
+| 2026-12-04 | Ruedas y sensor Kids, móvil | Revisión de botones de rueda, tapete y barra del sensor a 390 px | Sin cambios: objetivos táctiles grandes y sin desplazamiento horizontal | `mobile-chromium-kids-ruedas-curva.png`, `mobile-chromium-kids-sensor-umbral.png` |
