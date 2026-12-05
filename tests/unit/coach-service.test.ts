@@ -112,6 +112,39 @@ describe("servicio del coach", async () => {
     expect(f.ops.find((o) => o.table === "admin_audit")?.payload).toMatchObject({ action: "student.create", actor_id: COACH });
   });
 
+  it("deja el boleto de alta antes de crear el usuario, sin la contraseña", async () => {
+    const f = fakeAdmin(tables());
+    const order: string[] = [];
+    const create = f.client.auth.admin.createUser;
+    f.client.auth.admin.createUser = vi.fn(async (u: Row) => (order.push(`auth:${f.ops.filter((o) => o.table === "student_signups").length}`), create(u)));
+    const [r] = await svc.createStudents(f.client as never, COACH, [{ displayName: "Sofi", familyName: "Prueba", ageBand: "primaria", routes: ["kids"] }]);
+    expect(r!.ok).toBe(true);
+    expect(order).toEqual(["auth:1"]);
+    const ticket = f.ops.find((o) => o.table === "student_signups")!;
+    expect(ticket.action).toBe("upsert");
+    expect(ticket.payload).toMatchObject({ username: "sofi.prueba", display_name: "Sofi", family_name: "Prueba", managed_by: COACH, age_band: "primaria" });
+    expect(JSON.stringify(ticket.payload)).not.toContain(r!.ok ? r!.student.password : "x");
+  });
+
+  it("si Auth rechaza la cuenta, retira el boleto y explica el motivo", async () => {
+    const f = fakeAdmin(tables());
+    f.client.auth.admin.createUser = vi.fn(async () => ({ data: { user: null }, error: { message: "Password should contain at least one character of each", code: "weak_password" } }));
+    const [r] = await svc.createStudents(f.client as never, COACH, [{ displayName: "Sofi", familyName: "Prueba", ageBand: "primaria", routes: ["kids"] }]);
+    expect(r).toMatchObject({ ok: false });
+    expect(r!.ok ? "" : r!.errors[0]).toMatch(/política de contraseñas/);
+    const ops = f.ops.filter((o) => o.table === "student_signups");
+    expect(ops.map((o) => o.action)).toEqual(["upsert", "delete"]);
+    expect(ops[1]!.filters).toEqual([["eq", "username", "sofi.prueba"]]);
+    expect(f.ops.some((o) => o.table === "student_routes")).toBe(false);
+  });
+
+  it("traduce los rechazos de Auth sin mostrar el error crudo", () => {
+    expect(svc.createUserError({ code: "email_exists", message: "" }, "ana.ejemplo")).toBe("El usuario «ana.ejemplo» ya existe.");
+    expect(svc.createUserError({ message: "Database error creating new user" }, "x")).toMatch(/migraciones/);
+    expect(svc.createUserError({ message: "algo inesperado" }, "x")).toBe("No se pudo crear la cuenta.");
+    expect(svc.createUserError(null, "x")).toBe("No se pudo crear la cuenta.");
+  });
+
   it("no crea en un equipo ajeno ni duplica usuarios existentes", async () => {
     const f = fakeAdmin(tables());
     const res = await svc.createStudents(f.client as never, COACH, [

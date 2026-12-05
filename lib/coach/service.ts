@@ -68,6 +68,18 @@ async function takenUsernames(admin: SupabaseClient, candidates: string[]): Prom
   return new Set((data ?? []).map((r) => r.username as string));
 }
 
+/** Motivo legible de un rechazo de Supabase Auth al crear un alumno (sin datos del alumno salvo el usuario). */
+export function createUserError(error: { message?: string; code?: string } | null, username: string): string {
+  const code = error?.code ?? "";
+  const message = error?.message ?? "";
+  if (code === "email_exists" || code === "user_already_exists" || /already|registered|exists/i.test(message)) return `El usuario «${username}» ya existe.`;
+  if (code === "weak_password" || /password/i.test(message)) {
+    return "Supabase rechazó la contraseña por su política de contraseñas. Escribe una que la cumpla o ajusta la política del proyecto.";
+  }
+  if (/database error/i.test(message)) return "La base de datos rechazó la cuenta. Revisa que las migraciones de Supabase estén aplicadas.";
+  return "No se pudo crear la cuenta.";
+}
+
 /** Crea uno o varios alumnos. Valida todo el lote antes de crear nada si `atomicValidation`. */
 export async function createStudents(admin: SupabaseClient, coachId: string, inputs: StudentInput[]): Promise<CreateResult[]> {
   // Usuarios ya existentes (los pedidos y los que se generarían) para evitar duplicados.
@@ -98,6 +110,16 @@ export async function createStudents(admin: SupabaseClient, coachId: string, inp
       continue;
     }
     const s = v.value;
+    // Supabase Auth inserta el usuario antes de aplicar app_metadata: el disparador de alta toma
+    // los datos del alumno de este boleto (solo service role), que consume al crear el perfil.
+    const { error: ticketError } = await admin.from("student_signups").upsert(
+      { username: s.username, display_name: s.displayName, family_name: s.familyName ?? null, managed_by: coachId, age_band: s.ageBand, created_at: new Date().toISOString() },
+      { onConflict: "username" },
+    );
+    if (ticketError) {
+      results.push({ index, ok: false, errors: ["No se pudo crear la cuenta."] });
+      continue;
+    }
     const { data: created, error } = await admin.auth.admin.createUser({
       email: technicalEmail(s.username),
       password: s.password,
@@ -106,7 +128,8 @@ export async function createStudents(admin: SupabaseClient, coachId: string, inp
       user_metadata: {},
     });
     if (error || !created.user) {
-      results.push({ index, ok: false, errors: [/already|registered|exists/i.test(error?.message ?? "") ? `El usuario «${s.username}» ya existe.` : "No se pudo crear la cuenta."] });
+      await admin.from("student_signups").delete().eq("username", s.username);
+      results.push({ index, ok: false, errors: [createUserError(error, s.username)] });
       continue;
     }
     const id = created.user.id;

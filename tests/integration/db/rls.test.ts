@@ -24,6 +24,8 @@ const U = {
   kid: "00000000-0000-4000-8000-0000000000a3",
 };
 const TECH = "alumnos.robotics-academy.invalid";
+/** Lo único que Supabase Auth pone en raw_app_meta_data al insertar el usuario. */
+const AUTH_INSERT_META = JSON.stringify({ provider: "email", providers: ["email"] });
 
 let db: PGlite;
 
@@ -52,13 +54,20 @@ async function fails(sql: string, params: unknown[] = []): Promise<string> {
   throw new Error(`se esperaba un error: ${sql}`);
 }
 
+/**
+ * Alta de alumno en el orden real de Supabase Auth (adminUserCreate): el servidor deja el boleto,
+ * Auth inserta el usuario solo con {provider, providers}, después aplica app_metadata y al final
+ * confirma el correo. El disparador no puede contar con app_metadata en el INSERT.
+ */
 async function createStudent(id: string, username: string, name: string, coach: string, routes: string[]) {
   await asServer();
-  await db.query("insert into auth.users (id, email, email_confirmed_at, raw_app_meta_data) values ($1, $2, now(), $3)", [
+  await db.query("insert into public.student_signups (username, display_name, managed_by, age_band) values ($1, $2, $3, 'secundaria')", [username, name, coach]);
+  await db.query("insert into auth.users (id, email, raw_app_meta_data) values ($1, $2, $3)", [id, `${username}@${TECH}`, AUTH_INSERT_META]);
+  await db.query("update auth.users set raw_app_meta_data = raw_app_meta_data || $2::jsonb where id = $1", [
     id,
-    `${username}@${TECH}`,
     JSON.stringify({ account: "student", username, display_name: name, managed_by: coach, age_band: "secundaria" }),
   ]);
+  await db.query("update auth.users set email_confirmed_at = now() where id = $1", [id]);
   for (const r of routes) await db.query("insert into public.student_routes (student_id, route, granted_by) values ($1, $2, $3)", [id, r, coach]);
 }
 
@@ -118,6 +127,33 @@ describe("altas y roles (32.1, 32.2)", () => {
   it("un cliente no puede fabricarse una cuenta de alumno: app_metadata solo lo escribe el servidor", async () => {
     await as(null);
     expect(await fails("insert into auth.users (id, email, raw_app_meta_data) values (gen_random_uuid(), 'x@y.test', '{\"account\":\"student\"}')")).toMatch(/permission denied/);
+  });
+
+  it("un correo técnico sin boleto del servidor no crea cuenta, aunque traiga app_metadata", async () => {
+    await asServer();
+    expect(await fails("insert into auth.users (id, email, raw_app_meta_data) values (gen_random_uuid(), $1, $2)", [`nadie.aqui@${TECH}`, AUTH_INSERT_META])).toMatch(/registro no permitido/);
+    expect(
+      await fails("insert into auth.users (id, email, raw_app_meta_data) values (gen_random_uuid(), $1, $2)", [
+        `otro.mas@${TECH}`,
+        JSON.stringify({ account: "student", username: "otro.mas", managed_by: U.coach1 }),
+      ]),
+    ).toMatch(/registro no permitido/);
+  });
+
+  it("un boleto vencido no sirve y uno vigente se consume al crear el perfil", async () => {
+    await asServer();
+    await db.query("insert into public.student_signups (username, display_name, managed_by, created_at) values ('viejo.boleto', 'Viejo', $1, now() - interval '1 hour')", [U.coach1]);
+    expect(await fails("insert into auth.users (id, email, raw_app_meta_data) values (gen_random_uuid(), $1, $2)", [`viejo.boleto@${TECH}`, AUTH_INSERT_META])).toMatch(/registro no permitido/);
+    await db.query("delete from public.student_signups where username = 'viejo.boleto'");
+    expect(await rows("select username from public.student_signups where username in ('ana.ejemplo', 'luis.muestra', 'sofi.prueba')")).toEqual([]);
+  });
+
+  it("el navegador no lee ni escribe boletos de alta", async () => {
+    await as(U.coach1);
+    expect(await fails("select * from public.student_signups")).toMatch(/permission denied/);
+    expect(await fails("insert into public.student_signups (username, display_name, managed_by) values ('pirata', 'Pirata', $1)", [U.coach1])).toMatch(/permission denied/);
+    await as(null);
+    expect(await fails("select * from public.student_signups")).toMatch(/permission denied/);
   });
 
   it("un correo autorizado es coach solo después de verificarlo", async () => {

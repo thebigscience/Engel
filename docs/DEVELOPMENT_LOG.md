@@ -382,3 +382,12 @@ Encargo: cubrir la matriz curricular (`content/curriculum/matriz.json`, 399 conc
 **Pendiente**
 - Protoboard en móvil: el tablero mide 520 px dentro de un contenedor con desplazamiento de 310 px, y los agujeros miden unos 8 px. Para usarlo con el dedo hace falta rediseñar el laboratorio para pantalla táctil.
 - Falta la revisión visual en móvil de las otras siete disciplinas de Engineering.
+
+## 2026-12-05 · Alta de alumnos en el proyecto Supabase real
+
+- Primer uso real del panel del coach: «Mis estudiantes» devolvía «No se pudo crear la cuenta». Los registros de Postgres del proyecto mostraban `42501 registro no permitido` en cada `POST /auth/v1/admin/users`.
+- Causa: `adminUserCreate` de Supabase Auth inserta el usuario solo con `{provider, providers}` y aplica `app_metadata` con un UPDATE posterior en la misma transacción. El disparador `handle_new_user` de `20261206000100` buscaba `account = 'student'` en el INSERT. La prueba en PGlite insertaba el usuario con `app_metadata` ya puesto, por eso no lo detectó.
+- Corrección: migración `20261206000300_student_signup_tickets.sql`. El servidor deja antes un boleto en `public.student_signups` (sin privilegios para anon ni authenticated, sin contraseña); el disparador lo consume al ver el correo técnico y crea el perfil. Sin boleto vigente (15 min) no hay alta, así que un registro público con correo técnico sigue rechazado y nadie puede apartar un usuario.
+- `lib/coach/service.ts`: crea el boleto antes de `createUser`, lo retira si Auth rechaza la cuenta y traduce el motivo (usuario existente, política de contraseñas, base de datos) con `createUserError`.
+- Pruebas: `tests/integration/db/rls.test.ts` ahora reproduce el orden real de Auth (INSERT con provider, UPDATE de app_metadata, confirmación) y agrega 3 casos (sin boleto, boleto vencido y consumido, el navegador no lee ni escribe boletos); `tests/unit/coach-service.test.ts` agrega 3. Vitest 1556 + 1 omitida.
+- Pendiente: aplicar la migración en el proyecto (la aplica el propietario) y desplegar el cambio del servidor; probar el alta real.

@@ -42,6 +42,7 @@ En orden, con la CLI (`supabase link --project-ref <ref>` y `supabase db push`) 
 1. `20261204000100_core_schema.sql`, `20261204000200_evidence_storage.sql`, `20261205000100_event_concepts.sql` (las dos primeras ya están aplicadas en el proyecto actual).
 2. `20261206000100_coach_managed_accounts.sql`
 3. `20261206000200_lesson_catalog.sql` (generada desde el contenido; si cambian las lecciones, se regenera con `UPDATE_CATALOG=1 npx vitest run tests/unit/lesson-catalog.test.ts` y se vuelve a aplicar).
+4. `20261206000300_student_signup_tickets.sql`. Sin ella el alta de alumnos falla con «registro no permitido» (42501): Supabase Auth inserta el usuario antes de aplicar `app_metadata`, así que el disparador toma los datos del alumno de un boleto que el servidor deja en `public.student_signups` (solo service role) y que se consume al crear el perfil.
 
 **Antes de aplicar la migración de cuentas**, revisa si ya hay usuarios en *Authentication → Users*. Las cuentas existentes conservan su perfil; las de alumno creadas con el registro antiguo no tienen usuario ni rutas, así que no podrán entrar hasta que su coach las vuelva a crear desde «Mis estudiantes».
 
@@ -66,6 +67,7 @@ En orden, con la CLI (`supabase link --project-ref <ref>` y `supabase db push`) 
    ```
 2. El coach abre `/ingresar/coach`, elige «Activar una cuenta autorizada», escribe ese correo y una contraseña, y abre el enlace de verificación.
 3. Para un administrador: `update public.profiles set role = 'admin' where id = '<uuid>';`
+4. Si la cuenta del coach ya existía y estaba verificada antes de autorizar su correo, el disparador no vuelve a dispararse. Como propietario: `update public.profiles p set role = 'coach', updated_at = now() from auth.users u where p.id = u.id and lower(u.email) = '<correo>' and u.email_confirmed_at is not null and p.username is null;`
 
 ## 5. Verificar en el proyecto real (pendiente)
 
