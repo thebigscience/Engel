@@ -17,10 +17,13 @@ describe("recorrido publicado de cada ruta", () => {
   });
   it("Maze incluye las lecciones publicadas con alsoIn y su lección propia de la unidad 7", () => {
     const ids = ROUTE_PATHS.maze.items.map((i) => i.id);
-    expect(ids).toHaveLength(9);
-    expect(ids.at(-1)).toBe("eng-navegacion-laberinto");
-    expect(ids).toContain("eng-pwm");
+    // Las lecciones publicadas conservan su orden; el currículo de Maze agrega las suyas por unidad.
+    const original = ["eng-ley-de-ohm", "eng-divisor-de-voltaje", "eng-pwm", "eng-motores", "eng-ultrasonido", "eng-engranajes", "eng-robot-diferencial", "eng-navegacion-laberinto"];
+    const positions = original.map((id) => ids.indexOf(id));
+    expect(positions.every((p) => p > 0)).toBe(true);
+    expect([...positions].sort((a, b) => a - b)).toEqual(positions);
     expect(ids.indexOf("eng-motores")).toBe(ids.indexOf("eng-pwm") + 1);
+    expect(ids).toContain("maze-geometria-compacta");
   });
   it("sin duplicados y cada prerrequisito aparece antes en el recorrido", () => {
     for (const route of ["line", "maze"] as const) {
