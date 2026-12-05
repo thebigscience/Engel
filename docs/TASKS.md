@@ -50,3 +50,19 @@ Responsable de implementación: Claude Code. Revisión técnica de Codex y aprob
 | 6 · Arena | Pendiente | Los reglamentos oficiales deben aportarlos y revisarlos el coach o el usuario |
 | 7 · Tutor IA y panel del coach | Bloqueada en parte | El tutor necesita una API configurada en servidor. Sin ella la UI debe decir que no está configurado |
 | 8 · Preparación para producción | Pendiente | Requiere revisión de privacidad antes de cualquier uso con estudiantes reales |
+
+## Reingeniería curricular con la matriz (2026-12-04)
+
+Responsable de implementación: Claude Code. Revisión de Codex, del coach y aprobación del usuario: pendientes.
+
+| ID | Tarea | Estado | Evidencia |
+|---|---|---|---|
+| RC-01 | Leer la matriz (PDF y JSON) y el estado del repositorio | Hecho | Catálogo `lib/curriculum/catalog.ts` con conteos exactos en pruebas |
+| RC-02 | Motor de laboratorios de modelo | Hecho | `simulators/models/*`; pruebas de modelos |
+| RC-03 | Unidades para los 399 conceptos (secciones 1–4) | Hecho, revisión del coach pendiente | 399/399; validador sin hallazgos |
+| RC-04 | Navegación Kids y Engineering; atlas; especializaciones ocultas al principiante | Hecho | e2e navigation y personas |
+| RC-05 | Auditoría de cobertura y grafo de conocimiento | Hecho | `docs/CURRICULUM_COVERAGE.*`; prueba de coincidencia |
+| RC-06 | Recorridos de 7 personas en 3 dispositivos y correcciones | Hecho | 21/21; 69 capturas; 4 correcciones |
+| RC-07 | Documentación e informe final | Hecho | Este archivo, bitácora, auditorías, matriz |
+
+**Siguiente:** revisión del coach por sección; validación con estudiantes (ver `PEDAGOGICAL_AUDIT.md`); aristas de prerrequisito entre conceptos; recursos parciales (15) y no implementados (3); auditoría axe.

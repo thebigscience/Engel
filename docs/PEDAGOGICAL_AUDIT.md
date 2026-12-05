@@ -22,3 +22,51 @@ Criterios: PEDAGOGY.md, QUALITY_STANDARDS.md y las reglas de las secciones 6–7
 | led-resistencia (fase 1) | Kids/Line/Maze | Predicción, simulador, reto | Modelo Vf fija declarado | aprobado técnicamente (Codex) |
 
 Reglas automáticas activas (`lib/lessons/validate.ts`): Kids empieza con misión, termina con aplicación real, tiene interactivo y párrafos ≤ 220 caracteres; toda lección tiene comprobación con acierto; fórmulas con variables y validez; código con nota de ejecución.
+
+## Reingeniería con la matriz curricular (2026-12-04)
+
+Fuente de las cifras: `docs/CURRICULUM_COVERAGE.md` (generado del contenido). Ninguna está estimada.
+
+**Cobertura.** 399 de 399 conceptos tienen unidad publicada en 105 lecciones nuevas (98 Kids, 301 Engineering; 22 conceptos se comparten entre Line y Maze). Las 22 secciones de la matriz están completas. Cada concepto tiene los 14 elementos de la sección 7 presentes o declarados «no pertinente» con una razón concreta:
+
+| Elemento | Presente | No pertinente (justificado) |
+|---|---|---|
+| 7-006 Simulación interactiva | 387 | 12 |
+| 7-007 Experimento guiado | 310 | 89 |
+| 7-009 Reto práctico | 352 | 47 |
+| 7-011 Implementación física | 384 | 15 |
+| 7-012 Código | 84 | 315 |
+| Los otros 9 elementos | 399 | 0 |
+
+**Secuencia.** Cada unidad sigue observar (pregunta inicial y visual) → comprender (explicación y fundamento) → experimentar (simulación y predicción) → aplicar (ejemplo y reto) → comprobar (ejercicios con diagnóstico de errores frecuentes) → mejorar (registro de aprendizaje).
+
+**Diferenciación medida** (no declarada):
+| Indicador | Kids | Engineering |
+|---|---|---|
+| Caracteres promedio de la explicación | 110 | 156 |
+| Con fórmula explícita | 0 % | 40 % |
+| Controles promedio por simulador | 1.9 | 2.1 |
+| Comprobaciones numéricas con diagnóstico de errores | 3 | 127 |
+| Código mostrado | Arduino 14 | Python 27, Arduino 24, C++ 18, shell 1 |
+
+9 de las 12 filas de diferenciación tienen evidencia completa; 6-001 (distribución orientativa), 6-003 (programación) y 6-006 (mecánica) son parciales, con lo que falta anotado en el reporte.
+
+**Debilidades conocidas**
+- Solo el 3 % de las unidades Engineering tienen ejemplo resuelto paso a paso; el resto tiene ejemplo aplicado sin desarrollo numérico.
+- El experimento derivado del modelo es una predicción de dirección (sube, baja, cambia de estado); no reemplaza un experimento diseñado por un docente.
+- El grafo solo enlaza conceptos dentro de una lección y lecciones entre sí; faltan prerrequisitos explícitos entre conceptos de lecciones distintas.
+- Python, C++ y Arduino se muestran y se explican, pero no se ejecutan ni se compilan en la plataforma (se dice en cada bloque de código).
+- Raspberry Pi, OpenCV y ROS 2 se enseñan con modelos y diagramas; no hay hardware ni bibliotecas reales detrás, y la interfaz lo declara.
+- Todo el contenido nuevo está en estado de revisión técnica: falta la revisión del coach concepto por concepto.
+
+## Validación pendiente con estudiantes reales
+
+Los recorridos automáticos (`tests/e2e/personas.spec.ts`) comprueban que cada persona encuentre la acción siguiente, que su avance se guarde y que la interfaz quepa en su dispositivo. **No demuestran que alguien aprenda.** Antes de afirmar eficacia pedagógica hace falta:
+
+1. **Pruebas de usabilidad moderadas** con 5–8 alumnos por perfil (primaria sin experiencia, primaria con bloques, secundaria principiante, equipos Line y Maze, preparatoria avanzada) y al menos 2 coaches, con consentimiento de madres, padres o tutores y sin grabar datos personales.
+2. **Pre y post evaluación** de 2–3 unidades por ruta, con preguntas que no estén en la lección.
+3. **Comprobar la carga de lectura en Kids** con alumnos de 8–11 años (la medida de 110 caracteres es un indicador, no una prueba de comprensión).
+4. **Revisar los errores frecuentes** contra respuestas reales de alumnos; los actuales salen de la experiencia docente y de la física del problema.
+5. **Medir con el coach** si la secuencia y el ritmo (20–40 min por lección) caben en una sesión real de club.
+
+Esto requiere participantes, permisos y datos reales: no se hizo en esta sesión.

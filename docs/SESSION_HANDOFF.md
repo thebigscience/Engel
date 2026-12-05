@@ -3,46 +3,36 @@
 **Actualizado:** 2026-12-04 · **Agente:** Claude Code
 
 ## Estado actual
-- Avance verificado: ver `node scripts/completion.mjs` (fuente: COMPLETION_MATRIX.md).
-- Commits: `68aa678` (fases 1 y 1.1), `6d960ba` (fase 2), `f49247d` (modelos), `487f414` (arenas), `2b6dba6` (laboratorios), `8c2960e` (lecciones Kids 2 y divisor) `888c73b` (lecciones de diseño), `e527e2a` (Kids 4 y 5), `874bb36` (Line 7 y Maze 7), `27eceae` (contador del inicio), `ca90c9d` (Kids 3, semáforo) `56a4b3a` (reflectancia y osciloscopio) `be8fec4` (biblioteca de componentes), `331d8a4` (laboratorio de puente H), `14304bd` (lección Line 4), `6b47751` (constructor de robots) y el commit de la corrección del PWM.
-- Pruebas: 364 unitarias y de integración, y 78 e2e. Build verde.
+- Avance verificado: `node scripts/completion.mjs` (fuente: COMPLETION_MATRIX.md). Hoy: 108 funcionalidades, 36 VERIFIED.
+- Cobertura curricular: `node scripts/curriculum-coverage.mjs` → 399/399 conceptos de la matriz en 105 lecciones, 294 aristas, 0 ciclos. Detalle en `docs/CURRICULUM_COVERAGE.md`.
+- Pruebas: 430 unitarias e integración (27 archivos); 99 e2e (78 de funciones + 21 recorridos de persona en escritorio, tableta y móvil); validador 120 lecciones sin hallazgos; build, tipos y lint en verde.
+- Commits de la reingeniería curricular: `d09b932` (catálogo y motor de modelo) a `68633b8` (cobertura y grafo), `5093744` (personas y correcciones), `07290d2` (capturas). Nada se ha subido (push) ni desplegado.
 
-## En curso
-Hecho: las tres arenas con retos e historial; cinco laboratorios en `/labs/[id]`; lecciones Kids 2 (bloques) y Line 1 divisor de voltaje con interactivos `kids-blocks` y `divider-designer`.
+## Qué cambió en esta sesión
+- Matriz de The Big Science como catálogo: `content/curriculum/matriz.json`, `lib/curriculum/*`, unidades en `content/curriculum/{kids,line,maze,spec}-*.ts`.
+- Navegación Kids (Inicio, Misiones, Mi robot) y Engineering (Inicio, Aprender, Laboratorio, Mis proyectos). La ruta activa sale de `?ruta=` y, si no hay, de la guardada (`lib/experience.ts`).
+- Atlas con capa de enseñanza (`content/atlas.ts`, `app/biblioteca/[id]`).
+- Experimentos derivados del modelo (`lib/curriculum/experiments.ts`).
+- Recorridos por persona (`tests/e2e/personas.spec.ts`), proyecto Playwright `tablet-chromium`, configuración `robotics-academy-prod` (`next start` en 3002) en `.claude/launch.json`.
 
-Hecho también: lecciones Line 7 (control PD, `line-tuner`) y Maze 7 (navegación, `maze-explorer`) sobre los modelos de las arenas; lecciones Kids 4 (ruedas) y Kids 5 (sensores) con `kids-wheels` y `kids-line-sensor`; lecciones de PWM, ultrasonido, engranajes y robot diferencial con interactivos de diseño (`pwm-designer`, `ultrasonic-calibrator`, `gear-designer`, `diff-drive-designer`).
-
-Hecho también: Kids 3 (`kids-arduino-semaforo`, interactivo `kids-traffic-light`): las seis unidades Kids 0–5 tienen lección.
-
-Hecho también: laboratorios `/labs/reflectancia` (calibración por sensor) y `/labs/osciloscopio` (PWM, RC, senoidal, eco del HC-SR04).
-
-Hecho también: biblioteca `/biblioteca` con seis fichas citadas (UNO R3, ESP32-WROOM-32, HC-SR04, TCRT5000, TCS34725, TB6612FNG).
-
-Hecho también: laboratorio `/labs/puente-h` (cuatro interruptores y TB6612FNG contrastado con su hoja).
-
-Hecho también: lección Line 4 `eng-motores` con el interactivo `hbridge-designer`.
-
-Hecho también: constructor de robots `/robots` (compatibilidad citada, plan de pines del UNO, cableado, materiales con CSV, pruebas por etapas, guardado local).
-
-Hecho también: la lección `eng-pwm` cita pines (pinout) y frecuencias (≈ 977 Hz en D5/D6, ≈ 490 Hz en el resto, calculadas desde wiring.c del núcleo).
-
-Siguiente, en este orden:
-1. Evaluar Pyodide para Python aislado.
-2. Torque y centro de gravedad (F5-TORQUE, F5-COG) o la versión Kids del constructor (K7).
-3. Para Codex: confirmar con la hoja del ATmega328P las 510 cuentas del modo de fase correcta (no se descargó: supera 10 MB).
+## Persistencia
+Todo el avance del alumno vive en `localStorage` de este navegador: progreso de lecciones, predicciones, bitácora Kids, bitácora de ingeniería (Mis proyectos), robots del constructor, historial de arenas y preferencias. No hay sincronización: el esquema y las políticas RLS de la fase 2 están probados en PGlite, pero no hay proyecto Supabase conectado. El panel del coach usa datos sintéticos con seudónimos.
 
 ## Decisiones vigentes
-- Lecciones como datos (`content/lessons`), un solo reproductor.
-- Progreso local como adaptador; el remoto (Supabase) se activa solo con variables de entorno configuradas.
-- Sin Docker ni CLI de Supabase en esta máquina: las migraciones se prueban con PGlite (Postgres en WASM) y un *shim* del esquema `auth`. Esto NO sustituye la verificación en un proyecto Supabase real.
+- Lecciones como datos, un solo reproductor; las unidades de la matriz se compilan a lecciones con el mismo motor.
+- Ninguna cifra de cobertura se escribe a mano; la prueba `curriculum-coverage` compara el archivo generado con el contenido.
+- Raspberry Pi, OpenCV, ROS 2, compilación real y tutor IA no se simulan como si existieran.
+- Si se agrega una lección con el servidor de desarrollo encendido, hay que reiniciarlo (`dynamicParams = false`).
+- Las capturas de evidencia se toman del build de producción (`PORT=3002`), sin el indicador del servidor de desarrollo.
 
-- Si se agrega una lección con el servidor de desarrollo encendido, hay que reiniciarlo: `dynamicParams = false` guarda los parámetros estáticos.
-- Arenas: el simulador se avanza fuera de los *updaters* de React, con una ref espejo y `commit`. El historial usa `useSyncExternalStore` y vive solo en localStorage.
-
-## Bloqueos
-- Proyecto Supabase y claves: requiere autorización del usuario.
+## Bloqueos (requieren autorización o recursos externos)
+- Proyecto Supabase y claves (sincronización, cuentas reales, coach con datos reales).
 - Compilación Arduino/ESP32 real: servicio aislado externo.
-- Tutor IA: credenciales de API.
+- Tutor IA: credenciales de API en servidor.
+- Validación con estudiantes reales: participantes y consentimientos.
 
 ## Próxima acción concreta
-Ver la sección «En curso».
+1. Revisión del coach por sección de la matriz (empezar por Kids 1.1–1.3 y Line 2.5).
+2. Aristas de prerrequisito entre conceptos de lecciones distintas (hoy solo hay secuencia dentro de cada lección).
+3. Auditoría automática de accesibilidad con axe en las pantallas de los recorridos.
+4. Ejemplos resueltos paso a paso en Engineering (hoy 3 % de las unidades).

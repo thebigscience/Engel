@@ -44,3 +44,19 @@ Pendiente: auditoría automática de accesibilidad (axe), revisión del modo osc
 | 2026-12-04 | Constructor, revisión | El panel de revisión era fijo (sticky): con muchos resultados, el final quedaba fuera de alcance | Panel en el flujo normal | `desktop-chromium-robots-pruebas.png` |
 | 2026-12-04 | Constructor, cableado | «GND del placa ESP32», un destino en minúscula y columnas distintas en cada tabla | Texto «de la placa ESP32», mayúscula inicial y columnas fijas | Navegador 1440 px |
 | 2026-12-04 | Constructor, móvil | Revisión de formulario, esquema, materiales y etapas a 390 px | Sin cambios: sin desplazamiento horizontal; las tablas anchas se desplazan dentro de su contenedor | `mobile-chromium-robots-esp32.png` |
+
+## Recorridos por persona (2026-12-04)
+69 capturas en `docs/evidencia/personas` (7 personas × escritorio, tableta y móvil), tomadas del build de producción para que no aparezca el indicador de compilación del servidor de desarrollo. Revisadas en hojas de contacto por dispositivo.
+
+| Fecha | Pantalla | Hallazgo | Corrección | Verificado |
+|---|---|---|---|---|
+| 2026-12-04 | Inicio Kids, móvil | El robot de 210 px dejaba el botón «Empezar misión» abajo y el avance fuera de pantalla | Robot de 132 px por debajo de 560 px | `mobile-chromium-p1-inicio.png` |
+| 2026-12-04 | Arena Kids | «Volver al inicio» reiniciaba el robot pero se lee como ir a la página de inicio | «Regresar a la salida» | `mobile-chromium-p2-arena.png` |
+| 2026-12-04 | Laboratorio PID | «−0 rad/s» en el error final | Redondeo antes de formatear | `mobile-chromium-p4-pid.png` |
+| 2026-12-04 | Capturas en móvil y tableta | El menú lateral salía a medio cerrar en la captura | La prueba espera a que termine la transición (no era un fallo de la app) | `mobile-chromium-p1-misiones.png` |
+| 2026-12-04 | Fichas del atlas | Las listas numeradas no mostraban números por el reinicio global | `list-style` explícito | `*-p4-atlas.png` |
+| 2026-12-04 | Ilustraciones de concepto | Faltaba visual en 12 conceptos; etiquetas encimadas y «#include» cortado en los primeros dibujos | 12 SVG nuevos revisados uno por uno | Elemento 7-003 en 399/399 |
+| 2026-12-04 | Tabla del coach y comparación de algoritmos, móvil | Tablas de 4–5 columnas | Sin cambios: se desplazan dentro de su contenedor y la página no se ensancha; el coach tiene vista de mapa | `mobile-chromium-p7-coach-tabla.png`, `mobile-chromium-p5-arena.png` |
+| 2026-12-04 | Migas de pan largas, móvil | El título de la lección pasa a un segundo renglón | Aceptado: legible y sin desplazamiento | `mobile-chromium-p6-sistemas.png` |
+
+Pendiente: auditoría automática de accesibilidad (axe) y revisión de modo oscuro en las pantallas nuevas.

@@ -273,3 +273,28 @@ La estación «Tu primer Arduino» del mapa Kids era «próximamente». Ahora es
 
 **Decisiones**
 - **Las 510 cuentas exactas del modo de fase correcta no se citan:** la hoja del ATmega328P supera los 10 MB y no se descargó sin permiso. La lección dice «casi se duplica» y «≈ 490 Hz», que vale con cualquier conteo cercano. Queda para la revisión de Codex con la hoja a la mano.
+
+## 2026-12-04 — Reingeniería curricular con la matriz de The Big Science
+Encargo: cubrir la matriz curricular (`content/curriculum/matriz.json`, 399 conceptos, 28 recursos, 12 filas de diferenciación y 14 elementos de estructura; el PDF prevalece en conflictos) sobre la plataforma existente, sin reconstruirla. Commits `d09b932` a `07290d2`.
+
+- **Catálogo y compilador de unidades** (`lib/curriculum/catalog.ts`, `units.ts`, `content/curriculum/author.ts`): cada concepto se escribe como una unidad con los 14 elementos (pregunta inicial, explicación, visual, fundamento, ejemplo, simulación, experimento, ejercicios, reto, errores, implementación física, código, conexiones, registro). Un elemento que no aplica se declara «no pertinente» con una razón concreta; nunca se deja vacío.
+- **Motor de laboratorios de modelo** (`simulators/models/*`, `lib/lessons/model-registry.ts`): parámetros con unidades, salidas calculadas, fórmula y supuestos visibles; variantes de clasificación (sorter), diagrama explorable y traza de programa paso a paso.
+- **105 lecciones nuevas** en 22 archivos (`content/curriculum/kids-1…4`, `line-1…7`, `maze-1…7`, `spec-1`), siguiendo OBSERVAR → COMPRENDER → EXPERIMENTAR → APLICAR → COMPROBAR → MEJORAR. Las 15 lecciones anteriores se conservan sin cambios de comportamiento.
+- **Navegación por experiencia**: Kids con Inicio, Misiones y Mi robot (Chispa gana piezas y bitácora ilustrada); Engineering con Inicio, Aprender, Laboratorio y Mis proyectos. Los recursos ya no son botones del menú: se abren desde la lección, el Laboratorio o Mis proyectos. Las especializaciones (sección 4.1) se muestran tras 10 lecciones completadas, con acceso opcional.
+- **Atlas**: las fichas de componentes suman una capa de enseñanza (cómo funciona, partes, conexión, programa de prueba, calibración y errores, dónde se aprende).
+- **Cobertura y grafo** (`lib/curriculum/coverage.ts`, `scripts/curriculum-coverage.mjs`): `docs/CURRICULUM_COVERAGE.md` y `.json` se generan del contenido publicado; una prueba falla si no coinciden.
+- **Experimentos derivados del modelo** (`lib/curriculum/experiments.ts`): donde no había experimento escrito, se arma una predicción «si cambias X de a a b, ¿qué pasa con Y?» evaluando el mismo modelo del simulador. 310 conceptos con experimento; 89 con razón específica de «no pertinente».
+- **Recorridos por persona** (`tests/e2e/personas.spec.ts`): siete personas en escritorio, tableta y móvil.
+
+**Errores encontrados por los recorridos y corregidos**
+- El shell ignoraba `?ruta=` cuando había una ruta guardada y la sobrescribía (persona Maze). Ahora la URL manda (`useLocationSearch`, segura en hidratación).
+- En teléfonos, el robot del inicio Kids empujaba el botón principal y el avance fuera de la pantalla: el dibujo se reduce por debajo de 560 px.
+- «Volver al inicio» en la Arena Kids reiniciaba el robot, pero en el resto de la app lleva a la página de inicio: ahora dice «Regresar a la salida».
+- El laboratorio PID mostraba «−0 rad/s»: las salidas se redondean antes de formatear.
+- Una constante de un módulo cliente usada en el layout del servidor producía errores de consola: se movió a `lib/preferences-init.ts`.
+
+**Decisiones**
+- **Raspberry Pi, OpenCV, ROS 2 y el tutor IA no se simulan como si existieran.** Los conceptos se enseñan con modelos declarados; los recursos 5-016, 5-023 y 5-027 quedan «no implementado» y la ayuda dice que no hay tutor.
+- **Ninguna cifra de cobertura se escribe a mano.** Todo sale de `publishedCoverageReport()`.
+- **El grafo solo tiene aristas de secuencia dentro de cada lección (294) y prerrequisitos entre lecciones (98 lecciones).** Faltan aristas explícitas entre conceptos de lecciones distintas; queda como pendiente.
+- **Superar los recorridos automáticos no demuestra eficacia pedagógica.** Ver `docs/PEDAGOGICAL_AUDIT.md`.

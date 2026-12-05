@@ -77,3 +77,16 @@ Cada ejecución registra comando, fecha, resultado y entorno. Nunca se anota un 
 | 2026-12-04 | `PORT=3001 PLAYWRIGHT_CHANNEL=chrome npx playwright test` | 78/78 | Sin pruebas nuevas; recorrido de PWM y biblioteca siguen verdes |
 | 2026-12-04 | `npm run build` | salida 0 | 49 páginas estáticas |
 | 2026-12-04 | `npx tsc --noEmit`, `npx eslint .` | salida 0 | — |
+
+## Reingeniería curricular (matriz de The Big Science)
+| Fecha | Comando | Resultado | Notas |
+|---|---|---|---|
+| 2026-12-04 | `npx vitest run` | 430/430 (27 archivos) | Añade `curriculum-coverage.test.ts` (399 conceptos, 14 elementos, 28 recursos, 12 filas, grafo sin ciclos, archivo generado igual al contenido, experimentos contra el modelo) y `experience-navigation.test.ts` |
+| 2026-12-04 | Validador de contenido (`lib/lessons/validate.ts`) | 120 lecciones, 0 hallazgos | 105 de la matriz y 15 anteriores |
+| 2026-12-04 | `node scripts/curriculum-coverage.mjs` | 399/399 conceptos, 105 lecciones, 294 aristas, 0 ciclos | Archivo sin cambios tras regenerar |
+| 2026-12-04 | `npm run build` | salida 0 | 159 páginas estáticas |
+| 2026-12-04 | `npx tsc --noEmit`, `npm run lint` | salida 0 | Sin avisos |
+| 2026-12-04 | `PORT=3002 PLAYWRIGHT_CHANNEL=chrome npx playwright test tests/e2e/personas.spec.ts` | 21/21 | 7 personas × escritorio (1440×900), tableta (Galaxy Tab S4, 712×1138) y móvil (Pixel 7 a 390×844); build de producción (`next start`) |
+| 2026-12-04 | `PORT=3002 PLAYWRIGHT_CHANNEL=chrome npx playwright test` | 99/99 | Suite completa: 78 anteriores (actualizadas a la nueva navegación) + 21 de personas |
+
+**Qué comprueban los recorridos:** que la acción siguiente sea visible, que el progreso y las bitácoras sobrevivan a una recarga, un solo `h1`, cero desplazamiento horizontal y ningún error de consola. No miden comprensión ni aprendizaje.
