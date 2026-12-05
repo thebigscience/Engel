@@ -8,7 +8,7 @@
  */
 import { getModel } from "@/lib/lessons/model-registry";
 import type { ChoiceTuple, CheckSpec, NA, SimSpec } from "@/lib/curriculum/units";
-import type { CodeBlock } from "@/lib/lessons/types";
+import type { CodeBlock, FormulaBlock, WorkedExampleBlock } from "@/lib/lessons/types";
 
 export const na = (reason: string): NA => ({ na: reason });
 
@@ -147,4 +147,37 @@ export function code(
     ...(o.pitfalls ? { pitfalls: o.pitfalls } : {}),
     executionNote: o.note ?? (language === "python" ? "Se ejecuta en Python 3 en una computadora o Raspberry Pi; esta plataforma no lo ejecuta." : NOT_RUN),
   };
+}
+
+/** Fórmula con variables [símbolo, significado, unidad], origen, interpretación y validez. */
+export function formula(
+  name: string,
+  expression: string,
+  variables: [symbol: string, meaning: string, unit: string][],
+  origin: string,
+  interpretation: string,
+  validity: string[],
+  rearranged?: string[],
+): Omit<FormulaBlock, "kind" | "id"> {
+  return {
+    name,
+    expression,
+    variables: variables.map(([symbol, meaning, unit]) => ({ symbol, meaning, unit })),
+    origin,
+    interpretation,
+    validity,
+    ...(rearranged ? { rearranged } : {}),
+  };
+}
+
+/** Ejemplo resuelto: pasos [etiqueta, cálculo, por qué]. */
+export function worked(
+  title: string,
+  context: string,
+  given: string[],
+  steps: [label: string, work: string, why?: string][],
+  result: string,
+  check?: string,
+): Omit<WorkedExampleBlock, "kind" | "id"> {
+  return { title, context, given, steps: steps.map(([label, work, why]) => ({ label, work, ...(why ? { why } : {}) })), result, ...(check ? { check } : {}) };
 }

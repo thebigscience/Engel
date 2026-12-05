@@ -8,7 +8,8 @@ import { KIDS_1 } from "./kids-1";
 import { KIDS_2 } from "./kids-2";
 import { KIDS_3 } from "./kids-3";
 import { KIDS_4 } from "./kids-4";
+import { LINE_1 } from "./line-1";
 
-export const CURRICULUM_SPECS: readonly CurriculumLessonSpec[] = [...KIDS_1, ...KIDS_2, ...KIDS_3, ...KIDS_4];
+export const CURRICULUM_SPECS: readonly CurriculumLessonSpec[] = [...KIDS_1, ...KIDS_2, ...KIDS_3, ...KIDS_4, ...LINE_1];
 
 export const CURRICULUM_LESSONS: readonly LessonDefinition[] = CURRICULUM_SPECS.map(compileLesson);
