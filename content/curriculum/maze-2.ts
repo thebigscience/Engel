@@ -3,7 +3,7 @@
  * Los modelos calculan el fenómeno físico de cada sensor; no emulan los registros internos de un chip concreto.
  */
 import type { CurriculumLessonSpec } from "@/lib/curriculum/units";
-import { code, formula, lab, mc, na, NA_CODE_CONCEPT, NA_EXPERIMENT_DEF, num, order, task } from "./author";
+import { code, formula, lab, mc, NA_CODE_CONCEPT, NA_EXPERIMENT_DEF, num, task } from "./author";
 
 const REF = { label: "Matriz curricular The Big Science, sección 3.2" };
 const DS = { label: "Hojas de datos del fabricante de cada sensor (consultar la versión del módulo que uses)" };

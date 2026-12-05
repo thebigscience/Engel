@@ -5,7 +5,7 @@
  * Las reglas de la zona de evacuación cambian cada temporada: se remite a las reglas oficiales vigentes.
  */
 import type { CurriculumLessonSpec } from "@/lib/curriculum/units";
-import { code, formula, lab, mc, na, NA_CODE_CONCEPT, NA_EXPERIMENT_DEF, num, order, task, worked } from "./author";
+import { code, formula, lab, mc, NA_CODE_CONCEPT, NA_EXPERIMENT_DEF, num, order, task, worked } from "./author";
 
 const REF = { label: "Matriz curricular The Big Science, sección 2.7" };
 const RULES_REF = { label: "Reglas oficiales vigentes de RoboCupJunior Rescue Line (consultar la edición del año)" };

@@ -4,7 +4,7 @@
  * cómo se marcan (letras, colores, otros) lo fijan las reglas oficiales vigentes de cada temporada.
  */
 import type { CurriculumLessonSpec } from "@/lib/curriculum/units";
-import { code, formula, lab, mc, na, NA_CODE_CONCEPT, NA_EXPERIMENT_DEF, num, order, task } from "./author";
+import { code, formula, lab, mc, NA_CODE_CONCEPT, NA_EXPERIMENT_DEF, num, order, task } from "./author";
 
 const REF = { label: "Matriz curricular The Big Science, sección 3.6" };
 const RULES_REF = { label: "Reglas oficiales vigentes de RoboCupJunior Rescue Maze (consultar la edición del año)" };
