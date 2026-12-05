@@ -123,7 +123,7 @@ Los recursos se integran en el contexto de cada lección; los que existen como e
 | Con simulador o interactivo | 98 % | 97 % |
 | Caracteres promedio de la explicación conceptual | 110 | 156 |
 | Con fórmula explícita | 0 % | 40 % |
-| Con ejemplo resuelto | 0 % | 41 % |
+| Con ejemplo resuelto | 0 % | 58 % |
 | Controles promedio por simulador de modelo | 1.9 | 2.2 |
 | Comprobaciones numéricas con diagnóstico de errores frecuentes | 3 | 127 |
 | Código mostrado por lenguaje | arduino: 14 | cpp: 18, arduino: 24, python: 27, shell: 1 |
@@ -135,12 +135,12 @@ El grafo completo está en `docs/CURRICULUM_COVERAGE.json` (`graph.nodes`, `grap
 | Dato | Valor |
 | --- | --- |
 | Nodos (conceptos) | 399 |
-| Aristas «requiere» (prerrequisito duro) | 309 |
-| Aristas «recomienda» (repaso útil) | 9 |
-| Aristas «relaciona» (sin orden) | 20 |
-| Aristas de secuencia dentro de una lección | 193 |
-| Conceptos con al menos un «requiere» | 254 |
-| Requisitos de Maze o especialización que viven en Rescue Line | 40 |
+| Aristas «requiere» (prerrequisito duro) | 438 |
+| Aristas «recomienda» (repaso útil) | 18 |
+| Aristas «relaciona» (sin orden) | 24 |
+| Aristas de secuencia dentro de una lección | 156 |
+| Conceptos con al menos un «requiere» | 346 |
+| Requisitos de Maze o especialización que viven en Rescue Line | 42 |
 | Lecciones con prerrequisitos | 98 |
 | Aristas hacia conceptos inexistentes | 0 |
 | Ciclos | 0 |

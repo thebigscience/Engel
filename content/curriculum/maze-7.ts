@@ -204,7 +204,16 @@ export const MAZE_7: CurriculumLessonSpec[] = [
         science: "Un motor paso a paso avanza en pasos fijos (1.8° en uno de 200 pasos por vuelta). Si el ángulo del compartimento no es múltiplo del paso, cada entrega acumula error.",
         example: "Para un disco de 6 compartimentos (60°), un motor de 1.8° da 33 pasos = 59.4°: tras 6 entregas faltan 3.6°.",
         sim: lab("stepper", { params: { angle: 60 }, show: ["spr", "micro", "angle", "pps"], text: "Cambia el motor, el micropaso y el ángulo; observa el ángulo real alcanzado." }),
-        experiment: NA_EXPERIMENT_DEF,
+        experiment: {
+          prompt: "Si el motor del dispensador pasa de 200 pasos por vuelta a 48, ¿qué pasa con el ángulo de cada pulso?",
+          options: [
+            ["sube", "Sube a 7.5°"],
+            ["baja", "Baja"],
+            ["igual", "No cambia"],
+          ],
+          expected: "sube",
+          reveal: "Ángulo por paso = 360°/pasos: de 1.8° a 7.5°. Con pasos más gruesos es más difícil que el ángulo de cada compartimento sea un múltiplo exacto.",
+        },
         check: num("Motor de 200 pasos por vuelta, disco de 8 compartimentos. ¿Pasos por kit?", "pasos", 25, "45° / 1.8° = 25 pasos.", { miscon: [[45, "Ese es el ángulo, no los pasos."]] }),
         challenge: task("stepper", {
           params: { angle: 60 },
@@ -227,7 +236,16 @@ export const MAZE_7: CurriculumLessonSpec[] = [
         science: "Con lecturas de piso claro (180) y baldosa oscura (820), un umbral en el punto medio (500) deja 320 de margen. Un umbral fuera del rango nunca distingue las dos superficies.",
         example: "Con umbral 950 y una lectura de 780 sobre la baldosa oscura, el robot no la detecta.",
         sim: lab("line-threshold", { params: { now: 780 }, show: ["white", "black", "thr", "now"], text: "Calibra las lecturas de cada superficie y elige el umbral.", note: "En este modelo «línea» es la superficie oscura; las lecturas mayores son más oscuras." }),
-        experiment: NA_EXPERIMENT_DEF,
+        experiment: {
+          prompt: "Sobre el piso claro la lectura pasa de 180 a 360 y la baldosa oscura sigue en 820. ¿Qué pasa con el umbral recomendado?",
+          options: [
+            ["sube", "Sube a 590"],
+            ["igual", "Se queda en 500"],
+            ["baja", "Baja"],
+          ],
+          expected: "sube",
+          reveal: "El umbral es el punto medio: (360 + 820)/2 = 590. Con un umbral fijo en 500 el margen del lado claro bajaría de 320 a 140.",
+        },
         check: num("Piso claro 200, baldosa oscura 800. ¿Umbral en el punto medio?", "", 500, "(200 + 800)/2 = 500.", { miscon: [[600, "Restaste en lugar de promediar."]] }),
         challenge: task("line-threshold", {
           params: { now: 780 },

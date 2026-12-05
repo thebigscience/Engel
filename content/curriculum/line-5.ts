@@ -170,7 +170,16 @@ export const LINE_5: CurriculumLessonSpec[] = [
         ),
         example: "Blanco 180, negro 820: umbral 500 con 320 cuentas de margen.",
         sim: lab("line-threshold", { show: ["white", "black", "thr", "now"], text: "Ajusta blanco, negro y umbral; prueba lecturas actuales." }),
-        experiment: NA_EXPERIMENT_DEF,
+        experiment: {
+          prompt: "La lectura de blanco de un sensor pasa de 180 a 360 y la de negro sigue en 820. ¿Qué pasa con el umbral recomendado?",
+          options: [
+            ["sube", "Sube a 590"],
+            ["igual", "Se queda en 500"],
+            ["baja", "Baja"],
+          ],
+          expected: "sube",
+          reveal: "El umbral es el punto medio entre blanco y negro: (180 + 820)/2 = 500 y (360 + 820)/2 = 590. Cada sensor necesita su propio umbral.",
+        },
         check: num("Blanco 220, negro 760. ¿Umbral a la mitad?", "", 490, "(220 + 760)/2 = 490.", { miscon: [[540, "Esa es la diferencia, no el punto medio."]] }),
         challenge: task("line-threshold", {
           show: ["thr"],
@@ -194,7 +203,16 @@ export const LINE_5: CurriculumLessonSpec[] = [
         science: "Un barrido demasiado corto deja sensores que nunca vieron la línea: su rango es pequeño y su umbral, inútil. Se valida exigiendo un rango mínimo por sensor.",
         example: "El robot gira 1.5 cm a cada lado sobre la línea y valida que los 5 sensores tengan un rango de al menos 200 cuentas.",
         sim: lab("auto-calibration", { show: ["sweep", "n", "ambient"], text: "Cambia la amplitud del barrido, el número de sensores y la luz; observa cuántos sensores quedan calibrados." }),
-        experiment: NA_EXPERIMENT_DEF,
+        experiment: {
+          prompt: "Si el barrido de calibración pasa de 1.5 cm a 3 cm a cada lado, ¿qué pasa con el contraste del peor sensor?",
+          options: [
+            ["sube", "Sube"],
+            ["igual", "No cambia"],
+            ["baja", "Baja"],
+          ],
+          expected: "sube",
+          reveal: "Pasa de 428 a 760 cuentas: con un barrido corto, los sensores de los extremos apenas ven la línea y su mínimo y máximo quedan cerca.",
+        },
         check: mc(
           "Tras la calibración, un sensor tiene mínimo 410 y máximo 440. ¿Qué haces?",
           [
@@ -354,7 +372,16 @@ export const LINE_5: CurriculumLessonSpec[] = [
         science: "v_izq = v + u, v_der = v − u, con u = PID(e). Las ganancias dependen de la velocidad: a más velocidad, el robot necesita corregir antes.",
         example: "Con Kp = 6 y la velocidad base de 60 cm/s, el robot completa el óvalo con menos de 1 cm de desviación.",
         sim: lab("adaptive-speed", { show: ["kp", "vmax"], text: "Ajusta Kp a distintas velocidades; observa la desviación máxima." }),
-        experiment: NA_EXPERIMENT_DEF,
+        experiment: {
+          prompt: "En el óvalo, la ganancia de giro del PID pasa de 6 a 12. ¿Qué pasa con la desviación máxima respecto a la línea?",
+          options: [
+            ["baja", "Baja: corrige más fuerte"],
+            ["sube", "Sube"],
+            ["igual", "No cambia"],
+          ],
+          expected: "sube",
+          reveal: "Sube de 0.54 cm a 1.08 cm: con el retardo del sensor, una ganancia alta sobrecorrige y el robot oscila alrededor de la línea.",
+        },
         check: mc(
           "Al aumentar la velocidad, el robot empieza a oscilar. ¿Qué haces primero?",
           [
@@ -402,7 +429,16 @@ export const LINE_5: CurriculumLessonSpec[] = [
         science: "La regla «al menos k sensores en negro durante m ciclos» intercambia falsos positivos por detecciones perdidas: k o m altos reducen los falsos positivos pero pueden perder cruces reales.",
         example: "Con k = 2, una curva suave que cruza en diagonal bajo el arreglo y una marca verde junto a la línea activan dos sensores y se confunden con un cruce; con k = 3 no.",
         sim: lab("intersections", { show: ["feature", "k", "frames"], text: "Elige lo que hay en la pista y la regla de detección; observa el patrón de sensores y el resultado." }),
-        experiment: NA_EXPERIMENT_DEF,
+        experiment: {
+          prompt: "Si la regla de intersección exige 4 sensores en negro en lugar de 2, ¿qué pasa con las falsas alarmas en rectas, curvas y marcadores?",
+          options: [
+            ["baja", "Desaparecen"],
+            ["sube", "Aumentan"],
+            ["igual", "No cambian"],
+          ],
+          expected: "baja",
+          reveal: "En este modelo pasan de 2 a 0. Pero una regla más estricta puede perder cruces reales: revisa en el simulador si todavía detecta las intersecciones.",
+        },
         check: mc(
           "Tu regla detecta cruces en las curvas. ¿Qué cambias?",
           [

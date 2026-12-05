@@ -310,7 +310,16 @@ export const LINE_7: CurriculumLessonSpec[] = [
         science: "Z = f·H/h. El error crece con la distancia: lejos, un píxel de error es una fracción grande del tamaño. Por eso se confirma con otro sensor al acercarse.",
         example: "Una pelota de 4 cm que mide 48 px con f = 600 px está a 50 cm.",
         sim: lab("pinhole", { params: { Hobj: 4 }, show: ["f", "Hobj", "Z"], text: "Cambia la distancia a la pelota y observa su tamaño en la imagen y el error por píxel." }),
-        experiment: NA_EXPERIMENT_DEF,
+        experiment: {
+          prompt: "Con la pelota a la misma distancia, se cambia a una lente de focal doble (600 → 1,200 px). ¿Qué pasa con su tamaño en la imagen?",
+          options: [
+            ["doble", "Se duplica"],
+            ["igual", "No cambia"],
+            ["mitad", "Se reduce a la mitad"],
+          ],
+          expected: "doble",
+          reveal: "h = f·H/Z: pasa de 60 px a 120 px. Más focal acerca la imagen, pero el campo de visión se estrecha.",
+        },
         check: num("f = 600 px, H = 5 cm, h = 30 px. ¿Z?", "cm", 100, "600 · 5 / 30 = 100 cm.", { miscon: [[36, "Invertiste la fórmula."]] }),
         challenge: task("pinhole", {
           params: { Hobj: 4 },

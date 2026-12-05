@@ -213,7 +213,16 @@ export const LINE_2: CurriculumLessonSpec[] = [
         ),
         example: "Para 40 minutos a 2 A con 80 % de uso se necesitan al menos 1700 mAh.",
         sim: lab("energy-autonomy", { show: ["C", "I", "use"], text: "Cambia capacidad, corriente y porcentaje de uso; observa la autonomía." }),
-        experiment: NA_EXPERIMENT_DEF,
+        experiment: {
+          prompt: "Duplicas la capacidad de la batería de 1,000 a 2,000 mAh sin cambiar su voltaje. ¿Qué pasa con la energía almacenada?",
+          options: [
+            ["doble", "Se duplica"],
+            ["igual", "No cambia: la energía depende del voltaje"],
+            ["poco", "Sube solo un poco"],
+          ],
+          expected: "doble",
+          reveal: "La energía es E = V·Q: con 7.4 V pasa de 7.4 Wh a 14.8 Wh. El voltaje no cambia, pero hay el doble de carga que entregar.",
+        },
         check: num("1500 mAh, 80 % de uso y 1.2 A. ¿Cuántos minutos dura?", "min", 60, "t = 1.5 Ah · 0.8 / 1.2 A = 1 h = 60 min.", { miscon: [[75, "Olvidaste el 80 % de uso."]] }),
         challenge: task("energy-autonomy", {
           params: { I: 2 },
@@ -289,7 +298,16 @@ export const LINE_2: CurriculumLessonSpec[] = [
         ),
         example: "7.4 V a 5 V con 0.5 A: 1.2 W de calor y 68 % de eficiencia.",
         sim: lab("linear-regulator", { show: ["Vin", "Vout", "I", "drop"], text: "Cambia entrada, salida, corriente y dropout; observa el calor y si el regulador funciona." }),
-        experiment: NA_EXPERIMENT_DEF,
+        experiment: {
+          prompt: "Un regulador lineal entrega 5 V. Si su entrada pasa de 7.4 V a 14.8 V con la misma carga, ¿cuánto calor disipa?",
+          options: [
+            ["doble", "El doble"],
+            ["cuatro", "Unas cuatro veces más"],
+            ["igual", "Lo mismo: la salida sigue en 5 V"],
+          ],
+          expected: "cuatro",
+          reveal: "Disipa P = (V_ent − V_sal)·I. La caída pasa de 2.4 V a 9.8 V con 0.5 A: de 1.2 W a 4.9 W. Todo el voltaje sobrante se vuelve calor.",
+        },
         check: num("Regulador lineal de 9 V a 5 V con 0.3 A. ¿Potencia perdida?", "W", 1.2, "P = (9 − 5) · 0.3 = 1.2 W.", { miscon: [[1.5, "Usaste 5 V · 0.3 A: esa es la potencia entregada."]] }),
         challenge: task("linear-regulator", {
           params: { I: 0.5 },
@@ -492,7 +510,16 @@ export const LINE_2: CurriculumLessonSpec[] = [
         ),
         example: "Con 3.3 V en la compuerta de un MOSFET de umbral 2 V, conduce a medias y disipa casi 2 W.",
         sim: lab("mosfet-switch", { show: ["Vgs", "Vth", "Rload", "Vdd"], text: "Cambia el voltaje de compuerta y el umbral. Observa si el MOSFET satura o se calienta." }),
-        experiment: NA_EXPERIMENT_DEF,
+        experiment: {
+          prompt: "Un MOSFET se maneja con 3.3 V en la compuerta. Si se maneja con 6.6 V, ¿qué pasa con su resistencia de encendido?",
+          options: [
+            ["mucho", "Baja muchísimo (más de 10 veces)"],
+            ["mitad", "Baja a la mitad"],
+            ["igual", "No cambia"],
+          ],
+          expected: "mucho",
+          reveal: "En este modelo didáctico pasa de unos 2.5 Ω a 0.05 Ω: con 3.3 V la compuerta queda solo 1.3 V sobre el umbral de 2 V y el MOSFET conduce sin encenderse del todo. Por eso se eligen MOSFET de nivel lógico o se usa un driver de compuerta.",
+        },
         check: mc(
           "Para controlar un MOSFET directamente desde una ESP32 (3.3 V) conviene…",
           [
@@ -548,7 +575,16 @@ export const LINE_2: CurriculumLessonSpec[] = [
         ),
         example: "Un motor de 4 Ω a 6 V arranca con 1.5 A aunque en marcha toma 0.5 A.",
         sim: lab("motor-current", { show: ["V", "R", "load"], text: "Cambia voltaje, resistencia y carga; compara la corriente de arranque con la de marcha." }),
-        experiment: NA_EXPERIMENT_DEF,
+        experiment: {
+          prompt: "Si el mismo motor se alimenta con 12 V en lugar de 6 V, ¿qué pasa con la corriente en el instante de arrancar?",
+          options: [
+            ["doble", "Se duplica"],
+            ["igual", "No cambia"],
+            ["cuatro", "Se cuadruplica"],
+          ],
+          expected: "doble",
+          reveal: "Al arrancar el rotor está quieto y solo lo limita su resistencia: I = V/R. Pasa de 1.5 A a 3 A, lo que el driver y la batería deben soportar.",
+        },
         check: num("Motor de 2.5 Ω a 7.4 V. ¿Corriente de arranque?", "A", 2.96, "I = 7.4/2.5 ≈ 2.96 A.", { tol: 0.03 }),
         challenge: task("motor-current", {
           params: { V: 12, R: 2 },
@@ -779,7 +815,16 @@ export const LINE_2: CurriculumLessonSpec[] = [
         ),
         example: "1.0 V con 10 bits y 5 V de referencia da 204; con la referencia de 1.1 V, 930.",
         sim: lab("adc-quantize", { show: ["bits", "Vref", "Vin"], text: "Cambia bits, referencia y voltaje de entrada; observa el código y el valor reconstruido." }),
-        experiment: NA_EXPERIMENT_DEF,
+        experiment: {
+          prompt: "El mismo voltaje, a media escala, se lee con un ADC de 10 bits y luego con uno de 2 bits. ¿Qué pasa con el código que entrega?",
+          options: [
+            ["codigo", "El código baja, pero representa el mismo voltaje"],
+            ["igual", "El código no cambia"],
+            ["voltaje", "El voltaje medido baja"],
+          ],
+          expected: "codigo",
+          reveal: "A media escala el código es 2ⁿ/2: 512 con 10 bits y 2 con 2 bits. El voltaje es el mismo; lo que se pierde es finura: cada paso de 2 bits cubre un cuarto de la escala.",
+        },
         check: num("ADC de 10 bits, V_ref = 5 V, V_in = 2.0 V. ¿Código?", "", 409, "2.0 · 1024 / 5 = 409.6 → 409.", { tol: 0.005, miscon: [[400, "Usaste 1000 en lugar de 2¹⁰ = 1024."]] }),
         challenge: task("adc-quantize", {
           params: { bits: 10, Vin: 1 },
@@ -857,7 +902,16 @@ export const LINE_2: CurriculumLessonSpec[] = [
         ),
         example: "Con 5 V y 60 % de ciclo, el promedio es 3 V.",
         sim: lab("pwm-signal", { show: ["duty", "f", "VH"], text: "Cambia el ciclo de trabajo, la frecuencia y el voltaje; observa la forma de onda y el promedio." }),
-        experiment: NA_EXPERIMENT_DEF,
+        experiment: {
+          prompt: "Si el ciclo de trabajo del PWM pasa de 25 % a 50 %, ¿qué cambia en la señal?",
+          options: [
+            ["alto", "Se duplica el tiempo en alto; la frecuencia no cambia"],
+            ["frec", "Se duplica la frecuencia"],
+            ["ambos", "Cambian el tiempo en alto y la frecuencia"],
+          ],
+          expected: "alto",
+          reveal: "A 490 Hz el periodo sigue siendo de 2.04 ms; el tiempo en alto pasa de 0.51 ms a 1.02 ms. El ciclo de trabajo reparte el periodo, no lo cambia.",
+        },
         check: num("analogWrite(pin, 64) con 5 V. ¿Voltaje promedio?", "V", 1.25, "64/255 ≈ 25 % → 0.25 · 5 ≈ 1.25 V.", { tol: 0.03, miscon: [[3.2, "Usaste 64/100: analogWrite va de 0 a 255."]] }),
         challenge: task("pwm-signal", {
           params: { VH: 5 },
@@ -939,7 +993,16 @@ export const LINE_2: CurriculumLessonSpec[] = [
         ),
         example: "La letra «A» (65) se envía como 0 · 1000 0010 · 1: inicio, datos del bit menos significativo al más significativo y parada.",
         sim: lab("uart-frame", { show: ["byte", "baud", "parity"], text: "Elige el byte, la velocidad y la paridad; observa la trama y el tiempo de cada bit." }),
-        experiment: NA_EXPERIMENT_DEF,
+        experiment: {
+          prompt: "Si el enlace UART pasa de 9600 a 19200 baud, ¿qué pasa con la duración de cada bit?",
+          options: [
+            ["mitad", "Dura la mitad"],
+            ["doble", "Dura el doble"],
+            ["igual", "No cambia: cambia el número de bits"],
+          ],
+          expected: "mitad",
+          reveal: "Un bit dura 1/baud: pasa de 104 µs a 52 µs. Por eso ambos lados deben usar la misma velocidad, o leerán los bits en el momento equivocado.",
+        },
         check: num("A 115200 baudios con 8N1, ¿cuántos bytes por segundo como máximo?", "B/s", 11520, "115200 / 10 = 11 520 B/s.", { miscon: [[14400, "Dividiste entre 8: también cuentan inicio y parada."]] }),
         challenge: task("uart-frame", {
           show: ["baud"],

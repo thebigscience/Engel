@@ -247,7 +247,16 @@ export const LINE_4: CurriculumLessonSpec[] = [
         ),
         example: "Una señal de 20 Hz muestreada a 30 Hz aparece como una de 10 Hz.",
         sim: lab("sampling", { show: ["fs", "f"], text: "Cambia la frecuencia de muestreo y la de la señal; observa cuándo aparece el alias." }),
-        experiment: NA_EXPERIMENT_DEF,
+        experiment: {
+          prompt: "Si la frecuencia de muestreo pasa de 50 Hz a 100 Hz, ¿qué pasa con la frecuencia más alta que se puede representar sin aliasing?",
+          options: [
+            ["sube", "Sube a 50 Hz"],
+            ["igual", "Se queda en 25 Hz"],
+            ["baja", "Baja"],
+          ],
+          expected: "sube",
+          reveal: "El límite de Nyquist es f_s/2: pasa de 25 Hz a 50 Hz. Una señal más rápida que ese límite aparece como otra más lenta que no existe.",
+        },
         check: num("Una señal llega hasta 15 Hz. ¿Frecuencia de muestreo mínima teórica?", "Hz", 30, "fs > 2 · 15 = 30 Hz.", { miscon: [[15, "Hace falta al menos el doble."]] }),
         challenge: task("sampling", {
           params: { f: 20, fs: 30 },
@@ -326,7 +335,16 @@ export const LINE_4: CurriculumLessonSpec[] = [
         ),
         example: "Con N = 10, el ruido baja de 40 a 8.4 cuentas y el retraso es de 5 muestras.",
         sim: lab("moving-average", { show: ["N", "sd"], text: "Cambia el tamaño de la ventana y el ruido; observa el ruido residual y el retraso." }),
-        experiment: NA_EXPERIMENT_DEF,
+        experiment: {
+          prompt: "Si la media móvil pasa de 1 a 2 muestras, ¿cuánto baja el ruido aleatorio?",
+          options: [
+            ["mitad", "A la mitad"],
+            ["raiz", "A unas 0.7 veces"],
+            ["igual", "No cambia"],
+          ],
+          expected: "raiz",
+          reveal: "El ruido de una media de N muestras independientes baja como 1/√N: de 40 a 29 cuentas, unas 0.71 veces. Para reducirlo a la mitad harían falta 4 muestras.",
+        },
         check: num("Ruido de 40 cuentas, N = 16. ¿Ruido esperado del promedio?", "cuentas", 10, "40/√16 = 10.", { miscon: [[2.5, "Dividiste entre N en lugar de √N."]] }),
         challenge: task("moving-average", {
           show: ["N"],
@@ -618,7 +636,16 @@ export const LINE_4: CurriculumLessonSpec[] = [
         ),
         example: "Kd = 0.2 baja el sobrepaso de 50 % a 27 %, pero con ruido la señal de control se agita.",
         sim: lab("derivative-lab", { show: ["kd", "noise"], text: "Cambia Kd y el ruido de medición; observa el sobrepaso y la agitación del control." }),
-        experiment: NA_EXPERIMENT_DEF,
+        experiment: {
+          prompt: "En un control con sobrepaso, si Kd pasa de 0 a 0.2, ¿qué pasa con el sobrepaso?",
+          options: [
+            ["baja", "Baja casi a la mitad"],
+            ["sube", "Sube"],
+            ["igual", "No cambia"],
+          ],
+          expected: "baja",
+          reveal: "En este modelo pasa de 50 % a 27 %. La acción derivativa frena la corrección cuando el error ya está bajando rápido, como un amortiguador.",
+        },
         check: num("e pasa de 10 a 6 en Δt = 0.02 s con Kd = 0.05. ¿u_D?", "", -10, "de/dt = (6 − 10)/0.02 = −200 → u_D = 0.05 · (−200) = −10.", { tol: 0.01, miscon: [[10, "Revisa el signo: el error disminuye."]] }),
         challenge: task("derivative-lab", {
           show: ["kd"],
@@ -714,7 +741,16 @@ export const LINE_4: CurriculumLessonSpec[] = [
         science: "Con el actuador saturado, la salida ya no responde a más esfuerzo. El anti-windup detiene la integral mientras se satura.",
         example: "Con un límite de 50 % y Ki = 15, el sobrepaso llega a 22 %; con Ki = 5 baja a 2 %.",
         sim: lab("saturation-lab", { show: ["uMax", "ki"], text: "Cambia el límite del actuador y Ki; observa el tiempo saturado y el sobrepaso." }),
-        experiment: NA_EXPERIMENT_DEF,
+        experiment: {
+          prompt: "Con Ki alto, el sistema se pasa del objetivo. Si el límite del actuador sube de 50 % a 100 %, ¿qué pasa con el sobrepaso?",
+          options: [
+            ["mucho", "Baja mucho"],
+            ["casi", "Casi no cambia"],
+            ["sube", "Sube"],
+          ],
+          expected: "casi",
+          reveal: "En este modelo pasa de 21.7 % a 21.2 %: casi igual. El sobrepaso viene de la integral acumulada; bajar Ki o aplicar anti-windup lo reduce mucho más que ampliar el límite.",
+        },
         check: mc(
           "¿Qué hace un anti-windup?",
           [
@@ -796,7 +832,16 @@ export const LINE_4: CurriculumLessonSpec[] = [
         ),
         example: "Con Ku = 9 y Tu = 0.25 s: Kp = 5.4, Ki = 43.2 y Kd ≈ 0.17.",
         sim: lab("pid-lab", { params: { delay: 40 }, show: ["kp", "ki", "kd", "dist"], text: "Con 40 ms de retardo, sintoniza siguiendo el orden: Kp, Kd y al final Ki." }),
-        experiment: NA_EXPERIMENT_DEF,
+        experiment: {
+          prompt: "Sintonizando, Kp pasa de 1 a 2 con todo lo demás igual. ¿Qué pasa con el error a mitad de la prueba?",
+          options: [
+            ["baja", "Baja"],
+            ["sube", "Sube"],
+            ["igual", "No cambia"],
+          ],
+          expected: "baja",
+          reveal: "Pasa de 20.5 a 13.8: con más Kp la corrección es más fuerte. Si se sigue subiendo, el sistema empieza a oscilar: la sintonía busca el punto intermedio.",
+        },
         check: num("Ku = 10 y Tu = 0.5 s. ¿Kp según Ziegler–Nichols?", "", 6, "Kp = 0.6 · 10 = 6.", { miscon: [[5, "Esa sería la regla para control P solo (0.5·Ku)."]] }),
         challenge: task("pid-lab", {
           params: { delay: 40 },

@@ -177,7 +177,16 @@ export const MAZE_2: CurriculumLessonSpec[] = [
         science: "d = c·t/2 con c = 3×10⁸ m/s: a 30 cm el eco tarda unos 2 ns. Una resolución temporal de 100 ps corresponde a unos 15 mm. Los chips ToF miden con técnicas de fase o conteo de fotones.",
         example: "Con 100 ps de resolución temporal, la resolución en distancia es de 15 mm; con 30 ps, de 4.5 mm.",
         sim: lab("optical-tof", { show: ["d", "res"], text: "Cambia la distancia y la resolución temporal; compara con el ultrasonido." }),
-        experiment: NA_EXPERIMENT_DEF,
+        experiment: {
+          prompt: "Si la pared se aleja de 300 mm a 600 mm, ¿qué pasa con el tiempo de ida y vuelta de la luz?",
+          options: [
+            ["doble", "Se duplica"],
+            ["igual", "No cambia"],
+            ["cuatro", "Se cuadruplica"],
+          ],
+          expected: "doble",
+          reveal: "t = 2d/c: pasa de unos 2 ns a 4 ns. Son tiempos tan cortos que el chip los mide con técnicas especiales, no con el reloj del microcontrolador.",
+        },
         check: num("Resolución temporal de 200 ps. ¿Resolución en distancia?", "mm", 30, "3×10⁸ · 200×10⁻¹² / 2 = 0.03 m = 30 mm.", { miscon: [[60, "Olvidaste dividir entre 2."]] }),
         challenge: task("optical-tof", {
           show: ["res"],
@@ -231,7 +240,16 @@ export const MAZE_2: CurriculumLessonSpec[] = [
         science: "Un objeto a distancia d y desplazamiento lateral x está dentro del cono si atan(x/d) ≤ θ_medio.",
         example: "Con un semiángulo de 15°, un objeto a 60 cm y 30 cm a un lado queda fuera del cono.",
         sim: lab("beam-cone", { show: ["half", "d", "off", "wall"], text: "Mueve el objeto hacia un lado y cambia el ancho del cono." }),
-        experiment: NA_EXPERIMENT_DEF,
+        experiment: {
+          prompt: "Si el semiángulo del cono pasa de 15° a 30°, ¿cuánto se ensancha el haz a la misma distancia?",
+          options: [
+            ["doble", "Exactamente el doble"],
+            ["mas", "Más del doble"],
+            ["menos", "Menos del doble"],
+          ],
+          expected: "mas",
+          reveal: "El ancho es proporcional a tan θ, y tan 30°/tan 15° ≈ 2.15: pasa de 32 cm a 69 cm. La tangente crece más rápido que el ángulo.",
+        },
         check: num("Objeto a 40 cm y 10 cm a un lado. ¿Semiángulo mínimo para verlo?", "°", 14, "atan(10/40) ≈ 14°.", { tol: 0.03, miscon: [[76, "Calculaste atan(40/10)."]] }),
         challenge: task("beam-cone", {
           params: { off: 30 },
@@ -293,7 +311,16 @@ export const MAZE_2: CurriculumLessonSpec[] = [
         science: "Fuera del rango la lectura no es válida. Con resolución r, el valor reportado se redondea al múltiplo de r más cercano: el error de cuantización llega hasta r/2.",
         example: "Con resolución de 1 cm, una pared a 37.4 cm se reporta como 37 cm.",
         sim: lab("range-resolution", { show: ["min", "max", "res", "d"], text: "Cambia el rango, la resolución y la distancia real; observa la lectura." }),
-        experiment: NA_EXPERIMENT_DEF,
+        experiment: {
+          prompt: "Una pared está a 37.4 cm. Con resolución de 1 cm el sensor reporta 37. Si la resolución pasa a 2 cm, ¿qué reporta?",
+          options: [
+            ["37", "37 cm"],
+            ["38", "38 cm"],
+            ["374", "37.4 cm"],
+          ],
+          expected: "38",
+          reveal: "Se redondea al múltiplo de 2 cm más cercano: 38. El error de cuantización puede llegar a la mitad de la resolución (1 cm).",
+        },
         check: num("Resolución de 0.5 cm. ¿Error de cuantización máximo?", "cm", 0.25, "r/2 = 0.25 cm.", { miscon: [[0.5, "Esa es la resolución."]] }),
         challenge: task("range-resolution", {
           show: ["res"],
@@ -366,7 +393,16 @@ export const MAZE_2: CurriculumLessonSpec[] = [
         science: "θ = Σ ω·Δt. Un sesgo b (lectura distinta de cero estando quieto) se integra: el ángulo crece b·T aunque el robot no gire. Por eso se mide el sesgo al arrancar y se resta.",
         example: "Con un sesgo de 0.5 °/s, en 60 s el ángulo deriva unos 30°.",
         sim: lab("gyro-drift", { show: ["bias", "noise", "T"], text: "Cambia el sesgo, el ruido y el tiempo; observa cuánto deriva el ángulo con el robot quieto." }),
-        experiment: NA_EXPERIMENT_DEF,
+        experiment: {
+          prompt: "Si el sesgo del giroscopio pasa de 0.5 °/s a 1 °/s, ¿qué pasa con el ángulo integrado al final de la prueba con el robot quieto?",
+          options: [
+            ["doble", "Se duplica"],
+            ["igual", "No cambia"],
+            ["cero", "Se cancela"],
+          ],
+          expected: "doble",
+          reveal: "La deriva es sesgo·tiempo: pasa de unos 30° a 60°. Por eso el sesgo se mide al arrancar y se resta.",
+        },
         check: num("Sesgo de 0.2 °/s durante 90 s. ¿Deriva?", "°", 18, "0.2 · 90 = 18°.", { miscon: [[0.0022, "Dividiste en lugar de multiplicar."]] }),
         challenge: task("gyro-drift", {
           show: ["bias"],
@@ -450,7 +486,16 @@ export const MAZE_2: CurriculumLessonSpec[] = [
         science: "El rumbo es atan2(B_y, B_x). Un campo constante del propio robot (sesgo «duro») desplaza las lecturas; se corrige restando el centro del círculo que forman al girar el robot 360°.",
         example: "Con un sesgo duro de 20 µT, un rumbo de 45° se lee como 25°.",
         sim: lab("magnetometer", { show: ["heading", "hard"], text: "Cambia el rumbo real y el sesgo magnético del robot; observa el error." }),
-        experiment: NA_EXPERIMENT_DEF,
+        experiment: {
+          prompt: "El robot gira de un rumbo de 45° a 90°. ¿Qué pasa con la componente B_x del campo que mide el magnetómetro?",
+          options: [
+            ["cero", "Se vuelve casi cero"],
+            ["doble", "Se duplica"],
+            ["igual", "No cambia"],
+          ],
+          expected: "cero",
+          reveal: "B_x = B·cos(rumbo): pasa de 17.7 µT a prácticamente 0. El rumbo sale de comparar B_x y B_y con atan2.",
+        },
         check: mc(
           "¿Por qué el magnetómetro puede fallar dentro de un laberinto?",
           [
@@ -595,7 +640,16 @@ export const MAZE_2: CurriculumLessonSpec[] = [
         ),
         example: "A 37 °C, un sensor de 10 mV/°C con 500 mV de desplazamiento entrega 0.87 V (código 178).",
         sim: lab("thermometer", { show: ["T", "mvc", "off"], text: "Cambia la temperatura y la sensibilidad del sensor; observa el voltaje, el código y la resolución." }),
-        experiment: NA_EXPERIMENT_DEF,
+        experiment: {
+          prompt: "La temperatura sube de 37 °C a 60 °C. ¿Qué pasa con el voltaje del sensor analógico?",
+          options: [
+            ["sube", "Sube 0.23 V (10 mV por grado)"],
+            ["doble", "Se duplica"],
+            ["igual", "No cambia"],
+          ],
+          expected: "sube",
+          reveal: "V = V₀ + k·T con k = 10 mV/°C: de 0.87 V a 1.10 V. No se duplica porque hay un voltaje de base V₀ = 0.5 V.",
+        },
         check: num("V_ref = 5 V, 10 bits, k = 20 mV/°C. ¿Resolución?", "°C", 0.244, "(5/1024)/0.02 ≈ 0.244 °C.", { tol: 0.02, miscon: [[0.488, "Usaste 10 mV/°C."]] }),
         challenge: task("thermometer", {
           show: ["mvc"],
@@ -617,7 +671,16 @@ export const MAZE_2: CurriculumLessonSpec[] = [
         science: "distancia = pulsos · (π·d)/(CPR·i). Si el programa pierde pulsos (por leerlos muy lento), la distancia sale menor: se usan interrupciones o contadores de hardware.",
         example: "Con 0.37 mm por pulso, 30 cm son unos 818 pulsos.",
         sim: lab("encoder-ticks", { show: ["cpr", "ratio", "d", "dist"], text: "Cambia la distancia recorrida y observa cuántos pulsos se cuentan." }),
-        experiment: NA_EXPERIMENT_DEF,
+        experiment: {
+          prompt: "Si el encoder del eje del motor pasa de 12 a 24 pulsos por vuelta, ¿qué pasa con los pulsos por vuelta de rueda?",
+          options: [
+            ["doble", "Se duplican"],
+            ["igual", "No cambian"],
+            ["mitad", "Bajan a la mitad"],
+          ],
+          expected: "doble",
+          reveal: "Pulsos por vuelta de rueda = pulsos del motor·reducción: de 360 a 720 con 1:30. Cada pulso equivale a la mitad de distancia.",
+        },
         check: num("0.5 mm por pulso, 600 pulsos. ¿Distancia?", "mm", 300, "600 · 0.5 = 300 mm.", { miscon: [[1200, "Dividiste en lugar de multiplicar."]] }),
         challenge: task("encoder-ticks", {
           show: ["dist"],
@@ -642,7 +705,16 @@ export const MAZE_2: CurriculumLessonSpec[] = [
         science: "Si A sube cuando B está en bajo, gira en un sentido; si A sube con B en alto, en el otro. Contando los cuatro flancos de A y B se obtienen 4 cuentas por ciclo.",
         example: "Dos ciclos hacia adelante dan +8 cuentas; hacia atrás, −8.",
         sim: lab("quadrature", { show: ["dir", "cycles"], text: "Cambia el sentido y observa el orden de los flancos de A y B." }),
-        experiment: NA_EXPERIMENT_DEF,
+        experiment: {
+          prompt: "La rueda da dos ciclos hacia adelante y la cuenta x4 vale +8. Si gira dos ciclos hacia atrás, ¿qué cuenta da?",
+          options: [
+            ["menos", "−8"],
+            ["mas", "+8"],
+            ["cero", "0"],
+          ],
+          expected: "menos",
+          reveal: "La cuadratura da el sentido: con A adelantada a B la cuenta sube; al invertir el giro, baja. Dos ciclos hacia atrás dan −8.",
+        },
         check: num("Encoder de 12 ciclos por vuelta, contando los 4 flancos. ¿Cuentas por vuelta?", "", 48, "12 · 4 = 48.", { miscon: [[12, "Contaste un flanco por ciclo."]] }),
         challenge: task("quadrature", {
           show: ["dir"],

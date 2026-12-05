@@ -120,7 +120,16 @@ export const LINE_6: CurriculumLessonSpec[] = [
         ),
         example: "Una imagen de 320 × 240 en color ocupa 230 400 bytes; suele bastar para seguir una línea.",
         sim: lab("img-pixels", { show: ["scale"], text: "Cambia la resolución y observa cuánto detalle se pierde y cuánta memoria se ahorra." }),
-        experiment: NA_EXPERIMENT_DEF,
+        experiment: {
+          prompt: "Si la resolución pasa de 48 × 36 a 24 × 18 píxeles, ¿cuánta memoria ocupa la imagen?",
+          options: [
+            ["mitad", "La mitad"],
+            ["cuarto", "Un cuarto"],
+            ["igual", "La misma"],
+          ],
+          expected: "cuarto",
+          reveal: "Se reducen a la mitad el ancho y el alto: 5,184 bytes pasan a 1,296, un cuarto. Por eso bajar la resolución acelera tanto el procesamiento.",
+        },
         check: num("Imagen de 640 × 480 a color. ¿Cuántos bytes ocupa?", "B", 921600, "640 · 480 · 3 = 921 600 bytes.", { miscon: [[307200, "Olvidaste los tres canales."]] }),
         challenge: task("img-pixels", {
           show: ["scale"],
@@ -633,7 +642,16 @@ export const LINE_6: CurriculumLessonSpec[] = [
         science: "cv2.threshold(gris, T, 255, cv2.THRESH_BINARY_INV) marca 255 donde el píxel es menor que T. Un umbral mal elegido agrega ruido o borra la línea.",
         example: "En la pista sin sombras, cualquier umbral entre 60 y 120 separa bien la línea.",
         sim: lab("img-threshold", { show: ["scene", "method", "t"], text: "Cambia la escena, el método y el umbral; observa la máscara y los píxeles mal clasificados.", note: SYNTH }),
-        experiment: NA_EXPERIMENT_DEF,
+        experiment: {
+          prompt: "Con el mismo umbral, ¿qué escena da más píxeles de primer plano: la pista con sombra o la pista limpia con la línea?",
+          options: [
+            ["sombra", "La pista con sombra"],
+            ["linea", "La pista limpia"],
+            ["igual", "Las dos igual"],
+          ],
+          expected: "sombra",
+          reveal: "La pista con sombra da 291 píxeles y la limpia 144: la sombra es lo bastante oscura para pasar el umbral y se confunde con la línea.",
+        },
         check: mc(
           "¿Qué hace THRESH_BINARY_INV?",
           [
@@ -727,7 +745,16 @@ export const LINE_6: CurriculumLessonSpec[] = [
         science: "En NumPy una ROI es un corte: img[y0:y1, x0:x1], sin copiar los datos. La franja inferior muestra la pista cercana; la superior anticipa curvas.",
         example: "Una franja inferior de 24 filas reduce los píxeles a dos tercios y aún contiene las marcas verdes.",
         sim: lab("img-mask-roi", { params: { hLo: 90, hHi: 150, sMin: 30 }, show: ["roi"], text: "Cambia la altura de la franja inferior; observa cuántos píxeles se procesan y cuántas marcas quedan dentro." }),
-        experiment: NA_EXPERIMENT_DEF,
+        experiment: {
+          prompt: "La ROI se reduce de las 36 filas inferiores a solo 18. ¿Qué pasa con los píxeles del marcador verde en la máscara?",
+          options: [
+            ["poco", "Bajan un poco"],
+            ["cero", "Desaparecen"],
+            ["igual", "No cambian"],
+          ],
+          expected: "cero",
+          reveal: "Pasan de 36 a 0: el marcador queda por encima de la ROI. Una ROI más pequeña es más rápida, pero puede dejar fuera lo que buscas.",
+        },
         check: num("Imagen de 320 × 240; ROI de las 60 filas inferiores. ¿Cuántos píxeles?", "", 19200, "320 · 60 = 19 200.", { miscon: [[76800, "Ese es el total de la imagen."]] }),
         challenge: task("img-mask-roi", {
           params: { hLo: 90, hHi: 150, sMin: 30 },
@@ -1055,7 +1082,16 @@ export const LINE_6: CurriculumLessonSpec[] = [
         science: "La extensión de un círculo es π/4 ≈ 0.785. cv2.approxPolyDP aproxima un contorno con pocos vértices: 4 sugiere un cuadrilátero.",
         example: "La primera región tiene extensión 0.8: círculo. Con otro umbral aparece una con extensión 1: rectángulo.",
         sim: lab("img-blobs", { show: ["t", "minArea", "pick"], text: "Recorre las regiones y compara su extensión y la forma clasificada.", note: SYNTH }),
-        experiment: NA_EXPERIMENT_DEF,
+        experiment: {
+          prompt: "Si el umbral de oscuridad pasa de 60 a 120, ¿qué pasa con el número de regiones encontradas?",
+          options: [
+            ["sube", "Aumenta"],
+            ["baja", "Disminuye"],
+            ["igual", "No cambia"],
+          ],
+          expected: "sube",
+          reveal: "Pasa de 2 a 4: con un umbral más alto entran objetos menos oscuros. Las nuevas regiones son rectangulares (extensión cercana a 1), no pelotas.",
+        },
         check: num("¿Extensión ideal de un círculo?", "", 0.785, "π·r² / (2r)² = π/4 ≈ 0.785.", { tol: 0.01 }),
         challenge: task("img-blobs", {
           show: ["t", "pick"],
@@ -1328,7 +1364,16 @@ export const LINE_6: CurriculumLessonSpec[] = [
         science: "La distancia recorrida con información vieja es v·latencia, más hasta un periodo de cuadro. La latencia agrega retardo al lazo de control y puede volverlo inestable.",
         example: "Con 50 ms de latencia a 30 cm/s y 30 FPS, el peor caso es 2.5 cm.",
         sim: lab("latency", { show: ["lat", "v", "fps"], text: "Cambia la latencia y la velocidad; observa el avance a ciegas." }),
-        experiment: NA_EXPERIMENT_DEF,
+        experiment: {
+          prompt: "Si la latencia total pasa de 50 ms a 100 ms con el robot a la misma velocidad, ¿qué pasa con lo que avanza antes de reaccionar?",
+          options: [
+            ["doble", "Se duplica"],
+            ["igual", "No cambia"],
+            ["poco", "Sube un poco"],
+          ],
+          expected: "doble",
+          reveal: "Avanza v·latencia: de 1.5 cm a 3 cm. A más velocidad la misma latencia cuesta todavía más distancia.",
+        },
         check: num("v = 40 cm/s, latencia de 100 ms. ¿Avance con información vieja (sin contar el periodo de cuadro)?", "cm", 4, "40 · 0.1 = 4 cm.", { miscon: [[400, "Usaste ms sin convertir a segundos."]] }),
         challenge: task("latency", {
           show: ["lat"],

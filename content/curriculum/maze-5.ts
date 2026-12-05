@@ -345,7 +345,16 @@ export const MAZE_5: CurriculumLessonSpec[] = [
         science: "Con sesgo b y dispersión σ por paso, tras n pasos el error es aproximadamente n·b + σ·√n. Por eso conviene corregir con referencias (paredes) antes de que el error supere media baldosa.",
         example: "Con 1 mm de sesgo y 3 mm de dispersión por paso, tras 10 pasos el error medio es de unos 11 mm; tras 40, de 43 mm.",
         sim: lab("error-accumulation", { show: ["steps", "sd", "bias"], text: "Cambia el número de pasos sin corrección y observa el error." }),
-        experiment: NA_EXPERIMENT_DEF,
+        experiment: {
+          prompt: "Si el robot recorre 80 celdas en lugar de 40, ¿qué pasa con el error sistemático esperado de la odometría?",
+          options: [
+            ["doble", "Se duplica"],
+            ["raiz", "Sube unas 1.4 veces"],
+            ["igual", "No cambia"],
+          ],
+          expected: "doble",
+          reveal: "El error sistemático es n·b: pasa de 40 mm a 80 mm. El aleatorio crece solo como √n (1.4 veces); por eso a la larga domina el sesgo.",
+        },
         check: mc(
           "¿Qué limita el dead reckoning?",
           [

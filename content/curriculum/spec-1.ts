@@ -181,7 +181,16 @@ export const SPEC_1: CurriculumLessonSpec[] = [
         science: "rpm = pulsos por segundo · 60 / pasos por vuelta. A mayor velocidad el par disponible baja; si la carga lo supera, el motor pierde pasos y la posición contada deja de ser real.",
         example: "Un motor de 200 pasos por vuelta con 400 pulsos/s gira a 120 rpm.",
         sim: lab("stepper", { params: { angle: 360 }, show: ["spr", "micro", "angle", "pps"], text: "Cambia el motor, el micropaso y la frecuencia; observa la velocidad y la resolución." }),
-        experiment: NA_EXPERIMENT_DEF,
+        experiment: {
+          prompt: "Si el motor paso a paso pasa de 200 pasos por vuelta a 48, ¿qué pasa con el ángulo de cada pulso?",
+          options: [
+            ["sube", "Sube a 7.5°"],
+            ["baja", "Baja"],
+            ["igual", "No cambia"],
+          ],
+          expected: "sube",
+          reveal: "Ángulo por paso = 360°/pasos: de 1.8° a 7.5°. Con menos pasos por vuelta el motor es más grueso en su posición; los micropasos lo suavizan.",
+        },
         check: num("Motor de 200 pasos por vuelta a 1000 pulsos/s. ¿rpm?", "rpm", 300, "1000 · 60 / 200 = 300 rpm.", { miscon: [[5, "Olvidaste multiplicar por 60."]] }),
         challenge: task("stepper", {
           params: { angle: 360 },
@@ -236,7 +245,15 @@ export const SPEC_1: CurriculumLessonSpec[] = [
         science: "Condición de Grashof: si la barra más corta más la más larga es menor o igual a la suma de las otras dos, al menos una barra puede girar 360°.",
         example: "Con barras de 3, 9, 7 y 8 cm: 3 + 9 = 12 ≤ 16, cumple Grashof.",
         sim: lab("four-bar", { show: ["a", "b", "c", "d"], text: "Cambia las longitudes y observa el tipo de mecanismo." }),
-        experiment: NA_EXPERIMENT_DEF,
+        experiment: {
+          prompt: "En el mecanismo de cuatro barras, la manivela pasa de 3 cm a 12.5 cm. ¿Sigue cumpliendo Grashof?",
+          options: [
+            ["si", "Sí, sigue cumpliendo"],
+            ["no", "No, deja de cumplir"],
+          ],
+          expected: "no",
+          reveal: "Con 12.5 cm la suma de la barra más corta y la más larga supera a la de las otras dos: ya ninguna barra puede dar la vuelta completa.",
+        },
         check: num("Barras de 4, 10, 8 y 7 cm. Suma de la más corta y la más larga:", "cm", 14, "4 + 10 = 14 ≤ 15: cumple Grashof.", { miscon: [[15, "Esa es la suma de las otras dos."]] }),
         challenge: task("four-bar", {
           params: { a: 12 },
