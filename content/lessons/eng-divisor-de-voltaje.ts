@@ -266,7 +266,7 @@ void loop() {
             "Olvidar unir el GND de la batería con el GND del Arduino: la medición no tiene referencia.",
             "Usar resistores muy grandes (MΩ): el ADC del ATmega328P está pensado para fuentes de unos 10 kΩ o menos. Aquí la resistencia vista desde el pin es 10 k ∥ 4.7 k ≈ 3.2 kΩ.",
           ],
-          executionNote: "Este código no se ejecuta en la plataforma: requiere una placa real. La compilación en línea aún no está disponible (depende de un servicio aislado no configurado).",
+          executionNote: "Código de referencia: aquí no se ejecuta y la lección no necesita placa. Si tienes una, puedes cargarlo con el IDE de Arduino.",
         },
       ],
     },

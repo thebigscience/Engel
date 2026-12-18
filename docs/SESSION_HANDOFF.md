@@ -1,21 +1,21 @@
 # Traspaso de sesión
 
-**Actualizado:** 2026-12-05 (ejemplos con dibujos Kids; Engineering en móvil y orden de los laboratorios) · **Agente:** Claude Code · **Rama:** `main`, commits locales. Nada se ha subido (push) ni desplegado.
+**Actualizado:** 2026-12-18 (coach: evidencias, rúbrica, analítica e historial; Line 0, Line 10 y Maze 4; revisión docente; servicio de compilación; protoboard táctil; marca; nada requiere hardware) · **Agente:** Claude Code · **Rama:** `main`. `origin/main` = `9c5ae45` (subido por el propietario); lo posterior es local.
 
 ## Estado verificable hoy
 
 | Qué | Cómo se obtiene | Valor |
 |---|---|---|
-| Funcionalidades | `node scripts/completion.mjs` (fuente: `COMPLETION_MATRIX.md`) | 114; 36 VERIFIED, 54 TESTED, 4 IMPLEMENTED, 3 BLOCKED, 4 IN_PROGRESS, 13 NOT_STARTED |
-| Cobertura curricular | `node scripts/curriculum-coverage.mjs` | 399/399 conceptos en 105 lecciones (120 lecciones en total) |
+| Funcionalidades | `node scripts/completion.mjs` (fuente: `COMPLETION_MATRIX.md`) | 117; 36 VERIFIED, 64 TESTED, 5 IMPLEMENTED, 4 BLOCKED, 4 IN_PROGRESS, 4 NOT_STARTED |
+| Cobertura curricular | `node scripts/curriculum-coverage.mjs` | 399/399 conceptos en 105 lecciones (123 lecciones en total: 34 Kids, 55 Line, 47 Maze, contando las compartidas) |
 | Calidad por concepto | `node scripts/quality-matrix.mjs` → `CURRICULUM_QUALITY_MATRIX.json` | Estructural 100 %, funcional 100 %, científica 94 % (375), pedagógica 99 % (395), humana 0 % |
 | Prerrequisitos tipados | misma matriz | 399/399 conceptos |
 | Ejemplos | misma matriz | Engineering: 301 de 301 resueltos de 13 partes. Kids: 98 de 98 con ejemplo con dibujos de 2 o 3 cuadros (79 dibujados por el modelo de la unidad con los números que calcula, 19 con ilustraciones) |
 | Experimentos | misma matriz | 310 diseñados: 306 con evidencia recalculada por prueba, 4 con razón registrada; 0 borradores; 89 no pertinentes |
-| Pruebas unitarias e integración | `npx vitest run` | 1550 pasan, 1 omitida (compilación real con arduino-cli), 71 archivos |
+| Pruebas unitarias e integración | `npx vitest run` | 1618 pasan, 1 omitida (compilación real con arduino-cli), 78 archivos |
 | E2E | `PORT=3002 PLAYWRIGHT_CHANNEL=chrome npx playwright test` sobre `npm run build` + `next start` | 244 pasan, 1 omitida (245), con `ROBOTICS_ACCESS=demo`; detalle en `TEST_REPORT.md` |
 
-Las cinco métricas de calidad son independientes a propósito. La validación humana es 0 % porque nadie ha revisado el contenido.
+Las cinco métricas de calidad son independientes a propósito. La validación humana es 0 % porque nadie ha revisado el contenido; desde ahora se registra en `/coach/revision` (ver `docs/REVISION_DOCENTE.md`).
 
 ## Qué se hizo en la segunda reingeniería
 
@@ -50,26 +50,27 @@ Las cinco métricas de calidad son independientes a propósito. La validación h
 - Los archivos generados (`CURRICULUM_COVERAGE.*`, `CURRICULUM_QUALITY_MATRIX.json`, `outlines.json`, `experiment-drafts.ts`) tienen prueba de sincronía. Después de cambiar contenido: `node scripts/draft-experiments.mjs`, `node scripts/lesson-outlines.mjs`, `node scripts/curriculum-coverage.mjs`, `node scripts/quality-matrix.mjs`.
 - Un concepto cuenta como científicamente verificado solo si una prueba de `SCIENCE_TEST_FILES` nombra su modelo o importa su motor. En `tests/unit/science/` el esperado se calcula a mano, nunca llamando al modelo; las actividades conceptuales sin cantidades quedan pendientes de un especialista.
 - Un experimento escrito en la unidad o en un registro de `content/curriculum/experiments/` cuenta como diseñado; el borrador del modelo, no. Los de registro declaran `evidence` (controles de partida, cambio y valores citados), que la prueba recalcula; un registro no puede pisar un experimento escrito en la unidad. Los escritos en la unidad tienen su evidencia en `content/curriculum/experiments/evidence.ts` o una razón registrada para no tenerla; sin evidencia, la matriz los deja en «parcial».
-- No se simulan Raspberry Pi, ROS 2, compilación C++ ni tutor IA. OpenCV.js no se presenta como Python cv2.
+- No se simulan Raspberry Pi, ROS 2 ni tutor IA. OpenCV.js no se presenta como Python cv2. La compilación C++ real vive en un servicio aparte con Docker (`infra/compile-service/`); sin él, la plataforma lo dice y no finge compilar.
+- Nada en la plataforma requiere componentes físicos: lo que se hace con un kit es opcional y no cuenta para terminar (`tests/unit/no-physical-required.test.ts`).
+- Una migración aplicada no se edita: el catálogo de lecciones se actualiza con un archivo `*_lesson_catalog.sql` nuevo.
 - Las capturas de evidencia salen del build de producción (puerto 3002).
 - No se ejecuta prettier sobre el repositorio.
 
 ## Bloqueos (requieren al propietario)
 
-1. **Clave secreta expuesta:** una clave `sb_secret_…` estuvo en la copia de trabajo de `.env.example` y en el caché de desarrollo servido al navegador. Ya se quitó y no llegó a ningún commit, pero **hay que rotarla** en el panel de Supabase.
-2. **Repositorio remoto:** `origin` apunta a `thebigscience/Test`, que es **público** y solo tiene el commit `55becd6`. No se hace push hasta recibir la URL de un repositorio privado vacío.
-3. **Supabase:** `.env.local` tiene la URL y una clave publicable. Sondeo de solo lectura: Auth responde y el esquema base está aplicado; `20261205000100`, `20261206000100` y `20261206000200` no. Falta `SUPABASE_SECRET_KEY` en el servidor. Hasta entonces, en modo controlado nadie puede entrar. Las migraciones se aplican solo con autorización; después, recorrer la lista de `docs/SUPABASE_SETUP.md` §5.
-4. **Compilación C++:** faltan Docker y arduino-cli; la imagen de `infra/arduino-sandbox` no se ha construido.
-5. **Revisión humana:** coach y especialistas (`content/curriculum/reviews.ts` está vacío).
-6. **Aprobación de marca:** la dirección de arte de Engel y Axel, los tokens y la voz son criterio de Claude Code. Faltan la aprobación del propietario y la revisión humana de los 100 recursos publicados. Si existen versiones de mayor resolución del kit, conviene recibirlas: el de hoy es de 384 px y con halo de recorte.
+1. **Clave secreta expuesta:** una clave `sb_secret_…` estuvo en la copia de trabajo de `.env.example`. No llegó a ningún commit, pero **hay que rotarla** en el panel de Supabase.
+2. **Supabase:** el propietario aplicó `20261206000100` y `20261206000200`. Falta confirmar `20261206000300` (alta de alumnos) y aplicar `20261218000100` (evidencias y rúbrica), `20261218000200` (catálogo con las lecciones nuevas) y `20261218000300` (revisión docente). Lista en `docs/SUPABASE_SETUP.md`.
+3. **Compilación para placa:** hace falta un servidor con Docker; pasos en `infra/compile-service/README.md`. La imagen no se ha construido y nada se ha compilado de verdad.
+4. **Revisión humana:** 0 de 399 conceptos. Docentes revisan en `/coach/revision`.
+5. **Aprobación de marca:** hoja en `docs/marca/APROBACION.md`. Para mejor calidad, originales de 1024 px o vectoriales del diseñador.
+6. **Consentimiento de las familias** antes de usar la plataforma con menores.
 
 ## Próxima acción concreta
 
-0. Rotar la clave expuesta; autorizar las migraciones y la clave secreta del servidor; registrar el primer correo de coach; verificar §5 de `SUPABASE_SETUP.md` con cuentas sintéticas.
-1. Revisar con el propietario las capturas de `docs/evidencia/engel-axel/despues/` frente a `antes/` y aprobar o ajustar la dirección de arte.
-2. Pedir a un coach que revise los manuales (`docs/manuals/`) y una muestra de experimentos y ejemplos resueltos; registrar solo revisiones que ocurran.
-3. Revisión de especialista de los 24 conceptos sin cantidades que contrastar (12 sin modelo y 12 actividades conceptuales).
-4. Con autorización: repositorio privado, Supabase y Docker + arduino-cli (ver bloqueos).
+0. Rotar la clave expuesta; aplicar las migraciones pendientes; probar con cuentas sintéticas el alta de alumno, subir una evidencia y revisarla con la rúbrica.
+1. Firmar o comentar `docs/marca/APROBACION.md`.
+2. Pedir a un docente que revise primero Line 0, Line 10 y Maze 4 y una muestra de cada ruta en `/coach/revision`.
+3. Si se quiere compilar para placa: un servidor con Docker y las variables `COMPILE_SERVICE_URL` y `COMPILE_SERVICE_TOKEN` en Vercel.
 
 ## Notas de entorno
 

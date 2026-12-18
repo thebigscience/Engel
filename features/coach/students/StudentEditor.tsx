@@ -8,6 +8,7 @@ import type { RouteId } from "@/content/routes";
 import type { AgeBand } from "@/lib/auth/accounts";
 import { coachApi, type Credential, type StudentRow, type TeamRow } from "./api";
 import { GrantsEditor } from "./GrantsEditor";
+import { StudentHistory } from "../StudentHistory";
 import { AgeSelect, RouteChecks, STATUS_LABEL, TeamSelect } from "./fields";
 import s from "./students.module.css";
 
@@ -16,7 +17,7 @@ const TABS: { id: Tab; label: string }[] = [
   { id: "datos", label: "Datos y rutas" },
   { id: "acceso", label: "Cuenta y contraseña" },
   { id: "contenido", label: "Contenido adicional" },
-  { id: "progreso", label: "Progreso" },
+  { id: "progreso", label: "Progreso e historial" },
 ];
 
 export function StudentEditor({
@@ -250,7 +251,7 @@ function ProgressTab({ id }: { id: string }) {
           <dd>{data.lessons.length - done}</dd>
         </div>
         <div>
-          <dt>Intentos recientes correctos</dt>
+          <dt>Intentos correctos</dt>
           <dd>
             {correct} de {data.attempts.length}
           </dd>
@@ -265,6 +266,7 @@ function ProgressTab({ id }: { id: string }) {
         </div>
       </dl>
       {data.lessons.length === 0 ? <p className={s.muted}>Todavía no hay avance sincronizado.</p> : null}
+      <StudentHistory events={data.history} studentId={id} />
     </div>
   );
 }

@@ -390,6 +390,32 @@ describe("evidencias y Storage (32.11)", () => {
     await as(U.s1);
     expect((await rows("select score from public.reviews"))[0]).toEqual({ score: 3 });
   });
+
+  it("el coach que creó al alumno revisa su evidencia aunque no esté en un equipo, con criterios", async () => {
+    // sofi.prueba la creó coach1 y no está en ningún equipo.
+    await as(U.kid);
+    await db.query("insert into storage.objects (bucket_id, name, owner) values ('evidence', $1, $2)", [`${U.kid}/puente.jpg`, U.kid]);
+    const ev = (
+      await rows<{ id: string }>("insert into public.evidence (owner_id, kind, storage_path, lesson_id) values ($1, 'foto', $2, 'kids-que-es-un-robot') returning id", [
+        U.kid,
+        `${U.kid}/puente.jpg`,
+      ])
+    )[0]!.id;
+    await as(U.coach1);
+    expect((await rows("select name from storage.objects where name = $1", [`${U.kid}/puente.jpg`])).length).toBe(1);
+    const criteria = JSON.stringify({ funcionamiento: 3, proceso: 2, explicacion: 3, seguridad: 4 });
+    await db.query("insert into public.reviews (evidence_id, coach_id, rubric_version, score, criteria) values ($1, $2, 'evidencia-1.0', 3, $3)", [ev, U.coach1, criteria]);
+    expect(await fails("insert into public.reviews (evidence_id, coach_id, rubric_version, score) values ($1, $2, 'evidencia-1.0', 2)", [ev, U.coach1])).toMatch(/duplicate key|unique/);
+    await db.query("update public.reviews set score = 4, updated_at = now() where evidence_id = $1", [ev]);
+    await as(U.coach2);
+    expect(await rows("select name from storage.objects where name = $1", [`${U.kid}/puente.jpg`])).toEqual([]);
+    expect(await rows("select id from public.reviews where evidence_id = $1", [ev])).toEqual([]);
+    await as(U.kid);
+    expect((await rows("select score, criteria ->> 'seguridad' as seguridad from public.reviews where evidence_id = $1", [ev]))[0]).toEqual({ score: 4, seguridad: "4" });
+    // El alumno no puede cambiar su calificación: RLS no le deja ninguna fila que actualizar.
+    await db.query("update public.reviews set score = 0 where evidence_id = $1", [ev]);
+    expect((await rows("select score from public.reviews where evidence_id = $1", [ev]))[0]).toEqual({ score: 4 });
+  });
 });
 
 describe("cuenta suspendida (32.12)", () => {
@@ -440,6 +466,29 @@ describe("publicación de contenido", () => {
   });
 });
 
+describe("revisión docente del contenido", () => {
+  it("coaches revisan una vez por lección y corrigen la suya; alumnos no leen ni escriben", async () => {
+    const insert = "insert into public.content_reviews (lesson_id, lesson_version, reviewer_role, verdict, checks, notes) values ($1, '1.0.0', $2, $3, $4, $5)";
+    await as(U.coach1);
+    await db.query(insert, ["eng-ley-de-ohm", "docente", "cambios", JSON.stringify({ exactitud: true }), "El ejemplo 2 usa mA sin convertir."]);
+    expect(await fails(insert, ["eng-ley-de-ohm", "docente", "aprobado", "{}", ""])).toMatch(/duplicate key|unique/);
+    await db.query("update public.content_reviews set verdict = 'aprobado', updated_at = now() where lesson_id = 'eng-ley-de-ohm'");
+    expect(await fails(insert, ["eng-pwm", "director", "aprobado", "{}", ""])).toMatch(/check constraint/);
+    expect(await fails("insert into public.content_reviews (lesson_id, lesson_version, reviewer_id, reviewer_role, verdict) values ('eng-pwm', '1.0.0', $1, 'coach', 'aprobado')", [U.coach2])).toMatch(/row-level security/);
+
+    await as(U.coach2);
+    expect(await rows("select lesson_id, verdict, reviewer_id from public.content_reviews")).toEqual([{ lesson_id: "eng-ley-de-ohm", verdict: "aprobado", reviewer_id: U.coach1 }]);
+    await db.query("update public.content_reviews set verdict = 'cambios'");
+    await db.query("delete from public.content_reviews");
+    await as(U.coach1);
+    expect(await rows("select verdict from public.content_reviews")).toEqual([{ verdict: "aprobado" }]);
+
+    await as(U.s1);
+    expect(await rows("select * from public.content_reviews")).toEqual([]);
+    expect(await fails(insert, ["eng-pwm", "docente", "aprobado", "{}", ""])).toMatch(/row-level security/);
+  });
+});
+
 describe("retención y supresión (32.11)", () => {
   it("un alumno administrado no borra su cuenta por su cuenta", async () => {
     await as(U.s1);
@@ -453,7 +502,9 @@ describe("retención y supresión (32.11)", () => {
       const col = table === "profiles" ? "id" : table === "evidence" ? "owner_id" : table === "student_routes" || table === "content_grants" ? "student_id" : "user_id";
       expect((await rows(`select 1 from public.${table} where ${col} = $1`, [U.s1])).length, table).toBe(0);
     }
-    expect((await rows("select 1 from public.reviews")).length).toBe(0);
+    // Las revisiones de sus evidencias se fueron con ellas; la de otra alumna sigue ahí.
+    expect((await rows("select e.owner_id from public.reviews r join public.evidence e on e.id = r.evidence_id"))).toEqual([{ owner_id: U.kid }]);
+    expect((await rows("select 1 from public.reviews")).length).toBe(1);
     // Los demás alumnos y equipos siguen intactos.
     expect((await rows("select 1 from public.profiles where id = any($1)", [[U.s2, U.kid]])).length).toBe(2);
   });

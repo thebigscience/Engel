@@ -38,6 +38,7 @@ const ARENA: Record<string, RouteId> = { kids: "kids", linea: "line", laberinto:
 /** Rutas públicas: acceso, ayuda y archivos estáticos. */
 export function isPublicPath(path: string): boolean {
   return (
+    path === "/conoce" ||
     path === "/ingresar" ||
     path.startsWith("/ingresar/") ||
     path.startsWith("/api/auth/") ||

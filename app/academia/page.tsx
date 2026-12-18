@@ -1,4 +1,5 @@
 import { unitStatus } from "@/content/lessons";
+import { lessonLengthLabel } from "@/lib/meta/catalog-stats";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Icon } from "@/components/icons";
@@ -65,7 +66,7 @@ export default function AcademiaPage() {
                   </div>
                   <div>
                     <dt>Lecciones</dt>
-                    <dd>{route.lessonLength.replace(" por lección", "")}</dd>
+                    <dd>{lessonLengthLabel(route.id).replace(" por lección", "")}</dd>
                   </div>
                 </dl>
 

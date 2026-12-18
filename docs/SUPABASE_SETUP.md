@@ -41,8 +41,11 @@ En orden, con la CLI (`supabase link --project-ref <ref>` y `supabase db push`) 
 
 1. `20261204000100_core_schema.sql`, `20261204000200_evidence_storage.sql`, `20261205000100_event_concepts.sql` (las dos primeras ya están aplicadas en el proyecto actual).
 2. `20261206000100_coach_managed_accounts.sql`
-3. `20261206000200_lesson_catalog.sql` (generada desde el contenido; si cambian las lecciones, se regenera con `UPDATE_CATALOG=1 npx vitest run tests/unit/lesson-catalog.test.ts` y se vuelve a aplicar).
+3. `20261206000200_lesson_catalog.sql` (generada desde el contenido). Una migración ya aplicada no se edita: cuando cambian las lecciones se agrega un archivo `*_lesson_catalog.sql` nuevo, que reemplaza el catálogo completo, y la prueba `tests/unit/lesson-catalog.test.ts` compara siempre el más reciente (`UPDATE_CATALOG=1` lo regenera).
 4. `20261206000300_student_signup_tickets.sql`. Sin ella el alta de alumnos falla con «registro no permitido» (42501): Supabase Auth inserta el usuario antes de aplicar `app_metadata`, así que el disparador toma los datos del alumno de un boleto que el servidor deja en `public.student_signups` (solo service role) y que se consume al crear el perfil.
+5. `20261218000100_evidence_reviews.sql`: evidencias ligadas a una lección y revisión del coach con rúbrica (criterios, una revisión por coach y evidencia). Las políticas usan `manages_student`.
+6. `20261218000200_lesson_catalog.sql`: catálogo con las tres lecciones nuevas (Line 0, Line 10 y Maze 4).
+7. `20261218000300_content_reviews.sql`: revisiones docentes del contenido (`content_reviews`). Solo un coach activo o un administrador puede leer y registrar; cada quien edita o borra solo la suya.
 
 **Antes de aplicar la migración de cuentas**, revisa si ya hay usuarios en *Authentication → Users*. Las cuentas existentes conservan su perfil; las de alumno creadas con el registro antiguo no tienen usuario ni rutas, así que no podrán entrar hasta que su coach las vuelva a crear desde «Mis estudiantes».
 

@@ -1,16 +1,26 @@
 /**
- * POST /api/compilar → compila un sketch con arduino-cli (si el servidor lo habilitó).
+ * POST /api/compilar → compila un sketch con arduino-cli.
  * GET  /api/compilar → dice si la compilación real está disponible y con qué versión.
- * Toda la lógica y las medidas de seguridad están en lib/codegen/compile-server.ts.
+ *
+ * Si COMPILE_SERVICE_URL está configurada, compila el servicio externo con Docker
+ * (lib/codegen/compile-remote.ts; es el modo para Vercel). Si no, el propio servidor, cuando lo
+ * permite lib/codegen/compile-server.ts. Las medidas de seguridad están en esos archivos.
  */
 import { NextResponse } from "next/server";
+import { remoteAvailability, remoteCompile, remoteConfig } from "@/lib/codegen/compile-remote";
 import { CompileError, compileSketch, compilerAvailability } from "@/lib/codegen/compile-server";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
+// Cabe en el límite de las funciones de Vercel; el servicio corta antes (REMOTE_TIMEOUT_MS).
+export const maxDuration = 60;
 
-export function GET() {
-  return NextResponse.json(compilerAvailability(), { headers: { "Cache-Control": "no-store" } });
+const NO_STORE = { "Cache-Control": "no-store" };
+
+export async function GET() {
+  const remote = remoteConfig(process.env);
+  if (remote && "error" in remote) return NextResponse.json({ available: false, reason: remote.error }, { headers: NO_STORE });
+  return NextResponse.json(remote ? await remoteAvailability(remote) : compilerAvailability(), { headers: NO_STORE });
 }
 
 export async function POST(req: Request) {
@@ -30,8 +40,10 @@ export async function POST(req: Request) {
   if (typeof code !== "string" || typeof fqbn !== "string") return NextResponse.json({ error: "Faltan code y fqbn." }, { status: 400 });
 
   try {
-    const result = await compileSketch(code, fqbn);
-    return NextResponse.json(result, { headers: { "Cache-Control": "no-store" } });
+    const remote = remoteConfig(process.env);
+    if (remote && "error" in remote) throw new CompileError(remote.error, 503);
+    const result = remote ? await remoteCompile(remote, code, fqbn) : await compileSketch(code, fqbn);
+    return NextResponse.json(result, { headers: NO_STORE });
   } catch (e) {
     if (e instanceof CompileError) return NextResponse.json({ error: e.message, problems: e.problems }, { status: e.status });
     return NextResponse.json({ error: "Error interno al compilar." }, { status: 500 });

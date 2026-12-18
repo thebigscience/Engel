@@ -901,7 +901,7 @@ export const LINE_1: CurriculumLessonSpec[] = [
             { line: 5, explain: "Pin 9 con anchos mínimo y máximo en µs." },
             { line: 6, explain: "Pide 90°: la librería genera el pulso." },
           ],
-          executionNote: "Se carga en una placa real; esta plataforma no lo compila.",
+          executionNote: "Código de referencia: aquí no se ejecuta y la lección no necesita placa. Si tienes una, puedes cargarlo con el IDE de Arduino.",
           pitfalls: ["Alimenta servos grandes con su propia fuente y GND común: pueden pedir más de 1 A."],
         },
         safety: "Un servo puede pellizcar: mantén los dedos fuera de la pinza al encenderlo.",

@@ -13,25 +13,21 @@
  * limpia de rutas. Solo se compila: nunca se sube nada a una placa ni se ejecuta el binario.
  */
 import { spawn, spawnSync } from "node:child_process";
-import { mkdtemp, rm, writeFile, mkdir } from "node:fs/promises";
+import { chmod, mkdtemp, readFile, rm, stat, writeFile, mkdir } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { checkSketch, sanitizeCompilerOutput } from "./sketch-guard";
 import { createOutputCollector, dockerClientEnv, dockerRunArgs, jobName, sandboxDecision } from "./compile-sandbox";
 
 export const ALLOWED_FQBN = ["arduino:avr:uno"] as const;
-export const COMPILE_TIMEOUT_MS = 120_000;
+/** Menor que el tiempo que espera el sitio (REMOTE_TIMEOUT_MS): el contenedor se detiene antes. */
+export const COMPILE_TIMEOUT_MS = 50_000;
+/** Un .hex del Uno (32 KB de flash) ocupa menos de 100 KB; más que esto no es un .hex válido. */
+export const MAX_HEX_BYTES = 256_000;
 
-export type Availability = { available: true; version: string } | { available: false; reason: string };
+import { CompileError, isIntelHex, type Availability, type CompileResponse } from "./compile-types";
 
-export interface CompileResponse {
-  ok: boolean;
-  /** Mensajes del compilador, sin rutas del servidor. */
-  output: string;
-  /** «Sketch uses N bytes (X%) …» si arduino-cli lo informa. */
-  summary: string | null;
-  ms: number;
-}
+export { CompileError, isIntelHex, type Availability, type CompileResponse };
 
 function cliPath(): string {
   return process.env.ARDUINO_CLI_PATH || "arduino-cli";
@@ -68,15 +64,6 @@ export function compilerAvailability(): Availability {
 
 let busy = false;
 
-export class CompileError extends Error {
-  constructor(
-    message: string,
-    readonly status: number,
-    readonly problems: string[] = [],
-  ) {
-    super(message);
-  }
-}
 
 export async function compileSketch(code: string, fqbn: string): Promise<CompileResponse> {
   const availability = compilerAvailability();
@@ -90,13 +77,18 @@ export async function compileSketch(code: string, fqbn: string): Promise<Compile
   const started = Date.now();
   try {
     const dir = join(root, "sketch");
+    const outDir = join(root, "out");
     await mkdir(dir);
+    await mkdir(outDir);
     await writeFile(join(dir, "sketch.ino"), code, "utf8");
     const docker = sandboxDecision(process.env).mode === "docker";
+    // El contenedor corre como nobody: necesita escribir en /out. La carpeta raíz (mkdtemp) es 0700,
+    // así que nadie más en el anfitrión llega a ella.
+    if (docker) await chmod(outDir, 0o777);
     const name = jobName();
     const [cmd, args, env] = docker
-      ? ["docker", dockerRunArgs({ image: process.env.ARDUINO_SANDBOX_IMAGE!, hostSketchDir: dir, fqbn, name }), dockerClientEnv(process.env)]
-      : [cliPath(), ["compile", "--fqbn", fqbn, "--no-color", dir], minimalEnv()];
+      ? ["docker", dockerRunArgs({ image: process.env.ARDUINO_SANDBOX_IMAGE!, hostSketchDir: dir, hostOutputDir: outDir, fqbn, name }), dockerClientEnv(process.env)]
+      : [cliPath(), ["compile", "--fqbn", fqbn, "--no-color", "--output-dir", outDir, dir], minimalEnv()];
     const { status, text } = await new Promise<{ status: number | null; text: string }>((resolve) => {
       const child = spawn(cmd, args, { shell: false, env, windowsHide: true });
       const out = createOutputCollector();
@@ -119,9 +111,20 @@ export async function compileSketch(code: string, fqbn: string): Promise<Compile
     });
     const output = sanitizeCompilerOutput(text, root);
     const summary = /Sketch uses[^\n]*/.exec(output)?.[0] ?? null;
-    return { ok: status === 0, output, summary, ms: Date.now() - started };
+    const hex = status === 0 ? await readHex(join(outDir, "sketch.ino.hex")) : null;
+    return { ok: status === 0, output, summary, ms: Date.now() - started, hex };
   } finally {
     busy = false;
     await rm(root, { recursive: true, force: true });
+  }
+}
+
+async function readHex(file: string): Promise<string | null> {
+  try {
+    if ((await stat(file)).size > MAX_HEX_BYTES) return null;
+    const text = await readFile(file, "utf8");
+    return isIntelHex(text) ? text : null;
+  } catch {
+    return null;
   }
 }

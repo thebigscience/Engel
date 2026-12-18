@@ -76,7 +76,7 @@ export const ROUTES: Record<RouteId, LearningRoute> = {
     name: "RoboLine Kids",
     short: "Kids",
     audience: "Primaria",
-    lessonLength: "10–15 min por lección",
+    lessonLength: "10–24 min por lección",
     tagline: "Misiones cortas para entender cómo piensa y se mueve un robot.",
     summary:
       "Razonamiento y juego experimental: de las partes de un robot a un seguidor de línea programado con bloques.",
@@ -155,7 +155,7 @@ export const ROUTES: Record<RouteId, LearningRoute> = {
         label: "Unidad 7",
         title: "Construcción",
         topics: ["Chasis y ruedas", "Controlador", "Alimentación", "Cableado guiado"],
-        evidence: "Robot digital modular; montaje físico supervisado",
+        evidence: "Robot digital modular; montaje físico opcional y supervisado",
         prerequisites: ref("kids", "4", "6"),
         status: upcoming,
       },
@@ -198,7 +198,7 @@ export const ROUTES: Record<RouteId, LearningRoute> = {
     name: "Rescue Line",
     short: "Line",
     audience: "Secundaria y preparatoria",
-    lessonLength: "20–40 min por lección",
+    lessonLength: "30–60 min por lección",
     tagline: "De la ley de Ohm al control PID de un robot autónomo.",
     summary:
       "Circuitos, C++, microcontroladores, motores, sensores y control para seguir líneas, superar obstáculos y rescatar.",
@@ -348,7 +348,7 @@ export const ROUTES: Record<RouteId, LearningRoute> = {
     name: "Rescue Maze",
     short: "Maze",
     audience: "Secundaria avanzada y preparatoria",
-    lessonLength: "20–40 min por lección",
+    lessonLength: "40–60 min por lección",
     tagline: "Sistemas embebidos, visión y autonomía para explorar laberintos.",
     summary:
       "Comparte fundamentos con Rescue Line y avanza hacia ESP32 + Raspberry Pi, visión, navegación y arquitectura distribuida.",

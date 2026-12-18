@@ -7,7 +7,7 @@ import { code, formula, lab, mc, NA_CODE_CONCEPT, NA_EXPERIMENT_DEF, num, task }
 const REF = { label: "Matriz curricular The Big Science, sección 2.4" };
 const CONTROL_REF = { label: "K. J. Åström y R. M. Murray, Feedback Systems, 2.ª ed. (Princeton University Press)" };
 const BASE = { track: "engineering" as const, pathway: "line" as const, practice: "virtual-y-fisica" as const };
-const NOT_RUN = "Se carga en una placa real; esta plataforma no compila ni ejecuta este código.";
+const NOT_RUN = "Código de referencia: aquí no se ejecuta y la lección no necesita placa. Si tienes una, puedes cargarlo con el IDE de Arduino.";
 
 export const LINE_4: CurriculumLessonSpec[] = [
   {

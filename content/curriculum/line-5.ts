@@ -9,7 +9,7 @@ const REF = { label: "Matriz curricular The Big Science, sección 2.5" };
 const TCRT_REF = { label: "Vishay TCRT5000, hoja de datos" };
 const RULES_REF = { label: "RoboCupJunior Rescue Line: reglas oficiales vigentes (junior.robocup.org)" };
 const BASE = { track: "engineering" as const, pathway: "line" as const, practice: "virtual-y-fisica" as const };
-const NOT_RUN = "Se carga en una placa real; esta plataforma no compila ni ejecuta este código.";
+const NOT_RUN = "Código de referencia: aquí no se ejecuta y la lección no necesita placa. Si tienes una, puedes cargarlo con el IDE de Arduino.";
 
 export const LINE_5: CurriculumLessonSpec[] = [
   {

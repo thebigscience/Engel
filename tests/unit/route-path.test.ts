@@ -3,17 +3,20 @@ import { getLesson } from "@/content/lessons";
 import { LEGACY_PATH_ID, ROUTE_PATHS, SPECIALIZATION_PATHS, pathProgress } from "@/content/lessons/route-path";
 
 describe("recorrido publicado de cada ruta", () => {
-  it("Line: la lección de fase 1 primero y después las del motor por unidad", () => {
+  it("Line: el diagnóstico de la unidad 0, la lección de fase 1 y después las del motor por unidad", () => {
     const ids = ROUTE_PATHS.line.items.map((i) => i.id);
-    expect(ids[0]).toBe(LEGACY_PATH_ID);
+    // La unidad 0 (diagnóstico) va antes que la 1, donde vive la lección de fase 1.
+    expect(ids[0]).toBe("eng-diagnostico-fundamentos");
+    expect(ids[1]).toBe(LEGACY_PATH_ID);
     // Las lecciones originales conservan su orden relativo; el currículo agrega otras entre ellas.
     const original = ["eng-ley-de-ohm", "eng-divisor-de-voltaje", "eng-pwm", "eng-motores", "eng-engranajes", "eng-robot-diferencial", "eng-ultrasonido", "eng-control-linea"];
     const positions = original.map((id) => ids.indexOf(id));
     expect(positions.every((p) => p > 0)).toBe(true);
     expect([...positions].sort((a, b) => a - b)).toEqual(positions);
     expect(ids).toContain("line-cad-planos-coordenadas");
-    expect(ROUTE_PATHS.line.items[0]!.href).toBe("/academia/line/led-resistencia");
-    expect(ROUTE_PATHS.line.items[1]!.href).toBe(`/lecciones/${ids[1]}`);
+    expect(ROUTE_PATHS.line.items[0]!.href).toBe("/lecciones/eng-diagnostico-fundamentos");
+    expect(ROUTE_PATHS.line.items[1]!.href).toBe("/academia/line/led-resistencia");
+    expect(ROUTE_PATHS.line.items[2]!.href).toBe(`/lecciones/${ids[2]}`);
   });
   it("Maze incluye las lecciones publicadas con alsoIn y su lección propia de la unidad 7", () => {
     const ids = ROUTE_PATHS.maze.items.map((i) => i.id);

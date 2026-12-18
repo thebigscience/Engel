@@ -4,7 +4,7 @@
  * protoboard de media medida y medir con un multímetro (V, A, Ω). Toda la electricidad viene de
  * simulators/breadboard.ts (análisis nodal probado); aquí solo se dibuja y se interactúa.
  */
-import { useId, useMemo, useState, type KeyboardEvent } from "react";
+import { useId, useMemo, useState, useSyncExternalStore, type KeyboardEvent, type MouseEvent } from "react";
 import {
   COLUMNS,
   LEAD_COUNT,
@@ -62,6 +62,14 @@ const RAIL_NAME: Record<Rail, string> = { TP: "riel + de arriba", TN: "riel − 
 function holeName(id: string): string {
   const h = parseHole(id)!;
   return h.kind === "rail" ? `${RAIL_NAME[h.row as Rail]}, columna ${h.col}` : `${h.row}${h.col}`;
+}
+
+// ---------- Pantalla táctil ----------
+const COARSE = "(pointer: coarse)";
+function subscribeCoarse(onChange: () => void) {
+  const m = matchMedia(COARSE);
+  m.addEventListener("change", onChange);
+  return () => m.removeEventListener("change", onChange);
 }
 
 // ---------- Formato ----------
@@ -132,6 +140,10 @@ export function BreadboardLab() {
   const [black, setBlack] = useState<string>("TN1");
   const [ammeterPart, setAmmeterPart] = useState<string>("R1");
   const [message, setMessage] = useState<string>("");
+  /** Tamaño del tablero: «auto» lo decide la pantalla (más grande con pantalla táctil). */
+  const [zoom, setZoom] = useState<"auto" | "in" | "out">("auto");
+  const coarse = useSyncExternalStore(subscribeCoarse, () => matchMedia(COARSE).matches, () => false);
+  const large = zoom === "in" || (zoom === "auto" && coarse);
 
   const sol = useMemo(() => solveCircuit(circuit), [circuit]);
   const occupied = useMemo(() => {
@@ -184,6 +196,21 @@ export function BreadboardLab() {
     setPending([]);
     if (tool.kind !== "wire") setAmmeterPart(id);
     setMessage(`${id} colocado entre ${holes.map(holeName).join(" y ")}.`);
+  }
+
+  /**
+   * Con el dedo, el primer toque solo marca el agujero (y dice cuál es); el segundo toque en el
+   * mismo agujero lo elige. Así un toque un poco desviado no coloca una pata donde no era.
+   */
+  function tapHole(e: MouseEvent<SVGRectElement>, ri: number, col: number, id: string) {
+    const touch = (e.nativeEvent as PointerEvent).pointerType === "touch";
+    const already = cursor[0] === ri && cursor[1] === col;
+    setCursor([ri, col]);
+    if (touch && !already) {
+      setMessage(`Agujero ${holeName(id)}. Toca otra vez para elegirlo.`);
+      return;
+    }
+    choose(id);
   }
 
   function onKey(e: KeyboardEvent<SVGSVGElement>) {
@@ -279,10 +306,16 @@ export function BreadboardLab() {
           Protoboard
         </h2>
         <p className={b.instruction}>{instruction}</p>
+        <div className={b.zoomRow}>
+          <button type="button" className="btn btn--ghost" onClick={() => setZoom(large ? "out" : "in")}>
+            {large ? "Tablero más pequeño" : "Tablero más grande"}
+          </button>
+        </div>
         <div className={b.scroll}>
           <svg
             viewBox={`0 0 ${W} ${H}`}
             className={b.board}
+            data-zoom={zoom}
             role="application"
             aria-roledescription="protoboard"
             aria-label="Protoboard de 30 columnas. Usa las flechas para recorrer los agujeros y Enter para elegir uno; Escape cancela."
@@ -335,19 +368,11 @@ export function BreadboardLab() {
                 const id = `${row}${col}`;
                 const isCursor = cursor[0] === ri && cursor[1] === col;
                 return (
-                  <rect
-                    key={id}
-                    x={hx(col) - 4}
-                    y={ROW_Y[row] - 4}
-                    width={8}
-                    height={8}
-                    rx={1.5}
-                    className={pending.includes(id) ? b.holePending : isCursor ? b.holeCursor : b.hole}
-                    onClick={() => {
-                      setCursor([ri, col]);
-                      choose(id);
-                    }}
-                  />
+                  <g key={id}>
+                    {/* Zona de toque: toda la celda alrededor del agujero, no solo el punto. */}
+                    <rect x={hx(col) - P / 2} y={ROW_Y[row] - P / 2} width={P} height={P} className={b.hit} data-hole={id} onClick={(e) => tapHole(e, ri, col, id)} />
+                    <rect x={hx(col) - 4} y={ROW_Y[row] - 4} width={8} height={8} rx={1.5} className={pending.includes(id) ? b.holePending : isCursor ? b.holeCursor : b.hole} />
+                  </g>
                 );
               }),
             )}
@@ -363,6 +388,31 @@ export function BreadboardLab() {
               </g>
             ) : null}
           </svg>
+        </div>
+        <div className={b.picker}>
+          <div className="field">
+            <label htmlFor={`${uid}-fila`}>Fila</label>
+            <select id={`${uid}-fila`} className="select" value={cursor[0]} onChange={(e) => setCursor([Number(e.target.value), cursor[1]])}>
+              {BOARD_ROWS.map((row, ri) => (
+                <option key={row} value={ri}>
+                  {row in RAIL_NAME ? RAIL_NAME[row as Rail] : row}
+                </option>
+              ))}
+            </select>
+          </div>
+          <div className="field">
+            <label htmlFor={`${uid}-col`}>Columna</label>
+            <select id={`${uid}-col`} className="select" value={cursor[1]} onChange={(e) => setCursor([cursor[0], Number(e.target.value)])}>
+              {Array.from({ length: COLUMNS }, (_, i) => (
+                <option key={i + 1} value={i + 1}>
+                  {i + 1}
+                </option>
+              ))}
+            </select>
+          </div>
+          <button type="button" className="btn btn--secondary" onClick={() => choose(cursorHole)}>
+            {tool.mode === "probe" ? `Poner la punta en ${holeName(cursorHole)}` : `Elegir ${holeName(cursorHole)}`}
+          </button>
         </div>
         <p id={`${uid}-cursor`} className={b.status} aria-live="polite">
           {message || cursorText}

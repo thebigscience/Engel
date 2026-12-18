@@ -26,7 +26,8 @@ test("navegación pública, vista adaptable y capturas de auditoría", async ({ 
   await expect(page.getByLabel("Equipo", { exact: true }).locator("option:checked")).toContainText("Line");
   await page.goto("/?ruta=line");
   await page.getByRole("link", { name: /empezar misión/i }).click();
-  await expect(page).toHaveURL(/led-resistencia/);
+  // La primera misión de Line es el diagnóstico de la unidad 0.
+  await expect(page).toHaveURL(/eng-diagnostico-fundamentos/);
   await expect(page.locator("h1")).toBeVisible();
   expect(errors).toEqual([]);
 });

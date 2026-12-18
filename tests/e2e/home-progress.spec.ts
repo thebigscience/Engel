@@ -5,7 +5,8 @@ test("inicio: contador del recorrido y siguiente misión con lecciones del motor
   await page.goto("/?ruta=line");
   await expect(page.getByText(/^0 de \d+ publicadas$/)).toBeVisible();
   const mission = page.getByRole("article").filter({ has: page.locator("#mision-titulo") });
-  await expect(mission.getByRole("heading", { name: "LED y resistencia limitadora" })).toBeVisible();
+  // Line empieza en la unidad 0 (diagnóstico de fundamentos), publicada el 2026-12-18; antes la primera misión era el LED.
+  await expect(mission.getByRole("heading", { name: "Diagnóstico de fundamentos" })).toBeVisible();
 
   // Empezar una lección del motor la convierte en la misión a retomar.
   await page.goto("/lecciones/eng-pwm");

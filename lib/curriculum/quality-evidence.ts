@@ -10,7 +10,9 @@
  */
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
-import { HUMAN_REVIEWS } from "@/content/curriculum/reviews";
+import { CURRICULUM_LESSONS } from "@/content/curriculum";
+import { HUMAN_REVIEWS, LESSON_REVIEWS } from "@/content/curriculum/reviews";
+import { conceptReviews } from "@/lib/content-review";
 import type { QualityEvidence } from "./quality";
 
 /** Pruebas que contrastan modelos con valores de referencia (física, matemáticas, algoritmos). */
@@ -90,7 +92,7 @@ export function collectEvidence(root: string, interactiveIds: Iterable<string>):
   return {
     scienceTests: scienceTests(root, interactiveIds),
     accessibilityChecked: accessibilityChecked(root),
-    humanReviews: HUMAN_REVIEWS,
+    humanReviews: [...HUMAN_REVIEWS, ...conceptReviews(LESSON_REVIEWS, CURRICULUM_LESSONS)],
     compilerVerified: false,
   };
 }

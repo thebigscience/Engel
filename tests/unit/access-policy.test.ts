@@ -17,7 +17,7 @@ const lineSpec = LESSON_CATALOG.find((e) => e.route === "line" && e.specializati
 
 describe("rutas públicas", () => {
   it("el acceso, la ayuda y los archivos estáticos no piden sesión", () => {
-    for (const p of ["/ingresar", "/ingresar/estudiante", "/ingresar/coach", "/api/auth/estudiante", "/ayuda", "/mascotas/primaria/poses/a.png", "/_next/static/x.js"]) {
+    for (const p of ["/conoce", "/ingresar", "/ingresar/estudiante", "/ingresar/coach", "/api/auth/estudiante", "/ayuda", "/mascotas/primaria/poses/a.png", "/_next/static/x.js"]) {
       expect(decide(p, null)).toEqual({ allow: true });
     }
   });

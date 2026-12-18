@@ -7,7 +7,7 @@ import { code, formula, lab, mc, na, NA_EXPERIMENT_DEF, num, order, task } from 
 
 const REF = { label: "Matriz curricular The Big Science, sección 2.3" };
 const BASE = { track: "engineering" as const, pathway: "line" as const, practice: "virtual-y-fisica" as const };
-const NOT_RUN = "Se carga en una placa real; esta plataforma no compila ni ejecuta este código.";
+const NOT_RUN = "Código de referencia: aquí no se ejecuta y la lección no necesita placa. Si tienes una, puedes cargarlo con el IDE de Arduino.";
 const TRACE_NOTE = "La simulación recorre un programa fijo línea por línea; no compila código escrito por ti.";
 /** El ejemplo de código de estas unidades se muestra en la propia simulación (programa línea por línea). */
 const NA_CODE_SEE_SIM = na("El programa de ejemplo se muestra completo y comentado línea por línea en la simulación de esta unidad.");

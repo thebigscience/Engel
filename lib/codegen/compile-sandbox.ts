@@ -10,7 +10,8 @@
  * | Usuario sin privilegios        | `--user 65534:65534` (nobody), `--cap-drop ALL`,            |
  * |                                | `--security-opt no-new-privileges`                          |
  * | Sistema de archivos restringido| `--read-only`; el sketch se monta solo lectura; la salida    |
- * |                                | de compilación va a un tmpfs `noexec` de 128 MB             |
+ * |                                | de compilación va a un tmpfs `noexec` de 128 MB; solo el    |
+ * |                                | .hex final se copia a una carpeta temporal propia (/out)    |
  * | Sin secretos                   | el contenedor no recibe variables de entorno del servidor;  |
  * |                                | el cliente docker se llama con un entorno mínimo            |
  * | Sin red                        | `--network none`                                            |
@@ -73,6 +74,8 @@ export interface DockerJob {
   hostSketchDir: string;
   fqbn: string;
   name: string;
+  /** Carpeta temporal del anfitrión donde arduino-cli deja el .hex (--output-dir). */
+  hostOutputDir?: string;
 }
 
 /** Argumentos de `docker run`. Pura, para probar cada medida. */
@@ -103,6 +106,7 @@ export function dockerRunArgs(job: DockerJob): string[] {
     `/tmp:rw,noexec,nosuid,size=${SANDBOX_LIMITS.tmpfsMb}m`,
     "--mount",
     `type=bind,src=${job.hostSketchDir},dst=/sketch/sketch,readonly`,
+    ...(job.hostOutputDir ? ["--mount", `type=bind,src=${job.hostOutputDir},dst=/out`] : []),
     "--workdir",
     "/tmp",
     job.image,
@@ -113,6 +117,7 @@ export function dockerRunArgs(job: DockerJob): string[] {
     "--no-color",
     "--build-path",
     "/tmp/build",
+    ...(job.hostOutputDir ? ["--output-dir", "/out"] : []),
     "/sketch/sketch",
   ];
 }

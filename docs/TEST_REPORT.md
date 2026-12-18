@@ -236,3 +236,16 @@ Commit de partida `8c297be`.
 
 **No probado:** las otras siete disciplinas de Engineering en móvil; el protoboard con el dedo (agujeros de unos 8 px).
 
+
+## Coach, unidades nuevas, revisión docente, compilación, protoboard táctil, marca y nada que requiera hardware (2026-12-18)
+
+| Fecha | Comando | Resultado | Notas |
+|---|---|---|---|
+| 2026-12-18 | `npx tsc --noEmit -p .` y `npx eslint .` | Sin errores | |
+| 2026-12-18 | `npx vitest run` | 1618 pasan, 1 omitida (78 archivos) | En una segunda corrida, `lesson-content-sim` y `lesson-engine` (validan las 123 lecciones) pasaron de 5 s con la máquina cargada; solas pasan 29 de 29. No es un fallo de aserción |
+| 2026-12-18 | `npx vitest run tests/integration/db/rls.test.ts` | 39 pasan | Incluye la revisión docente del contenido (PGlite, no el proyecto real) |
+| 2026-12-18 | `npm run build` (incluye `check-secrets --build`) | Compila; sin secretos | |
+| 2026-12-18 | `PORT=3002 PLAYWRIGHT_CHANNEL=chrome npx playwright test` sobre `next build` + `next start --demo` | 247 pasan, 2 omitidas (249) en 2,5 min | Nuevas: `landing.spec` (escritorio y móvil) y protoboard táctil (solo móvil; en escritorio se omite). `home-progress` y `navigation` esperan ahora la unidad 0 de Line como primera misión |
+| 2026-12-18 | Revisión en navegador a 375 px (build de producción) | Sin desbordes horizontales ni controles de menos de 24 px | Primer paso de una lección por disciplina (8 de 8), Line 0, Line 10, Maze 4, `/conoce`, `/coach/evidencias`, `/coach/analitica`, `/coach/revision`. Protoboard: primer toque marca, segundo elige; con ratón un clic basta; el selector de fila y columna monta el LED |
+| 2026-12-18 | Servicio de compilación en local, sin Docker | `/health` y `/compile`: 401 sin token, 503 con token («Docker o la imagen…») | **Nada se compiló de verdad**: no hay Docker ni imagen construida |
+| 2026-12-18 | `node scripts/quality-matrix.mjs` | Validación humana 0 % (0/399) | Ninguna revisión registrada; no se registró ninguna por pruebas |

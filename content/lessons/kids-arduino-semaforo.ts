@@ -199,14 +199,14 @@ export const kidsArduinoSemaforo: LessonDefinition = {
     {
       id: "robot",
       label: "Tu robot",
-      title: "En un Arduino de verdad",
+      title: "Si tienes un Arduino (opcional)",
       blocks: [
         {
           kind: "callout",
           id: "co-adulto",
           tone: "safety",
-          title: "Con un adulto",
-          body: "Arma el circuito con la placa desconectada y pide a un adulto que lo revise antes de conectar el cable USB.",
+          title: "Solo si tienes una placa, con un adulto",
+          body: "No necesitas una placa: tu semáforo ya funciona en el simulador. Si un día armas el circuito, hazlo con la placa desconectada y pide a un adulto que lo revise antes de conectar el cable USB.",
         },
         {
           kind: "robot-link",

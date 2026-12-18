@@ -126,7 +126,7 @@ export function diagram(id: string, q: number, text: string, hints?: string[]): 
   return task(id, { params: { q }, show: ["part"], text, goal: question, when: [["match", 1, null]], ...(hints ? { hints } : {}) });
 }
 
-const NOT_RUN = "Se carga en una placa real con el IDE de Arduino; esta plataforma no compila ni ejecuta el fragmento.";
+const NOT_RUN = "Código de referencia: aquí no se ejecuta y la lección no necesita placa. Si tienes una, puedes cargarlo con el IDE de Arduino.";
 
 /** Fragmento de código con explicación por línea. */
 export function code(

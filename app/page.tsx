@@ -1,4 +1,5 @@
 import { ROUTE_PATHS } from "@/content/lessons/route-path";
+import { lessonLengthLabel } from "@/lib/meta/catalog-stats";
 import Link from "next/link";
 import { RobotBlueprint } from "@/components/illustrations/RobotBlueprint";
 import { NextMissionCard, RouteProgressSummary } from "@/components/progress/LessonProgress";
@@ -43,7 +44,7 @@ export default async function HomePage({
       <section className="hero" aria-labelledby="hero-title">
         <div className="hero__text">
           <p className="eyebrow">
-            {route.audience} · {route.lessonLength}
+            {route.audience} · {lessonLengthLabel(routeId)}
           </p>
           <h1 id="hero-title" className="hero__title">
             {route.name}

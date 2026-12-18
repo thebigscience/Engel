@@ -69,3 +69,34 @@ test("Protoboard: medir, detectar un LED sin resistencia y montar un circuito co
   await expect(display).not.toHaveText("- - -");
   expect(errors).toEqual([]);
 });
+
+test("Protoboard en pantalla táctil: el primer toque marca el agujero y el segundo lo elige; el selector de fila y columna también monta", async ({ page }, info) => {
+  test.skip(!info.project.use.hasTouch, "Solo en el proyecto con pantalla táctil");
+  const errors = trackErrors(page);
+  await page.goto("/labs/protoboard");
+  await page.getByRole("button", { name: "Vaciar protoboard" }).click();
+  await expect(page.getByText("La protoboard está vacía.")).toBeVisible();
+
+  // En pantalla táctil el tablero se dibuja más grande y se desplaza de lado.
+  const board = page.getByRole("application", { name: /Protoboard de 30 columnas/ });
+  expect((await board.boundingBox())?.width).toBeGreaterThanOrEqual(900);
+  await expect(page.getByRole("button", { name: "Tablero más pequeño" })).toBeVisible();
+
+  await page.getByRole("button", { name: "LED", exact: true }).click();
+  const status = page.locator("p[aria-live=polite][id$=cursor]");
+  const hole = board.locator('[data-hole="b12"]');
+  await hole.tap();
+  await expect(status).toHaveText("Agujero b12. Toca otra vez para elegirlo.");
+  await hole.tap();
+  await expect(status).toHaveText("ánodo (+, pata larga) en b12.");
+
+  // Segunda pata con el selector: la fila se conserva y se cambia la columna.
+  await page.getByLabel("Columna", { exact: true }).selectOption("15");
+  await page.getByRole("button", { name: "Elegir b15" }).tap();
+  await expect(status).toHaveText("LED1 colocado entre b12 y b15.");
+
+  await page.getByRole("button", { name: "Tablero más pequeño" }).tap();
+  expect((await board.boundingBox())?.width).toBeLessThan(900);
+  await evidence(page, `docs/evidencia/${info.project.name}-protoboard-tactil.png`, { fullPage: false });
+  expect(errors).toEqual([]);
+});

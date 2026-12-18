@@ -46,6 +46,9 @@ export default async function IngresarPage({ searchParams }: { searchParams: Pro
           <span className={s.doorText}>Con el correo autorizado por la academia.</span>
         </Link>
       </nav>
+      <p className={s.lead}>
+        ¿Primera vez aquí? <Link href="/conoce">Conoce la plataforma</Link>.
+      </p>
     </AuthFrame>
   );
 }

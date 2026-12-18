@@ -4,6 +4,7 @@ import { Icon } from "@/components/icons";
 import { PageHeader } from "@/components/ui";
 import { LearningMascot } from "@/features/mascot/LearningMascot";
 import { EngineeringLog } from "@/features/projects/EngineeringLog";
+import { MyEvidence } from "@/features/projects/MyEvidence";
 import { RobotsSummary } from "@/features/projects/RobotsSummary";
 
 export const metadata: Metadata = { title: "Mis proyectos" };
@@ -44,6 +45,7 @@ export default function ProjectsPage() {
         </li>
       </ul>
       <EngineeringLog />
+      <MyEvidence />
     </div>
   );
 }

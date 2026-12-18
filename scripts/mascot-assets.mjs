@@ -4,7 +4,8 @@
 // Qué hace, por recurso del manifest del kit:
 // - Solo primaria/ y secundaria/: las referencias, láminas y la alternativa rosa no se publican.
 // - Excluye los recursos con defectos que no se pueden corregir sin redibujar (EXCLUDED).
-// - Imágenes fijas: limpia el halo (alfa < 48 → 0), quita los fragmentos de figuras vecinas de la
+// - Imágenes fijas: limpia el halo (alfa < 48 → 0; motas sueltas de menos de 12 px fuera; el color
+//   de los píxeles del borde se toma del interior opaco vecino, sin cambiar la forma), quita los fragmentos de figuras vecinas de la
 //   lámina que quedaron en el recorte (FRAGMENTS: lado revisado a mano; se quitan los componentes
 //   conexos que quedan por completo de ese lado de la figura principal) y recorta el margen
 //   transparente con el mismo recuadro para todo el grupo (personaje, tipo), para que cambiar de
@@ -41,6 +42,9 @@ const FRAGMENTS = {
   "primaria/poses/mostrando_codigo.png": "left",
   "primaria/acciones/senalar.png": "left",
 };
+
+/** Componentes sueltos más pequeños que esto son motas del fondo, no partes del personaje. */
+const SPECK_PX = 12;
 
 const manifest = JSON.parse(readFileSync(join(kit, "manifest.json"), "utf8"));
 const sha = (p) => createHash("sha256").update(readFileSync(p)).digest("hex");
@@ -79,9 +83,52 @@ async function clean(file, side) {
   let removed = 0;
   const outer = (c) => c !== main && (side === "left" ? c.x1 < main.x0 : side === "right" ? c.x0 > main.x1 : false);
   for (const c of comps) if (outer(c)) { for (const p of c.px) data[p * 4 + 3] = 0; removed += c.area; }
+  // Motas sueltas del recorte (menos de SPECK_PX píxeles): restos del fondo de la lámina.
+  let specks = 0;
+  for (const c of comps) if (c !== main && !outer(c) && c.area < SPECK_PX) { for (const p of c.px) data[p * 4 + 3] = 0; specks += c.area; }
+  const fringe = defringe(data, w, h);
   let x0 = w, y0 = h, x1 = -1, y1 = -1;
   for (let p = 0; p < w * h; p++) if (data[p * 4 + 3]) { const x = p % w, y = (p / w) | 0; x0 = Math.min(x0, x); y0 = Math.min(y0, y); x1 = Math.max(x1, x); y1 = Math.max(y1, y); }
-  return { data, w, h, box: { x0, y0, x1, y1 }, removed };
+  return { data, w, h, box: { x0, y0, x1, y1 }, removed, specks, fringe };
+}
+
+/**
+ * Quita el halo claro del recorte sin inventar forma: cada píxel del borde (a 2 px o menos de la
+ * transparencia) toma el color medio de los píxeles opacos del interior que tiene a 2 px. El alfa
+ * no cambia; solo el color contaminado por el fondo claro de la lámina.
+ */
+function defringe(data, w, h) {
+  const R = 2;
+  const transparentNear = new Uint8Array(w * h);
+  for (let y = 0; y < h; y++)
+    for (let x = 0; x < w; x++) {
+      if (data[(y * w + x) * 4 + 3] !== 0) continue;
+      for (let dy = -R; dy <= R; dy++)
+        for (let dx = -R; dx <= R; dx++) {
+          const yy = y + dy, xx = x + dx;
+          if (yy >= 0 && yy < h && xx >= 0 && xx < w) transparentNear[yy * w + xx] = 1;
+        }
+    }
+  const src = Uint8Array.from(data);
+  let changed = 0;
+  for (let y = 0; y < h; y++)
+    for (let x = 0; x < w; x++) {
+      const p = y * w + x;
+      if (!transparentNear[p] || src[p * 4 + 3] === 0) continue;
+      let r = 0, g = 0, b = 0, n = 0;
+      for (let dy = -R; dy <= R; dy++)
+        for (let dx = -R; dx <= R; dx++) {
+          const yy = y + dy, xx = x + dx;
+          if (yy < 0 || yy >= h || xx < 0 || xx >= w) continue;
+          const q = yy * w + xx;
+          if (transparentNear[q] || src[q * 4 + 3] !== 255) continue;
+          r += src[q * 4]; g += src[q * 4 + 1]; b += src[q * 4 + 2]; n++;
+        }
+      if (!n) continue;
+      data[p * 4] = Math.round(r / n); data[p * 4 + 1] = Math.round(g / n); data[p * 4 + 2] = Math.round(b / n);
+      changed++;
+    }
+  return changed;
 }
 
 const statics = [];

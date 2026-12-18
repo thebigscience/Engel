@@ -1,6 +1,9 @@
 /** Llamadas del panel del coach a su API. Los permisos los decide el servidor, no esta capa. */
 import type { RouteId } from "@/content/routes";
 import type { AgeBand, StudentInput } from "@/lib/auth/accounts";
+import type { CoachEvidenceItem } from "@/lib/coach/evidence-service";
+import type { EventRow } from "@/lib/coach/insights";
+import type { CriteriaScores } from "@/lib/coach/rubric";
 
 export interface StudentRow {
   id: string;
@@ -77,8 +80,18 @@ export const coachApi = {
   remove: (id: string, confirmar: string) => call<{ ok: true }>(`/api/coach/estudiantes/${id}`, { method: "DELETE", body: { confirmar } }),
   resetPassword: (id: string, contrasena?: string) => call<{ password: string }>(`/api/coach/estudiantes/${id}/contrasena`, { method: "POST", body: { contrasena } }).then((r) => r.password),
   progress: (id: string) =>
-    call<{ lessons: { lesson_id: string; status: string; updated_at: string }[]; attempts: { lesson_id: string; correct: boolean }[]; projects: { id: string; title: string; stage: string }[]; evidence: { id: string; kind: string; caption: string | null }[] }>(
-      `/api/coach/estudiantes/${id}/progreso`,
+    call<{
+      lessons: { lesson_id: string; status: string; updated_at: string }[];
+      attempts: { lesson_id: string; correct: boolean }[];
+      history: EventRow[];
+      projects: { id: string; title: string; stage: string }[];
+      evidence: { id: string; kind: string; caption: string | null }[];
+    }>(`/api/coach/estudiantes/${id}/progreso`),
+  evidence: () => call<{ evidencias: CoachEvidenceItem[] }>("/api/coach/evidencias").then((r) => r.evidencias),
+  review: (id: string, criterios: CriteriaScores, comentario: string) => call<{ ok: true }>(`/api/coach/evidencias/${id}/revision`, { method: "PUT", body: { criterios, comentario } }),
+  analytics: (equipo: string, dias: number) =>
+    call<{ students: { id: string; name: string; username: string }[]; events: EventRow[]; truncated: boolean; dias: number }>(
+      `/api/coach/analitica?${new URLSearchParams({ ...(equipo ? { equipo } : {}), dias: String(dias) })}`,
     ),
   studentGrants: (id: string) => call<{ permisos: Grant[] }>(`/api/coach/estudiantes/${id}/permisos`).then((r) => r.permisos),
   setStudentGrants: (id: string, permisos: Grant[]) => call(`/api/coach/estudiantes/${id}/permisos`, { method: "PUT", body: { permisos } }),

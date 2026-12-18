@@ -46,7 +46,7 @@ export function EngineeringLessonPlayer({ lesson }: { lesson: LessonDefinition }
         <p className={styles.lessonSub}>{lesson.subtitle}</p>
         <ul className={styles.metaRow} aria-label="Datos de la lección">
           <li>{lesson.minutes} min</li>
-          <li>{lesson.practice === "virtual-y-fisica" ? "Práctica virtual y física" : "Práctica virtual"}</li>
+          <li>{lesson.practice === "virtual-y-fisica" ? "Práctica virtual; con kit, opcional" : "Práctica virtual"}</li>
           <li>Contenido v{lesson.version}</li>
           <li>{exercises} actividades evaluadas</li>
         </ul>

@@ -40,6 +40,16 @@ export interface NA {
   na: string;
 }
 
+/**
+ * Todo se aprende y se evalúa en la plataforma, sin componentes reales. Lo que la matriz describe
+ * para hacer con un kit se muestra como extensión opcional y nunca cuenta para terminar la lección.
+ */
+export const PHYSICAL_TITLE = "Si tienes un kit (opcional)";
+export const PHYSICAL_NOTE = "No lo necesitas para terminar la lección.";
+export function optionalPhysical(text: string): string {
+  return `Si tienes un kit (opcional): ${text.charAt(0).toLowerCase()}${text.slice(1)}`;
+}
+
 export function isNA(value: unknown): value is NA {
   return typeof value === "object" && value !== null && "na" in value && typeof (value as NA).na === "string";
 }
@@ -286,7 +296,7 @@ function kidsSteps(spec: CurriculumLessonSpec, unit: ConceptUnit, index: number,
         reveal: unit.experiment.reveal,
       };
   const links = effectiveLinks(spec, index);
-  const robotBody = [unit.example, isNA(unit.physical) ? "" : unit.physical].filter(Boolean).join(" ");
+  const robotBody = [unit.example, isNA(unit.physical) ? "" : optionalPhysical(unit.physical)].filter(Boolean).join(" ");
   const more: string[] = [...mistakesText(unit)];
   if (!isNA(unit.code)) more.push(`Así se escribe en código: ${unit.code.purpose}`);
   // De dónde viene y a dónde va: el concepto anterior o la misión previa, y el siguiente o la misión que lo usa.
@@ -350,7 +360,7 @@ function engineeringStep(spec: CurriculumLessonSpec, unit: ConceptUnit, index: n
   if (!isNA(unit.challenge)) blocks.push(simBlock(`${s}-challenge`, unit.challenge, unit.id));
   blocks.push({ kind: "more", id: `${s}-mistakes`, title: "Errores frecuentes", body: mistakesText(unit) });
   if (unit.safety) blocks.push({ kind: "callout", id: `${s}-safety`, tone: "safety", title: "Seguridad", body: unit.safety });
-  if (!isNA(unit.physical)) blocks.push({ kind: "callout", id: `${s}-physical`, tone: "fact", title: "Implementación física", body: unit.physical });
+  if (!isNA(unit.physical)) blocks.push({ kind: "callout", id: `${s}-physical`, tone: "idea", title: PHYSICAL_TITLE, body: `${PHYSICAL_NOTE} ${unit.physical}` });
   if (!isNA(unit.code)) blocks.push({ kind: "code", id: `${s}-code`, ...unit.code });
   const items = connect?.(unit.id) ?? [];
   if (items.length) blocks.push({ kind: "connections", id: `${s}-links`, items });

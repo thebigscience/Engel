@@ -5,13 +5,16 @@
  */
 import type { Unit, UnitStatus } from "@/content/routes";
 import type { LessonDefinition, RouteId } from "@/lib/lessons/types";
+import { engCompeticion } from "./eng-competicion";
 import { engControlLinea } from "./eng-control-linea";
+import { engDiagnosticoFundamentos } from "./eng-diagnostico-fundamentos";
 import { engDivisorDeVoltaje } from "./eng-divisor-de-voltaje";
 import { engEngranajes } from "./eng-engranajes";
 import { engLeyDeOhm } from "./eng-ley-de-ohm";
 import { engNavegacionLaberinto } from "./eng-navegacion-laberinto";
 import { engMotores } from "./eng-motores";
 import { engPwm } from "./eng-pwm";
+import { engRaspberryPi } from "./eng-raspberry-pi";
 import { engRobotDiferencial } from "./eng-robot-diferencial";
 import { engUltrasonido } from "./eng-ultrasonido";
 import { kidsArduinoSemaforo } from "./kids-arduino-semaforo";
@@ -29,6 +32,7 @@ export const LESSONS: readonly LessonDefinition[] = [
   kidsArduinoSemaforo,
   kidsRuedas,
   kidsSensores,
+  engDiagnosticoFundamentos,
   engLeyDeOhm,
   engDivisorDeVoltaje,
   engPwm,
@@ -38,6 +42,8 @@ export const LESSONS: readonly LessonDefinition[] = [
   engRobotDiferencial,
   engControlLinea,
   engNavegacionLaberinto,
+  engRaspberryPi,
+  engCompeticion,
   ...CURRICULUM_LESSONS,
 ];
 

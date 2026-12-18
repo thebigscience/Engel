@@ -13,7 +13,7 @@ export default function CoachPage() {
     <div className="page">
       <PageHeader
         eyebrow="Panel del coach"
-        title="Equipos y evidencias"
+        title="Avance por equipo"
         lead="Revisa tareas, evidencias y dominio por competencia. El dominio se basa en evidencias revisadas, no en clics ni tiempo."
       />
       <CoachLive />

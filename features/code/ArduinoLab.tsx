@@ -78,7 +78,7 @@ function listAt(p: ArduinoProgram, path: ListPath): ArduinoBlock[] {
 }
 
 type Compiler = { state: "checking" } | { state: "available"; version: string } | { state: "unavailable"; reason: string };
-type CompileResult = { ok: boolean; output: string; summary: string | null } | { error: string; problems: string[] };
+type CompileResult = { ok: boolean; output: string; summary: string | null; hex?: string | null } | { error: string; problems: string[] };
 
 export function ArduinoLab() {
   const uid = useId();
@@ -259,7 +259,7 @@ export function ArduinoLab() {
           {compiler.state === "checking"
             ? "Consultando si este servidor puede compilar…"
             : compiler.state === "available"
-              ? `Compilación real disponible: ${compiler.version}, placa arduino:avr:uno. Solo se compila; nada se sube a una placa.`
+              ? `Compilación real disponible: ${compiler.version}, placa arduino:avr:uno. No necesitas una placa: el monitor serie prueba el programa en un robot virtual. Si tienes un Arduino Uno, puedes cargar el .hex o abrir el código en el Arduino IDE.`
               : `${compiler.reason} El código no se ha compilado: cópialo al Arduino IDE para verificarlo y subirlo.`}
         </p>
         {stale ? <p className={s.note}>Cambiaste los bloques después de compilar; vuelve a compilar.</p> : null}
@@ -284,6 +284,14 @@ export function ArduinoLab() {
                 <pre className={s.console} tabIndex={0} aria-label="Mensajes del compilador">
                   {res.output}
                 </pre>
+              ) : null}
+              {res.ok && res.hex ? (
+                <p className={s.note}>
+                  <button type="button" className="btn btn--secondary" onClick={() => downloadHex(res.hex!)}>
+                    Descargar programa compilado (.hex)
+                  </button>{" "}
+                  Opcional, solo si tienes un Arduino Uno: cárgalo por USB con avrdude, o abre el código en el Arduino IDE y súbelo desde ahí. Hazlo con tu coach.
+                </p>
               ) : null}
             </>
           )
@@ -412,4 +420,13 @@ function BlockRow({ block, index, count, path, update }: { block: ArduinoBlock; 
       </span>
     </div>
   );
+}
+
+function downloadHex(hex: string) {
+  const url = URL.createObjectURL(new Blob([hex], { type: "text/plain" }));
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = "programa-uno.hex";
+  a.click();
+  URL.revokeObjectURL(url);
 }

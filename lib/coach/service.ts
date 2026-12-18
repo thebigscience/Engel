@@ -312,16 +312,30 @@ export async function setGrants(admin: SupabaseClient, coachId: string, target: 
 }
 
 /** Resumen académico de un alumno para el coach (progreso, intentos, proyectos y evidencias). */
+/**
+ * Progreso de un alumno para su coach. Los intentos salen de los eventos «exercise_attempted» que
+ * el alumno sincroniza (la tabla attempts no la llena el cliente); `history` son sus 1000 eventos
+ * más recientes, con los que el panel arma el historial.
+ */
 export async function studentProgress(admin: SupabaseClient, studentId: string) {
-  const [progress, attempts, projects, evidence] = await Promise.all([
+  const [progress, events, projects, evidence] = await Promise.all([
     admin.from("lesson_progress").select("lesson_id, status, updated_at").eq("user_id", studentId),
-    admin.from("attempts").select("lesson_id, correct, created_at").eq("user_id", studentId).order("created_at", { ascending: false }).limit(200),
+    admin
+      .from("events")
+      .select("user_id, type, lesson_id, block_id, data, client_at")
+      .eq("user_id", studentId)
+      .order("client_at", { ascending: false })
+      .limit(1000),
     admin.from("projects").select("id, title, stage, updated_at").eq("owner_id", studentId),
     admin.from("evidence").select("id, kind, caption, created_at").eq("owner_id", studentId),
   ]);
+  const history = (events.data ?? []) as { user_id: string; type: string; lesson_id: string; block_id: string | null; data: Record<string, unknown> | null; client_at: string }[];
   return {
     lessons: progress.data ?? [],
-    attempts: attempts.data ?? [],
+    attempts: history
+      .filter((e) => e.type === "exercise_attempted" && typeof e.data?.correct === "boolean")
+      .map((e) => ({ lesson_id: e.lesson_id, correct: e.data!.correct as boolean, created_at: e.client_at })),
+    history,
     projects: projects.data ?? [],
     evidence: evidence.data ?? [],
   };

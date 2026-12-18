@@ -11,7 +11,8 @@
  *   detenerla. Si la animación no carga, queda la imagen fija; si tampoco, la inicial.
  * - Sin `label` el personaje es decorativo (alt vacío): el texto que lo acompaña ya dice lo
  *   importante. Ninguna expresión es la única señal de acierto o error.
- * - Las imágenes del kit son de 384 px como máximo; no se muestran a más de 192 px.
+ * - Las imágenes publicadas miden 346 px (el kit llega a 384): no se muestran a más de 172 px, para
+ *   que en pantallas de densidad 2x no se estiren.
  */
 import Image from "next/image";
 import { useEffect, useState, useSyncExternalStore, type ReactNode } from "react";
@@ -19,7 +20,9 @@ import { usePrefersReducedMotion } from "@/features/lesson-engine/useReducedMoti
 import { CHARACTERS, STATE_ALT, mascotFor, mascotForContext, type MascotCharacter, type MascotState, type RoboticsContext } from "@/lib/mascot/registry";
 import s from "./learning-mascot.module.css";
 
-const SIZES = { small: 48, medium: 96, large: 160, hero: 192 } as const;
+/** Máximo nítido a 2x: 346 px ÷ 2 ≈ 173. */
+export const MAX_MASCOT_PX = 172;
+const SIZES = { small: 48, medium: 96, large: 160, hero: MAX_MASCOT_PX } as const;
 
 export interface LearningMascotProps {
   character: MascotCharacter;
@@ -56,7 +59,7 @@ export function LearningMascot({
   layout = "row",
   className,
 }: LearningMascotProps) {
-  const px = Math.min(192, typeof size === "number" ? size : SIZES[size]);
+  const px = Math.min(MAX_MASCOT_PX, typeof size === "number" ? size : SIZES[size]);
   const resolved = mascotFor(character, state);
   const still = (context && mascotForContext(character, context)) || resolved.still;
   const motion = context ? undefined : resolved.motion;

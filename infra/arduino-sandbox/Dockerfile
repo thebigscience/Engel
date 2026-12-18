@@ -9,6 +9,7 @@
 # y se copia el digest en ARDUINO_SANDBOX_IMAGE=nombre@sha256:...
 #
 # Estado: archivo preparado, NO construido ni probado en el equipo de desarrollo (no hay Docker).
+# Para usarlo desde el sitio en Vercel: infra/compile-service/README.md.
 FROM debian:bookworm-slim
 
 ARG ARDUINO_CLI_VERSION=1.1.1

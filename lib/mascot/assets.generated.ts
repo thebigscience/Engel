@@ -9,7 +9,7 @@ export const MASCOT_ASSETS: readonly MascotAsset[] = [
     "src": "/mascotas/primaria/acciones/aplaudir.webp",
     "width": 346,
     "height": 346,
-    "bytes": 22116,
+    "bytes": 22720,
     "source": "primaria/acciones/aplaudir.png",
     "sourceBytes": 141618,
     "sourceSha256": "fd959f80dfda0394e4ce6011d73dd7de8505edda193fc99746735ecb10fff6a7"
@@ -21,7 +21,7 @@ export const MASCOT_ASSETS: readonly MascotAsset[] = [
     "src": "/mascotas/primaria/acciones/caminar.webp",
     "width": 346,
     "height": 346,
-    "bytes": 21528,
+    "bytes": 22112,
     "source": "primaria/acciones/caminar.png",
     "sourceBytes": 134358,
     "sourceSha256": "ad3566ac6dc1ccda7cbf970c052d0a57e7d6dd1bcbdc51c26a02c728b2ac47c9"
@@ -33,7 +33,7 @@ export const MASCOT_ASSETS: readonly MascotAsset[] = [
     "src": "/mascotas/primaria/acciones/celebrar.webp",
     "width": 346,
     "height": 346,
-    "bytes": 26714,
+    "bytes": 27490,
     "source": "primaria/acciones/celebrar.png",
     "sourceBytes": 159679,
     "sourceSha256": "a80bb0c1619e7996aeb3a7f11a98b8ad7219abfa2ac906d5b1f04e7ebea76334"
@@ -45,7 +45,7 @@ export const MASCOT_ASSETS: readonly MascotAsset[] = [
     "src": "/mascotas/primaria/acciones/correr.webp",
     "width": 346,
     "height": 346,
-    "bytes": 22362,
+    "bytes": 23062,
     "source": "primaria/acciones/correr.png",
     "sourceBytes": 141885,
     "sourceSha256": "4311daa24f1530f720b373b92d0438dee7d84e3dbdbf1ed3c32c6505ac00ff19"
@@ -57,7 +57,7 @@ export const MASCOT_ASSETS: readonly MascotAsset[] = [
     "src": "/mascotas/primaria/acciones/explicar.webp",
     "width": 346,
     "height": 346,
-    "bytes": 24702,
+    "bytes": 25604,
     "source": "primaria/acciones/explicar.png",
     "sourceBytes": 143031,
     "sourceSha256": "6405f788f953314c132c64989cd8a73d86d9559a4bd8b6081bbb3cb43b3f2193"
@@ -69,7 +69,7 @@ export const MASCOT_ASSETS: readonly MascotAsset[] = [
     "src": "/mascotas/primaria/acciones/idea.webp",
     "width": 346,
     "height": 346,
-    "bytes": 21468,
+    "bytes": 21810,
     "source": "primaria/acciones/idea.png",
     "sourceBytes": 137995,
     "sourceSha256": "1417f213cd5a90ff004b4196ab490f06483fff4172d8378d54ea2c1565f63ea1"
@@ -81,7 +81,7 @@ export const MASCOT_ASSETS: readonly MascotAsset[] = [
     "src": "/mascotas/primaria/acciones/presentar.webp",
     "width": 346,
     "height": 346,
-    "bytes": 21584,
+    "bytes": 22138,
     "source": "primaria/acciones/presentar.png",
     "sourceBytes": 143616,
     "sourceSha256": "117164acc6735202a43a3283b70076ce16aa6fa0c2c25970f1d74b3c85037afb"
@@ -93,7 +93,7 @@ export const MASCOT_ASSETS: readonly MascotAsset[] = [
     "src": "/mascotas/primaria/acciones/saltar.webp",
     "width": 346,
     "height": 346,
-    "bytes": 21378,
+    "bytes": 21956,
     "source": "primaria/acciones/saltar.png",
     "sourceBytes": 141039,
     "sourceSha256": "7c341e6683bd6d2f78bb377ebae663bb10ee74f8a7efdd47d186be8c7c25c7a4"
@@ -105,7 +105,7 @@ export const MASCOT_ASSETS: readonly MascotAsset[] = [
     "src": "/mascotas/primaria/acciones/saludar.webp",
     "width": 346,
     "height": 346,
-    "bytes": 25364,
+    "bytes": 25826,
     "source": "primaria/acciones/saludar.png",
     "sourceBytes": 151916,
     "sourceSha256": "20b35736be54ad5fab7361089b8c5dc4aad1233e63f17818f6f3dc927c4c27ea"
@@ -117,7 +117,7 @@ export const MASCOT_ASSETS: readonly MascotAsset[] = [
     "src": "/mascotas/primaria/acciones/senalar.webp",
     "width": 346,
     "height": 346,
-    "bytes": 16606,
+    "bytes": 17002,
     "source": "primaria/acciones/senalar.png",
     "sourceBytes": 113399,
     "sourceSha256": "879b47fbf920310fb2906c7fb096b03ae0e2d53672a9034a2242c9b2cc7b8614",
@@ -250,7 +250,7 @@ export const MASCOT_ASSETS: readonly MascotAsset[] = [
     "src": "/mascotas/primaria/expresiones/alegre.webp",
     "width": 346,
     "height": 346,
-    "bytes": 20652,
+    "bytes": 21194,
     "source": "primaria/expresiones/alegre.png",
     "sourceBytes": 140694,
     "sourceSha256": "725622b493ec085067bdea1f568b124dda900e41bab49405e822031e16184c85"
@@ -262,7 +262,7 @@ export const MASCOT_ASSETS: readonly MascotAsset[] = [
     "src": "/mascotas/primaria/expresiones/asombrado.webp",
     "width": 346,
     "height": 346,
-    "bytes": 20544,
+    "bytes": 21090,
     "source": "primaria/expresiones/asombrado.png",
     "sourceBytes": 140973,
     "sourceSha256": "d74b5ed6aaf2940cf8cf38304b7715ad55b0114d2247dc7a08a84b2fba846c2a"
@@ -274,7 +274,7 @@ export const MASCOT_ASSETS: readonly MascotAsset[] = [
     "src": "/mascotas/primaria/expresiones/cansado.webp",
     "width": 346,
     "height": 346,
-    "bytes": 19468,
+    "bytes": 19910,
     "source": "primaria/expresiones/cansado.png",
     "sourceBytes": 133376,
     "sourceSha256": "58027791677594017cf9cf48f790be40369b8386b7b78eb3c4db682db29abb3c"
@@ -286,7 +286,7 @@ export const MASCOT_ASSETS: readonly MascotAsset[] = [
     "src": "/mascotas/primaria/expresiones/celebrando.webp",
     "width": 346,
     "height": 346,
-    "bytes": 19868,
+    "bytes": 20450,
     "source": "primaria/expresiones/celebrando.png",
     "sourceBytes": 143613,
     "sourceSha256": "642b71b1727b6646a6cac0f1a611d7d9a19ef1074d637e576404c37702d0aaf4"
@@ -298,7 +298,7 @@ export const MASCOT_ASSETS: readonly MascotAsset[] = [
     "src": "/mascotas/primaria/expresiones/concentrado.webp",
     "width": 346,
     "height": 346,
-    "bytes": 19612,
+    "bytes": 20094,
     "source": "primaria/expresiones/concentrado.png",
     "sourceBytes": 133399,
     "sourceSha256": "ce05b5170e4a98952bced481bcd3445f8b9dba0757c4494f8177a2f23d191f31"
@@ -310,7 +310,7 @@ export const MASCOT_ASSETS: readonly MascotAsset[] = [
     "src": "/mascotas/primaria/expresiones/confiado.webp",
     "width": 346,
     "height": 346,
-    "bytes": 20260,
+    "bytes": 20784,
     "source": "primaria/expresiones/confiado.png",
     "sourceBytes": 136981,
     "sourceSha256": "1f67d73f86a9d7eea5ad12a377039acdd855af63c847878256001cbe1a2d55e3"
@@ -322,7 +322,7 @@ export const MASCOT_ASSETS: readonly MascotAsset[] = [
     "src": "/mascotas/primaria/expresiones/confundido.webp",
     "width": 346,
     "height": 346,
-    "bytes": 20688,
+    "bytes": 21246,
     "source": "primaria/expresiones/confundido.png",
     "sourceBytes": 141083,
     "sourceSha256": "fbc28774b77870eb0af22be68282b716c911f184b44f08bcc443c360fe3121d3"
@@ -334,7 +334,7 @@ export const MASCOT_ASSETS: readonly MascotAsset[] = [
     "src": "/mascotas/primaria/expresiones/curioso.webp",
     "width": 346,
     "height": 346,
-    "bytes": 19784,
+    "bytes": 20350,
     "source": "primaria/expresiones/curioso.png",
     "sourceBytes": 138058,
     "sourceSha256": "a3d3f16211fff713230bab179a223f14c7c78be68aead9702da56cbc15c2d965"
@@ -346,7 +346,7 @@ export const MASCOT_ASSETS: readonly MascotAsset[] = [
     "src": "/mascotas/primaria/expresiones/dudoso.webp",
     "width": 346,
     "height": 346,
-    "bytes": 19846,
+    "bytes": 20280,
     "source": "primaria/expresiones/dudoso.png",
     "sourceBytes": 133922,
     "sourceSha256": "c3529d285efd1344d62354c210b31591fe871c7f3d41f937a133e544bbb7d0bd"
@@ -358,7 +358,7 @@ export const MASCOT_ASSETS: readonly MascotAsset[] = [
     "src": "/mascotas/primaria/expresiones/durmiendo.webp",
     "width": 346,
     "height": 346,
-    "bytes": 20576,
+    "bytes": 21102,
     "source": "primaria/expresiones/durmiendo.png",
     "sourceBytes": 130555,
     "sourceSha256": "d79299ee563c36df1670f68831389368345f74d21531cea6b00abfad1f78eee4"
@@ -370,7 +370,7 @@ export const MASCOT_ASSETS: readonly MascotAsset[] = [
     "src": "/mascotas/primaria/expresiones/emocionado.webp",
     "width": 346,
     "height": 346,
-    "bytes": 19318,
+    "bytes": 19798,
     "source": "primaria/expresiones/emocionado.png",
     "sourceBytes": 132625,
     "sourceSha256": "c43e04dbc64ff93a1598f97d41f180a60f847004012585bdd9dee0a99c57a862"
@@ -382,7 +382,7 @@ export const MASCOT_ASSETS: readonly MascotAsset[] = [
     "src": "/mascotas/primaria/expresiones/entusiasmado.webp",
     "width": 346,
     "height": 346,
-    "bytes": 19212,
+    "bytes": 19688,
     "source": "primaria/expresiones/entusiasmado.png",
     "sourceBytes": 126887,
     "sourceSha256": "5585a70a69beba22be17d36342420e099946b9cd7b4736841056fe8d3e75478b"
@@ -394,7 +394,7 @@ export const MASCOT_ASSETS: readonly MascotAsset[] = [
     "src": "/mascotas/primaria/expresiones/frustrado.webp",
     "width": 346,
     "height": 346,
-    "bytes": 20570,
+    "bytes": 21140,
     "source": "primaria/expresiones/frustrado.png",
     "sourceBytes": 139816,
     "sourceSha256": "4bf7719596873ab87b3b05960779f2a6f800cae302d223a68e5ce0dc0182a81d"
@@ -406,7 +406,7 @@ export const MASCOT_ASSETS: readonly MascotAsset[] = [
     "src": "/mascotas/primaria/expresiones/guinando.webp",
     "width": 346,
     "height": 346,
-    "bytes": 20322,
+    "bytes": 20896,
     "source": "primaria/expresiones/guinando.png",
     "sourceBytes": 134864,
     "sourceSha256": "300e56d55942c8d8112fe7e5a501e06b297ff3b5ca5e2f9b204f139e0830b55a"
@@ -418,7 +418,7 @@ export const MASCOT_ASSETS: readonly MascotAsset[] = [
     "src": "/mascotas/primaria/expresiones/pensando.webp",
     "width": 346,
     "height": 346,
-    "bytes": 20042,
+    "bytes": 20522,
     "source": "primaria/expresiones/pensando.png",
     "sourceBytes": 138724,
     "sourceSha256": "c2c87710c55de711ecd8aad2427527b779425d6d0d793ee5d671eb9d4944540e"
@@ -430,7 +430,7 @@ export const MASCOT_ASSETS: readonly MascotAsset[] = [
     "src": "/mascotas/primaria/expresiones/riendo.webp",
     "width": 346,
     "height": 346,
-    "bytes": 18734,
+    "bytes": 19182,
     "source": "primaria/expresiones/riendo.png",
     "sourceBytes": 125181,
     "sourceSha256": "726001c08c470547cae38444580d445482a2ad52fa3029921e659e2fce1b7e2f"
@@ -442,7 +442,7 @@ export const MASCOT_ASSETS: readonly MascotAsset[] = [
     "src": "/mascotas/primaria/expresiones/sorprendido.webp",
     "width": 346,
     "height": 346,
-    "bytes": 21016,
+    "bytes": 21486,
     "source": "primaria/expresiones/sorprendido.png",
     "sourceBytes": 140182,
     "sourceSha256": "279027fba1a7a639c6002c758662dd9fd8fd282046525fcfcf8fa9b0f005f0fd"
@@ -454,7 +454,7 @@ export const MASCOT_ASSETS: readonly MascotAsset[] = [
     "src": "/mascotas/primaria/expresiones/triste.webp",
     "width": 346,
     "height": 346,
-    "bytes": 20872,
+    "bytes": 21330,
     "source": "primaria/expresiones/triste.png",
     "sourceBytes": 140630,
     "sourceSha256": "2188ea1dc30c94897d75a435faf8cb2035a0038c633abd06fa36f2c0c24b6543"
@@ -466,7 +466,7 @@ export const MASCOT_ASSETS: readonly MascotAsset[] = [
     "src": "/mascotas/primaria/poses/celebrando.webp",
     "width": 346,
     "height": 346,
-    "bytes": 23980,
+    "bytes": 24050,
     "source": "primaria/poses/celebrando.png",
     "sourceBytes": 142854,
     "sourceSha256": "87cc5e3622aeed270abe690aa1f0de7e0a8df56d801c892759c1a376401b1e46"
@@ -478,7 +478,7 @@ export const MASCOT_ASSETS: readonly MascotAsset[] = [
     "src": "/mascotas/primaria/poses/explicando.webp",
     "width": 346,
     "height": 346,
-    "bytes": 23524,
+    "bytes": 23730,
     "source": "primaria/poses/explicando.png",
     "sourceBytes": 147027,
     "sourceSha256": "d36de425367cd8d6ae136052dab831b5399826dea6e529b18df38b86a47ae366"
@@ -490,7 +490,7 @@ export const MASCOT_ASSETS: readonly MascotAsset[] = [
     "src": "/mascotas/primaria/poses/invitando.webp",
     "width": 346,
     "height": 346,
-    "bytes": 20626,
+    "bytes": 20760,
     "source": "primaria/poses/invitando.png",
     "sourceBytes": 137097,
     "sourceSha256": "fc1ea14e77bfc8733dce86fe567b1ea591f78feed681cde69a2c62c21f0cde52"
@@ -502,7 +502,7 @@ export const MASCOT_ASSETS: readonly MascotAsset[] = [
     "src": "/mascotas/primaria/poses/mostrando_codigo.webp",
     "width": 346,
     "height": 346,
-    "bytes": 18842,
+    "bytes": 19110,
     "source": "primaria/poses/mostrando_codigo.png",
     "sourceBytes": 136575,
     "sourceSha256": "44ad767a99d9eff23d5ac8be62578ae4424ab8574ec4a8036d1472f500b5c69a",
@@ -515,7 +515,7 @@ export const MASCOT_ASSETS: readonly MascotAsset[] = [
     "src": "/mascotas/primaria/poses/pensando.webp",
     "width": 346,
     "height": 346,
-    "bytes": 18876,
+    "bytes": 18972,
     "source": "primaria/poses/pensando.png",
     "sourceBytes": 133711,
     "sourceSha256": "6ab08918bd958948184d4e308c32e8dfdec7e51dfb46e9e1ce747748bd555abe",
@@ -528,7 +528,7 @@ export const MASCOT_ASSETS: readonly MascotAsset[] = [
     "src": "/mascotas/primaria/poses/saludando.webp",
     "width": 346,
     "height": 346,
-    "bytes": 20686,
+    "bytes": 20816,
     "source": "primaria/poses/saludando.png",
     "sourceBytes": 142418,
     "sourceSha256": "58c197edb94a7681559b0bf6fd1f550c52fabfeb2f1e56620e8f814bcb359070"
@@ -540,7 +540,7 @@ export const MASCOT_ASSETS: readonly MascotAsset[] = [
     "src": "/mascotas/primaria/robotica/conectar_electronica.webp",
     "width": 346,
     "height": 346,
-    "bytes": 26258,
+    "bytes": 26828,
     "source": "primaria/robotica/conectar_electronica.png",
     "sourceBytes": 172750,
     "sourceSha256": "be874f86acae0cf27f3ffe25ea767734dc2177e6be73f418886191a606250ed2"
@@ -552,7 +552,7 @@ export const MASCOT_ASSETS: readonly MascotAsset[] = [
     "src": "/mascotas/primaria/robotica/construir.webp",
     "width": 346,
     "height": 346,
-    "bytes": 21472,
+    "bytes": 22324,
     "source": "primaria/robotica/construir.png",
     "sourceBytes": 147939,
     "sourceSha256": "5c9bbb527a066f035269f1cf4caab3214ac0a1646ff2bc6282336c5a8fd6be89"
@@ -564,7 +564,7 @@ export const MASCOT_ASSETS: readonly MascotAsset[] = [
     "src": "/mascotas/primaria/robotica/montar_mecanica.webp",
     "width": 346,
     "height": 346,
-    "bytes": 21888,
+    "bytes": 22254,
     "source": "primaria/robotica/montar_mecanica.png",
     "sourceBytes": 151969,
     "sourceSha256": "ba45a8f90ebd73d657906146794bec0fc14cce7bbf5da52de408ccbc3028d676"
@@ -576,7 +576,7 @@ export const MASCOT_ASSETS: readonly MascotAsset[] = [
     "src": "/mascotas/primaria/robotica/probar_robot.webp",
     "width": 346,
     "height": 346,
-    "bytes": 22340,
+    "bytes": 23098,
     "source": "primaria/robotica/probar_robot.png",
     "sourceBytes": 154075,
     "sourceSha256": "c63d3e2fdff36c9d48b8cb386fd840166c15bb24c43bf9cca2bb4f1b7be33f35"
@@ -588,7 +588,7 @@ export const MASCOT_ASSETS: readonly MascotAsset[] = [
     "src": "/mascotas/primaria/robotica/programar.webp",
     "width": 346,
     "height": 346,
-    "bytes": 21274,
+    "bytes": 21802,
     "source": "primaria/robotica/programar.png",
     "sourceBytes": 146108,
     "sourceSha256": "4c159fe17fee2faabf4934636448b7c9d412e26d410c17dc6ab68286ed4bf7a1"
@@ -600,7 +600,7 @@ export const MASCOT_ASSETS: readonly MascotAsset[] = [
     "src": "/mascotas/primaria/robotica/resolver_reto.webp",
     "width": 346,
     "height": 346,
-    "bytes": 20266,
+    "bytes": 20868,
     "source": "primaria/robotica/resolver_reto.png",
     "sourceBytes": 141510,
     "sourceSha256": "5a7dbdf40d91b9d7bbc66bf2f71ad85b588c296789f5c02cded88202412b50b8",
@@ -613,7 +613,7 @@ export const MASCOT_ASSETS: readonly MascotAsset[] = [
     "src": "/mascotas/primaria/vistas/espalda.webp",
     "width": 346,
     "height": 346,
-    "bytes": 19588,
+    "bytes": 19266,
     "source": "primaria/vistas/espalda.png",
     "sourceBytes": 117686,
     "sourceSha256": "9f99740c6a84e068c851a106089665615d78b6a5d3aea3f65033bbb56a27540c"
@@ -625,7 +625,7 @@ export const MASCOT_ASSETS: readonly MascotAsset[] = [
     "src": "/mascotas/primaria/vistas/frente.webp",
     "width": 346,
     "height": 346,
-    "bytes": 18912,
+    "bytes": 18672,
     "source": "primaria/vistas/frente.png",
     "sourceBytes": 115312,
     "sourceSha256": "4294905870fd9b69e5a53d902982f30ff3c8d7f1b3a926a0b23ae0b5db0f83e5"
@@ -637,7 +637,7 @@ export const MASCOT_ASSETS: readonly MascotAsset[] = [
     "src": "/mascotas/primaria/vistas/perfil.webp",
     "width": 346,
     "height": 346,
-    "bytes": 16796,
+    "bytes": 16492,
     "source": "primaria/vistas/perfil.png",
     "sourceBytes": 103666,
     "sourceSha256": "91dc86aa035dbe784cd057892848ae08a55336a3f94aa009dcec92265b5f86ee"
@@ -649,7 +649,7 @@ export const MASCOT_ASSETS: readonly MascotAsset[] = [
     "src": "/mascotas/primaria/vistas/tres_cuartos.webp",
     "width": 346,
     "height": 346,
-    "bytes": 18426,
+    "bytes": 18282,
     "source": "primaria/vistas/tres_cuartos.png",
     "sourceBytes": 112136,
     "sourceSha256": "d41f4258a235cf9f1430ae2478d00ca24450a8cfc13e7a1c7cb214a34a285980"
@@ -661,7 +661,7 @@ export const MASCOT_ASSETS: readonly MascotAsset[] = [
     "src": "/mascotas/secundaria/acciones/afirmar.webp",
     "width": 346,
     "height": 346,
-    "bytes": 20864,
+    "bytes": 21356,
     "source": "secundaria/acciones/afirmar.png",
     "sourceBytes": 139293,
     "sourceSha256": "d03df4aca905bb5e7df6aa147416e554881cdc186b33008b30c367f389e8059e"
@@ -673,7 +673,7 @@ export const MASCOT_ASSETS: readonly MascotAsset[] = [
     "src": "/mascotas/secundaria/acciones/analizar_datos.webp",
     "width": 346,
     "height": 346,
-    "bytes": 23902,
+    "bytes": 24448,
     "source": "secundaria/acciones/analizar_datos.png",
     "sourceBytes": 165356,
     "sourceSha256": "83618b9721dee7be99d9fe7a697c06b5e13737cdab41ccdefe13bd4dc5b03586"
@@ -685,7 +685,7 @@ export const MASCOT_ASSETS: readonly MascotAsset[] = [
     "src": "/mascotas/secundaria/acciones/caminar.webp",
     "width": 346,
     "height": 346,
-    "bytes": 17986,
+    "bytes": 18508,
     "source": "secundaria/acciones/caminar.png",
     "sourceBytes": 117154,
     "sourceSha256": "87c8c430e907e35ac4e01b3280e0e1513203d3bde164c66c2849efe7dc0beb15"
@@ -697,7 +697,7 @@ export const MASCOT_ASSETS: readonly MascotAsset[] = [
     "src": "/mascotas/secundaria/acciones/celebrar.webp",
     "width": 346,
     "height": 346,
-    "bytes": 23526,
+    "bytes": 24314,
     "source": "secundaria/acciones/celebrar.png",
     "sourceBytes": 145214,
     "sourceSha256": "35763f0c95e3dd92d7220bca4c131cf337a4c2dcd6600662bcf93392e3d5af5f"
@@ -709,7 +709,7 @@ export const MASCOT_ASSETS: readonly MascotAsset[] = [
     "src": "/mascotas/secundaria/acciones/correr.webp",
     "width": 346,
     "height": 346,
-    "bytes": 22096,
+    "bytes": 22482,
     "source": "secundaria/acciones/correr.png",
     "sourceBytes": 143877,
     "sourceSha256": "90134d59dddac5613204c5faa35028380f2033833f45abfdf570846d906dcec2"
@@ -721,7 +721,7 @@ export const MASCOT_ASSETS: readonly MascotAsset[] = [
     "src": "/mascotas/secundaria/acciones/resolver_problema.webp",
     "width": 346,
     "height": 346,
-    "bytes": 24544,
+    "bytes": 25066,
     "source": "secundaria/acciones/resolver_problema.png",
     "sourceBytes": 163701,
     "sourceSha256": "6f5aa99ab9b4a536c63d2e5b4c11fa4109c3f1964e4018267edf75529e731230"
@@ -733,7 +733,7 @@ export const MASCOT_ASSETS: readonly MascotAsset[] = [
     "src": "/mascotas/secundaria/acciones/saltar.webp",
     "width": 346,
     "height": 346,
-    "bytes": 17584,
+    "bytes": 17972,
     "source": "secundaria/acciones/saltar.png",
     "sourceBytes": 110546,
     "sourceSha256": "de51a6aee5c5ab44f3e8f6ea28ecb825194d23ce1883702bb5accf32a823342e"
@@ -880,7 +880,7 @@ export const MASCOT_ASSETS: readonly MascotAsset[] = [
     "src": "/mascotas/secundaria/expresiones/alegre.webp",
     "width": 346,
     "height": 346,
-    "bytes": 22600,
+    "bytes": 23062,
     "source": "secundaria/expresiones/alegre.png",
     "sourceBytes": 147233,
     "sourceSha256": "ac3559a4c29b9b0670f2d1ae2ce60a1dc19733a880271f6543ba4c93cd702895"
@@ -892,7 +892,7 @@ export const MASCOT_ASSETS: readonly MascotAsset[] = [
     "src": "/mascotas/secundaria/expresiones/analitico.webp",
     "width": 346,
     "height": 346,
-    "bytes": 22328,
+    "bytes": 22750,
     "source": "secundaria/expresiones/analitico.png",
     "sourceBytes": 150274,
     "sourceSha256": "3fd1150d5d674367c23f2ed0225b33e46e45a915f2049035258d1072acac97ce"
@@ -904,7 +904,7 @@ export const MASCOT_ASSETS: readonly MascotAsset[] = [
     "src": "/mascotas/secundaria/expresiones/asombrado.webp",
     "width": 346,
     "height": 346,
-    "bytes": 21578,
+    "bytes": 22136,
     "source": "secundaria/expresiones/asombrado.png",
     "sourceBytes": 147002,
     "sourceSha256": "4a1559c88d2febb0fe95e5388289ab6797c04ab4f3b13423a1978f1798bb6951"
@@ -916,7 +916,7 @@ export const MASCOT_ASSETS: readonly MascotAsset[] = [
     "src": "/mascotas/secundaria/expresiones/cansado.webp",
     "width": 346,
     "height": 346,
-    "bytes": 20324,
+    "bytes": 20756,
     "source": "secundaria/expresiones/cansado.png",
     "sourceBytes": 143213,
     "sourceSha256": "e058a1cff71a649c7d620be258b53f18c9c43b579250e7411003c9f1023947a6"
@@ -928,7 +928,7 @@ export const MASCOT_ASSETS: readonly MascotAsset[] = [
     "src": "/mascotas/secundaria/expresiones/concentrado.webp",
     "width": 346,
     "height": 346,
-    "bytes": 22732,
+    "bytes": 23116,
     "source": "secundaria/expresiones/concentrado.png",
     "sourceBytes": 148234,
     "sourceSha256": "4a92a89cf06922330fe78192176d5a0d0884d920d3ca64eba17677dbb66d1d77"
@@ -940,7 +940,7 @@ export const MASCOT_ASSETS: readonly MascotAsset[] = [
     "src": "/mascotas/secundaria/expresiones/confiado.webp",
     "width": 346,
     "height": 346,
-    "bytes": 23070,
+    "bytes": 23606,
     "source": "secundaria/expresiones/confiado.png",
     "sourceBytes": 153240,
     "sourceSha256": "59d803444d07a8d7402c5e5f504cef72d45c9c8634163f10da9f8741929d581f"
@@ -952,7 +952,7 @@ export const MASCOT_ASSETS: readonly MascotAsset[] = [
     "src": "/mascotas/secundaria/expresiones/curioso.webp",
     "width": 346,
     "height": 346,
-    "bytes": 23906,
+    "bytes": 24380,
     "source": "secundaria/expresiones/curioso.png",
     "sourceBytes": 157553,
     "sourceSha256": "fa604cb7a64aff54ad5846329261baf86b4ae944d060bfcec2b3ff987f15d677"
@@ -964,7 +964,7 @@ export const MASCOT_ASSETS: readonly MascotAsset[] = [
     "src": "/mascotas/secundaria/expresiones/decidido.webp",
     "width": 346,
     "height": 346,
-    "bytes": 22610,
+    "bytes": 23198,
     "source": "secundaria/expresiones/decidido.png",
     "sourceBytes": 147150,
     "sourceSha256": "b553bcffabf249e6327c4359688c27f70e8f30ca20e6f51a072f8eb558c40a9c"
@@ -976,7 +976,7 @@ export const MASCOT_ASSETS: readonly MascotAsset[] = [
     "src": "/mascotas/secundaria/expresiones/dudoso.webp",
     "width": 346,
     "height": 346,
-    "bytes": 22752,
+    "bytes": 23236,
     "source": "secundaria/expresiones/dudoso.png",
     "sourceBytes": 145961,
     "sourceSha256": "7330beb587e11e3cad172e417e9b81cf2e455b3e0a8d22db888d9b01e71083bd"
@@ -988,7 +988,7 @@ export const MASCOT_ASSETS: readonly MascotAsset[] = [
     "src": "/mascotas/secundaria/expresiones/durmiendo.webp",
     "width": 346,
     "height": 346,
-    "bytes": 16798,
+    "bytes": 17156,
     "source": "secundaria/expresiones/durmiendo.png",
     "sourceBytes": 117948,
     "sourceSha256": "6e63d653c7a7aba31ec18aca5bd8e38045e71ab80dd06a1b5b69bb4191f23f7b"
@@ -1000,7 +1000,7 @@ export const MASCOT_ASSETS: readonly MascotAsset[] = [
     "src": "/mascotas/secundaria/expresiones/frustrado.webp",
     "width": 346,
     "height": 346,
-    "bytes": 23498,
+    "bytes": 23958,
     "source": "secundaria/expresiones/frustrado.png",
     "sourceBytes": 152820,
     "sourceSha256": "37363d9ca1da4d54808dc69a6be8c106625a6582183cd103b79ae51176ba8c24"
@@ -1012,7 +1012,7 @@ export const MASCOT_ASSETS: readonly MascotAsset[] = [
     "src": "/mascotas/secundaria/expresiones/guinando.webp",
     "width": 346,
     "height": 346,
-    "bytes": 21702,
+    "bytes": 22288,
     "source": "secundaria/expresiones/guinando.png",
     "sourceBytes": 151907,
     "sourceSha256": "e69f98a22f4c6fb39c5cdb094f13ed8ee4bd31c728cd2edcba12ee629f56ae66"
@@ -1024,7 +1024,7 @@ export const MASCOT_ASSETS: readonly MascotAsset[] = [
     "src": "/mascotas/secundaria/expresiones/motivado.webp",
     "width": 346,
     "height": 346,
-    "bytes": 22162,
+    "bytes": 22738,
     "source": "secundaria/expresiones/motivado.png",
     "sourceBytes": 149836,
     "sourceSha256": "5eb08a708499753a711852cb3a978f54379872b7983f5e649072f73b3296aebd"
@@ -1036,7 +1036,7 @@ export const MASCOT_ASSETS: readonly MascotAsset[] = [
     "src": "/mascotas/secundaria/expresiones/pensando.webp",
     "width": 346,
     "height": 346,
-    "bytes": 23016,
+    "bytes": 23524,
     "source": "secundaria/expresiones/pensando.png",
     "sourceBytes": 155396,
     "sourceSha256": "278e676dce9901e8431a5aa0a2f134780d3e36e9e8dede345c269ba4cfeaff30"
@@ -1048,7 +1048,7 @@ export const MASCOT_ASSETS: readonly MascotAsset[] = [
     "src": "/mascotas/secundaria/expresiones/preocupado.webp",
     "width": 346,
     "height": 346,
-    "bytes": 23542,
+    "bytes": 23880,
     "source": "secundaria/expresiones/preocupado.png",
     "sourceBytes": 151964,
     "sourceSha256": "29a6d168c8a98737a749e6663675cc3a9940c34ce866704c683f2f7393f513ee"
@@ -1060,7 +1060,7 @@ export const MASCOT_ASSETS: readonly MascotAsset[] = [
     "src": "/mascotas/secundaria/expresiones/riendo.webp",
     "width": 346,
     "height": 346,
-    "bytes": 20442,
+    "bytes": 20980,
     "source": "secundaria/expresiones/riendo.png",
     "sourceBytes": 144700,
     "sourceSha256": "3e926db720d6a25940bac958e241edc3a424a2de4721bce042b37fe5f061df73"
@@ -1072,7 +1072,7 @@ export const MASCOT_ASSETS: readonly MascotAsset[] = [
     "src": "/mascotas/secundaria/expresiones/serio.webp",
     "width": 346,
     "height": 346,
-    "bytes": 20558,
+    "bytes": 20762,
     "source": "secundaria/expresiones/serio.png",
     "sourceBytes": 144011,
     "sourceSha256": "23699e65ddccd764b5df161cdda226eb0240bf530f6fcc1343a969d4291065aa"
@@ -1084,7 +1084,7 @@ export const MASCOT_ASSETS: readonly MascotAsset[] = [
     "src": "/mascotas/secundaria/expresiones/sorprendido.webp",
     "width": 346,
     "height": 346,
-    "bytes": 23918,
+    "bytes": 24210,
     "source": "secundaria/expresiones/sorprendido.png",
     "sourceBytes": 151486,
     "sourceSha256": "42f4292b53640bec14c02d50018c6b2c954796bfd3b702474955315aa07e9156"
@@ -1096,7 +1096,7 @@ export const MASCOT_ASSETS: readonly MascotAsset[] = [
     "src": "/mascotas/secundaria/poses/construyendo.webp",
     "width": 346,
     "height": 346,
-    "bytes": 23320,
+    "bytes": 23794,
     "source": "secundaria/poses/construyendo.png",
     "sourceBytes": 160671,
     "sourceSha256": "98de79d13233bf406423dfdcee80a95e7d0d6cd3aa99b28e5ac32a8c028f1deb"
@@ -1108,7 +1108,7 @@ export const MASCOT_ASSETS: readonly MascotAsset[] = [
     "src": "/mascotas/secundaria/poses/disenando.webp",
     "width": 346,
     "height": 346,
-    "bytes": 20574,
+    "bytes": 20766,
     "source": "secundaria/poses/disenando.png",
     "sourceBytes": 154694,
     "sourceSha256": "25a466b2792bdacfc3cacbc225e783a35bf5baa09c4c9c0f9ee934789cf2d240"
@@ -1120,7 +1120,7 @@ export const MASCOT_ASSETS: readonly MascotAsset[] = [
     "src": "/mascotas/secundaria/poses/explicando.webp",
     "width": 346,
     "height": 346,
-    "bytes": 22454,
+    "bytes": 22966,
     "source": "secundaria/poses/explicando.png",
     "sourceBytes": 143181,
     "sourceSha256": "13bcc3cfe198b2abe06df7fa8230fe65f0d9c125074b525ad0746b53ffd855ad"
@@ -1132,7 +1132,7 @@ export const MASCOT_ASSETS: readonly MascotAsset[] = [
     "src": "/mascotas/secundaria/poses/presentando.webp",
     "width": 346,
     "height": 346,
-    "bytes": 19508,
+    "bytes": 19742,
     "source": "secundaria/poses/presentando.png",
     "sourceBytes": 138201,
     "sourceSha256": "feaf5bed4b5d5fde6f8c164d6a2274dd1d46e029d93ba3af2bcca9e12f9712d9"
@@ -1144,7 +1144,7 @@ export const MASCOT_ASSETS: readonly MascotAsset[] = [
     "src": "/mascotas/secundaria/poses/programando.webp",
     "width": 346,
     "height": 346,
-    "bytes": 21156,
+    "bytes": 21608,
     "source": "secundaria/poses/programando.png",
     "sourceBytes": 149600,
     "sourceSha256": "118d1f3bc4f49af6e8ce9eadbce25eb44578676778adfecdf6d2aa3a7da097ac"
@@ -1156,7 +1156,7 @@ export const MASCOT_ASSETS: readonly MascotAsset[] = [
     "src": "/mascotas/secundaria/poses/saludando.webp",
     "width": 346,
     "height": 346,
-    "bytes": 17766,
+    "bytes": 18262,
     "source": "secundaria/poses/saludando.png",
     "sourceBytes": 121989,
     "sourceSha256": "c4a4b34a7a2480bc12faa542410546593ab17f2c17793e24799f89915176fee6"
@@ -1168,7 +1168,7 @@ export const MASCOT_ASSETS: readonly MascotAsset[] = [
     "src": "/mascotas/secundaria/robotica/competir.webp",
     "width": 346,
     "height": 346,
-    "bytes": 23228,
+    "bytes": 23696,
     "source": "secundaria/robotica/competir.png",
     "sourceBytes": 168186,
     "sourceSha256": "9581e68afdd6011c7f097ae1c96ab554e6d17d9feccbc0ec53d9969f06335331"
@@ -1180,7 +1180,7 @@ export const MASCOT_ASSETS: readonly MascotAsset[] = [
     "src": "/mascotas/secundaria/robotica/integrar_electronica.webp",
     "width": 346,
     "height": 346,
-    "bytes": 22920,
+    "bytes": 23428,
     "source": "secundaria/robotica/integrar_electronica.png",
     "sourceBytes": 155798,
     "sourceSha256": "61ae255b100e52d7855aad76ddc399ad6d80f8004a86a8a5f60d71f2a0535c3e"
@@ -1192,7 +1192,7 @@ export const MASCOT_ASSETS: readonly MascotAsset[] = [
     "src": "/mascotas/secundaria/robotica/probar_depurar.webp",
     "width": 346,
     "height": 346,
-    "bytes": 23674,
+    "bytes": 24214,
     "source": "secundaria/robotica/probar_depurar.png",
     "sourceBytes": 160554,
     "sourceSha256": "debde94f159a0b05f5d910fabcc0454b0bcafc2c0e10d5b9e7ec5ba66c551693"
@@ -1204,7 +1204,7 @@ export const MASCOT_ASSETS: readonly MascotAsset[] = [
     "src": "/mascotas/secundaria/robotica/simular.webp",
     "width": 346,
     "height": 346,
-    "bytes": 21354,
+    "bytes": 21540,
     "source": "secundaria/robotica/simular.png",
     "sourceBytes": 152644,
     "sourceSha256": "276cb55edf432f8f5816555b2ec5852f3095a8d98336101fb7373c9c5e7df384"
@@ -1216,7 +1216,7 @@ export const MASCOT_ASSETS: readonly MascotAsset[] = [
     "src": "/mascotas/secundaria/vistas/espalda.webp",
     "width": 346,
     "height": 346,
-    "bytes": 15948,
+    "bytes": 15584,
     "source": "secundaria/vistas/espalda.png",
     "sourceBytes": 92945,
     "sourceSha256": "679197316417c38e254b7ad7034dfd3531819e174899b39da6bf7ac19fe78f79"
@@ -1228,7 +1228,7 @@ export const MASCOT_ASSETS: readonly MascotAsset[] = [
     "src": "/mascotas/secundaria/vistas/frente.webp",
     "width": 346,
     "height": 346,
-    "bytes": 16236,
+    "bytes": 15820,
     "source": "secundaria/vistas/frente.png",
     "sourceBytes": 93202,
     "sourceSha256": "b05dc150cefb1c2c452b6d98af2522ef2b5f0b52b6a55e4921af5b736d860703"
@@ -1240,7 +1240,7 @@ export const MASCOT_ASSETS: readonly MascotAsset[] = [
     "src": "/mascotas/secundaria/vistas/perfil.webp",
     "width": 346,
     "height": 346,
-    "bytes": 13162,
+    "bytes": 12784,
     "source": "secundaria/vistas/perfil.png",
     "sourceBytes": 75865,
     "sourceSha256": "e66a7c8f26e88326061359c77c92ddf3b0de9852c4cdf56b97020af5f02f8c0c"
@@ -1252,7 +1252,7 @@ export const MASCOT_ASSETS: readonly MascotAsset[] = [
     "src": "/mascotas/secundaria/vistas/tres_cuartos.webp",
     "width": 346,
     "height": 346,
-    "bytes": 17000,
+    "bytes": 16666,
     "source": "secundaria/vistas/tres_cuartos.png",
     "sourceBytes": 97315,
     "sourceSha256": "de8042fa865bef7cb03fa3245688ca715e2601bea505cffe9d72dc7247e01817"

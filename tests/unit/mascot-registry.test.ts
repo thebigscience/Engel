@@ -2,6 +2,7 @@ import { existsSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { MASCOT_ASSET_NOTES, MASCOT_ASSETS } from "@/lib/mascot/assets.generated";
+import { MAX_MASCOT_PX } from "@/features/mascot/LearningMascot";
 import { MASCOT_STATES, STATE_ALT, mascotAsset, mascotFor, mascotForContext, registryRefs } from "@/lib/mascot/registry";
 
 const pub = (src: string) => join(process.cwd(), "public", src);
@@ -54,6 +55,10 @@ describe("registro de Engel y Axel", () => {
 
   it("las imágenes fijas no se agrandaron por encima de la resolución del kit (384 px)", () => {
     for (const a of MASCOT_ASSETS.filter((x) => x.kind !== "animacion")) expect(a.width, a.src).toBeLessThanOrEqual(384);
+  });
+
+  it("ninguna imagen fija se muestra más grande de lo que su resolución permite a 2x", () => {
+    for (const a of MASCOT_ASSETS.filter((x) => x.kind !== "animacion")) expect(a.width, a.src).toBeGreaterThanOrEqual(2 * MAX_MASCOT_PX);
   });
 
   it("los duplicados exactos del kit se publican una sola vez y resuelven al original", () => {

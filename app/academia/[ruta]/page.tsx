@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { lessonLengthLabel } from "@/lib/meta/catalog-stats";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { RevealOnChange } from "@/components/academy/RevealOnChange";
@@ -79,7 +80,7 @@ export default async function RoutePage({ params, searchParams }: Props) {
       <header className="route-header">
         <div>
           <p className="eyebrow">
-            <span className="route-dot" aria-hidden="true" /> {route.audience} · {route.lessonLength}
+            <span className="route-dot" aria-hidden="true" /> {route.audience} · {lessonLengthLabel(route.id)}
           </p>
           <h1 className="page-title">{route.name}</h1>
           <p className="lead">{route.summary}</p>

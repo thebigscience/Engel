@@ -57,7 +57,7 @@ export const DISCIPLINE_LAYOUTS: Record<Discipline, readonly LayoutPart[]> = {
     { id: "ecuacion", title: "Ecuación y cálculo", suffixes: ["formula", "worked"] },
     { id: "experimento", title: "Experimento", suffixes: ["predict", "sim"] },
     { id: "problemas", title: "Problemas", suffixes: ["check", "challenge"] },
-    { id: "medicion", title: "Medición real", suffixes: ["physical", "mistakes", "safety", "code"] },
+    { id: "medicion", title: "Medición y errores", suffixes: ["physical", "mistakes", "safety", "code"] },
     links,
   ],
   electronica: [
@@ -66,7 +66,7 @@ export const DISCIPLINE_LAYOUTS: Record<Discipline, readonly LayoutPart[]> = {
     { id: "calculo", title: "Cálculo", suffixes: ["formula", "worked"] },
     { id: "medicion", title: "Medición", suffixes: ["predict", "sim"] },
     { id: "diagnostico", title: "Diagnóstico", suffixes: ["mistakes", "check"] },
-    { id: "circuito", title: "En el circuito real", suffixes: ["safety", "physical", "code", "challenge"] },
+    { id: "circuito", title: "Del simulador al circuito", suffixes: ["safety", "physical", "code", "challenge"] },
     links,
   ],
   mecanica: [

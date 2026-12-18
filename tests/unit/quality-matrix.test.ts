@@ -7,7 +7,7 @@ import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { CONCEPT_STEPS, CURRICULUM_LESSONS, CURRICULUM_SPECS } from "@/content/curriculum";
-import { HUMAN_REVIEWS } from "@/content/curriculum/reviews";
+import { HUMAN_REVIEWS, LESSON_REVIEWS } from "@/content/curriculum/reviews";
 import { LESSONS } from "@/content/lessons";
 import { conceptCoverage } from "@/lib/curriculum/coverage";
 import { QUALITY_STATES, qualityReport } from "@/lib/curriculum/quality";
@@ -44,6 +44,7 @@ describe("matriz de calidad curricular", () => {
     }
     // Sin revisiones humanas registradas, la validación humana es 0 % aunque la estructura esté completa.
     expect(HUMAN_REVIEWS).toHaveLength(0);
+    expect(LESSON_REVIEWS).toHaveLength(0);
     expect(m.humana.numerator).toBe(0);
     expect(m.estructural.numerator).toBe(399);
     expect(m.cientifica.numerator).toBeLessThan(399);

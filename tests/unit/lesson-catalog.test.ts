@@ -1,10 +1,17 @@
-import { existsSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { catalogSql, catalogFor, LESSON_CATALOG } from "@/lib/access/catalog";
 import { OUTLINES } from "@/content/lessons/outlines";
 import { ROUTES } from "@/content/routes";
 
-const FILE = "supabase/migrations/20261206000200_lesson_catalog.sql";
+/**
+ * Las migraciones aplicadas no se editan: cuando cambia el catálogo se agrega otra
+ * «<fecha>_lesson_catalog.sql» (borra y vuelve a llenar la tabla) y esta prueba revisa la más reciente.
+ */
+const FILE = `supabase/migrations/${readdirSync("supabase/migrations")
+  .filter((f) => f.endsWith("_lesson_catalog.sql"))
+  .sort()
+  .at(-1)}`;
 
 describe("catálogo de acceso por ruta", () => {
   it("la migración coincide con el contenido (regenera con UPDATE_CATALOG=1)", () => {

@@ -32,7 +32,10 @@ function engineeringNav(route: RouteId): NavLink[] {
 }
 
 const COACH_NAV: NavLink[] = [
-  { href: "/coach", label: "Equipos y evidencias", icon: "coach" },
+  { href: "/coach", label: "Avance por equipo", icon: "coach" },
+  { href: "/coach/analitica", label: "Analítica", icon: "progress" },
+  { href: "/coach/evidencias", label: "Evidencias", icon: "clipboard" },
+  { href: "/coach/revision", label: "Revisión de contenido", icon: "check" },
   { href: "/coach/estudiantes", label: "Mis estudiantes", icon: "table" },
   { href: "/coach/equipos", label: "Equipos", icon: "grid" },
 ];
@@ -60,7 +63,7 @@ const DESKTOP_QUERY = "(min-width: 1024px)";
 export function AppShell({ children }: { children: ReactNode }) {
   const pathname = usePathname();
   // El inicio dibuja su propio shell; el acceso y la elección de ruta no tienen navegación.
-  if (pathname === "/" || pathname === "/ingresar" || pathname.startsWith("/ingresar/") || pathname === "/elegir-ruta") return <>{children}</>;
+  if (pathname === "/" || pathname === "/ingresar" || pathname.startsWith("/ingresar/") || pathname === "/elegir-ruta" || pathname === "/conoce") return <>{children}</>;
   return <RoutedShell pathname={pathname}>{children}</RoutedShell>;
 }
 

@@ -1,0 +1,429 @@
+/*
+ * Página pública. Sobria e institucional, con un solo gesto propio: la línea negra de pista que
+ * une a Engel y Axel en la portada. Los colores de ruta son marcas (barras), nunca texto.
+ */
+.page {
+  min-height: 100dvh;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-eng-sans, var(--font-sans));
+}
+
+.top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: var(--space-4) clamp(var(--space-4), 4vw, var(--space-6));
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--text);
+  font-weight: 650;
+  text-decoration: none;
+}
+
+.topNav {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.topNav a {
+  color: var(--text-2);
+  text-decoration: none;
+}
+
+.topNav a:hover {
+  color: var(--text);
+  text-decoration: underline;
+}
+
+.topNav .topCta {
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--radius-md);
+  background: var(--action);
+  color: var(--on-action);
+  font-weight: 600;
+}
+
+.topNav .topCta:hover {
+  background: var(--action-hover);
+  color: var(--on-action);
+  text-decoration: none;
+}
+
+@media (max-width: 640px) {
+  .topNav a:not(.topCta) {
+    display: none;
+  }
+}
+
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(var(--space-5), 5vw, var(--space-8));
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: clamp(var(--space-6), 8vh, var(--space-8)) clamp(var(--space-4), 4vw, var(--space-6));
+}
+
+@media (max-width: 860px) {
+  .hero {
+    grid-template-columns: 1fr;
+  }
+}
+
+.heroText {
+  display: grid;
+  gap: var(--space-4);
+  max-width: 60ch;
+}
+
+.title {
+  margin: 0;
+  color: var(--heading, var(--text));
+  font-size: clamp(2rem, 1.3rem + 3vw, 3.25rem);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.lead {
+  margin: 0;
+  color: var(--text-2);
+  font-size: 1.125rem;
+  line-height: 1.6;
+}
+
+.facts {
+  margin: 0;
+  color: var(--text);
+  font-size: 1rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin-top: var(--space-2);
+}
+
+.primary,
+.secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0 var(--space-5);
+  border-radius: var(--radius-md);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.primary {
+  justify-self: start;
+  background: var(--action);
+  color: var(--on-action);
+}
+
+.primary:hover {
+  background: var(--action-hover);
+}
+
+.secondary {
+  border: 1px solid var(--border-strong);
+  color: var(--text);
+}
+
+.secondary:hover {
+  border-color: var(--action);
+}
+
+.duo {
+  display: grid;
+  gap: var(--space-3);
+  margin: 0;
+}
+
+.duoArt {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: var(--space-2);
+  padding: var(--space-5) var(--space-4) var(--space-6);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  /* Una baldosa de la pista: piso blanco y cinta negra, en los dos temas. */
+  background: #f2f2ee;
+  overflow: hidden;
+}
+
+/* A 2x los recursos de 346 px se ven nítidos hasta unos 173 px de ancho en pantalla. */
+.engel,
+.axel {
+  position: relative;
+  z-index: 1;
+  width: min(42%, 172px);
+  height: auto;
+}
+
+.track {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: var(--space-5);
+  width: 100%;
+  height: 32px;
+}
+
+.track path {
+  fill: none;
+  stroke: #16181d;
+  stroke-width: 9;
+  stroke-linecap: round;
+}
+
+.caption {
+  color: var(--text-2);
+  font-size: 0.9375rem;
+  text-align: center;
+}
+
+.section {
+  display: grid;
+  gap: var(--space-5);
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: var(--space-7) clamp(var(--space-4), 4vw, var(--space-6));
+  border-top: 1px solid var(--border);
+}
+
+.h2 {
+  margin: 0;
+  color: var(--heading, var(--text));
+  font-size: clamp(1.5rem, 1.2rem + 1.2vw, 2rem);
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+}
+
+.h3 {
+  margin: 0;
+  font-size: 1.125rem;
+  line-height: 1.3;
+}
+
+.sectionLead {
+  max-width: 68ch;
+  margin: 0;
+  color: var(--text-2);
+  line-height: 1.6;
+}
+
+.routes {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-4);
+}
+
+@media (max-width: 960px) {
+  .routes {
+    grid-template-columns: 1fr;
+  }
+}
+
+.route {
+  display: grid;
+  align-content: start;
+  gap: var(--space-3);
+  padding: var(--space-5);
+  border: 1px solid var(--border);
+  border-top: 6px solid var(--route-mark);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+}
+
+.route[data-route="kids"],
+.method[data-route="kids"] {
+  --route-mark: var(--kids);
+}
+
+.route[data-route="line"],
+.method[data-route="line"] {
+  --route-mark: var(--line);
+}
+
+.route[data-route="maze"] {
+  --route-mark: var(--maze);
+}
+
+.routeHead {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.routeName {
+  margin: 0;
+  font-size: 1.375rem;
+  line-height: 1.2;
+}
+
+.audience {
+  margin: var(--space-1) 0 0;
+  color: var(--text-2);
+}
+
+.routeMascot {
+  flex: none;
+  width: 72px;
+  height: 72px;
+}
+
+.tagline {
+  margin: 0;
+  line-height: 1.5;
+}
+
+.routeFacts {
+  display: grid;
+  grid-template-columns: repeat(3, auto);
+  justify-content: start;
+  gap: var(--space-5);
+  margin: 0;
+}
+
+.routeFacts dt {
+  color: var(--text-2);
+  font-size: 0.8125rem;
+}
+
+.routeFacts dd {
+  margin: 0;
+  font-family: var(--font-eng-mono, var(--font-mono));
+  font-size: 1.0625rem;
+  font-weight: 600;
+}
+
+.unitsLabel {
+  margin: var(--space-2) 0 0;
+  color: var(--text-2);
+  font-size: 0.8125rem;
+}
+
+.units {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.units li {
+  padding: 2px var(--space-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  font-size: 0.875rem;
+}
+
+.note {
+  margin: 0;
+  color: var(--text-2);
+  font-size: 0.9375rem;
+}
+
+.methods,
+.roles {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-6);
+}
+
+@media (max-width: 760px) {
+  .methods,
+  .roles {
+    grid-template-columns: 1fr;
+  }
+}
+
+.method {
+  display: grid;
+  align-content: start;
+  gap: var(--space-3);
+  padding-left: var(--space-4);
+  border-left: 4px solid var(--route-mark);
+}
+
+.methodLead {
+  margin: 0;
+  color: var(--text-2);
+}
+
+.steps {
+  display: grid;
+  list-style: decimal;
+  gap: var(--space-2);
+  margin: 0;
+  padding-left: 1.4em;
+  line-height: 1.5;
+}
+
+.list {
+  display: grid;
+  list-style: disc;
+  gap: var(--space-2);
+  max-width: 68ch;
+  margin: var(--space-2) 0 0;
+  padding-left: 1.2em;
+  line-height: 1.55;
+}
+
+.labs {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: var(--space-5);
+}
+
+.labList {
+  list-style: disc;
+  margin: var(--space-2) 0 0;
+  padding-left: 1.2em;
+  line-height: 1.7;
+}
+
+.closing {
+  composes: section;
+  justify-items: start;
+}
+
+.foot {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: var(--space-5) clamp(var(--space-4), 4vw, var(--space-6)) var(--space-7);
+  border-top: 1px solid var(--border);
+  color: var(--text-2);
+  font-size: 0.875rem;
+}
+
+.foot p {
+  margin: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .primary,
+  .secondary,
+  .topCta {
+    transition: background-color 120ms ease, border-color 120ms ease;
+  }
+}

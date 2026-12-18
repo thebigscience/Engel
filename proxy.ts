@@ -59,6 +59,8 @@ export async function proxy(request: NextRequest) {
   const decision = decide(path, viewer);
   if (!decision.allow) {
     if (isApi) return deny(decision.redirect === "login" ? 401 : 403);
+    // Sin sesión, la portada es la página pública que explica la plataforma.
+    if (decision.redirect === "login" && path === "/") return redirect("/conoce");
     if (decision.redirect === "login") return redirect(`/ingresar?siguiente=${encodeURIComponent(path + request.nextUrl.search)}`);
     if (decision.redirect === "suspended") return redirect("/ingresar?estado=suspendida");
     if (viewer && viewer.role !== "student") return redirect("/coach");

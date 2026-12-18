@@ -1,7 +1,7 @@
 "use client";
 /**
  * Equipos del coach (32.9): varios por categoría, asignación masiva y contenido adicional por
- * equipo. El progreso y las evidencias del equipo están en «Equipos y evidencias» (/coach).
+ * equipo. El progreso y las evidencias del equipo están en «Avance por equipo» (/coach), «Evidencias» y «Analítica».
  */
 import { useCallback, useEffect, useState, type FormEvent } from "react";
 import { ROUTE_IDS, type RouteId } from "@/content/routes";

@@ -186,7 +186,7 @@ export const KIDS_EXPERIENCE_OF: Readonly<Record<string, KidsExperienceSpec>> = 
     },
   },
   "1.3-014": classify("Los colores de los cables se aprenden acomodando cada cable en su uso.", {
-    prompt: "En tu kit usamos esta regla de colores. ¿Para qué es cada cable?",
+    prompt: "En los circuitos de la plataforma usamos esta regla de colores. ¿Para qué es cada cable?",
     bins: [
       ["pos", "Positivo (+)"],
       ["neg", "Negativo (−, GND)"],

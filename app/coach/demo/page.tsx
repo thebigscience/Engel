@@ -19,7 +19,7 @@ export default function CoachDemoPage() {
       />
       <DemoNotice>
         <strong>Datos sintéticos de demostración.</strong> Los equipos y alumnos (K-01, L-02…) son seudónimos inventados. No reflejan
-        el progreso de nadie. Tus equipos reales están en <Link href="/coach">Equipos y evidencias</Link>.
+        el progreso de nadie. Tus equipos reales están en <Link href="/coach">Avance por equipo</Link>.
       </DemoNotice>
       <CoachBoard />
     </div>
