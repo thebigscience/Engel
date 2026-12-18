@@ -73,6 +73,11 @@ export const kidsSensores: LessonDefinition = {
       title: "Mide y decide",
       blocks: [
         {
+          kind: "text",
+          id: "t-umbral",
+          body: ["Tu robot necesita un número frontera para decidir. Ese número se llama [[umbral|umbral]]. Si el sensor lee más que el umbral, es línea. Si lee menos, es piso."],
+        },
+        {
           kind: "interactive",
           id: "i-umbral",
           interactive: "kids-line-sensor",
@@ -82,11 +87,6 @@ export const kidsSensores: LessonDefinition = {
           modelNote: SENSOR_NOTE,
           competencies: ["kids-sensor-luz"],
           hints: ["Anota cuánto lee el sensor en cada color.", "El umbral tiene que quedar entre la mancha gris y la cinta negra.", "Prueba con 65: está a la mitad entre 45 y 85."],
-        },
-        {
-          kind: "text",
-          id: "t-umbral",
-          body: ["El número frontera se llama [[umbral|umbral]]. Más oscuro que el umbral: línea. Más claro: piso."],
         },
       ],
     },
@@ -98,20 +98,20 @@ export const kidsSensores: LessonDefinition = {
         {
           kind: "text",
           id: "t-distancia",
-          body: ["Otro sensor mira hacia adelante y avisa si hay una pared. Con él, tu robot puede decidir solo qué hacer."],
+          body: ["Otro sensor mira hacia adelante y avisa si hay una pared. Si no hay pared enfrente, hay camino. Con él, tu robot puede decidir solo qué hacer."],
         },
         {
           kind: "interactive",
           id: "i-camino",
           interactive: "kids-blocks",
           config: { level: "k5-sensor" },
-          instructions: "Usa «Si hay camino» dentro de «Repetir hasta la meta» para que tu robot encuentre la salida.",
+          instructions: "Pon «¿Hay camino?» dentro de «Hasta la meta» para que tu robot encuentre la bandera.",
           goal: "Tu robot llega a la bandera.",
           modelNote: BLOCKS_NOTE,
           competencies: ["kids-obstaculo"],
           hints: [
-            "Empieza con «Repetir hasta la meta».",
-            "Adentro pon «Si hay camino»: si sí, avanza; si no, gira a la derecha.",
+            "Empieza con «Hasta la meta».",
+            "Adentro pon «¿Hay camino?»: si sí, avanza; si no, gira a la derecha.",
           ],
         },
       ],

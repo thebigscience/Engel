@@ -121,7 +121,7 @@ Los recursos se integran en el contexto de cada lección; los que existen como e
 | --- | --- | --- |
 | Conceptos | 98 | 301 |
 | Con simulador o interactivo | 98 % | 97 % |
-| Caracteres promedio de la explicación conceptual | 110 | 156 |
+| Caracteres promedio de la explicación conceptual | 133 | 156 |
 | Con fórmula explícita | 0 % | 40 % |
 | Con ejemplo resuelto | 0 % | 100 % |
 | Controles promedio por simulador de modelo | 1.9 | 2.2 |

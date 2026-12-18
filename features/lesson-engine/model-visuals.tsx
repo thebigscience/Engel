@@ -851,38 +851,46 @@ function SorterScene({ d }: { d: DrawData | undefined }) {
   );
 }
 
+/**
+ * Punto donde el segmento p→q sale del rectángulo que contiene a p (parámetro t de 0 a 1).
+ * Sirve para que una flecha o su etiqueta no queden debajo de las cajas.
+ */
+function exitT(r: { x: number; y: number; w: number; h: number }, p: { x: number; y: number }, q: { x: number; y: number }): number {
+  const dx = q.x - p.x;
+  const dy = q.y - p.y;
+  const tx = dx > 0 ? (r.x + r.w - p.x) / dx : dx < 0 ? (r.x - p.x) / dx : Infinity;
+  const ty = dy > 0 ? (r.y + r.h - p.y) / dy : dy < 0 ? (r.y - p.y) / dy : Infinity;
+  return Math.max(0, Math.min(1, tx, ty));
+}
+
 function DiagramScene({ d, onParam }: { d: DrawData | undefined; onParam?: (id: string, v: number) => void }) {
   const parts = typeof d?.parts === "string" ? d.parts.split("|").map((p) => p.split("§")) : [];
   const links = typeof d?.links === "string" && d.links ? d.links.split("|").map((p) => p.split("§")) : [];
   const sel = n(d, "sel", -1);
-  const center = (id: string) => {
+  const box = (id: string) => {
     const p = parts.find((q) => q[0] === id);
-    return p
-      ? {
-          x: Number(p[2]) + Number(p[4]) / 2,
-          y: Number(p[3]) + Number(p[5]) / 2,
-        }
-      : null;
+    return p ? { x: Number(p[2]), y: Number(p[3]), w: Number(p[4]), h: Number(p[5]) } : null;
   };
+  // Cada enlace va de borde a borde (no de centro a centro) con punta de flecha, y su etiqueta
+  // se dibuja encima de las cajas, con un halo del color del fondo para que se lea completa.
+  const segs = links.flatMap(([a, b2, label]) => {
+    const ra = box(a!);
+    const rb = box(b2!);
+    if (!ra || !rb) return [];
+    const p = { x: ra.x + ra.w / 2, y: ra.y + ra.h / 2 };
+    const q = { x: rb.x + rb.w / 2, y: rb.y + rb.h / 2 };
+    const t0 = exitT(ra, p, q);
+    const t1 = 1 - exitT(rb, q, p);
+    const at = (t: number) => ({ x: p.x + (q.x - p.x) * t, y: p.y + (q.y - p.y) * t });
+    return [{ from: at(t0), to: at(t1), mid: at((t0 + t1) / 2), label }];
+  });
   return (
     <svg viewBox="0 0 360 220" className={s.scene} role="group" aria-label="Diagrama: toca una parte para ver qué hace">
       <Defs />
-      {links.map(([a, b, label], i) => {
-        const p = center(a!);
-        const q = center(b!);
-        if (!p || !q) return null;
-        return (
-          <g key={i}>
-            <line x1={p.x} y1={p.y} x2={q.x} y2={q.y} className={s.wire} />
-            {label ? (
-              <text x={(p.x + q.x) / 2} y={(p.y + q.y) / 2 - 4} textAnchor="middle" className={s.label}>
-                {label}
-              </text>
-            ) : null}
-          </g>
-        );
-      })}
-      {parts.map(([id, label, x, y, w, h], i) => (
+      {segs.map(({ from, to }, i) => (
+        <line key={i} x1={from.x} y1={from.y} x2={to.x} y2={to.y} className={s.wire} markerEnd="url(#ml-arrow)" />
+      ))}
+      {parts.map(([id, label, x, y, w, h, shape], i) => (
         <g
           key={id}
           role="button"
@@ -898,12 +906,26 @@ function DiagramScene({ d, onParam }: { d: DrawData | undefined; onParam?: (id: 
             }
           }}
         >
-          <rect x={Number(x)} y={Number(y)} width={Number(w)} height={Number(h)} rx={6} className={sel === i ? s.partSel : s.partBox} />
+          {shape === "diamond" ? (
+            <polygon
+              points={`${Number(x) + Number(w) / 2},${Number(y)} ${Number(x) + Number(w)},${Number(y) + Number(h) / 2} ${Number(x) + Number(w) / 2},${Number(y) + Number(h)} ${Number(x)},${Number(y) + Number(h) / 2}`}
+              className={sel === i ? s.partSel : s.partBox}
+            />
+          ) : (
+            <rect x={Number(x)} y={Number(y)} width={Number(w)} height={Number(h)} rx={shape === "oval" ? Number(h) / 2 : 6} className={sel === i ? s.partSel : s.partBox} />
+          )}
           <text x={Number(x) + Number(w) / 2} y={Number(y) + Number(h) / 2 + 4} textAnchor="middle" className={s.partLabel}>
             {label}
           </text>
         </g>
       ))}
+      {segs.map(({ mid, label }, i) =>
+        label ? (
+          <text key={i} x={mid.x} y={mid.y - 4} textAnchor="middle" className={`${s.label} ${s.linkLabel}`}>
+            {label}
+          </text>
+        ) : null,
+      )}
     </svg>
   );
 }
@@ -1107,9 +1129,21 @@ function Bumper({ d }: { d: DrawData | undefined }) {
 }
 
 /** Escena + gráfica del modelo. Devuelve null si el modelo no tiene representación propia. */
-export function ModelVisual({ model, params, result, onParam }: { model: Model; params: Params; result: ModelResult; onParam?: (id: string, v: number) => void }) {
+export function ModelVisual({
+  model,
+  params,
+  result,
+  onParam,
+  kids = false,
+}: {
+  model: Model;
+  params: Params;
+  result: ModelResult;
+  onParam?: (id: string, v: number) => void;
+  kids?: boolean;
+}) {
   const d = result.draw;
-  const series = result.series ?? [];
+  const series = (result.series ?? []).map((sp) => (kids && sp.kids ? { ...sp, ...sp.kids } : sp));
   let scene: React.ReactNode = null;
   switch (model.visual) {
     case "wheel":

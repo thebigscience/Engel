@@ -33,7 +33,7 @@ export const kidsArduinoSemaforo: LessonDefinition = {
         {
           kind: "mission",
           id: "m-semaforo",
-          question: "En la maqueta de tu robot hay un cruce. ¿Programas un semáforo para cuidarlo?",
+          question: "En la maqueta de tu robot hay un cruce de calles. ¿Programas un semáforo para que todos crucen seguros?",
           illustration: "traffic-light",
           companionLine: "Un Arduino será el cerebro del semáforo. ¡Tú le das las órdenes!",
         },
@@ -75,10 +75,10 @@ export const kidsArduinoSemaforo: LessonDefinition = {
           id: "mt-pines",
           prompt: "Une cada pieza con lo que hace su pin.",
           pairs: [
-            { id: "led", left: "LED", right: "Salida: el Arduino lo enciende", illustration: "card-led" },
-            { id: "motor", left: "Motor", right: "Salida: el Arduino lo hace girar", illustration: "card-motor" },
-            { id: "boton", left: "Botón", right: "Entrada: el Arduino lee si está apretado", illustration: "card-switch" },
-            { id: "sensor", left: "Sensor", right: "Entrada: el Arduino lee lo que siente", illustration: "card-sensor" },
+            { id: "led", left: "LED", right: "Salida: el Arduino le manda dar luz", illustration: "card-led" },
+            { id: "motor", left: "Motor", right: "Salida: el Arduino le manda girar", illustration: "card-motor" },
+            { id: "boton", left: "Botón", right: "Entrada: el Arduino le pregunta si lo aprietan", illustration: "card-switch" },
+            { id: "sensor", left: "Sensor", right: "Entrada: el Arduino le pregunta qué mide", illustration: "card-sensor" },
           ],
           feedback: {
             correct: "¡Eso! Los que hacen algo van en salidas; los que avisan, en entradas.",
@@ -175,7 +175,7 @@ export const kidsArduinoSemaforo: LessonDefinition = {
           id: "q-sin-esperar",
           prompt: "Quitas todos los bloques «Esperar». ¿Qué pasa con el semáforo?",
           options: [
-            { id: "rapido", label: "Cambia tan rápido que no se distingue ningún color", explain: "¡Correcto! El Arduino da miles de órdenes por segundo." },
+            { id: "rapido", label: "Cambia tan rápido que tus ojos no alcanzan a ver los cambios", explain: "¡Correcto! El Arduino da muchísimas órdenes cada segundo. Sin «Esperar», cada luz dura un instante." },
             { id: "igual", label: "Funciona igual", explain: "Sin esperar, cada luz dura casi nada. Pruébalo en el simulador." },
             { id: "roto", label: "El Arduino se descompone", explain: "No se rompe: solo hace muy rápido lo que le pediste." },
           ],
@@ -212,7 +212,7 @@ export const kidsArduinoSemaforo: LessonDefinition = {
           kind: "robot-link",
           id: "r-arduino",
           title: "¡Programaste tu primer Arduino!",
-          body: "En la placa, cada LED va a un pin con su resistencia y el botón va a otro pin. Tus bloques se escriben en código de Arduino: ábrelo en «Para curiosos».",
+          body: "En la placa, cada LED va a un pin con su resistencia y el botón va a otro pin. Tus bloques también se pueden escribir en código de Arduino: regresa al paso del botón y abre «Para curiosos» para verlo.",
         },
       ],
     },

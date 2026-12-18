@@ -93,7 +93,8 @@ const SHORT_PATH = "M68 120 V92 H24 V228 H68 V200";
 const STATE_TEXT: Record<CircuitAnalysis["state"], string> = {
   open: "El camino está abierto. La electricidad no puede dar la vuelta.",
   lit: "¡El LED brilla! La electricidad da toda la vuelta.",
-  reversed: "Todo está conectado, pero el LED está al revés y bloquea el paso.",
+  // No dice la causa: descubrir que el LED está al revés es el reto de esta pantalla.
+  reversed: "Todo está conectado, pero el LED no enciende. ¿Qué le pasa?",
   short: "¡Cortocircuito! La electricidad se va por el atajo y no pasa por el LED. La pila se calienta.",
 };
 

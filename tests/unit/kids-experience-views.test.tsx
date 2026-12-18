@@ -5,6 +5,7 @@
 import { fireEvent, render, screen, within } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import { CURRICULUM_LESSONS } from "@/content/curriculum";
+import { KIDS_EXPERIENCE_OF } from "@/content/curriculum/kids-experiences";
 import { SceneRenderer } from "@/features/lesson-engine/core/SceneRenderer";
 import { LessonRuntimeProvider } from "@/features/lesson-engine/runtime";
 import { initialProgress } from "@/lib/lessons/progress";
@@ -60,26 +61,26 @@ describe("Algo falla → Investiga (LED que no enciende)", () => {
   });
 });
 
-describe("Clasifica (tipos de datos)", () => {
+describe("Clasifica (colores de los cables)", () => {
+  // Los datos salen de la definición del concepto: la prueba revisa el comportamiento de la
+  // clasificación, no un texto en particular. (Tipos de datos ya no la usa: su pantalla tenía dos
+  // clasificaciones de los mismos ejemplos y se quedó con la del simulador.)
   it("se elige una categoría por elemento y se califica", () => {
-    show("kids-variables-y-datos", "1.5-006", "Clasifica");
-    const items: [string, string][] = [
-      ["Vueltas de la rueda: 3", "Número entero"],
-      ["Distancia: 12.5 cm", "Número con decimales"],
-      ["¿Ve la línea?", "Sí o no"],
-      ["Número de sensores: 5", "Número entero"],
-      ["Temperatura: 21.7 °C", "Número con decimales"],
-    ];
+    const spec = KIDS_EXPERIENCE_OF["1.3-014"]!.sort!;
+    const binLabel = (id: string) => spec.bins.find(([b]) => b === id)![1];
+    show("kids-protoboard", "1.3-014", "Clasifica");
+    const [last, ...rest] = [...spec.items].reverse();
     const check = screen.getByRole("button", { name: "Comprobar" });
-    for (const [item, bin] of items) fireEvent.click(within(screen.getByRole("radiogroup", { name: item })).getByRole("radio", { name: bin }));
+    for (const [item, bin] of rest) fireEvent.click(within(screen.getByRole("radiogroup", { name: item })).getByRole("radio", { name: binLabel(bin) }));
     expect(check).toBeDisabled();
     // El último, mal a propósito: se informa cuántos están en otra categoría.
-    fireEvent.click(within(screen.getByRole("radiogroup", { name: "¿Botón apretado?" })).getByRole("radio", { name: "Número entero" }));
+    const wrong = spec.bins.find(([b]) => b !== last![1])![1];
+    fireEvent.click(within(screen.getByRole("radiogroup", { name: last![0] })).getByRole("radio", { name: wrong }));
     fireEvent.click(check);
     expect(screen.getByText(/1 elemento está en otra categoría/)).toBeInTheDocument();
-    fireEvent.click(within(screen.getByRole("radiogroup", { name: "¿Botón apretado?" })).getByRole("radio", { name: "Sí o no" }));
+    fireEvent.click(within(screen.getByRole("radiogroup", { name: last![0] })).getByRole("radio", { name: binLabel(last![1]) }));
     fireEvent.click(check);
-    expect(screen.getByText(/Elegir el tipo correcto evita perder decimales/)).toBeInTheDocument();
+    expect(screen.getByText(spec.correct)).toBeInTheDocument();
   });
 });
 
@@ -95,7 +96,7 @@ describe("accesibilidad estructural (axe en jsdom; el contraste se revisa en el 
     ["kids-motores-y-engranes", "1.2-004", "Conoce la pieza"],
     ["kids-led-sin-quemar", "1.3-007", "Algo falla"],
     ["kids-led-sin-quemar", "1.3-007", "Investiga"],
-    ["kids-variables-y-datos", "1.5-006", "Clasifica"],
+    ["kids-protoboard", "1.3-014", "Clasifica"],
   ])("%s · %s · %s sin violaciones", async (lesson, concept, label) => {
     show(lesson, concept, label);
     expect(await violations()).toEqual([]);

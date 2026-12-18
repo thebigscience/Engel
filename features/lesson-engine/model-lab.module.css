@@ -809,3 +809,91 @@
   fill: var(--ill-ink);
   pointer-events: none;
 }
+
+/* Etiqueta de un enlace del diagrama: encima de las cajas, con halo del fondo para leerse. */
+.linkLabel {
+  paint-order: stroke;
+  stroke: var(--surface);
+  stroke-width: 4px;
+  stroke-linejoin: round;
+  font-weight: 600;
+  pointer-events: none;
+}
+
+/*
+ * Kids: deslizadores para dedos. La perilla de 28 px y el área táctil de 44 px vienen de la
+ * auditoría en un teléfono de 390 px: la perilla nativa (unos 16 px) era el objetivo más pequeño
+ * de casi todas las pantallas Kids.
+ */
+.lab[data-kids="true"] .paramRow input[type="range"] {
+  appearance: none;
+  -webkit-appearance: none;
+  min-height: 44px;
+  background: transparent;
+  cursor: pointer;
+}
+
+.lab[data-kids="true"] .paramRow input[type="range"]::-webkit-slider-runnable-track {
+  height: 10px;
+  border-radius: 999px;
+  background: var(--surface-3);
+  border: 1px solid var(--border-strong);
+}
+
+.lab[data-kids="true"] .paramRow input[type="range"]::-moz-range-track {
+  height: 10px;
+  border-radius: 999px;
+  background: var(--surface-3);
+  border: 1px solid var(--border-strong);
+}
+
+.lab[data-kids="true"] .paramRow input[type="range"]::-moz-range-progress {
+  height: 10px;
+  border-radius: 999px;
+  background: var(--action);
+}
+
+.lab[data-kids="true"] .paramRow input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 28px;
+  height: 28px;
+  margin-top: -10px;
+  border-radius: 50%;
+  background: var(--action);
+  border: 3px solid var(--surface);
+  box-shadow: 0 0 0 1px var(--action), 0 2px 6px rgb(0 0 0 / 0.25);
+}
+
+.lab[data-kids="true"] .paramRow input[type="range"]::-moz-range-thumb {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--action);
+  border: 3px solid var(--surface);
+  box-shadow: 0 0 0 1px var(--action), 0 2px 6px rgb(0 0 0 / 0.25);
+}
+
+.lab[data-kids="true"] .choice {
+  min-height: 44px;
+}
+
+/* Kids, diagramas: la parte tocada y lo que hace. */
+.partCard {
+  min-height: 4.5rem;
+  padding: var(--space-3) var(--space-4);
+  border: 2px solid var(--border);
+  border-radius: 16px;
+  background: var(--surface);
+}
+
+.partCard strong {
+  display: block;
+  font-size: 1.125rem;
+  color: var(--k-ink, var(--text));
+}
+
+.partCard p {
+  margin: var(--space-1) 0 0;
+  line-height: 1.5;
+}

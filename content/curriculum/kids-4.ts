@@ -63,7 +63,7 @@ export const KIDS_4: CurriculumLessonSpec[] = [
         explain: ["Una secuencia ejecuta las instrucciones una tras otra, en orden.", "El robot no se salta ninguna."],
         science: "El controlador lee una instrucción, la termina y pasa a la siguiente. Cambiar el orden cambia el camino.",
         example: "Avanzar 2 y luego girar no es lo mismo que girar y luego avanzar 2.",
-        sim: blocks("k1-recto", "Toca Avanzar las veces necesarias y pulsa Ir."),
+        sim: blocks("k3-escalera", "Sube la escalera con Avanzar y los giros, un paso tras otro. Antes de girar, fíjate hacia dónde mira tu robot."),
         experiment: {
           prompt: "Avanzar 2, girar a la izquierda, avanzar 1. ¿Dónde termina un robot que empieza mirando a la derecha?",
           options: [
@@ -83,7 +83,7 @@ export const KIDS_4: CurriculumLessonSpec[] = [
         ),
         challenge: task("prog-sequence", {
           show: ["fin", "step"],
-          text: "Cambia PASOS_FINALES y ejecuta paso a paso. Haz que el robot termine en x = 4.",
+          text: "En este programa, x cuenta las casillas hacia la derecha. Mueve «PASOS_FINALES» (las casillas que avanza al final) para que el robot termine en x = 4.",
           goal: "El programa termina con el robot en x = 4.",
           when: ran([["x", 4, 4]]),
           hints: ["Antes del último paso el robot está en x = 2.", "Mira cómo cambia x en cada línea."],
@@ -99,13 +99,13 @@ export const KIDS_4: CurriculumLessonSpec[] = [
         explain: ["El pseudocódigo describe el algoritmo con palabras simples.", "Después se traduce a bloques o a código."],
         science: "Escribir primero en palabras separa la idea del lenguaje: así se piensa la solución sin pelear con la sintaxis.",
         example: "«Mientras no llegue: si ve la línea, avanza; si no, gira.»",
-        sim: lab("prog-sequence", { show: ["step"], text: "Lee el programa como si fuera pseudocódigo y avanza paso a paso." }),
+        sim: lab("prog-sequence", { show: ["step"], text: "Esto es código. Avanza línea por línea y dilo en palabras: «avanza 2 casillas», «gira a la izquierda»… Eso es pseudocódigo." }),
         experiment: NA_EXPERIMENT_DEF,
         check: order(
           "Ordena el pseudocódigo para cruzar la calle.",
-          ["Detenerse en la orilla", "Mirar a ambos lados", "Si no vienen autos, cruzar", "Si vienen, esperar y volver a mirar"],
-          "Así la decisión llega después de mirar.",
-          "No puedes decidir sin mirar primero.",
+          ["Detenerse en la orilla", "Mirar a ambos lados", "Esperar hasta que no vengan autos", "Cruzar caminando"],
+          "Así cruzas solo después de mirar y esperar.",
+          "No puedes cruzar sin mirar primero.",
         ),
         challenge: NA_CHALLENGE_DEF,
         mistakes: [["Tu pseudocódigo es tan largo como el código.", "Escribiste detalles del lenguaje.", "Usa frases cortas: qué se hace, no cómo se escribe."]],
@@ -116,21 +116,21 @@ export const KIDS_4: CurriculumLessonSpec[] = [
         id: "1.5-004",
         short: "Diagramas de flujo",
         q: "¿Cómo dibujas un programa que toma decisiones?",
-        explain: ["Un diagrama de flujo dibuja los pasos con figuras.", "El rombo es una decisión con dos salidas: sí y no."],
+        explain: ["Un diagrama de flujo dibuja los pasos con figuras unidas por flechas.", "El óvalo es el inicio. El rectángulo es una acción. El rombo es una pregunta con dos salidas: sí y no."],
         science: "Las flechas muestran el camino. Al seguirlas ves todo lo que puede pasar, también los casos raros.",
         example: "¿Ve la línea? Sí → avanzar. No → girar. Y vuelve a leer el sensor.",
         sim: diagram("k-flowchart", 0, "Toca cada figura. ¿Cuál es una decisión?"),
         experiment: NA_EXPERIMENT_DEF,
         check: mc(
-          "¿Qué figura usas para una decisión?",
+          "Tu robot pregunta «¿Hay pared?». ¿Con qué figura lo dibujas?",
           [
-            ["a", "Rombo", "Sí: tiene dos salidas."],
+            ["a", "Rombo", "Sí: es una pregunta con dos salidas, sí y no."],
             ["b", "Óvalo", "El óvalo es inicio o fin."],
             ["c", "Rectángulo", "El rectángulo es una acción."],
           ],
           "a",
         ),
-        challenge: diagram("k-flowchart", 1, "Sigue las flechas: ¿qué pasa si no ve la línea?"),
+        challenge: diagram("k-flowchart", 1, "Empieza en «¿Ve la línea?» y sigue la flecha del «no». Toca la figura a la que llegas."),
         mistakes: [["El diagrama termina y el robot se queda quieto.", "Falta la flecha que regresa a leer el sensor.", "Agrega la flecha de regreso para que se repita."]],
         physical: "Dibuja el diagrama de flujo de tu robot seguidor en tu bitácora.",
         code: NA_CODE_KIDS,
@@ -159,7 +159,7 @@ export const KIDS_4: CurriculumLessonSpec[] = [
         example: "velocidad = 100; luego velocidad = velocidad + 50 deja 150 en la caja.",
         sim: lab("prog-variables", { show: ["v0", "step"], text: "Avanza paso a paso y mira cómo cambian las cajas de memoria." }),
         experiment: {
-          prompt: "Si velocidad vale 100 y luego haces velocidad = velocidad + 50, ¿cuánto vale?",
+          prompt: "La caja velocidad guarda 100. La orden velocidad = velocidad + 50 quiere decir: «toma lo que hay en velocidad, súmale 50 y guárdalo otra vez en velocidad». ¿Cuánto guarda ahora?",
           options: [
             ["150", "150"],
             ["50", "50"],
@@ -171,14 +171,14 @@ export const KIDS_4: CurriculumLessonSpec[] = [
         check: mc(
           "¿Qué es una variable?",
           [
-            ["a", "Una caja con nombre que guarda un valor", "Sí."],
+            ["a", "Una caja con nombre que guarda un valor", "Sí: como una caja con etiqueta."],
             ["b", "Un cable", "Un cable es una pieza física."],
           ],
           "a",
         ),
         challenge: task("prog-variables", {
           show: ["v0", "step"],
-          text: "Elige la VEL_INICIAL para que al final velocidad valga 200.",
+          text: "Elige con cuánto empieza velocidad (VEL_INICIAL) para que al final valga 200.",
           goal: "velocidad termina en 200.",
           when: ran([["velocidad", 200, 200]]),
         }),
@@ -201,7 +201,7 @@ export const KIDS_4: CurriculumLessonSpec[] = [
         check: mc(
           "¿Qué tipo guarda «¿hay obstáculo?»",
           [
-            ["a", "Booleano (verdadero o falso)", "Sí: solo hay dos respuestas."],
+            ["a", "Verdadero o falso", "Sí: solo hay dos respuestas."],
             ["b", "Texto", "No hace falta texto para sí o no."],
           ],
           "a",
@@ -217,14 +217,14 @@ export const KIDS_4: CurriculumLessonSpec[] = [
         q: "¿Cómo calcula el robot cuánto avanzó?",
         explain: ["Los programas suman, restan, multiplican y dividen.", "Así el robot calcula distancias, velocidades y promedios."],
         science: "Distancia = vueltas × lo que avanza la rueda en una vuelta. El controlador hace estas cuentas miles de veces por segundo.",
-        example: "Si la rueda avanza 20 cm por vuelta y da 5 vueltas, el robot avanzó 100 cm.",
+        example: "Tu robot cuenta las vueltas de la rueda y las multiplica por lo que avanza en una vuelta.",
         sim: lab("axle-coupling", { params: { fixed: 1 }, show: ["turns", "d"], text: "Cambia las vueltas y el tamaño de la rueda. Mira la cuenta de la distancia." }),
         experiment: NA_EXPERIMENT_DEF,
-        check: num("La rueda avanza 20 cm por vuelta. ¿Cuánto avanza en 5 vueltas?", "cm", 100, "20 cm × 5 vueltas = 100 cm.", { miscon: [[25, "Sumaste 20 + 5: aquí hay que multiplicar."], [4, "Dividiste: cada vuelta suma 20 cm."]] }),
+        check: num("La rueda avanza 20 cm por vuelta. ¿Cuánto avanza en 5 vueltas?", "cm", 100, "20 cm × 5 vueltas = 100 cm.", { ok: "¡Correcto! 20 cm × 5 vueltas = 100 cm.", bad: "Piensa: cada vuelta avanza 20 cm. ¿Cuánto son 5 vueltas?", miscon: [[25, "Sumaste 20 + 5: aquí hay que multiplicar."], [4, "Dividiste: cada vuelta suma 20 cm."]] }),
         challenge: task("axle-coupling", {
           params: { fixed: 1 },
           show: ["turns"],
-          text: "Elige las vueltas para avanzar entre 90 y 100 cm.",
+          text: "Tu rueda mide 6 cm. Elige cuántas vueltas da para avanzar entre 90 y 100 cm.",
           goal: "Avanza entre 90 y 100 cm.",
           when: [["dist", 90, 100]],
         }),
@@ -239,7 +239,7 @@ export const KIDS_4: CurriculumLessonSpec[] = [
         explain: ["Comparar es preguntar si un valor es mayor, menor o igual que otro.", "La respuesta siempre es verdadero o falso."],
         science: "lectura > 500 da verdadero si la lectura pasa de 500; si no, da falso.",
         example: "Si lectura > umbral, el sensor está sobre la línea.",
-        sim: lab("prog-conditionals", { show: ["lectura", "step"], text: "Cambia la lectura y mira si la comparación da true o false." }),
+        sim: lab("prog-conditionals", { show: ["lectura", "step"], text: "Cambia la lectura y mira si la comparación da verdadero (true) o falso (false)." }),
         experiment: {
           prompt: "Con lectura 700 y UMBRAL 500, ¿lectura > UMBRAL es…?",
           options: [
@@ -252,7 +252,7 @@ export const KIDS_4: CurriculumLessonSpec[] = [
         check: mc(
           "¿Qué responde una comparación?",
           [
-            ["a", "Verdadero o falso", "Sí."],
+            ["a", "Verdadero o falso", "Sí: solo hay dos respuestas posibles."],
             ["b", "Un número cualquiera", "La comparación solo dice sí o no."],
           ],
           "a",
@@ -274,7 +274,7 @@ export const KIDS_4: CurriculumLessonSpec[] = [
         explain: ["Un booleano solo tiene dos valores: verdadero (true) o falso (false).", "Sirve para guardar respuestas de sí o no."],
         science: "Cada sensor digital da un booleano: ve la línea (true) o no (false).",
         example: "bool izq = true; significa «el sensor izquierdo ve la línea».",
-        sim: lab("prog-logic", { show: ["izq", "der", "step"], text: "Cambia lo que ven los sensores y mira los valores true y false." }),
+        sim: lab("prog-logic", { show: ["izq", "der", "step"], text: "Cambia lo que ve cada sensor y mira los valores true (verdadero) y false (falso)." }),
         experiment: NA_EXPERIMENT_DEF,
         check: mc(
           "¿Cuál de estos valores es booleano?",
@@ -290,7 +290,7 @@ export const KIDS_4: CurriculumLessonSpec[] = [
           text: "Elige qué ve cada sensor para que el programa decida girar a la derecha. Avanza paso a paso para ver por qué.",
           goal: "El programa decide «girar derecha».",
           when: [["accion", 2, 2]],
-          hints: ["Mira la línea con «izq || der»: si algún sensor ve negro, el robot gira.", "Gira hacia el lado del sensor que ve la línea."],
+          hints: ["El robot gira hacia el lado del sensor que ve la línea negra.", "Pon «Sí» en el sensor derecho y «No» en el izquierdo."],
         }),
         mistakes: [["Guardaste «sí» como texto y luego no puedes compararlo.", "El texto no es un booleano.", "Usa true y false."]],
         physical: na("Es un tipo de dato: se ve en la simulación y en el monitor serie."),
@@ -301,7 +301,7 @@ export const KIDS_4: CurriculumLessonSpec[] = [
   {
     id: "kids-decisiones-y-repeticiones",
     title: "Decidir y repetir",
-    subtitle: "Condicionales, operadores lógicos, bucles y funciones",
+    subtitle: "Si… si no…; Y y O; repetir; y bloques con nombre",
     track: "kids",
     pathway: "kids",
     unit: { route: "kids", code: "2" },
@@ -349,27 +349,27 @@ export const KIDS_4: CurriculumLessonSpec[] = [
         explain: ["Y (AND): las dos cosas deben ser verdad.", "O (OR): basta con una. NO (NOT): invierte la respuesta."],
         science: "izq && der es verdadero solo si ambos sensores ven negro: eso es un cruce de líneas.",
         example: "Si el izquierdo Y el derecho ven negro, el robot está en una intersección.",
-        sim: lab("prog-logic", { show: ["izq", "der", "perdida", "step"], text: "Cambia lo que ve cada sensor y mira qué acción elige el programa." }),
+        sim: lab("prog-logic", { show: ["izq", "der", "step"], text: "Cambia lo que ve cada sensor y mira qué acción elige el programa." }),
         experiment: {
-          prompt: "izq = verdadero, der = falso. ¿izq Y der es…?",
+          prompt: "El sensor izquierdo ve negro y el derecho no. ¿Se cumple «izquierdo Y derecho ven negro»?",
           options: [
-            ["f", "Falso"],
-            ["t", "Verdadero"],
+            ["f", "No se cumple (falso)"],
+            ["t", "Sí se cumple (verdadero)"],
           ],
           expected: "f",
-          reveal: "Y necesita que los dos sean verdaderos.",
+          reveal: "No se cumple: con Y, los dos sensores tienen que ver negro.",
         },
         check: mc(
-          "¿Cuándo es verdadero «izq O der»?",
+          "¿Cuándo se cumple «izquierdo O derecho ven negro»?",
           [
-            ["a", "Si al menos uno es verdadero", "Sí."],
-            ["b", "Solo si los dos son verdaderos", "Eso es Y (AND)."],
+            ["a", "Cuando al menos uno ve negro", "¡Sí! Con O basta con que uno sea verdad."],
+            ["b", "Solo cuando los dos ven negro", "Eso es Y (AND)."],
           ],
           "a",
         ),
         challenge: task("prog-logic", {
           show: ["izq", "der", "step"],
-          text: "Haz que el programa detecte una intersección.",
+          text: "Haz que el programa detecte una intersección: un lugar donde se cruzan dos líneas.",
           goal: "La acción elegida es «intersección».",
           when: ran([["accion", 0, 0]]),
         }),
@@ -380,7 +380,7 @@ export const KIDS_4: CurriculumLessonSpec[] = [
       {
         id: "1.5-012",
         short: "Bucles",
-        q: "¿Cómo haces que el robot parpadee 100 veces sin escribir 100 instrucciones?",
+        q: "¿Cómo haces que el LED de tu robot parpadee 100 veces sin escribir 100 instrucciones?",
         explain: ["Un bucle repite instrucciones.", "Puede repetir un número fijo de veces o mientras algo sea verdad."],
         science: "for repite N veces; while repite mientras la condición sea verdadera. loop() de Arduino se repite para siempre.",
         example: "Mientras la distancia sea mayor que 10 cm, el robot avanza.",
@@ -389,7 +389,7 @@ export const KIDS_4: CurriculumLessonSpec[] = [
         check: mc(
           "¿Qué hace «Repetir 4 veces: avanzar»?",
           [
-            ["a", "Avanza 4 veces", "Sí."],
+            ["a", "Avanza 4 veces", "¡Sí! Repite «avanzar» 4 veces."],
             ["b", "Avanza 1 vez", "Repetir lo hace varias veces."],
           ],
           "a",
@@ -419,20 +419,21 @@ export const KIDS_4: CurriculumLessonSpec[] = [
         check: mc(
           "¿Para qué sirve una función?",
           [
-            ["a", "Para reutilizar instrucciones con un nombre", "Sí."],
+            ["a", "Para reutilizar instrucciones con un nombre", "¡Sí! La escribes una vez y la usas muchas veces."],
             ["b", "Para guardar un número", "Eso es una variable."],
           ],
           "a",
         ),
         challenge: task("prog-functions", {
           show: ["err", "step"],
-          text: "Cambia el ERROR para que la rueda izquierda vaya a 180 y la derecha a 120. Sigue la función paso a paso.",
-          goal: "Izquierda a 180 y derecha a 120.",
+          // Meta con ERROR positivo (6): antes pedía ERROR = −6 y los números negativos no son de primaria.
+          text: "Mueve ERROR hasta que la rueda izquierda vaya a 120 y la derecha a 180. Luego sigue la función paso a paso.",
+          goal: "Izquierda a 120 y derecha a 180.",
           when: [
-            ["izq", 180, 180],
-            ["der", 120, 120],
+            ["izq", 120, 120],
+            ["der", 180, 180],
           ],
-          hints: ["La función devuelve base − KP × error, con base = 150 y KP = 5.", "Para subir la izquierda, el ajuste debe ser negativo."],
+          hints: ["Cada punto más de ERROR baja la rueda izquierda 5 y sube la derecha 5.", "Empiezas en 4: izquierda 130 y derecha 170. Te faltan 2 puntos más."],
         }),
         mistakes: [["Cambias la función y se rompe en otro lugar.", "Varias partes del programa la usan.", "Prueba todas las partes que la llaman."]],
         physical: na("Las funciones organizan el programa; se ven en la simulación y en el código."),
@@ -460,22 +461,34 @@ export const KIDS_4: CurriculumLessonSpec[] = [
         id: "1.5-014",
         short: "Lectura de sensores",
         q: "Tienes cinco sensores. ¿Cuál ve la línea?",
-        explain: ["Leer un sensor es pedirle su valor y guardarlo en una variable.", "Con varios sensores, el programa compara sus lecturas."],
+        explain: [
+          "En este robot, el sensor que está sobre la línea negra da el número más alto.",
+          "El programa guarda las cinco lecturas en una lista: s[0] es el primer sensor y s[4] el quinto (la computadora empieza a contar en 0).",
+          "Luego las compara una por una y se queda con la más alta.",
+        ],
         science: "El programa recorre las lecturas una por una y se queda con la mayor: ese sensor está sobre la línea negra.",
-        example: "s[2] tiene la lectura más alta: la línea está en el centro.",
-        sim: lab("prog-arrays", { show: ["s0", "s1", "s2", "s3", "s4", "step"], text: "Cambia las lecturas y ejecuta paso a paso." }),
+        example: "Si el sensor del centro, s[2], tiene la lectura más alta, la línea está en el centro.",
+        // Sin «Línea en ejecución» ni «Pasos totales»: el código ya marca la línea y el total no ayuda a un niño.
+        sim: lab("prog-arrays", {
+          show: ["s0", "s1", "s2", "s3", "s4", "step"],
+          outputs: ["vars", "done", "maximo", "indice"],
+          text: "Cambia las lecturas. Luego mueve «Paso de ejecución» para ver cómo el programa las compara una por una.",
+        }),
         experiment: NA_EXPERIMENT_DEF,
+        // Números distintos de los del ejemplo con dibujos (120, 300, 900, 450, 100), que daban la respuesta.
         check: mc(
-          "Lecturas: 120, 300, 900, 450, 100. ¿Qué sensor ve la línea?",
+          "Lecturas: 150, 820, 300, 120, 90. ¿Qué sensor ve la línea?",
           [
-            ["a", "El del centro (900)", "Sí: es la lectura más alta."],
-            ["b", "El primero (120)", "Esa es de las más bajas."],
+            ["a", "El segundo (820)", "Sí: es la lectura más alta."],
+            ["b", "El primero (150)", "Esa es de las más bajas."],
+            ["c", "El del centro (300)", "No es la más alta: gana la de 820."],
           ],
           "a",
         ),
         challenge: task("prog-arrays", {
           show: ["s4", "step"],
-          text: "Haz que el último sensor (s4) sea el que ve la línea.",
+          outputs: ["vars", "done", "maximo", "indice"],
+          text: "Sube S4 hasta que sea el número más alto. Luego mueve «Paso de ejecución» hasta el final.",
           goal: "El programa termina con el sensor 4 como máximo.",
           when: ran([["indice", 4, 4]]),
         }),
@@ -489,7 +502,7 @@ export const KIDS_4: CurriculumLessonSpec[] = [
       {
         id: "1.5-015",
         short: "Control de motores",
-        q: "¿Qué le dice el programa al driver para que el robot gire?",
+        q: "El driver es la pieza que recibe las órdenes de la placa y les da energía a los motores. ¿Qué le dice el programa para que el robot gire?",
         explain: ["El programa manda al driver un sentido y una velocidad para cada motor.", "Diferentes velocidades hacen girar al robot."],
         science: "analogWrite fija la velocidad (0 a 255) y dos pines fijan el sentido de cada motor.",
         example: "Rueda izquierda adelante y derecha atrás: el robot gira a la derecha en su lugar.",
@@ -505,9 +518,12 @@ export const KIDS_4: CurriculumLessonSpec[] = [
         ),
         challenge: task("diff-wheels", {
           show: ["vl", "vr"],
-          outputs: ["v", "w", "kind"],
-          text: "Ajusta las ruedas para que el robot gire en su lugar.",
-          goal: "El centro no avanza y el robot gira.",
+          // La meta pide w ≥ 1 (giro positivo = a la izquierda). Antes el texto decía solo «en su
+          // lugar» y el niño que repetía el giro a la derecha de la pantalla anterior no pasaba.
+          // Se ocultan cm/s y rad/s: «Movimiento» dice lo que hace el robot con palabras.
+          outputs: ["kind"],
+          text: "Ahora con números: ajusta las ruedas para que el robot gire en su lugar hacia la izquierda.",
+          goal: "El robot gira en su lugar hacia la izquierda.",
           when: [
             ["v", -0.1, 0.1],
             ["w", 1, null],
@@ -528,11 +544,14 @@ export const KIDS_4: CurriculumLessonSpec[] = [
         explain: ["Temporizar es decidir cuánto dura cada acción.", "delay(1000) espera un segundo."],
         science: "El controlador cuenta milisegundos. Con delay se detiene a esperar; con millis puede medir el tiempo sin detenerse.",
         example: "El robot avanza 2 segundos, se detiene 1 y vuelve a avanzar.",
-        sim: { engine: "kids-traffic-light", config: { mode: "ciclo" }, instructions: "Arma un semáforo que se repita: verde, amarillo y rojo. Cada luz necesita un «Esperar» para que se vea.", goal: "Verde y rojo duran al menos 2 s, el amarillo de 1 a 2 s, y nunca hay dos luces a la vez.", modelNote: "Semáforo ideal: cada espera dura exactamente lo indicado." },
+        sim: { engine: "kids-traffic-light", config: { mode: "ciclo" }, instructions: "Arma un semáforo que se repita: enciende el verde, espera y apágalo. Luego haz lo mismo con el amarillo y el rojo.", goal: "Verde y rojo duran al menos 2 s, el amarillo de 1 a 2 s, y nunca hay dos luces a la vez.", modelNote: "Semáforo ideal: cada espera dura exactamente lo indicado." },
         experiment: NA_EXPERIMENT_DEF,
-        check: num("delay(1500) espera…", "s", 1.5, "1500 ms = 1.5 s, porque 1000 ms son 1 s.", { miscon: [[1500, "Ese número está en milisegundos: divide entre 1000."]] }),
+        check: num("delay(1500) espera…", "s", 1.5, "1500 ms = 1.5 s, porque 1000 ms son 1 s.", {
+          bad: "Pista: delay cuenta en milisegundos, y 1000 ms son 1 segundo.",
+          miscon: [[1500, "Ese número está en milisegundos: divide entre 1000."]],
+        }),
         challenge: NA_CHALLENGE_DEF,
-        mistakes: [["Durante un delay el robot no ve la línea.", "delay detiene todo el programa.", "Usa esperas cortas o aprende millis en Engineering."]],
+        mistakes: [["Durante un delay el robot no ve la línea.", "delay detiene todo el programa.", "Usa esperas cortas. Más adelante aprenderás millis, que mide el tiempo sin detenerse."]],
         physical: "Programa el LED 13 para encender 1 segundo y apagar medio segundo.",
         code: NA_CODE_KIDS,
       },
@@ -555,16 +574,16 @@ export const KIDS_4: CurriculumLessonSpec[] = [
       {
         id: "1.5-017",
         short: "Programación por bloques",
-        q: "¿Por qué los bloques encajan como piezas?",
-        explain: ["En la programación por bloques, cada instrucción es una pieza.", "Solo encajan las piezas que tienen sentido juntas."],
-        science: "La forma de cada bloque evita errores de escritura: no puedes olvidar un paréntesis.",
-        example: "«Repetir 3: avanzar, encender luz» se arma con tres bloques.",
-        sim: blocks("k4-luces", "En cada estrella usa el bloque de luz. Intenta usar Repetir."),
+        q: "¿Por qué programar con bloques es más fácil?",
+        explain: ["En la programación por bloques, cada instrucción es una pieza que tocas y acomodas.", "No escribes letras ni signos, así que no hay errores de escritura. Pero el orden de los bloques sí puede estar mal."],
+        science: "Cada bloque ya trae su código escrito completo: no puedes olvidar un paréntesis ni un punto y coma.",
+        example: "Los bloques que armaste también se pueden escribir como código de Arduino: lo verás en la siguiente parte.",
+        sim: blocks("k4-luces", "Llega a la bandera y enciende la luz en cada estrella. Reto: usa Repetir para gastar menos bloques."),
         experiment: NA_EXPERIMENT_DEF,
         check: mc(
           "¿Qué ventaja tienen los bloques?",
           [
-            ["a", "No te equivocas al escribir", "Sí: las piezas encajan solo si tienen sentido."],
+            ["a", "No hay errores de escritura, como olvidar un paréntesis", "Sí. Pero el orden de los bloques todavía puede estar mal."],
             ["b", "El robot va más rápido", "La velocidad no depende de cómo escribes el programa."],
           ],
           "a",
@@ -581,7 +600,7 @@ export const KIDS_4: CurriculumLessonSpec[] = [
         explain: ["Cada bloque se escribe en texto en Arduino C++.", "setup() corre una vez; loop() se repite para siempre."],
         science: "El IDE de Arduino traduce (compila) el texto a instrucciones que el microcontrolador entiende y las carga por USB.",
         example: "El bloque «Repetir mientras distancia > 10» se escribe while (distancia > 10) { … }.",
-        sim: lab("prog-loops", { show: ["d0", "step"], text: "Este es el bloque «repetir» escrito en C++. Avanza paso a paso." }),
+        sim: lab("prog-loops", { show: ["d0", "step"], text: "Este código repite de dos formas. for repite un número fijo de veces. while repite mientras la distancia sea mayor que 10. Mueve «Paso de ejecución» para verlo línea por línea." }),
         experiment: NA_EXPERIMENT_DEF,
         check: mc(
           "¿Qué parte de un programa de Arduino se repite para siempre?",
@@ -593,15 +612,19 @@ export const KIDS_4: CurriculumLessonSpec[] = [
         ),
         challenge: task("prog-loops", {
           show: ["d0", "step"],
-          text: "Cambia DIST_INICIAL para que el robot avance exactamente 5 veces.",
+          text: "Cada avance acerca al robot 5 cm. Cambia DIST_INICIAL (la distancia al empezar) para que el robot avance exactamente 5 veces.",
           goal: "El programa termina con 5 avances.",
           when: ran([["avances", 5, 5]]),
         }),
         mistakes: [["El IDE marca error en una línea.", "Falta un punto y coma o una llave.", "Revisa el final de la línea que marca y la anterior."]],
         physical: "Con un adulto, carga el ejemplo Blink en tu placa desde el IDE de Arduino.",
         code: code("arduino", "Blink", "El primer programa: parpadear.", "void setup() {\n  pinMode(13, OUTPUT);\n}\n\nvoid loop() {\n  digitalWrite(13, HIGH);\n  delay(500);\n  digitalWrite(13, LOW);\n  delay(500);\n}", [
-          [1, "setup(): se ejecuta una vez."],
+          [1, "setup(): se ejecuta una vez, al encender."],
+          [2, "pinMode(13, OUTPUT): el pin 13 será una salida."],
           [5, "loop(): se repite para siempre."],
+          [6, "digitalWrite(13, HIGH): enciende el LED del pin 13."],
+          [7, "delay(500): espera medio segundo, como el bloque «Esperar»."],
+          [8, "digitalWrite(13, LOW): apaga el LED."],
         ]),
       },
       {
@@ -610,10 +633,10 @@ export const KIDS_4: CurriculumLessonSpec[] = [
         q: "Tu programa calcula mal el promedio. ¿Cómo encuentras el error?",
         explain: ["Depurar es buscar y corregir errores.", "Se ejecuta paso a paso y se revisa el valor de cada variable."],
         science: "Un error común es recorrer una lista desde 1 en vez de 0: se salta el primer dato y lee uno que no existe.",
-        example: "Al imprimir las variables en el monitor serie ves en qué línea el valor deja de ser el esperado.",
+        example: "Si la placa te muestra el valor de cada variable en la computadora (en el monitor serie), ves en qué línea deja de ser el esperado.",
         sim: lab("prog-debug", { show: ["fix", "step"], text: "Ejecuta paso a paso y mira qué lecturas se suman." }),
         experiment: {
-          prompt: "El for va de i = 1 a i = 4. ¿Qué lectura se salta?",
+          prompt: "El ciclo for cuenta i = 1, 2, 3, 4. Recuerda: la primera lectura es lecturas[0]. ¿Qué lectura se salta?",
           options: [
             ["primera", "La primera (lecturas[0])"],
             ["ninguna", "Ninguna"],
@@ -631,12 +654,12 @@ export const KIDS_4: CurriculumLessonSpec[] = [
         ),
         challenge: task("prog-debug", {
           show: ["fix", "step"],
-          text: "Corrige el programa para que el promedio sea el correcto (502).",
+          text: "Elige la versión del ciclo que no se salta lecturas. Ejecuta y comprueba que el promedio sea 502.",
           goal: "El promedio calculado es 502.",
           when: ran([["ok", 1, null]]),
         }),
         mistakes: [["Cambias muchas cosas a la vez y ya no sabes qué arregló el error.", "Muchos cambios juntos esconden la causa.", "Cambia una sola cosa y prueba."]],
-        physical: "Con un adulto, agrega Serial.println a tu programa para ver una variable mientras el robot corre.",
+        physical: "Con un adulto, agrega Serial.println a tu programa: así la placa te muestra una variable mientras el robot corre.",
         code: NA_CODE_KIDS,
       },
     ],
@@ -650,7 +673,7 @@ export const KIDS_4: CurriculumLessonSpec[] = [
     unit: { route: "kids", code: "6" },
     minutes: 20,
     prerequisites: ["kids-programa-tu-robot"],
-    mission: { question: "¿Por qué un robot con los ojos cerrados nunca va derecho?", illustration: "sense-loop" },
+    mission: { question: "¿Por qué un robot que no mira el camino casi nunca va derecho?", illustration: "sense-loop" },
     practice: "virtual-y-fisica",
     references: [KIT],
     units: [
@@ -658,15 +681,19 @@ export const KIDS_4: CurriculumLessonSpec[] = [
         id: "1.6-001",
         short: "Control de movimiento",
         q: "¿Cómo haces que el robot dé una curva suave?",
-        explain: ["Controlar el movimiento es coordinar los dos motores.", "Cambiando la velocidad de cada rueda eliges recta, curva o giro."],
-        science: "Si una rueda va al doble de rápido que la otra, el robot dibuja un círculo. Más diferencia, curva más cerrada.",
+        explain: [
+          "Controlar el movimiento es coordinar los dos motores.",
+          "Cambiando la velocidad de cada rueda eliges recta, curva o giro.",
+          "El radio dice qué tan grande es el círculo que dibuja tu robot: radio chico, curva cerrada; radio grande, curva suave.",
+        ],
+        science: "Si una rueda va más rápido que la otra, el robot dibuja un círculo. Más diferencia, curva más cerrada.",
         example: "Para esquivar un obstáculo, el robot hace una curva, sigue recto y vuelve con otra curva.",
-        sim: lab("diff-wheels", { show: ["vl", "vr"], text: "Ajusta cada rueda y mira el radio de la curva." }),
+        sim: lab("diff-wheels", { show: ["vl", "vr"], outputs: ["R", "kind"], text: "Ajusta cada rueda y mira el radio: qué tan grande es el círculo que dibuja el robot." }),
         experiment: NA_EXPERIMENT_DEF,
         check: mc(
           "Para una curva más cerrada…",
           [
-            ["a", "Haces más grande la diferencia entre las ruedas", "Sí."],
+            ["a", "Haces más grande la diferencia entre las ruedas", "¡Sí! Más diferencia, círculo más chico."],
             ["b", "Pones las ruedas iguales", "Así va recto."],
           ],
           "a",
@@ -674,7 +701,7 @@ export const KIDS_4: CurriculumLessonSpec[] = [
         challenge: task("diff-wheels", {
           show: ["vl", "vr"],
           outputs: ["R", "kind"],
-          text: "Haz una curva con un radio entre 20 y 40 cm.",
+          text: "Haz una curva que no sea ni muy cerrada ni muy abierta: con un radio entre 20 y 40 cm.",
           goal: "Radio de curva entre 20 y 40 cm.",
           when: [["R", 20, 40]],
         }),
@@ -689,12 +716,12 @@ export const KIDS_4: CurriculumLessonSpec[] = [
         explain: ["Retroalimentación es medir el resultado y usarlo para corregir.", "Medir → comparar → corregir, una y otra vez."],
         science: "El error es la diferencia entre donde está y donde debería estar. La corrección crece cuando el error crece.",
         example: "El sensor ve que la línea se fue a la izquierda; el robot gira un poco a la izquierda.",
-        sim: lab("lateral-error", { params: { kp: 0 }, show: ["kp", "e0"], text: "Cambia qué tan fuerte corrige el robot. Mira cómo cambia el error." }),
+        sim: lab("lateral-error", { params: { kp: 0 }, show: ["kp", "e0"], text: "Cambia la fuerza de corrección: qué tanto gira el robot hacia la línea. Mira qué tan lejos de la línea queda." }),
         experiment: {
-          prompt: "Si el robot no corrige (fuerza 0), ¿el error se va solo?",
+          prompt: "El robot está a 2 cm de la línea. Si no corrige (fuerza de corrección 0), ¿regresa solo a la línea?",
           options: [
-            ["no", "No, se queda"],
-            ["si", "Sí, desaparece"],
+            ["no", "No, se queda a 2 cm"],
+            ["si", "Sí, regresa solo"],
           ],
           expected: "no",
           reveal: "Sin corrección, nada empuja al robot de regreso a la línea.",
@@ -708,8 +735,8 @@ export const KIDS_4: CurriculumLessonSpec[] = [
         challenge: task("lateral-error", {
           params: { kp: 0 },
           show: ["kp"],
-          text: "Haz que el error final baje a menos de 0.3 cm.",
-          goal: "Error final menor de 0.3 cm.",
+          text: "Sube la fuerza de corrección hasta que el robot termine casi encima de la línea: a menos de 0.3 cm.",
+          goal: "Termina a menos de 0.3 cm de la línea.",
           when: [["final", -0.3, 0.3]],
         }),
         mistakes: [["El robot corrige de más y zigzaguea.", "La corrección es demasiado fuerte.", "Bájala poco a poco."]],
@@ -720,7 +747,7 @@ export const KIDS_4: CurriculumLessonSpec[] = [
         id: "1.6-003",
         short: "Lazo abierto",
         q: "¿Puede un robot llegar a la meta solo contando el tiempo?",
-        explain: ["En lazo abierto el robot hace lo programado sin revisar el resultado.", "Si algo cambia, no se entera."],
+        explain: ["Lazo abierto: el robot hace lo programado sin mirar el resultado.", "Si algo cambia, no se entera."],
         science: "Funciona solo si todo es perfecto: motores idénticos, piso uniforme, batería llena. Cualquier diferencia se acumula.",
         example: "«Avanza 2 segundos y gira» falla si la batería está baja.",
         sim: lab("open-closed", { params: { mode: 0 }, show: ["mismatch", "d"], text: "Sin sensores: cambia la diferencia entre motores y la distancia." }),
@@ -744,7 +771,7 @@ export const KIDS_4: CurriculumLessonSpec[] = [
         challenge: task("open-closed", {
           params: { mode: 0 },
           show: ["mismatch"],
-          text: "Sin sensores, ¿qué tan iguales deben ser los motores para desviarse menos de 5 cm?",
+          text: "Sin sensores: mueve «Un motor más débil» hasta que el robot se desvíe menos de 5 cm. ¿Qué tan iguales tienen que ser los motores?",
           goal: "Desvío menor de 5 cm sin sensores.",
           when: [["dev", null, 5]],
         }),
@@ -756,10 +783,11 @@ export const KIDS_4: CurriculumLessonSpec[] = [
         id: "1.6-004",
         short: "Lazo cerrado",
         q: "¿Qué cambia si el robot mira la línea mientras avanza?",
-        explain: ["En lazo cerrado el robot mide el resultado y corrige.", "Aunque los motores sean distintos, llega."],
+        explain: ["Lazo cerrado: el robot mira el resultado con su sensor y corrige.", "Aunque los motores sean distintos, llega."],
         science: "El sensor mide el error y el controlador lo usa para ajustar los motores. Las diferencias se corrigen en cada ciclo.",
         example: "Un seguidor de línea es un sistema de lazo cerrado.",
-        sim: lab("open-closed", { params: { mismatch: 20 }, show: ["mode"], text: "Compara sin sensores y con sensores, con motores muy distintos." }),
+        // Diferencia de 10 %: con 20 % el robot sin sensor daba vueltas en círculo y nunca llegaba a los 100 cm.
+        sim: lab("open-closed", { params: { mismatch: 10 }, show: ["mode"], text: "Un motor es más débil que el otro. Compara al robot sin sensor y con sensor." }),
         experiment: NA_EXPERIMENT_DEF,
         check: mc(
           "¿Qué tiene un lazo cerrado que no tiene uno abierto?",
@@ -770,9 +798,9 @@ export const KIDS_4: CurriculumLessonSpec[] = [
           "a",
         ),
         challenge: task("open-closed", {
-          params: { mismatch: 20 },
+          params: { mismatch: 10 },
           show: ["mode"],
-          text: "Con motores muy distintos, haz que el robot se desvíe menos de 2 cm.",
+          text: "Un motor es más débil que el otro. Haz que el robot se desvíe menos de 2 cm.",
           goal: "Desvío menor de 2 cm.",
           when: [["dev", null, 2]],
         }),
@@ -800,9 +828,14 @@ export const KIDS_4: CurriculumLessonSpec[] = [
         id: "1.6-005",
         short: "Dos sensores",
         q: "Con un sensor a cada lado de la línea, ¿qué hace el robot si el izquierdo ve negro?",
-        explain: ["Los dos sensores van a los lados de la línea.", "Si uno ve negro, la línea se fue hacia ese lado: el robot gira hacia allá."],
+        // La regla «gira hacia el lado que ve negro» ya no va aquí: esta explicación va justo antes
+        // de la predicción que la pregunta.
+        explain: [
+          "Los dos sensores van a los lados de la línea, uno a cada lado.",
+          "Si ninguno ve negro, la línea está en medio de los dos: el robot va bien y sigue adelante.",
+        ],
         science: "Cada combinación de lecturas (ninguno, izquierdo, derecho, ambos) necesita su propia acción.",
-        example: "Izquierdo ve negro → girar a la izquierda. Ninguno → adelante.",
+        example: "Izquierdo ve negro → girar a la izquierda. Ninguno ve negro (la línea está en medio) → adelante.",
         sim: lab("rule-follower", { show: ["rLeft", "rRight", "v"], text: "Elige qué hace el robot en cada caso y mira si sigue la línea." }),
         experiment: NA_EXPERIMENT_DEF,
         check: mc(
@@ -830,12 +863,13 @@ export const KIDS_4: CurriculumLessonSpec[] = [
         id: "1.6-006",
         short: "Tres sensores",
         q: "¿Qué gana el robot con un sensor en el centro?",
-        explain: ["El sensor central dice «voy bien, sobre la línea».", "Si ninguno ve la línea, el robot sabe que la perdió y la busca."],
+        explain: ["El sensor central dice «voy bien, sobre la línea».", "Si ninguno de los tres ve la línea, ni el del centro, el robot sabe que la perdió y la busca."],
         science: "Con tres sensores hay más casos: centro, izquierda, derecha, ninguno. Más información, mejores decisiones.",
         example: "Ninguno ve negro → buscar girando hacia donde la vio por última vez.",
         sim: lab("rule-follower", { params: { n: 3 }, show: ["rNone", "rLeft", "rRight"], text: "Con tres sensores, elige las reglas. Mira qué pasa cuando ninguno ve la línea." }),
         experiment: {
-          prompt: "Si ninguno ve la línea y la regla es «adelante», ¿qué pasa en una curva?",
+          // Con dos sensores, «ninguno» quiere decir que la línea va en medio; con tres, que se perdió.
+          prompt: "Con tres sensores, si ninguno ve la línea (ni el del centro), el robot ya la perdió. Si la regla es «adelante», ¿qué pasa en una curva?",
           options: [
             ["sale", "Se sale de la pista"],
             ["sigue", "Sigue la curva"],
@@ -868,7 +902,7 @@ export const KIDS_4: CurriculumLessonSpec[] = [
         q: "¿Cómo nota el robot que viene una curva?",
         explain: ["En una curva la línea se mueve hacia un lado.", "El sensor de ese lado la ve primero."],
         science: "Mientras más cerrada la curva, más rápido cambia la lectura y más tiempo debe girar el robot.",
-        example: "En una curva cerrada el sensor exterior pierde la línea; el interior la encuentra.",
+        example: "En una curva, el sensor de adentro de la curva es el que ve la línea primero.",
         sim: lab("rule-follower", { params: { track: 2, rLeft: 1, rRight: 2 }, show: ["track", "v"], text: "Prueba pistas con curvas suaves y cerradas." }),
         experiment: NA_EXPERIMENT_DEF,
         check: mc(
@@ -896,8 +930,10 @@ export const KIDS_4: CurriculumLessonSpec[] = [
         q: "La línea tiene un hueco. ¿Qué debe hacer el robot?",
         explain: ["Si el robot pierde la línea, necesita un plan para encontrarla.", "Puede seguir recto un poco o girar hacia donde la vio."],
         science: "Si busca demasiado pronto, gira en el hueco; si sigue recto mucho tiempo, puede alejarse en una curva.",
-        example: "En un hueco recto conviene seguir derecho medio segundo antes de buscar.",
-        sim: lab("gap-crossing", { show: ["straight", "gap"], text: "Cambia cuánto tiempo sigue recto el robot antes de buscar." }),
+        // Antes decía «medio segundo», y el simulador muestra que 0.5 s no basta para el hueco de 20 cm.
+        example: "En un hueco, sigue derecho el tiempo justo para cruzarlo: un hueco más largo necesita más tiempo.",
+        // Sin «Deriva al final del hueco»: la palabra no es para niños y el resultado ya dice si cruza.
+        sim: lab("gap-crossing", { show: ["straight", "gap"], outputs: ["need", "ok"], text: "Cambia cuánto tiempo sigue recto el robot antes de buscar y qué tan largo es el hueco." }),
         experiment: NA_EXPERIMENT_DEF,
         check: mc(
           "El robot pierde la línea en un hueco recto. ¿Qué conviene?",
@@ -909,12 +945,13 @@ export const KIDS_4: CurriculumLessonSpec[] = [
         ),
         challenge: task("gap-crossing", {
           show: ["straight"],
-          text: "Ajusta el tiempo en recta para cruzar el hueco de 20 cm.",
+          outputs: ["need", "ok"],
+          text: "El hueco mide 20 cm. Ajusta cuánto tiempo sigue recto el robot para que lo cruce antes de buscar.",
           goal: "El robot cruza el hueco.",
           when: [["ok", 1, null]],
         }),
         mistakes: [["El robot gira en círculos en el hueco.", "Busca demasiado pronto.", "Sigue recto un poco antes de buscar."]],
-        physical: "Corta tu pista con un hueco de 5 cm y prueba la estrategia de seguir recto.",
+        physical: "Corta tu pista con un hueco de 5 cm y busca cuánto tiempo recto necesita tu robot para cruzarlo.",
         code: NA_CODE_KIDS,
       },
     ],
@@ -935,11 +972,11 @@ export const KIDS_4: CurriculumLessonSpec[] = [
       {
         id: "1.6-009",
         short: "Ajuste de velocidad",
-        q: "¿Por qué el robot se sale si va muy rápido en la curva?",
+        q: "¿Ir siempre a toda velocidad es lo más rápido?",
         explain: ["En las rectas el robot puede ir rápido; en las curvas debe frenar.", "Si no frena, las ruedas derrapan."],
         science: "En una curva hace falta fuerza hacia el centro. Si la velocidad es muy alta, el agarre de las llantas no alcanza.",
-        example: "Los autos de carreras frenan antes de cada curva y aceleran al salir.",
-        sim: lab("adaptive-speed", { params: { vmax: 100 }, show: ["vmax", "k"], text: "Cambia la velocidad máxima y cuánto frena el robot en las curvas." }),
+        example: "Tu robot frena cuando nota que se está saliendo de la línea y acelera en las rectas.",
+        sim: lab("adaptive-speed", { params: { vmax: 100 }, show: ["vmax", "k"], outputs: ["outcome", "time"], text: "Cambia la velocidad en las rectas y cuánto frena el robot cuando se sale de la línea." }),
         experiment: {
           prompt: "Si el robot no frena nada en las curvas a alta velocidad, ¿qué pasa?",
           options: [
@@ -952,7 +989,7 @@ export const KIDS_4: CurriculumLessonSpec[] = [
         check: mc(
           "¿Dónde conviene ir más lento?",
           [
-            ["a", "En las curvas", "Sí."],
+            ["a", "En las curvas", "Sí: frena en las curvas y acelera en las rectas."],
             ["b", "En las rectas", "En las rectas puede ir rápido."],
           ],
           "a",
@@ -960,6 +997,7 @@ export const KIDS_4: CurriculumLessonSpec[] = [
         challenge: task("adaptive-speed", {
           params: { vmax: 100 },
           show: ["k"],
+          outputs: ["outcome", "time"],
           text: "A 100 cm/s el robot derrapa. Haz que frene en las curvas para completar la vuelta.",
           goal: "El robot completa la vuelta.",
           when: [["outcome", 1, null]],
@@ -973,14 +1011,14 @@ export const KIDS_4: CurriculumLessonSpec[] = [
         short: "Pruebas experimentales",
         q: "Tu robot terminó una vuelta en 12 s. ¿Siempre tardará 12 s?",
         explain: ["Una sola prueba no basta: los resultados cambian un poco cada vez.", "Repite varias veces y anota cada resultado."],
-        science: "El ruido de los sensores y pequeñas diferencias hacen que cada intento sea distinto. El promedio de varios es más confiable.",
+        science: "Los sensores se equivocan un poquito y cada intento empieza un poco distinto. Por eso los tiempos cambian. El promedio de varios intentos es más confiable.",
         example: "Haces 5 vueltas, anotas los tiempos y comparas el más rápido y el más lento.",
-        sim: lab("trials", { show: ["runs", "v", "noise"], text: "Repite el recorrido varias veces y mira cómo cambian los tiempos." }),
+        sim: lab("trials", { show: ["runs", "v", "noise"], outputs: ["ok", "spread", "rate"], text: "Repite el recorrido varias veces y mira cómo cambian los tiempos." }),
         experiment: NA_EXPERIMENT_DEF,
         check: mc(
           "¿Por qué repites la prueba varias veces?",
           [
-            ["a", "Porque cada intento puede salir distinto", "Sí: el promedio es más confiable."],
+            ["a", "Porque cada intento puede salir distinto", "Sí: así sabes si fue suerte o si de verdad mejoró."],
             ["b", "Para cansar al robot", "Repetir es para tener evidencia."],
           ],
           "a",
@@ -988,8 +1026,8 @@ export const KIDS_4: CurriculumLessonSpec[] = [
         challenge: task("trials", {
           params: { runs: 1 },
           show: ["runs"],
-          text: "Repite el recorrido al menos 5 veces para comparar.",
-          goal: "Al menos 5 vueltas completas registradas.",
+          text: "Haz pruebas hasta tener al menos 5 vueltas completas para comparar.",
+          goal: "Al menos 5 vueltas completas.",
           when: [["ok", 5, null]],
         }),
         mistakes: [["Cambias dos cosas a la vez y no sabes cuál ayudó.", "Mezclaste dos cambios en una prueba.", "Cambia una sola cosa por prueba."]],
@@ -1017,7 +1055,7 @@ export const KIDS_4: CurriculumLessonSpec[] = [
         q: "¿Qué necesita resolverse antes de pensar en el robot?",
         explain: ["La ingeniería empieza con un problema real: una necesidad.", "Primero se entiende el problema y después se buscan soluciones."],
         science: "Un problema bien descrito dice quién lo tiene, qué pasa y cómo sabrías que se resolvió.",
-        example: "«Las plantas se secan en vacaciones» es el problema; un robot que riega es una posible solución.",
+        example: "«La luz del salón se queda prendida cuando todos salen» es un problema; un robot que la apaga es una posible solución.",
         sim: sorter("k-problem-solution", "Separa los problemas de las soluciones."),
         experiment: NA_EXPERIMENT_DEF,
         check: mc(
@@ -1040,7 +1078,7 @@ export const KIDS_4: CurriculumLessonSpec[] = [
         explain: ["El diseño conceptual es el primer dibujo de la solución.", "Dice qué debe cumplir y cómo será a grandes rasgos."],
         science: "Separar lo que el robot DEBE hacer (requisitos) de lo que sería bueno (deseos) ayuda a elegir bien.",
         example: "Requisito: seguir la línea. Deseo: tener luces de colores.",
-        sim: sorter("k-requirements", "Separa los requisitos de los deseos."),
+        sim: sorter("k-requirements", "Tu robot va al reto de la clase. Las reglas dicen: debe seguir una línea negra de 2 cm, medir menos de 25 cm de ancho y usar la batería del kit. Separa lo que debe cumplir de lo que sería bonito."),
         experiment: NA_EXPERIMENT_DEF,
         check: mc(
           "¿Cuál es un requisito de un robot seguidor de línea?",
@@ -1062,7 +1100,7 @@ export const KIDS_4: CurriculumLessonSpec[] = [
         explain: ["Un prototipo es una primera versión para probar ideas.", "No tiene que ser bonito: tiene que enseñarte algo."],
         science: "Probar pronto muestra problemas que no se ven en el dibujo, cuando todavía son fáciles de cambiar.",
         example: "Un chasis de cartón sirve para probar dónde van los sensores antes de cortar acrílico.",
-        sim: { engine: "sense-think-act", config: {}, instructions: "Arma un prototipo: elige sensor, regla y acción, y pruébalo.", goal: "El robot llega cerca de la pared sin chocar.", modelNote: "Modelo simplificado: el robot avanza en línea recta y su sensor mide sin errores." },
+        sim: { engine: "sense-think-act", config: {}, instructions: "Tu primer prototipo es un programa sencillo: elige sensor, regla y acción. Pruébalo y cambia lo que falle.", goal: "El robot llega cerca de la pared sin chocar.", modelNote: "Modelo simplificado: el robot avanza en línea recta y su sensor mide sin errores." },
         experiment: NA_EXPERIMENT_DEF,
         check: mc(
           "¿Qué es un prototipo?",
@@ -1085,7 +1123,7 @@ export const KIDS_4: CurriculumLessonSpec[] = [
         explain: ["Probar, observar y cambiar es parte de inventar.", "Cada error te dice algo: anótalo."],
         science: "La prueba y error organizada cambia una cosa a la vez y registra qué pasó, para no repetir lo que no sirve.",
         example: "Pruebas tres reglas de giro, anotas cuál completó la pista y por qué.",
-        sim: lab("rule-follower", { params: { track: 1 }, show: ["rNone", "rLeft", "rRight", "rBoth"], text: "Hay varias combinaciones de reglas que funcionan. Prueba, observa y anota." }),
+        sim: lab("rule-follower", { params: { track: 1 }, show: ["rNone", "rLeft", "rRight", "rBoth"], text: "Hay varias combinaciones de reglas que funcionan. Cambia una regla, prueba y anota qué pasó." }),
         experiment: NA_EXPERIMENT_DEF,
         check: mc(
           "¿Qué haces después de una prueba que falló?",
@@ -1134,7 +1172,7 @@ export const KIDS_4: CurriculumLessonSpec[] = [
         check: mc(
           "¿Cómo sabes si un cambio mejoró al robot?",
           [
-            ["a", "Midiendo antes y después", "Sí."],
+            ["a", "Midiendo antes y después", "Sí: anota el tiempo antes y después de cada cambio."],
             ["b", "Si se ve más rápido", "A simple vista engaña: mide."],
           ],
           "a",
@@ -1160,7 +1198,7 @@ export const KIDS_4: CurriculumLessonSpec[] = [
         explain: ["En el taller hay riesgos eléctricos, de calor y mecánicos.", "Ante un riesgo: detente, desconecta y avisa a un adulto."],
         science: "Una batería en corto se calienta, un cautín quema y un engrane puede pellizcar. Prevenir es más fácil que curar.",
         example: "Antes de cambiar cables, se desconecta la batería.",
-        sim: sorter("k-safety", "Clasifica cada situación: ¿es segura o es un riesgo?"),
+        sim: sorter("k-safety", "Clasifica cada situación: ¿es segura o es un riesgo? Un riesgo no se hace: se avisa a un adulto."),
         experiment: NA_EXPERIMENT_DEF,
         check: mc(
           "Notas que la batería está caliente y huele raro. ¿Qué haces?",
@@ -1181,16 +1219,16 @@ export const KIDS_4: CurriculumLessonSpec[] = [
         short: "Documentación",
         q: "¿Cómo recuerdas qué cambiaste hace una semana?",
         explain: ["Documentar es anotar diseños, pruebas y descubrimientos.", "Tu bitácora es la memoria del proyecto."],
-        science: "Una buena nota dice la fecha, qué cambiaste, qué esperabas y qué pasó. Así otros pueden repetir tu prueba.",
-        example: "«10 de marzo: subí la velocidad a 150. Esperaba 10 s; tardó 9.2 s pero se salió en la curva 2.»",
+        science: "Una buena nota dice la fecha, qué construiste o cambiaste, cómo lo probaste, qué falló y cómo lo mejoraste, con números. Así otros pueden repetir tu prueba.",
+        example: "«10 de marzo: subí la velocidad en recta a 150. Se salió en la curva 2 y no terminó la vuelta. Mañana voy a frenar antes de esa curva.»",
         visual: { illustration: "log-page", caption: "Una nota de bitácora: fecha, qué construí, qué probé, qué falló y cómo lo mejoré.", alt: "Página de cuaderno con la fecha y cuatro renglones: Construí, Probé, Falló, Lo mejoré." },
         sim: na("La documentación se hace en la bitácora del estudiante; un simulador no sustituye escribir lo que observaste."),
         experiment: NA_EXPERIMENT_DEF,
         check: order(
           "Ordena una buena nota de bitácora.",
-          ["Fecha", "Qué cambié", "Qué esperaba que pasara", "Qué pasó de verdad", "Qué haré después"],
+          ["Fecha", "Qué construí o cambié", "Cómo lo probé", "Qué falló", "Cómo lo mejoré"],
           "Así cualquiera entiende y puede repetir tu prueba.",
-          "Empieza por cuándo y termina con el siguiente paso.",
+          "Empieza por la fecha y sigue el orden en que pasaron las cosas.",
         ),
         challenge: NA_CHALLENGE_DEF,
         mistakes: [["Tus notas dicen «funcionó» y nada más.", "Faltan datos: qué cambiaste y cuánto.", "Anota números y fotos."]],

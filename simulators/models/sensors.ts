@@ -23,9 +23,9 @@ export function tcrtRelative(hmm: number): number {
 }
 
 const SURFACE_CHOICES = [
-  { value: 0.85, label: "Papel blanco (ρ ≈ 0.85)" },
-  { value: 0.45, label: "Cartón gris (ρ ≈ 0.45)" },
-  { value: 0.08, label: "Cinta negra (ρ ≈ 0.08)" },
+  { value: 0.85, label: "Papel blanco (ρ ≈ 0.85)", kids: "Papel blanco: refleja mucho" },
+  { value: 0.45, label: "Cartón gris (ρ ≈ 0.45)", kids: "Cartón gris: refleja la mitad" },
+  { value: 0.08, label: "Cinta negra (ρ ≈ 0.08)", kids: "Cinta negra: refleja poquito" },
 ];
 
 export const spectrum = defineModel({
@@ -85,7 +85,7 @@ export const lineThreshold = defineModel({
     const norm = Math.min(1, Math.max(0, (now - white) / (black - white || 1)));
     const margin = Math.min(Math.abs(thr - white), Math.abs(black - thr));
     return {
-      outputs: [out("mid", "Umbral recomendado", "", mid, 0), out("margin", "Margen del umbral", "cuentas", between ? margin : 0, 0), flag("onLine", "Decisión", onLine, "Sobre la línea", "Sobre el piso"), out("norm", "Lectura normalizada", "", norm, 2), flag("valid", "¿Umbral entre blanco y negro?", between, "Sí", "No: nunca distinguirá")],
+      outputs: [out("mid", "Umbral recomendado", "", mid, 0, { kids: "Número a la mitad" }), out("margin", "Margen del umbral", "cuentas", between ? margin : 0, 0, { kids: "Espacio hasta el blanco o el negro" }), flag("onLine", "Decisión", onLine, "Sobre la línea", "Sobre el piso", "neutral"), out("norm", "Lectura normalizada", "", norm, 2), flag("valid", "¿Umbral entre blanco y negro?", between, "Sí", "No: nunca distinguirá")],
       say: between ? (onLine ? "El robot cree que está sobre la línea." : "El robot cree que está sobre el piso blanco.") : "Ese umbral está fuera del rango medido: el robot siempre verá lo mismo.",
       status: between ? "ok" : "bad",
       draw: { white, black, thr, now, onLine },
@@ -132,14 +132,14 @@ export const contactSwitch = defineModel({
   visual: "bumper",
   params: [
     { id: "pressed", label: "Botón", kids: "¿Chocó el robot?", unit: "", min: 0, max: 1, step: 1, value: 0, choices: [{ value: 0, label: "Sin tocar" }, { value: 1, label: "Presionado (choque)" }] },
-    { id: "pullup", label: "Pull-up", unit: "", min: 0, max: 1, step: 1, value: 1, choices: [{ value: 1, label: "Con INPUT_PULLUP" }, { value: 0, label: "Sin resistencia (pin al aire)" }] },
+    { id: "pullup", label: "Pull-up", kids: "Resistencia pull-up", unit: "", min: 0, max: 1, step: 1, value: 1, choices: [{ value: 1, label: "Con INPUT_PULLUP", kids: "Con pull-up" }, { value: 0, label: "Sin resistencia (pin al aire)", kids: "Sin pull-up (pin al aire)" }] },
   ],
   formula: ["con pull-up: suelto → HIGH, presionado → LOW (une el pin con GND)", "sin pull-up y suelto: el pin «flota» y lee valores al azar"],
   assumptions: "Interruptor ideal sin rebote; el rebote real se filtra en el programa.",
   compute: ({ pressed, pullup }) => {
     const floating = !pressed && !pullup;
     const level = pressed ? "LOW" : pullup ? "HIGH" : "flota (al azar)";
-    return { outputs: [{ id: "level", label: "digitalRead()", unit: "", value: pressed ? 0 : pullup ? 1 : 0.5, text: level }, flag("hit", "El robot entiende", Boolean(pressed), "¡Choqué!", floating ? "No sé (lectura al azar)" : "Libre")], status: floating ? "warn" : "ok", say: floating ? "Sin pull-up el pin escucha ruido: a veces lee 1 y a veces 0." : pressed ? "El botón une el pin con GND: lee LOW." : "La resistencia sube el pin a HIGH.", draw: { pressed: Boolean(pressed), pullup: Boolean(pullup), level } };
+    return { outputs: [{ id: "level", label: "digitalRead()", kids: "Lo que lee la placa", unit: "", value: pressed ? 0 : pullup ? 1 : 0.5, text: level }, flag("hit", "El robot entiende", Boolean(pressed), "¡Choqué!", floating ? "No sé (lectura al azar)" : "Libre", "neutral")], status: floating ? "warn" : "ok", say: floating ? "Sin pull-up el pin escucha ruido: a veces lee 1 y a veces 0." : pressed ? "El botón une el pin con GND: lee LOW." : "La resistencia sube el pin a HIGH.", draw: { pressed: Boolean(pressed), pullup: Boolean(pullup), level } };
   },
 });
 
@@ -148,7 +148,7 @@ export const tcrtCurve = defineModel({
   title: "Caracterización del TCRT5000: distancia y superficie",
   visual: "plot",
   params: [
-    { id: "h", label: "Altura", unit: "mm", min: 0.5, max: 15, step: 0.5, value: 2.5 },
+    { id: "h", label: "Altura", kids: "Altura del sensor sobre el piso", unit: "mm", min: 0.5, max: 15, step: 0.5, value: 2.5 },
     { id: "rhoW", label: "Reflectancia del blanco", unit: "", min: 0.5, max: 0.95, step: 0.05, value: 0.85 },
     { id: "rhoB", label: "Reflectancia del negro", unit: "", min: 0.02, max: 0.3, step: 0.02, value: 0.08 },
   ],
@@ -158,7 +158,7 @@ export const tcrtCurve = defineModel({
     const resp = (rho: number, x: number) => 0.9 * rho * tcrtRelative(x);
     const hs = range(0.5, 15, 59);
     return {
-      outputs: [out("cw", "Respuesta en blanco", "%", resp(rhoW, h) * 100, 1), out("cb", "Respuesta en negro", "%", resp(rhoB, h) * 100, 1), out("contrast", "Contraste", "%", (resp(rhoW, h) - resp(rhoB, h)) * 100, 1)],
+      outputs: [out("cw", "Respuesta en blanco", "%", resp(rhoW, h) * 100, 1, { kids: "Luz que regresa del blanco" }), out("cb", "Respuesta en negro", "%", resp(rhoB, h) * 100, 1, { kids: "Luz que regresa del negro" }), out("contrast", "Contraste", "%", (resp(rhoW, h) - resp(rhoB, h)) * 100, 1, { kids: "Diferencia entre blanco y negro" })],
       series: [
         { id: "w", label: "blanco", xLabel: "altura", xUnit: "mm", yLabel: "respuesta", yUnit: "%", points: hs.map((x) => ({ x, y: resp(rhoW, x) * 100 })) },
         { id: "b", label: "negro", xLabel: "altura", xUnit: "mm", yLabel: "respuesta", yUnit: "%", points: hs.map((x) => ({ x, y: resp(rhoB, x) * 100 })) },
@@ -173,7 +173,7 @@ export const weightedPosition = defineModel({
   visual: "plot",
   params: [
     { id: "n", label: "Sensores", unit: "", min: 3, max: 8, step: 1, value: 5, choices: [3, 5, 8].map((v) => ({ value: v, label: `${v} sensores` })) },
-    { id: "x", label: "Posición real de la línea", unit: "mm", min: -40, max: 40, step: 1, value: 6 },
+    { id: "x", label: "Posición real de la línea", kids: "Dónde está la línea", unit: "mm", min: -40, max: 40, step: 1, value: 6 },
     { id: "s", label: "Separación entre sensores", unit: "mm", min: 6, max: 20, step: 1, value: 12 },
     { id: "w", label: "Ancho de la línea", unit: "mm", min: 10, max: 30, step: 1, value: 19 },
   ],
@@ -190,7 +190,13 @@ export const weightedPosition = defineModel({
     const sum = v.reduce((a, b) => a + b, 0);
     const est = sum > 0 ? v.reduce((a, vi, i) => a + vi * pos[i]!, 0) / sum : NaN;
     return {
-      outputs: [out("est", "Posición estimada", "mm", Number.isFinite(est) ? est : 0, 1, Number.isFinite(est) ? {} : { text: "línea perdida" }), out("err", "Error de estimación", "mm", Number.isFinite(est) ? est - x : 0, 1), out("span", "Ancho del arreglo", "mm", (n - 1) * s, 0)],
+      // Con la línea perdida no hay estimación: el error no es 0 sino desconocido (antes valía 0 y
+      // cumplía un objetivo de «error pequeño» sin ver la línea).
+      outputs: [
+        out("est", "Posición estimada", "mm", Number.isFinite(est) ? est : 0, 1, { kids: "Dónde cree el robot que está la línea", ...(Number.isFinite(est) ? {} : { text: "línea perdida" }) }),
+        out("err", "Error de estimación", "mm", Number.isFinite(est) ? est - x : Number.NaN, 1, { kids: "Qué tanto se equivoca", ...(Number.isFinite(est) ? {} : { text: "línea perdida" }) }),
+        out("span", "Ancho del arreglo", "mm", (n - 1) * s, 0),
+      ],
       series: [{ id: "v", label: "lecturas normalizadas", xLabel: "posición del sensor", xUnit: "mm", yLabel: "lectura", yUnit: "", points: pos.map((p, i) => ({ x: p, y: v[i]! })) }],
       status: Number.isFinite(est) ? "ok" : "bad",
     };
@@ -215,7 +221,7 @@ export const colorSensor = defineModel({
     const b = B * light;
     const sum = r + g + b || 1;
     const gn = g / sum;
-    return { outputs: [out("r", "R medido", "", r, 0), out("g", "G medido", "", g, 0), out("b", "B medido", "", b, 0), out("rn", "R normalizado", "", r / sum, 3), out("gn", "G normalizado", "", gn, 3), out("bn", "B normalizado", "", b / sum, 3), flag("green", "¿Marca verde?", gn > 0.45, "Verde", "No verde")] };
+    return { outputs: [out("r", "R medido", "", r, 0), out("g", "G medido", "", g, 0), out("b", "B medido", "", b, 0), out("rn", "R normalizado", "", r / sum, 3), out("gn", "G normalizado", "", gn, 3), out("bn", "B normalizado", "", b / sum, 3), flag("green", "¿Marca verde?", gn > 0.45, "Verde", "No verde", "neutral")] };
   },
 });
 

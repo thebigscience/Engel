@@ -50,7 +50,7 @@ export const kidsRuedas: LessonDefinition = {
           prompt: "Toca cada pieza.",
           cards: [
             { id: "motor", name: "Motor", illustration: "card-motor", role: "Hace girar la rueda", detail: "Convierte la electricidad en giro." },
-            { id: "pila", name: "Pila", illustration: "card-battery", role: "Da la energía", detail: "Sin energía, el motor no gira." },
+            { id: "pila", name: "Pila (batería)", illustration: "card-battery", role: "Da la energía", detail: "Sin energía, el motor no gira." },
             { id: "controlador", name: "Controlador", illustration: "card-controller", role: "Decide", detail: "Le dice a cada motor qué tan rápido girar." },
           ],
         },
@@ -96,8 +96,8 @@ export const kidsRuedas: LessonDefinition = {
           id: "i-curva",
           interactive: "kids-wheels",
           config: { goal: "curva-derecha" },
-          instructions: "Haz que tu robot haga una curva hacia la derecha.",
-          goal: "Tu robot curva hacia la derecha.",
+          instructions: "Prueba tu predicción: pon la rueda izquierda más rápido que la derecha, las dos hacia adelante, y pulsa Probar.",
+          goal: "Tu robot hace una curva con la rueda izquierda más rápida que la derecha.",
           modelNote: MODEL_NOTE,
           competencies: ["kids-ruedas"],
           hints: ["Las dos ruedas van hacia adelante, pero no igual.", "La rueda de afuera de la curva va más rápido: aquí es la izquierda."],
@@ -139,7 +139,7 @@ export const kidsRuedas: LessonDefinition = {
           kind: "text",
           id: "t-engranes",
           body: [
-            "El [[motor|motor]] gira muy rápido pero con poca fuerza. Los engranes lo hacen girar más despacio y con más fuerza.",
+            "El [[motor|motor]] gira muy rápido pero con poca fuerza. Por eso mueve un engrane chico, y ese engrane mueve uno grande que lleva la rueda. Así la rueda gira más despacio, pero con más fuerza.",
             "Para empujar, la rueda tiene que agarrarse al piso. Ese agarre se llama [[friccion|fricción]].",
           ],
         },
@@ -177,7 +177,7 @@ export const kidsRuedas: LessonDefinition = {
         {
           kind: "multiple-choice",
           id: "q-engrane",
-          prompt: "Un engrane chico hace girar a uno grande. ¿Cómo gira la rueda?",
+          prompt: "El engrane chico del motor mueve a uno grande, que lleva la rueda. Comparada con el motor, ¿cómo gira la rueda?",
           options: [
             { id: "fuerza", label: "Más despacio y con más fuerza", explain: "¡Sí! Eso necesita tu robot para subir una rampa." },
             { id: "rapido", label: "Más rápido y con más fuerza", explain: "No se puede ganar las dos cosas: se cambia rapidez por fuerza." },

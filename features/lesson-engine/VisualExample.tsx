@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * Ejemplo con dibujos (Kids): una tira de dos o tres cuadros numerados. Cada cuadro lo dibuja
+ * Ejemplo dibujado, «Mira un ejemplo» (Kids): una tira de dos o tres cuadros numerados. Cada cuadro lo dibuja
  * el mismo modelo del simulador con sus valores (o una ilustración del catálogo) y debajo va
  * una frase con los números que calculó ese modelo. Solo se mira: no tiene controles.
  */
@@ -26,7 +26,7 @@ export function VisualExampleView({ block }: { block: VisualExampleBlock }) {
           <li key={i} className={s.frame}>
             {/* inert: el dibujo solo se mira; queda fuera del teclado y del lector de pantalla (el texto lo cuenta). */}
             <div className={s.art} inert>
-              {f.illustration ? <Illustration id={f.illustration} /> : model && f.params && f.result ? <ModelVisual model={model} params={f.params} result={f.result} /> : null}
+              {f.illustration ? <Illustration id={f.illustration} /> : model && f.params && f.result ? <ModelVisual model={model} params={f.params} result={f.result} kids /> : null}
             </div>
             <p className={s.caption}>
               <span className={s.num} aria-hidden="true">

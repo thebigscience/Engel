@@ -10,7 +10,7 @@
 import type { VisualExampleBlock } from "@/lib/lessons/types";
 
 type Example = Omit<VisualExampleBlock, "kind" | "id">;
-const T = "Ejemplo con dibujos";
+const T = "Mira un ejemplo";
 
 export const KIDS_EXAMPLES: Readonly<Record<string, Example>> = {
   // 1.1 Robots
@@ -166,8 +166,8 @@ export const KIDS_EXAMPLES: Readonly<Record<string, Example>> = {
     model: "ramp-grip",
     base: { angle: 20 },
     frames: [
-      { set: { mu: 0.9 }, caption: "Hule sobre tapete: sube rampas de hasta {limit}°. En esta de 20°: {climbs}." },
-      { set: { mu: 0.2 }, caption: "Piso encerado: solo hasta {limit}°. En la de 20°: {climbs}." },
+      { set: { mu: 0.9 }, caption: "Sobre tapete, las llantas de hule suben rampas de hasta {limit}°. Resultado en esta de 20°: {climbs}." },
+      { set: { mu: 0.2 }, caption: "Sobre piso encerado, solo hasta {limit}°. Resultado en la de 20°: {climbs}." },
     ],
   },
   "1.2-010": {
@@ -176,7 +176,7 @@ export const KIDS_EXAMPLES: Readonly<Record<string, Example>> = {
     base: { L: 100 },
     frames: [
       { set: { v: 10 }, caption: "A 10 cm/s, la pista de 100 cm tarda {t} s." },
-      { set: { v: 25 }, caption: "A 25 cm/s tarda {t} s, si no se sale en las curvas." },
+      { set: { v: 25 }, caption: "A 25 cm/s tarda solo {t} s: más rápido, menos tiempo." },
     ],
   },
   "1.2-001": {
@@ -184,8 +184,8 @@ export const KIDS_EXAMPLES: Readonly<Record<string, Example>> = {
     model: "tip-over",
     base: { angle: 20 },
     frames: [
-      { set: { x: 2 }, caption: "Base angosta: aguanta rampas de hasta {crit}°. En una de 20°: {tips}." },
-      { set: { x: 4 }, caption: "Base el doble de ancha: hasta {crit}°. En la de 20°: {tips}." },
+      { set: { x: 2 }, caption: "Batería cerca de la rueda de atrás: aguanta rampas de hasta {crit}°. En una de 20°: {tips}." },
+      { set: { x: 4 }, caption: "Batería más adelante, bien adentro de la base: hasta {crit}°. En la de 20°: {tips}." },
     ],
   },
   "1.2-012": {
@@ -244,7 +244,7 @@ export const KIDS_EXAMPLES: Readonly<Record<string, Example>> = {
     base: { R: 300 },
     frames: [
       { set: { V: 1.5 }, caption: "Con una pila de 1.5 V pasan {I} mA." },
-      { set: { V: 6 }, caption: "Con cuatro pilas en fila (6 V) pasan {I} mA: cuatro veces el empuje, cuatro veces la corriente." },
+      { set: { V: 6 }, caption: "Con 6 V pasan {I} mA: cuatro veces el empuje, cuatro veces la corriente." },
     ],
   },
   "1.3-004": {
@@ -274,17 +274,17 @@ export const KIDS_EXAMPLES: Readonly<Record<string, Example>> = {
   "1.3-010": {
     title: T,
     model: "battery-pack",
-    base: { cell: 3.7 },
+    base: { cell: 1.5 },
     frames: [
-      { set: { n: 1 }, caption: "Una celda de litio: {Vt} V." },
-      { set: { n: 2 }, caption: "Dos celdas en fila: {Vt} V, como en muchos robots." },
+      { set: { n: 1 }, caption: "Una pila AA alcalina: {Vt} V." },
+      { set: { n: 3 }, caption: "Tres pilas AA en fila: {Vt} V. Sus voltajes se suman." },
     ],
   },
   "1.3-012": {
     title: T,
     frames: [
-      { illustration: "mini-closed", caption: "Interruptor cerrado: la batería alimenta al robot." },
-      { illustration: "mini-open", caption: "Interruptor abierto: el camino se corta y la batería no se gasta mientras no lo usas." },
+      { illustration: "mini-closed", caption: "Interruptor cerrado: la corriente llega al LED y enciende." },
+      { illustration: "mini-open", caption: "Interruptor abierto: el camino se corta y el LED se apaga. Así la pila no se gasta." },
     ],
   },
   "1.3-015": {
@@ -349,7 +349,7 @@ export const KIDS_EXAMPLES: Readonly<Record<string, Example>> = {
     model: "k-breadboard",
     frames: [
       { set: { part: 0 }, caption: "{sel}: {desc} Usa cables rojos para el positivo." },
-      { set: { part: 4 }, caption: "{sel}: {desc} Con cables negros ves de un vistazo si falta uno." },
+      { set: { part: 4 }, caption: "{sel}: {desc} Ahí conectas los cables negros." },
     ],
   },
   "1.3-024": {
@@ -366,7 +366,8 @@ export const KIDS_EXAMPLES: Readonly<Record<string, Example>> = {
     model: "k-arduino-pins",
     frames: [
       { set: { part: 5 }, caption: "{sel}: {desc}" },
-      { set: { part: 1 }, caption: "{sel}: {desc}" },
+      // El jack y no el USB: «¿Por dónde cargas el programa?» viene en la pantalla siguiente.
+      { set: { part: 2 }, caption: "{sel}: {desc}" },
     ],
   },
   "1.3-018": {
@@ -476,20 +477,21 @@ export const KIDS_EXAMPLES: Readonly<Record<string, Example>> = {
   },
   "1.4-007": {
     title: T,
-    model: "weighted-position",
-    base: { n: 3 },
+    model: "ir-reflect",
+    base: { h: 3 },
     frames: [
-      { set: { x: -12 }, caption: "La línea está a la izquierda: la ve el sensor izquierdo y la posición es {est}." },
-      { set: { x: 12 }, caption: "Está a la derecha: la ve el derecho y la posición es {est}." },
+      { set: { rho: 0.85 }, caption: "Sobre papel blanco regresa mucha luz: el sensor lee {reading}." },
+      { set: { rho: 0.45 }, caption: "Sobre cartón gris regresa menos luz: lee {reading}." },
+      { set: { rho: 0.08 }, caption: "Sobre la cinta negra regresa poca luz: lee {reading}. Ese número alto es la línea." },
     ],
   },
   "1.4-010": {
     title: T,
     model: "tcrt-curve",
     frames: [
-      { set: { h: 0.5 }, caption: "A 0.5 mm del piso, el contraste entre blanco y negro es {contrast} %." },
-      { set: { h: 2.5 }, caption: "A 2.5 mm sube a {contrast} %." },
-      { set: { h: 10 }, caption: "A 10 mm baja a {contrast} %: por eso se ajusta la altura con cuidado." },
+      { set: { h: 0.5 }, caption: "Pegado al piso, a 0.5 mm, la diferencia entre blanco y negro es de solo {contrast} %." },
+      { set: { h: 2.5 }, caption: "A 2.5 mm es la más grande: {contrast} %." },
+      { set: { h: 10 }, caption: "A 10 mm baja a {contrast} %: blanco y negro se parecen." },
     ],
   },
   "1.4-008": {
@@ -514,7 +516,7 @@ export const KIDS_EXAMPLES: Readonly<Record<string, Example>> = {
     model: "weighted-position",
     base: { n: 3 },
     frames: [
-      { set: { x: -12 }, caption: "Con 3 sensores, si solo ve el izquierdo, la posición es {est}." },
+      { set: { x: -12 }, caption: "Con 3 sensores, si solo ve el izquierdo, la posición es {est}: el signo − quiere decir «a la izquierda»." },
       { set: { x: 0 }, caption: "Si ve el del centro, la posición es {est}: va bien." },
     ],
   },
@@ -561,7 +563,7 @@ export const KIDS_EXAMPLES: Readonly<Record<string, Example>> = {
     frames: [
       { set: { step: 1 }, caption: "Primero avanzar(2): {vars}." },
       { set: { step: 2 }, caption: "Luego girarIzquierda(): {vars}. Girar cambia hacia dónde mira, no dónde está." },
-      { set: { step: 3 }, caption: "avanzar(1) ahora va al norte: {vars}. En otro orden terminaría en otro lugar." },
+      { set: { step: 3 }, caption: "avanzar(1) ahora va hacia arriba (al norte): {vars}. En otro orden terminaría en otro lugar." },
     ],
   },
   "1.5-003": {
@@ -576,7 +578,7 @@ export const KIDS_EXAMPLES: Readonly<Record<string, Example>> = {
     title: T,
     model: "k-flowchart",
     frames: [
-      { set: { part: 2 }, caption: "{sel} {desc}" },
+      { set: { part: 2 }, caption: "{sel}: {desc}" },
       { set: { part: 3 }, caption: "{sel}: {desc}" },
       { set: { part: 4 }, caption: "{sel}: {desc} Después vuelve a leer el sensor." },
     ],
@@ -601,9 +603,9 @@ export const KIDS_EXAMPLES: Readonly<Record<string, Example>> = {
   "1.5-007": {
     title: T,
     model: "axle-coupling",
-    base: { fixed: 1, d: 6 },
+    base: { fixed: 1, d: 4 },
     frames: [
-      { set: { turns: 5 }, caption: "Una rueda de 6 cm da 5 vueltas: el robot avanza {dist} cm." },
+      { set: { turns: 5 }, caption: "Una rueda de 4 cm da 5 vueltas: el robot avanza {dist} cm." },
       { set: { turns: 10 }, caption: "Con 10 vueltas avanza {dist} cm: el doble." },
     ],
   },
@@ -625,10 +627,10 @@ export const KIDS_EXAMPLES: Readonly<Record<string, Example>> = {
   },
   "1.5-010": {
     title: T,
-    model: "prog-logic",
+    model: "prog-conditionals",
     frames: [
-      { set: { izq: 1, step: 120 }, caption: "Si el sensor izquierdo ve negro: {accion}." },
-      { set: { der: 1, step: 120 }, caption: "Si el derecho ve negro: {accion}." },
+      { set: { lectura: 800, step: 120 }, caption: "La lectura es 800, mayor que 500: la condición se cumple. LED: {led}." },
+      { set: { lectura: 200, step: 120 }, caption: "La lectura es 200: no se cumple y se hace el «si no». LED: {led}." },
     ],
   },
   "1.5-011": {
@@ -644,8 +646,8 @@ export const KIDS_EXAMPLES: Readonly<Record<string, Example>> = {
     model: "prog-loops",
     base: { N: 0 },
     frames: [
-      { set: { d0: 25, step: 120 }, caption: "Empieza a 25 cm: avanza {avances} veces y se detiene a {distancia} cm." },
-      { set: { d0: 10, step: 120 }, caption: "Empieza a 10 cm: la condición ya es falsa y avanza {avances} veces." },
+      { set: { d0: 25, step: 120 }, caption: "La regla: avanza mientras estés a más de 10 cm. Si empieza a 25 cm, avanza {avances} veces y se detiene a {distancia} cm." },
+      { set: { d0: 10, step: 120 }, caption: "Si empieza a 10 cm, la regla ya no se cumple: avanza {avances} veces." },
     ],
   },
   "1.5-013": {
@@ -677,17 +679,16 @@ export const KIDS_EXAMPLES: Readonly<Record<string, Example>> = {
     model: "kinematics-1d",
     base: { v0: 0.1, a: 0 },
     frames: [
-      { set: { T: 2 }, caption: "delay(2000): avanza 2 segundos a 0.1 m/s y recorre {x} m." },
-      { set: { T: 4 }, caption: "Avanza 2 s, espera 1 s y avanza otros 2 s: se movió 4 s en total y recorrió {x} m." },
+      { set: { T: 2 }, caption: "Con los motores encendidos, delay(2000) los deja andar 2 segundos: a 0.1 m/s el robot recorre {x} m." },
+      // La gráfica de este modelo no tiene pausas: el segundo cuadro ya no habla de «espera 1 s».
+      { set: { T: 4 }, caption: "Con delay(4000) anda 4 segundos: recorre {x} m, el doble." },
     ],
   },
   "1.5-017": {
     title: T,
-    model: "prog-loops",
-    base: { d0: 10 },
     frames: [
-      { set: { N: 3, step: 120 }, caption: "Repetir 3: el bloque se ejecuta {parpadeos} veces." },
-      { set: { N: 5, step: 120 }, caption: "Cambias el 3 por 5 y se ejecuta {parpadeos} veces, sin copiar bloques." },
+      { illustration: "card-controller", caption: "Sin Repetir: avanzar, luz, avanzar, avanzar, luz, avanzar. Son seis bloques." },
+      { illustration: "card-led", caption: "Con «Repetir dos veces: avanzar, luz, avanzar» son cuatro bloques y el robot hace lo mismo." },
     ],
   },
   "1.5-018": {
@@ -704,7 +705,7 @@ export const KIDS_EXAMPLES: Readonly<Record<string, Example>> = {
     model: "prog-debug",
     frames: [
       { set: { fix: 0, step: 120 }, caption: "Con i de 1 a 4, el promedio sale {promedio}: algo está mal." },
-      { set: { fix: 1, step: 120 }, caption: "Con i de 0 a 3, el promedio es {promedio}: el que esperabas." },
+      { set: { fix: 1, step: 120 }, caption: "Con i de 0 a 3 (i < 4), el promedio es {promedio}: el que esperabas." },
     ],
   },
 
@@ -739,10 +740,10 @@ export const KIDS_EXAMPLES: Readonly<Record<string, Example>> = {
   "1.6-004": {
     title: T,
     model: "open-closed",
-    base: { mismatch: 20 },
+    base: { mismatch: 10 },
     frames: [
-      { set: { mode: 0 }, caption: "Lazo abierto, solo con tiempo: termina a {dev} cm." },
-      { set: { mode: 1 }, caption: "Lazo cerrado, corrige con el sensor: {dev} cm." },
+      { set: { mode: 0 }, caption: "Lazo abierto, sin mirar la línea: termina a {dev} cm del camino." },
+      { set: { mode: 1 }, caption: "Lazo cerrado, corrige con el sensor: termina a {dev} cm." },
     ],
   },
   "1.6-005": {
@@ -775,8 +776,8 @@ export const KIDS_EXAMPLES: Readonly<Record<string, Example>> = {
     title: T,
     model: "gap-crossing",
     frames: [
-      { set: { straight: 500 }, caption: "Sigue recto 0.5 s en un hueco que necesita {need} ms: {ok}." },
-      { set: { straight: 1000 }, caption: "Sigue recto 1 s: {ok}." },
+      { set: { straight: 500 }, caption: "Sigue recto 500 ms (medio segundo) en un hueco que necesita {need} ms. Resultado: {ok}." },
+      { set: { straight: 1000 }, caption: "Sigue recto 1000 ms (1 segundo). Resultado: {ok}." },
     ],
   },
   "1.6-009": {
@@ -825,7 +826,7 @@ export const KIDS_EXAMPLES: Readonly<Record<string, Example>> = {
   "1.7-004": {
     title: T,
     model: "rule-follower",
-    base: { rLeft: 1, rRight: 2 },
+    base: { track: 1, rLeft: 1, rRight: 2 },
     frames: [
       { set: { rNone: 0 }, caption: "Regla 1, sin línea → adelante: {outcome} ({progress} %)." },
       { set: { rNone: 3 }, caption: "Regla 2, sin línea → buscar: {outcome} ({progress} %). Anotas cuál completó la pista." },

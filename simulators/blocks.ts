@@ -216,6 +216,6 @@ export const KIDS_LEVELS: Level[] = [
     startHeading: 1,
     palette: ["avanzar", "izquierda", "derecha", "si-camino", "hasta-meta"],
     par: 4,
-    hint: "Repite hasta la meta: si hay camino, avanza; si no, gira a la derecha.",
+    hint: "Tu robot no sabe cuántas casillas hay: deja que su sensor decida en cada casilla.",
   },
 ];

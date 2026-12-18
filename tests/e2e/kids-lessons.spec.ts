@@ -134,10 +134,10 @@ test("Kids 3: pines de entrada y salida, y un semáforo con el botón del peató
 
   // Pines: unir cada pieza con lo que hace su pin.
   const pairs: [string, string][] = [
-    ["LED", "Salida: el Arduino lo enciende"],
-    ["Motor", "Salida: el Arduino lo hace girar"],
-    ["Botón", "Entrada: el Arduino lee si está apretado"],
-    ["Sensor", "Entrada: el Arduino lee lo que siente"],
+    ["LED", "Salida: el Arduino le manda dar luz"],
+    ["Motor", "Salida: el Arduino le manda girar"],
+    ["Botón", "Entrada: el Arduino le pregunta si lo aprietan"],
+    ["Sensor", "Entrada: el Arduino le pregunta qué mide"],
   ];
   await expect(async () => {
     for (const [left, right] of pairs) {
@@ -192,8 +192,11 @@ test("Kids 3: pines de entrada y salida, y un semáforo con el botón del peató
   await shot(page, info.project.name, "kids-semaforo-peaton");
   await clickCentered(next(page));
 
+  // Una pregunta por parte: «Siguiente» lleva a la próxima pregunta del mismo paso.
   await answerChoiceKids(page, /clase de pin enciende/, /^Por un pin de salida/);
+  await clickCentered(next(page));
   await answerChoiceKids(page, /Quitas todos los bloques/, /^Cambia tan rápido/);
+  await clickCentered(next(page));
   await answerChoiceKids(page, /mientras espera el botón/, /^Lee el pin del botón/);
   await clickCentered(next(page));
   await expect(page.getByText("¡Programaste tu primer Arduino!")).toBeVisible();

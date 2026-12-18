@@ -51,7 +51,7 @@ test("Kids: inicio, mapa de misiones, misión completa, reanudación y recompens
   // Conecta: el botón Siguiente está bloqueado hasta lograr la meta.
   await expect(stepHeading(page)).toHaveText("¡Enciende el LED!");
   await expect(next(page)).toBeDisabled();
-  await expect(page.getByText("Completa la meta de esta pantalla para seguir.")).toBeVisible();
+  await expect(page.getByText("Termina la actividad para seguir.")).toBeVisible();
   await page.getByRole("button", { name: "Poner cable arriba" }).click();
   await page.getByRole("button", { name: "Poner cable abajo" }).click();
   await expect(next(page)).toBeDisabled();
@@ -74,15 +74,21 @@ test("Kids: inicio, mapa de misiones, misión completa, reanudación y recompens
 
   await next(page).click(); // Descubre
 
-  await expect(stepHeading(page)).toHaveText("El LED al revés");
+  await expect(stepHeading(page)).toHaveText("Un LED que no enciende");
   await expect(next(page)).toBeDisabled();
   await page.getByRole("button", { name: "Girar LED" }).click();
   await expect(page.getByText("¡Meta lograda!")).toBeVisible();
+  await next(page).click();
+  // El «Dato» sobre la polaridad aparece después de lograr el reto, en su propia parte.
+  await expect(page.getByText("Dato", { exact: true })).toBeVisible();
   await next(page).click();
 
   // Cortocircuito: experimento de seguridad, no bloquea.
   await page.getByRole("button", { name: "Poner atajo" }).click();
   await expect(page.getByRole("status").filter({ hasText: /atajo|corto/i }).first()).toBeVisible();
+  await next(page).click();
+  // La explicación del cortocircuito va en la parte siguiente, después de probarlo.
+  await expect(page.getByText(/se va directo de \+ a −/)).toBeVisible();
   await next(page).click();
 
   // Comprobación: una respuesta incorrecta da feedback específico y no avanza.
@@ -90,6 +96,10 @@ test("Kids: inicio, mapa de misiones, misión completa, reanudación y recompens
   await expect(page.getByText("Aquí el interruptor está abierto")).toBeVisible();
   await expect(next(page)).toBeDisabled();
   await page.locator('input[value="cerrado"]').check({ force: true });
+  // Una pregunta por parte: la segunda está en la parte siguiente.
+  await expect(next(page)).toBeEnabled();
+  await next(page).click();
+  await expect(next(page)).toBeDisabled();
   await page.locator('input[value="abre"]').check({ force: true });
   await expect(next(page)).toBeEnabled();
   await shot(page, p, "kids-comprueba");

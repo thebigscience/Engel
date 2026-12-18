@@ -40,6 +40,7 @@ import type {
   WorkedExampleBlock,
 } from "@/lib/lessons/types";
 import { Chispa } from "@/features/kids/Chispa";
+import { OFFSCREEN_PREFIX } from "@/lib/curriculum/offscreen";
 import { Anatomy } from "@/features/kids/anatomy";
 import type { AnatomyId } from "@/content/curriculum/kids-experiences";
 import { LearningMascot } from "@/features/mascot/LearningMascot";
@@ -685,6 +686,11 @@ function ComponentCardsView({ block }: { block: ComponentCardsBlock }) {
 
 function RobotLinkView({ block }: { block: RobotLinkBlock }) {
   const { track } = useRuntime();
+  // La actividad fuera de la pantalla va en su propio párrafo, marcada como opcional: dentro del
+  // mismo párrafo se leía como parte de lo que hay que hacer para seguir.
+  const cut = block.body.indexOf(OFFSCREEN_PREFIX);
+  const main = cut === -1 ? block.body : block.body.slice(0, cut).trim();
+  const offscreen = cut === -1 ? "" : block.body.slice(cut + OFFSCREEN_PREFIX.length).trim();
   return (
     <section className={styles.robotLink} aria-labelledby={`${block.id}-t`}>
       {block.illustration ? <Illustration id={block.illustration} className={styles.robotArt} /> : null}
@@ -697,9 +703,17 @@ function RobotLinkView({ block }: { block: RobotLinkBlock }) {
         <BlockTitle id={`${block.id}-t`} className={styles.blockTitle}>
           {block.title}
         </BlockTitle>
-        <p>
-          <RichText text={block.body} />
-        </p>
+        {main ? (
+          <p>
+            <RichText text={main} />
+          </p>
+        ) : null}
+        {offscreen ? (
+          <p className={styles.offscreen}>
+            <strong>Fuera de la pantalla</strong> <span className={styles.offscreenTag}>opcional</span>{" "}
+            <RichText text={offscreen.charAt(0).toUpperCase() + offscreen.slice(1)} />
+          </p>
+        ) : null}
         {block.reward ? (
           <p className={styles.reward}>
             Al terminar la misión, tu robot gana: <strong>{block.reward.label}</strong>
@@ -1110,10 +1124,13 @@ function InteractiveView({ block }: { block: InteractiveBlock }) {
       </header>
       <InteractiveHost block={block} />
       <Hints block={block} hints={block.hints} />
-      <details className={styles.modelNote}>
-        <summary>{track === "kids" ? "¿Cómo funciona este simulador?" : "Modelo e hipótesis"}</summary>
-        <p>{block.modelNote}</p>
-      </details>
+      {/* En Kids la nota del modelo va en «Para saber más», al final del paso (kids/KidsExtras). */}
+      {track === "kids" ? null : (
+        <details className={styles.modelNote}>
+          <summary>Modelo e hipótesis</summary>
+          <p>{block.modelNote}</p>
+        </details>
+      )}
     </section>
   );
 }

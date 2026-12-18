@@ -163,6 +163,7 @@ export const progVariables = traceModel({
     {
       id: "v0",
       label: "VEL_INICIAL",
+      kids: "Con cuánto empieza velocidad (VEL_INICIAL)",
       unit: "",
       min: 0,
       max: 255,
@@ -236,6 +237,7 @@ export const progConditionals = traceModel({
     {
       id: "umbral",
       label: "UMBRAL",
+      kids: "UMBRAL: el número que separa",
       unit: "",
       min: 100,
       max: 900,
@@ -266,7 +268,7 @@ export const progConditionals = traceModel({
   results: (s, all) => [
     out("branch", "Rama ejecutada (línea)", "", s.l + 1, 0),
     out("printed", "Mensajes impresos", "", all.filter((t) => t.o).length, 0),
-    flag("led", "LED", s.v.LED === "HIGH", "Encendido", "Apagado"),
+    flag("led", "LED", s.v.LED === "HIGH", "Encendido", "Apagado", "neutral"),
   ],
   formula: ["a > b produce un booleano (true o false)", "if / else if / else: se ejecuta SOLO la primera rama cuya condición es verdadera"],
   assumptions: "analogRead devuelve 0–1023 en un UNO (ADC de 10 bits). Con un TCRT5000 en el montaje del curso la línea negra da lecturas altas.",
@@ -293,27 +295,29 @@ export const progLogic = traceModel({
     {
       id: "izq",
       label: "S_IZQ ve negro",
+      kids: "¿El sensor izquierdo ve la línea?",
       unit: "",
       min: 0,
       max: 1,
       step: 1,
       value: 0,
       choices: [
-        { value: 0, label: "No (0)" },
-        { value: 1, label: "Sí (1)" },
+        { value: 0, label: "No (0)", kids: "No" },
+        { value: 1, label: "Sí (1)", kids: "Sí" },
       ],
     },
     {
       id: "der",
       label: "S_DER ve negro",
+      kids: "¿El sensor derecho ve la línea?",
       unit: "",
       min: 0,
       max: 1,
       step: 1,
       value: 0,
       choices: [
-        { value: 0, label: "No (0)" },
-        { value: 1, label: "Sí (1)" },
+        { value: 0, label: "No (0)", kids: "No" },
+        { value: 1, label: "Sí (1)", kids: "Sí" },
       ],
     },
     {
@@ -371,6 +375,7 @@ export const progLoops = traceModel({
     {
       id: "N",
       label: "N (parpadeos)",
+      kids: "Cuántas veces parpadea (N)",
       unit: "",
       min: 0,
       max: 5,
@@ -380,6 +385,7 @@ export const progLoops = traceModel({
     {
       id: "d0",
       label: "DIST_INICIAL",
+      kids: "Distancia al empezar (DIST_INICIAL)",
       unit: "cm",
       min: 5,
       max: 40,
@@ -437,6 +443,7 @@ export const progFunctions = traceModel({
     {
       id: "err",
       label: "ERROR",
+      kids: "ERROR: qué tan lejos está de la línea",
       unit: "",
       min: -10,
       max: 10,
@@ -548,7 +555,7 @@ export const progMatrix = traceModel({
     yield { l: 7, v: { libres } };
     yield { l: 8, v: { libres, celda: m[fila]![col]! } };
   },
-  results: (s) => [out("libres", "Celdas libres", "", s.v.libres as number, 0), flag("celda", "mapa[FILA][COL]", s.v.celda === 1, "pared (1)", "libre (0)")],
+  results: (s) => [out("libres", "Celdas libres", "", s.v.libres as number, 0), flag("celda", "mapa[FILA][COL]", s.v.celda === 1, "pared (1)", "libre (0)", "neutral")],
   formula: ["mapa[fila][columna]", "dos for anidados recorren todas las celdas: 3 · 4 = 12 visitas"],
   assumptions: "Mapa pequeño de ejemplo; un robot de laberinto suele guardar además, por celda, las paredes de cada lado.",
 });
@@ -837,7 +844,7 @@ export const progDebug = traceModel({
   },
   results: (s) => [out("promedio", "Promedio calculado", "", s.v.promedio as number, 0), flag("ok", "¿Es 502 (el promedio real)?", s.v.promedio === 502, "Sí", "No")],
   formula: ["índices válidos de un arreglo de 4: 0, 1, 2 y 3", "breakpoint: detener la ejecución en una línea e inspeccionar variables"],
-  assumptions: "En C++ leer lecturas[4] no da error: lee memoria que no pertenece al arreglo (comportamiento indefinido). Aquí se representa con el valor 32 767 para que el efecto se vea.",
+  assumptions: "En C++ leer lecturas[4] no da error: lee memoria que no pertenece al arreglo (comportamiento indefinido). Aquí se representa con el valor 30 000 para que el efecto se vea.",
 });
 
 export const progUnitTest = traceModel({

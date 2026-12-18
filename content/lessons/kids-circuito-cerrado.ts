@@ -134,7 +134,7 @@ export const kidsCircuitoCerrado: LessonDefinition = {
     {
       id: "reto",
       label: "Reto",
-      title: "El LED al revés",
+      title: "Un LED que no enciende",
       blocks: [
         {
           kind: "interactive",
@@ -173,7 +173,7 @@ export const kidsCircuitoCerrado: LessonDefinition = {
           id: "i-corto",
           interactive: "kids-circuit",
           config: { wires: ["gap-top", "gap-bottom"], switchClosed: true, ledReversed: false, allowFlip: false, shortcutSlot: true, goal: "short" },
-          instructions: "Pon un cable en el atajo rojo y mira qué pasa.",
+          instructions: "Toca «Poner atajo»: un cable unirá el + y el − sin pasar por el LED. Mira qué pasa.",
           goal: "Observar un cortocircuito.",
           gate: "none",
           modelNote: MODEL_NOTE,
@@ -195,12 +195,12 @@ export const kidsCircuitoCerrado: LessonDefinition = {
         {
           kind: "multiple-choice",
           id: "q-cual-enciende",
-          prompt: "¿En cuál se enciende el LED?",
+          prompt: "¿En cuál se va a encender el LED?",
           variant: "visual",
           options: [
             { id: "abierto", label: "A", illustration: "mini-open", explain: "Aquí el interruptor está abierto: el camino está cortado." },
-            { id: "cerrado", label: "B", illustration: "mini-closed", explain: "¡Sí! El camino está cerrado y el LED está bien puesto." },
-            { id: "reves", label: "C", illustration: "mini-reversed", explain: "Aquí el LED está al revés: su pata larga no va al lado +." },
+            { id: "cerrado", label: "B", illustration: "mini-closed-off", explain: "¡Sí! El camino está cerrado y el LED está bien puesto." },
+            { id: "reves", label: "C", illustration: "mini-reversed", explain: "Aquí el LED está volteado: así no deja pasar la electricidad." },
           ],
           correct: ["cerrado"],
           competencies: ["kids-circuito", "kids-polaridad"],

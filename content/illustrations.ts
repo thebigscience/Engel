@@ -21,6 +21,7 @@ export const ILLUSTRATION_IDS = [
   "open-vs-closed",
   "mini-open",
   "mini-closed",
+  "mini-closed-off",
   "mini-reversed",
   "line-follow",
   "traffic-light",

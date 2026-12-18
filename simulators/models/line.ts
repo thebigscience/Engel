@@ -14,7 +14,7 @@ const TRACK_CHOICES = [
   { value: 0, label: "Óvalo" },
   { value: 1, label: "Curva en S" },
   { value: 2, label: "Curvas cerradas" },
-  { value: 3, label: "Óvalo con un hueco (gap)" },
+  { value: 3, label: "Óvalo con un hueco (gap)", kids: "Óvalo con un hueco" },
 ];
 
 export const ACTIONS = ["Adelante", "Girar a la izquierda", "Girar a la derecha", "Buscar (girar hacia donde la vio)", "Detener"];
@@ -199,7 +199,7 @@ export const ruleFollower = defineModel({
       step: 1,
       value: 0,
       choices: ACTION_CHOICES,
-      kids: "Si la ve el ojo izquierdo",
+      kids: "Si la ve el sensor izquierdo",
     },
     {
       id: "rRight",
@@ -210,7 +210,7 @@ export const ruleFollower = defineModel({
       step: 1,
       value: 0,
       choices: ACTION_CHOICES,
-      kids: "Si la ve el ojo derecho",
+      kids: "Si la ve el sensor derecho",
     },
     {
       id: "rBoth",
@@ -232,7 +232,7 @@ export const ruleFollower = defineModel({
       step: 1,
       value: 0,
       choices: ACTION_CHOICES,
-      kids: "Si la ve el ojo del centro",
+      kids: "Si la ve el sensor del centro",
     },
   ],
   formula: ["cada ciclo: leer sensores → buscar la regla que coincide → mover las ruedas", "2 sensores: la línea pasa ENTRE ellos; 3 sensores: el central va SOBRE la línea"],
@@ -296,8 +296,8 @@ export const openClosed = defineModel({
       step: 1,
       value: 0,
       choices: [
-        { value: 0, label: "Lazo abierto (solo tiempo)" },
-        { value: 1, label: "Lazo cerrado (corrige con el sensor)" },
+        { value: 0, label: "Lazo abierto (solo tiempo)", kids: "Sin sensor: solo cuenta el tiempo" },
+        { value: 1, label: "Lazo cerrado (corrige con el sensor)", kids: "Con sensor: se corrige solo" },
       ],
       kids: "Cómo se controla",
     },
@@ -345,7 +345,7 @@ export const openClosed = defineModel({
         out("dev", "Desvío lateral al llegar", "cm", Math.abs(y), 1, {
           kids: "Qué tanto se desvió",
         }),
-        flag("ok", "¿Llega a menos de 2 cm del objetivo?", Math.abs(y) < 2, "Sí", "No"),
+        flag("ok", "¿Termina a menos de 2 cm del camino?", Math.abs(y) < 2, "Sí", "No"),
       ],
       series: [
         {
@@ -393,6 +393,7 @@ export const trials = defineModel({
     {
       id: "noise",
       label: "Ruido de los sensores",
+      kids: "Qué tanto se equivocan los sensores",
       unit: "%",
       min: 0,
       max: 20,
@@ -435,7 +436,7 @@ export const trials = defineModel({
           kids: "Veces que lo logró",
         }),
         out("ok", "Vueltas completas", "", ok, 0),
-        out("mean", "Tiempo medio de las exitosas", "s", ok ? tSum / ok : 0, 1),
+        out("mean", "Tiempo medio de las exitosas", "s", ok ? tSum / ok : 0, 1, { kids: "Tiempo promedio" }),
         out("spread", "Diferencia entre la vuelta más lenta y la más rápida", "s", ok ? tMax - tMin : 0, 2, { kids: "Diferencia entre intentos" }),
       ],
       series: [
@@ -461,6 +462,7 @@ export const autoCalibration = defineModel({
     {
       id: "sweep",
       label: "Amplitud del barrido",
+      kids: "Qué tanto gira al calibrar",
       unit: "cm",
       min: 0.5,
       max: 6,
@@ -480,6 +482,7 @@ export const autoCalibration = defineModel({
     {
       id: "ambient",
       label: "Luz ambiente",
+      kids: "Luz del cuarto",
       unit: "%",
       min: 0,
       max: 40,
@@ -519,7 +522,7 @@ export const autoCalibration = defineModel({
         out("valid", "Sensores bien calibrados", "", valid, 0),
         out("of", "de", "", n, 0),
         out("worst", "Contraste del peor sensor", "cuentas", worst, 0),
-        flag("all", "¿Todos vieron blanco y negro?", valid === n, "Sí", "No: falta barrer más"),
+        flag("all", "¿Todos vieron blanco y negro?", valid === n, "Sí", "No: falta girar más al calibrar"),
       ],
       draw: { sweep, offs, spans },
     };
@@ -598,7 +601,7 @@ export const intersections = defineModel({
           value: 0,
           text: P[feature]!.join(" · "),
         },
-        flag("hit", "Detección", hit, "Intersección", "Sin intersección"),
+        flag("hit", "Detección", hit, "Intersección", "Sin intersección", "neutral"),
         flag("right", "¿Acierta en esta situación?", hit === isInter, "Sí", "No"),
         out("fp", "Falsas alarmas (recta, curva, marcador)", "", falsePos, 0),
         out("miss", "Intersecciones no detectadas", "", missed, 0),
@@ -615,6 +618,7 @@ export const gapCrossing = defineModel({
     {
       id: "gap",
       label: "Longitud del hueco",
+      kids: "Qué tan largo es el hueco",
       unit: "cm",
       min: 5,
       max: 30,
@@ -633,6 +637,7 @@ export const gapCrossing = defineModel({
     {
       id: "straight",
       label: "Tiempo yendo recto antes de buscar",
+      kids: "Tiempo recto antes de buscar (1000 ms = 1 s)",
       unit: "ms",
       min: 0,
       max: 2000,
@@ -659,7 +664,7 @@ export const gapCrossing = defineModel({
     return {
       outputs: [
         out("drift", "Deriva al final del hueco", "cm", drift, 2),
-        out("need", "Tiempo necesario para cruzarlo", "ms", need, 0),
+        out("need", "Tiempo necesario para cruzarlo", "ms", need, 0, { kids: "Tiempo que necesita para cruzarlo" }),
         flag("ok", "Resultado", ok, "Reencuentra la línea", reach ? "Llega desviado: no la ve" : "Busca antes de tiempo"),
       ],
       series: [
@@ -939,6 +944,7 @@ export const adaptiveSpeed = defineModel({
     {
       id: "k",
       label: "Reducción por error",
+      kids: "Cuánto frena cuando se sale de la línea",
       unit: "(cm/s)/cm",
       min: 0,
       max: 120,
@@ -988,7 +994,7 @@ export const adaptiveSpeed = defineModel({
           text: r.outcome,
         },
         out("time", "Tiempo de vuelta", "s", done ? r.time : 0, 1, done ? {} : { text: "no completó" }),
-        out("maxDev", "Desviación máxima", "cm", r.maxDev * 100, 1),
+        out("maxDev", "Desviación máxima", "cm", r.maxDev * 100, 1, { kids: "Qué tanto se salió de la línea" }),
       ],
       draw: drawOf(track, r),
       status: done ? "ok" : "bad",

@@ -10,7 +10,11 @@
   top: 0;
   z-index: 30;
   display: grid;
-  grid-template-columns: auto minmax(0, 1fr) auto auto;
+  /*
+   * El título toma lo que necesita y la barra de avance el resto (mínimo 120 px). En una columna
+   * «auto», el ancho en % de la barra daba 0 px.
+   */
+  grid-template-columns: auto minmax(0, max-content) minmax(120px, 1fr) auto;
   align-items: center;
   gap: var(--space-3) var(--space-4);
   padding: var(--space-2) clamp(12px, 3vw, 32px);
@@ -49,31 +53,26 @@
   text-overflow: ellipsis;
 }
 
-.dots {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  max-width: 40vw;
-}
-
-.dot {
-  width: 12px;
-  height: 12px;
-  border-radius: 50%;
+/* Avance de la misión: una barra continua que también cuenta las partes de cada paso. */
+.progress {
+  position: relative;
+  width: 100%;
+  max-width: 420px;
+  height: 14px;
+  justify-self: center;
+  overflow: hidden;
+  border-radius: 999px;
   background: var(--surface);
   box-shadow: inset 0 0 0 2px var(--border-strong);
 }
 
-.dot[data-state="done"] {
-  background: var(--success);
-  box-shadow: none;
-}
-
-.dot[data-state="current"] {
-  width: 28px;
+.progressFill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  min-width: 14px;
   border-radius: 999px;
   background: var(--k-ink);
-  box-shadow: none;
+  transition: width 240ms ease;
 }
 
 .helpBtn {
@@ -176,10 +175,11 @@
   position: sticky;
   bottom: 0;
   z-index: 20;
-  display: flex;
+  display: grid;
+  grid-template-columns: auto auto;
   align-items: center;
   justify-content: space-between;
-  gap: var(--space-3);
+  gap: var(--space-2) var(--space-3);
   margin-top: auto;
   padding: var(--space-3) clamp(12px, 3vw, 32px) calc(var(--space-3) + env(safe-area-inset-bottom));
   background: var(--surface);
@@ -206,16 +206,123 @@
   background: var(--surface-2);
 }
 
-.nextWrap {
+.actions > .back {
+  grid-column: 1;
+}
+
+.actions > .next {
+  grid-column: 2;
+  justify-self: end;
+}
+
+/* Por qué no se puede seguir: un renglón completo arriba de los botones, legible. */
+.reason {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  margin: 0;
+  color: var(--text);
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.reasonDot {
+  flex: none;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--k-sun);
+  box-shadow: 0 0 0 2px var(--k-on-sun);
+}
+
+/* Para saber más: un solo desplegable al final del paso. */
+.extras {
+  margin-top: var(--space-6);
+  border: 2px solid var(--border);
+  border-radius: var(--k-radius);
+  background: var(--surface);
+}
+
+.extras > summary {
   display: flex;
   align-items: center;
   gap: var(--space-3);
+  min-height: 60px;
+  padding: var(--space-2) var(--space-5);
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 600;
+  cursor: pointer;
+  list-style: none;
 }
 
-.reason {
-  color: var(--text-2);
-  font-size: 0.95rem;
-  text-align: right;
+.extras > summary::-webkit-details-marker {
+  display: none;
+}
+
+.extras > summary::after {
+  content: "";
+  width: 10px;
+  height: 10px;
+  margin-left: auto;
+  border-right: 3px solid currentColor;
+  border-bottom: 3px solid currentColor;
+  transform: rotate(45deg) translate(-2px, -2px);
+}
+
+.extras[open] > summary::after {
+  transform: rotate(-135deg) translate(-2px, -2px);
+}
+
+.extras > summary:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+  border-radius: var(--k-radius);
+}
+
+.extrasIcon {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--k-sun);
+  color: var(--k-on-sun);
+}
+
+.extrasBody {
+  display: grid;
+  gap: var(--space-5);
+  padding: 0 var(--space-5) var(--space-5);
+}
+
+.extrasSection h3 {
+  margin: 0 0 var(--space-2);
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 600;
+}
+
+.extrasSection p,
+.extrasSection li {
+  line-height: 1.6;
+}
+
+.extrasSection p + p {
+  margin-top: var(--space-2);
+}
+
+.extrasSection ul {
+  margin: var(--space-2) 0 0;
+  padding-left: 1.2em;
+  list-style: disc;
+}
+
+.extrasSection code {
+  font-size: 0.95em;
+  overflow-wrap: anywhere;
 }
 
 .next {
@@ -340,9 +447,8 @@
     white-space: nowrap;
   }
 
-  .dots {
-    max-width: none;
-    justify-content: center;
+  .progress {
+    width: 100%;
   }
 
   .stepHead {
@@ -360,9 +466,7 @@
   }
 
   .reason {
-    max-width: 16ch;
-    font-size: 0.85rem;
-    line-height: 1.25;
+    font-size: 0.95rem;
   }
 
   .back {
@@ -371,7 +475,8 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .next {
+  .next,
+  .progressFill {
     transition: none;
   }
 }

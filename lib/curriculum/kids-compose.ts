@@ -93,6 +93,8 @@ function ownBlocks(s: string, spec: KidsExperienceSpec): { anatomy?: Block; symp
 
 /** Secuencia de pantallas de cada tipo. */
 export function kidsScreens(kind: KidsExperience, p: KidsParts, own: ReturnType<typeof ownBlocks>): Screen[] {
+  // Títulos: la primera pantalla de cada concepto lleva su nombre; las demás dicen qué se hace,
+  // en una frase natural (el nombre queda arriba, como tema). Antes eran «{name}: úsalo».
   const apply = (label: string, title: string, extra: (Block | undefined)[] = []): Screen => ({
     key: "aplica",
     label,
@@ -104,54 +106,54 @@ export function kidsScreens(kind: KidsExperience, p: KidsParts, own: ReturnType<
     case "descubrimiento-visual":
       return [
         { key: "mira", label: "Mira", scene: "mirar", title: "{name}", blocks: [p.question, p.explain] },
-        { key: "descubre", label: "Descubre", scene: "descubrir", title: "{name}: descúbrelo", blocks: [p.predict, p.sim, p.science, p.example, ...p.checks] },
-        apply("Úsalo", "{name}: úsalo"),
+        { key: "descubre", label: "Descubre", scene: "descubrir", title: "Descubre cómo funciona", blocks: [p.predict, p.sim, p.science, p.example, ...p.checks] },
+        apply("Úsalo", "Úsalo en tu robot"),
       ];
     case "experimentacion":
       return [
         { key: "predice", label: p.predict ? "Predice" : "Pregunta", scene: "predecir", title: "{name}", blocks: [p.question, p.predict] },
-        { key: "prueba", label: "Prueba", scene: "probar", title: "{name}: pruébalo", blocks: [p.sim] },
+        { key: "prueba", label: "Prueba", scene: "probar", title: "Pruébalo en el simulador", blocks: [p.sim] },
         { key: "concluye", label: "¿Qué descubriste?", scene: "concluir", title: "¿Qué descubriste?", blocks: [p.explain, p.science, p.example, ...p.checks] },
-        apply("Úsalo", "{name}: úsalo"),
+        apply("Úsalo", "Úsalo en tu robot"),
       ];
     case "construccion":
       return [
         { key: "reto", label: "Tu reto", scene: "reto", title: "{name}", blocks: [p.question, p.safety] },
-        { key: "construye", label: "Construye", scene: "construir", title: "{name}: constrúyelo", blocks: [p.sim, p.predict] },
+        { key: "construye", label: "Construye", scene: "construir", title: "Manos a la obra", blocks: [p.predict, p.sim] },
         { key: "explica", label: "¿Por qué funciona?", scene: "explicar", title: "¿Por qué funciona?", blocks: [p.explain, p.science, p.example, ...p.checks] },
-        { key: "aplica", label: "En tu robot", scene: "aplicar", title: "{name} en tu robot", blocks: [p.challenge, p.robot, p.mistakes, p.code, p.relations] },
+        { key: "aplica", label: "En tu robot", scene: "aplicar", title: "Llévalo a tu robot", blocks: [p.challenge, p.robot, p.mistakes, p.code, p.relations] },
       ];
     case "ensamblaje":
       return [
         { key: "pieza", label: "La pieza", scene: "pieza", title: "{name}", blocks: [p.question, p.explain, p.safety] },
-        { key: "arma", label: "Arma", scene: "armar", title: "{name}: ármalo", blocks: [p.sim, p.predict] },
-        { key: "comprueba", label: "Comprueba", scene: "comprobar", title: "{name}: compruébalo", blocks: [p.science, p.example, ...p.checks, p.challenge, p.robot, p.mistakes, p.code, p.relations] },
+        { key: "arma", label: "Arma", scene: "armar", title: "Ármalo", blocks: [p.predict, p.sim] },
+        { key: "comprueba", label: "Comprueba", scene: "comprobar", title: "Comprueba que funciona", blocks: [p.science, p.example, ...p.checks, p.challenge, p.robot, p.mistakes, p.code, p.relations] },
       ];
     case "exploracion-componentes":
       return [
         { key: "pieza", label: "Conoce la pieza", scene: "pieza", title: "{name}", blocks: [p.question, own.anatomy] },
         { key: "funciona", label: "¿Cómo funciona?", scene: "explicar", title: "¿Cómo funciona?", blocks: [p.explain, p.predict, p.sim, p.science, p.example] },
-        apply("Encuéntrala", "{name}: encuéntrala", p.checks),
+        apply("Encuéntrala", "Encuentra la pieza", p.checks),
       ];
     case "programacion":
       return [
         { key: "tarea", label: "La tarea", scene: "mision", title: "{name}", blocks: [p.question, p.explain] },
-        { key: "programa", label: "Programa", scene: "programar", title: "{name}: prográmalo", blocks: [p.predict, p.sim] },
+        { key: "programa", label: "Programa", scene: "programar", title: "Programa al robot", blocks: [p.predict, p.sim] },
         { key: "codigo", label: "Mira el código", scene: "codigo", title: "Así se escribe", blocks: [p.code, p.science, p.example, ...p.checks] },
         { key: "mejora", label: "Arregla y mejora", scene: "depurar", title: "Arregla y mejora", blocks: [p.mistakes, p.challenge, p.safety, p.robot, p.relations] },
       ];
     case "clasificacion":
       return [
         { key: "observa", label: "Observa", scene: "observar", title: "{name}", blocks: [p.question, p.explain] },
-        { key: "clasifica", label: "Clasifica", scene: "clasificar", title: "{name}: clasifica", blocks: [own.sort, p.predict, p.sim] },
+        { key: "clasifica", label: "Clasifica", scene: "clasificar", title: "Ponlo en su grupo", blocks: [own.sort, p.predict, p.sim] },
         { key: "porque", label: "¿Por qué?", scene: "explicar", title: "¿Por qué va ahí?", blocks: [p.science, p.example, ...p.checks] },
-        apply("Úsalo", "{name}: úsalo"),
+        apply("Úsalo", "Úsalo en tu robot"),
       ];
     case "mision":
       return [
         { key: "meta", label: "Tu meta", scene: "mision", title: "{name}", blocks: [p.question, p.safety] },
         { key: "planea", label: "Planea", scene: "planear", title: "Planea antes de probar", blocks: [p.explain, p.predict, p.science] },
-        { key: "resuelve", label: "Resuelve", scene: "resolver", title: "{name}: resuélvelo", blocks: [p.sim, p.challenge] },
+        { key: "resuelve", label: "Resuelve", scene: "resolver", title: "Resuelve el reto", blocks: [p.sim, p.challenge] },
         { key: "revisa", label: "Revisa", scene: "revisar", title: "Revisa lo que hiciste", blocks: [p.example, ...p.checks, p.robot, p.mistakes, p.code, p.relations] },
       ];
     case "diagnostico":
@@ -160,14 +162,14 @@ export function kidsScreens(kind: KidsExperience, p: KidsParts, own: ReturnType<
         { key: "falla", label: "Algo falla", scene: "falla", title: "{name}", blocks: [own.symptom ?? p.question] },
         { key: "investiga", label: "Investiga", scene: "investigar", title: "Investiga la causa", blocks: [own.investigate, p.predict] },
         { key: "arregla", label: "Arregla", scene: "arreglar", title: "Arréglalo", blocks: [own.fix, p.sim, p.explain, p.science, p.example] },
-        { key: "comprueba", label: "Comprueba", scene: "comprobar", title: "{name}: compruébalo", blocks: [...p.checks, p.challenge, p.safety, p.robot, p.mistakes, p.code, p.relations] },
+        { key: "comprueba", label: "Comprueba", scene: "comprobar", title: "Comprueba el arreglo", blocks: [...p.checks, p.challenge, p.safety, p.robot, p.mistakes, p.code, p.relations] },
       ];
     case "mecanismo":
       return [
         { key: "mira", label: "Mira cómo se mueve", scene: "mecanismo", title: "{name}", blocks: [p.question, p.explain] },
-        { key: "mueve", label: "Mueve las partes", scene: "mover", title: "{name}: muévelo", blocks: [p.sim, p.predict] },
+        { key: "mueve", label: "Mueve las partes", scene: "mover", title: "Haz que se mueva", blocks: [p.predict, p.sim] },
         { key: "partes", label: "¿Qué hace cada parte?", scene: "explicar", title: "¿Qué hace cada parte?", blocks: [p.science, p.example, ...p.checks] },
-        { key: "aplica", label: "En tu robot", scene: "aplicar", title: "{name} en tu robot", blocks: [p.challenge, p.safety, p.robot, p.mistakes, p.code, p.relations] },
+        { key: "aplica", label: "En tu robot", scene: "aplicar", title: "Llévalo a tu robot", blocks: [p.challenge, p.safety, p.robot, p.mistakes, p.code, p.relations] },
       ];
   }
 }
@@ -182,7 +184,8 @@ export function composeKidsSteps(conceptId: string, s: string, name: string, spe
     const blocks = sc.blocks.filter((b): b is Block => !!b && !used.has(b.id));
     blocks.forEach((b) => used.add(b.id));
     if (!blocks.length) continue;
-    steps.push({ id: `${s}-${sc.key}`, title: sc.title.replace("{name}", name), label: sc.label, concept: conceptId, scene: sc.scene, blocks });
+    const title = spec.titles?.[sc.key] ?? sc.title.replace("{name}", name);
+    steps.push({ id: `${s}-${sc.key}`, title, label: sc.label, topic: name, concept: conceptId, scene: sc.scene, blocks });
   }
   return steps;
 }

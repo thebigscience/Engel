@@ -85,7 +85,7 @@ export interface IllustrationBlock {
 }
 
 /**
- * Ejemplo con dibujos (Kids): dos o tres cuadros de una misma situación del robot. Cada cuadro
+ * Ejemplo dibujado, «Mira un ejemplo» (Kids): dos o tres cuadros de una misma situación del robot. Cada cuadro
  * es un estado del modelo de simulación (lo dibuja el mismo modelo, con sus números) o una
  * ilustración del catálogo. En el texto, `{salida}` se sustituye por el valor que calcula el
  * modelo en ese cuadro, así el texto nunca contradice al dibujo.
@@ -444,6 +444,8 @@ export interface LessonStep {
   blocks: Block[];
   /** Concepto de la matriz curricular que este paso desarrolla (p. ej. «1.4-005»). */
   concept?: string;
+  /** Kids: nombre del concepto, para recordar de qué trata la pantalla cuando el título es una acción. */
+  topic?: string;
   /**
    * Tipo de escena: en Kids, la experiencia (explorar, construir, clasificar…); en Engineering,
    * la fase de la disciplina (intuición, cálculo, circuito…). El reproductor la usa para la

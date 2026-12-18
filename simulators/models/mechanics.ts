@@ -10,9 +10,9 @@ const rad = (d: number) => (d * Math.PI) / 180;
 
 /** Superficies con coeficientes de fricción estática ILUSTRATIVOS (no medidos). */
 export const SURFACES = [
-  { value: 0.2, label: "Lisa y resbalosa (μ ≈ 0.2)" },
-  { value: 0.5, label: "Cartón o madera (μ ≈ 0.5)" },
-  { value: 0.9, label: "Hule sobre tapete (μ ≈ 0.9)" },
+  { value: 0.2, label: "Lisa y resbalosa (μ ≈ 0.2)", kids: "Piso encerado: resbala" },
+  { value: 0.5, label: "Cartón o madera (μ ≈ 0.5)", kids: "Cartón o madera: agarra regular" },
+  { value: 0.9, label: "Hule sobre tapete (μ ≈ 0.9)", kids: "Tapete: agarra mucho" },
 ];
 
 export const wheelSpeed = defineModel({
@@ -98,7 +98,7 @@ export const pushForce = defineModel({
     const a = net / m;
     const d2 = 0.5 * a * 4;
     return {
-      outputs: [out("net", "Fuerza neta", "N", net, 2), out("a", "Aceleración", "m/s²", a, 2), out("d2", "Distancia en 2 s", "m", d2, 2, { kids: "Cuánto avanza en 2 segundos" })],
+      outputs: [out("net", "Fuerza neta", "N", net, 2, { kids: "Empuje que sí lo mueve" }), out("a", "Aceleración", "m/s²", a, 2, { kids: "Qué tan rápido gana velocidad" }), out("d2", "Distancia en 2 s", "m", d2, 2, { kids: "Cuánto avanza en 2 segundos" })],
       series: [{ id: "x", label: "Posición", xLabel: "tiempo", xUnit: "s", yLabel: "posición", yUnit: "m", points: range(0, 2, 21).map((t) => ({ x: t, y: 0.5 * a * t * t })) }],
       say: net === 0 ? "El empuje no alcanza para vencer la resistencia: no se mueve." : `Se mueve: en 2 segundos recorre ${d2.toFixed(2)} m.`,
       status: net === 0 ? "bad" : "ok",
@@ -170,7 +170,7 @@ export const gearPair = defineModel({
     const climbs = tauOut >= need;
     return {
       outputs: [
-        out("ratio", "Relación de transmisión", ":1", i, 2),
+        out("ratio", "Relación de transmisión", ":1", i, 2, { kids: "Vueltas del motor por cada vuelta de la rueda" }),
         out("rpmOut", "Velocidad de la rueda", "rpm", rpmOut, 0, { kids: "Rapidez de la rueda" }),
         out("tauOut", "Torque en la rueda", "N·cm", tauOut, 1, { kids: "Fuerza de giro de la rueda" }),
         flag("climbs", "¿Sube la pendiente?", climbs, "Sube", "No sube"),
@@ -188,7 +188,7 @@ export const tipOver = defineModel({
   visual: "tip",
   params: [
     { id: "x", label: "Distancia del centro de gravedad a la rueda trasera", kids: "Dónde va la batería (desde atrás)", unit: "cm", min: 1, max: 10, step: 0.5, value: 2 },
-    { id: "h", label: "Altura del centro de gravedad", kids: "Qué tan alta va", unit: "cm", min: 2, max: 12, step: 0.5, value: 8 },
+    { id: "h", label: "Altura del centro de gravedad", kids: "Qué tan alta va la batería", unit: "cm", min: 2, max: 12, step: 0.5, value: 8 },
     { id: "angle", label: "Inclinación de la rampa", kids: "Rampa", unit: "°", min: 0, max: 45, step: 1, value: 25 },
   ],
   formula: ["ángulo crítico = arctan(x / h)", "se vuelca hacia atrás si θ > ángulo crítico"],
@@ -240,7 +240,7 @@ export const diffWheels = defineModel({
       outputs: [
         out("v", "Velocidad del centro", "cm/s", v, 1),
         out("w", "Velocidad de giro", "rad/s", w, 2),
-        out("R", "Radio de giro", "cm", Number.isFinite(R) ? Math.abs(R) : 0, 1, Number.isFinite(R) ? {} : { text: "infinito (recta)" }),
+        out("R", "Radio de giro", "cm", Number.isFinite(R) ? Math.abs(R) : 0, 1, Number.isFinite(R) ? { kids: "Radio de la curva" } : { kids: "Radio de la curva", text: "infinito (recta)" }),
         { id: "kind", label: "Movimiento", unit: "", value: kind === "avanza recto" ? 1 : kind === "gira en su lugar" ? 2 : kind.startsWith("curva") ? 3 : kind === "retrocede recto" ? 4 : 0, text: kind },
       ],
       say: `El robot ${kind}.`,
@@ -255,7 +255,7 @@ export const motorLoad = defineModel({
   visual: "motor",
   params: [
     { id: "V", label: "Voltaje aplicado", kids: "Pilas (voltaje)", unit: "V", min: 0, max: 6, step: 0.5, value: 3 },
-    { id: "load", label: "Torque de carga", kids: "Qué tan difícil es empujar", unit: "mN·m", min: 0, max: 20, step: 1, value: 2 },
+    { id: "load", label: "Torque de carga", kids: "Qué tan pesada es la carga", unit: "mN·m", min: 0, max: 20, step: 1, value: 2 },
   ],
   formula: ["ω = (V − I·R) / k", "I = τcarga / k", "motor de ejemplo: k = 0.005 V·s/rad, R = 3 Ω"],
   assumptions: "Modelo de régimen permanente de un motor DC con imán permanente; constantes de un motor de ejemplo, no de un modelo comercial. Sin fricción interna.",
@@ -267,7 +267,7 @@ export const motorLoad = defineModel({
     const rpm = (w * 60) / (2 * Math.PI);
     const stalled = w === 0 && V > 0;
     return {
-      outputs: [out("rpm", "Velocidad", "rpm", rpm, 0, { kids: "Vueltas por minuto" }), out("I", "Corriente", "A", stalled ? V / R : I, 2), flag("stalled", "Estado", stalled, "Bloqueado", "Gira")],
+      outputs: [out("rpm", "Velocidad", "rpm", rpm, 0, { kids: "Vueltas por minuto" }), out("I", "Corriente", "A", stalled ? V / R : I, 2), flag("stalled", "Estado", stalled, "Bloqueado", "Gira", "inverted")],
       say: V === 0 ? "Sin voltaje no hay giro." : stalled ? "La carga es demasiada: el motor se queda bloqueado y se calienta." : `Gira a ${rpm.toFixed(0)} rpm.`,
       status: stalled ? "bad" : "ok",
       draw: { rpm },
@@ -285,11 +285,12 @@ export const ttGearbox = defineModel({
     { id: "tau", label: "Torque del motor solo", unit: "N·cm", min: 0.05, max: 0.5, step: 0.05, value: 0.1 },
     { id: "eff", label: "Eficiencia de la caja", unit: "%", min: 40, max: 100, step: 5, value: 70 },
   ],
-  formula: ["rpm rueda = rpm motor / i", "τ rueda = τ motor · i · η"],
+  formula: ["rpm rueda = rpm motor / i", "τ rueda = τ motor · i · η (sin caja, η = 1)"],
   assumptions: "Valores de ejemplo para un micromotor; las cajas TT se venden con varias reducciones (1:48 es frecuente): usa la de la ficha de tu proveedor.",
   compute: ({ ratio, rpm, tau, eff }) => {
     const rpmOut = rpm / ratio;
-    const tauOut = tau * ratio * (eff / 100);
+    // Sin caja (1:1) no hay engranes que rocen: la pérdida por fricción solo se aplica con caja.
+    const tauOut = tau * ratio * (ratio > 1 ? eff / 100 : 1);
     return {
       outputs: [out("rpmOut", "Velocidad de la rueda", "rpm", rpmOut, 0, { kids: "Rapidez de la rueda" }), out("tauOut", "Torque en la rueda", "N·cm", tauOut, 2, { kids: "Fuerza de la rueda" })],
       say: ratio === 1 ? "Sin caja la rueda gira rapidísimo pero casi sin fuerza: no movería al robot." : `La caja baja la velocidad ${ratio} veces y multiplica la fuerza.`,

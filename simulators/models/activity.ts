@@ -88,6 +88,8 @@ export interface DiagramPart {
   desc: string;
   /** Caja en un lienzo de 360 × 220. */
   box: [x: number, y: number, w: number, h: number];
+  /** Figura dentro de la caja (diagramas de flujo): óvalo de inicio o rombo de decisión. */
+  shape?: "rect" | "oval" | "diamond";
 }
 
 export interface DiagramDef {
@@ -166,7 +168,7 @@ export function diagramModel(def: DiagramDef): Model {
           },
         ],
         draw: {
-          parts: def.parts.map((p) => [p.id, p.label, ...p.box].join("§")).join("|"),
+          parts: def.parts.map((p) => [p.id, p.label, ...p.box, p.shape ?? "rect"].join("§")).join("|"),
           links: (def.links ?? []).map((l) => l.join("§")).join("|"),
           sel: part,
         },

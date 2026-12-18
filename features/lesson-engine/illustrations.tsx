@@ -196,6 +196,8 @@ const ILLUSTRATIONS: Record<IllustrationId, () => ReactElement> = {
   ),
   "mini-open": () => <MiniLoop closed={false} lit={false} />,
   "mini-closed": () => <MiniLoop closed lit />,
+  // Igual que «mini-closed» pero apagado: para preguntar en cuál va a encender sin mostrarlo.
+  "mini-closed-off": () => <MiniLoop closed lit={false} />,
   "mini-reversed": () => <MiniLoop closed lit={false} reversed />,
   "line-follow": () => (
     <svg viewBox="0 0 320 140" aria-hidden="true">

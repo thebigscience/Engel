@@ -17,7 +17,7 @@ export const KIDS_ACTIVITIES: Model[] = [
       { label: "Brazo que pinta autos", cat: 0, why: "un programa mueve sus articulaciones en el orden correcto." },
       { label: "Bicicleta", cat: 1, why: "la mueve la fuerza de una persona; no tiene controlador." },
       { label: "Carrito a control remoto", cat: 1, why: "una persona decide cada movimiento; el carrito no ejecuta un programa propio." },
-      { label: "Vehículo que explora Marte", cat: 0, why: "recibe órdenes desde la Tierra y usa sus sensores para avanzar sin chocar." },
+      { label: "Vehículo que explora Marte", cat: 0, why: "usa sus cámaras y su programa para esquivar rocas él solo; desde la Tierra solo le dicen a dónde ir." },
     ],
   }),
   sorterModel({
@@ -27,8 +27,8 @@ export const KIDS_ACTIVITIES: Model[] = [
     categories: ["Fábrica", "Hospital", "Espacio", "Casa"],
     items: [
       { label: "Brazo que suelda carrocerías", cat: 0, why: "repite la misma soldadura con precisión miles de veces." },
-      { label: "Robot que asiste en cirugías", cat: 1, why: "un cirujano lo maneja para hacer movimientos muy finos." },
-      { label: "Vehículo explorador de Marte", cat: 2, why: "recorre otro planeta donde no pueden ir personas." },
+      { label: "Robot que limpia cuartos con luz especial", cat: 1, why: "recorre solo los cuartos del hospital y los desinfecta con luz ultravioleta." },
+      { label: "Vehículo explorador de Marte", cat: 2, why: "recorre otro planeta donde todavía no pueden ir personas." },
       { label: "Aspiradora robot", cat: 3, why: "limpia el piso de una casa por su cuenta." },
       { label: "Robot que lleva medicinas por pasillos", cat: 1, why: "transporta material dentro de un hospital." },
       { label: "Brazo de la estación espacial", cat: 2, why: "atrapa y mueve cargas fuera de la estación." },
@@ -48,7 +48,7 @@ export const KIDS_ACTIVITIES: Model[] = [
       { label: "Sensor de línea", cat: 0, why: "nota si debajo hay blanco o negro." },
       { label: "LED", cat: 2, why: "produce luz cuando el controlador lo enciende." },
       { label: "Botón", cat: 0, why: "avisa si alguien lo presiona." },
-      { label: "Zumbador", cat: 2, why: "produce un sonido cuando recibe la señal." },
+      { label: "Zumbador (hace bip)", cat: 2, why: "produce un sonido cuando recibe la señal." },
     ],
   }),
   sorterModel({
@@ -75,7 +75,7 @@ export const KIDS_ACTIVITIES: Model[] = [
     items: [
       { label: "Vueltas de la rueda: 3", cat: 0, why: "se cuentan sin partes: es un entero." },
       { label: "Distancia: 12.5 cm", cat: 1, why: "tiene parte decimal." },
-      { label: "¿Hay línea? sí", cat: 2, why: "solo puede ser sí o no: es un booleano." },
+      { label: "¿Hay línea? sí", cat: 2, why: "solo puede ser sí o no: verdadero o falso." },
       { label: "Nombre del robot: Rayo", cat: 3, why: "son letras: es texto." },
       { label: "Temperatura: 24.5 °C", cat: 1, why: "tiene parte decimal." },
       { label: "¿Botón presionado? no", cat: 2, why: "solo puede ser sí o no." },
@@ -129,12 +129,12 @@ export const KIDS_ACTIVITIES: Model[] = [
     id: "k-robot-parts",
     title: "Las partes de un robot",
     parts: [
-      { id: "sensores", label: "Sensores", desc: "Sienten el entorno: distancia, luz, contacto.", box: [16, 20, 96, 40] },
+      { id: "sensores", label: "Sensores", desc: "Miden lo que hay alrededor: distancia, luz, contacto.", box: [16, 20, 96, 40] },
       { id: "controlador", label: "Controlador", desc: "El cerebro: lee los sensores y decide con su programa.", box: [132, 20, 96, 40] },
-      { id: "motores", label: "Motores", desc: "Actuadores: convierten electricidad en movimiento.", box: [248, 20, 96, 40] },
+      { id: "motores", label: "Motores", desc: "Convierten la electricidad en movimiento.", box: [248, 20, 96, 40] },
       { id: "chasis", label: "Chasis", desc: "La estructura que sostiene todas las piezas.", box: [16, 110, 96, 40] },
       { id: "ruedas", label: "Ruedas", desc: "Llevan el giro del motor al piso para avanzar.", box: [248, 110, 96, 40] },
-      { id: "bateria", label: "Batería", desc: "La alimentación: da energía al controlador y a los motores.", box: [132, 165, 96, 40] },
+      { id: "bateria", label: "Batería", desc: "Da energía al controlador y a los motores.", box: [132, 165, 96, 40] },
     ],
     links: [
       ["sensores", "controlador", "datos"],
@@ -144,7 +144,7 @@ export const KIDS_ACTIVITIES: Model[] = [
     ],
     questions: [
       ["¿Qué parte decide qué hacer?", "controlador"],
-      ["¿Qué parte siente el entorno?", "sensores"],
+      ["¿Qué parte mide lo que hay alrededor?", "sensores"],
       ["¿Qué parte da la energía?", "bateria"],
       ["¿Qué parte sostiene a las demás?", "chasis"],
       ["¿Qué parte produce el movimiento?", "motores"],
@@ -176,11 +176,11 @@ export const KIDS_ACTIVITIES: Model[] = [
     id: "k-breadboard",
     title: "La protoboard por dentro",
     parts: [
-      { id: "railp", label: "Riel + (rojo)", desc: "Toda la fila roja está unida: ahí va el positivo.", box: [10, 15, 340, 26] },
+      { id: "railp", label: "Riel + (rojo)", desc: "Todo el riel rojo está unido: ahí va el positivo.", box: [10, 15, 340, 26] },
       { id: "coltop", label: "Columna a–e", desc: "Los 5 agujeros de cada columna de arriba están unidos por dentro.", box: [30, 55, 140, 50] },
       { id: "canal", label: "Canal central", desc: "Separa las dos mitades: arriba y abajo no están unidas.", box: [10, 112, 340, 14] },
       { id: "colbot", label: "Columna f–j", desc: "Otros 5 agujeros unidos, separados de los de arriba.", box: [30, 133, 140, 50] },
-      { id: "railn", label: "Riel − (azul)", desc: "Toda la fila azul está unida: ahí va GND, el negativo.", box: [10, 190, 340, 26] },
+      { id: "railn", label: "Riel − (azul)", desc: "Todo el riel azul está unido: ahí va el negativo, que también se llama GND.", box: [10, 190, 340, 26] },
     ],
     questions: [
       ["¿Dónde se separan las dos mitades?", "canal"],
@@ -193,12 +193,12 @@ export const KIDS_ACTIVITIES: Model[] = [
     id: "k-arduino-pins",
     title: "Los pines del Arduino UNO",
     parts: [
-      { id: "digital", label: "Pines 0–13", desc: "Digitales: entrada o salida, solo HIGH o LOW. Los marcados con ~ dan PWM.", box: [90, 15, 250, 34] },
+      { id: "digital", label: "Pines 0–13", desc: "Digitales: entrada o salida, solo «sí» o «no» (HIGH o LOW). Los que tienen ~ también dan PWM: prenden y apagan muy rápido.", box: [90, 15, 250, 34] },
       { id: "usb", label: "USB", desc: "Carga el programa y da 5 V desde la computadora.", box: [10, 60, 70, 40] },
       { id: "jack", label: "Jack 7–12 V", desc: "Entrada de alimentación externa.", box: [10, 130, 70, 40] },
       { id: "power", label: "5V · 3.3V · GND", desc: "Pines de alimentación para sensores. GND es la referencia común.", box: [90, 170, 120, 34] },
       { id: "analog", label: "A0–A5", desc: "Entradas analógicas: leen un voltaje de 0 a 5 V como un número de 0 a 1023.", box: [220, 170, 120, 34] },
-      { id: "chip", label: "ATmega328P", desc: "El microcontrolador: ejecuta tu programa.", box: [170, 85, 110, 50] },
+      { id: "chip", label: "ATmega328P", desc: "El microcontrolador, el chip grande: ejecuta tu programa.", box: [170, 85, 110, 50] },
     ],
     questions: [
       ["¿Dónde conectas un sensor que da muchos valores?", "analog"],
@@ -239,8 +239,9 @@ export const KIDS_ACTIVITIES: Model[] = [
       { id: "pantalla", label: "Pantalla", desc: "Muestra el valor medido y su unidad.", box: [110, 10, 140, 40] },
       { id: "vdc", label: "Modo V⎓", desc: "Voltaje de corriente directa: baterías y circuitos del robot.", box: [40, 70, 110, 34] },
       { id: "cont", label: "Modo continuidad", desc: "Pita si hay un camino entre las puntas: sirve para hallar cables rotos.", box: [210, 70, 120, 34] },
-      { id: "com", label: "COM (negra)", desc: "La punta negra va siempre en COM.", box: [40, 160, 110, 40] },
-      { id: "vohm", label: "VΩ (roja)", desc: "La punta roja va aquí para medir voltaje o continuidad.", box: [210, 160, 120, 40] },
+      // Sin «(negra)» en la etiqueta: la pregunta «¿Dónde va la punta negra?» se contestaba leyéndola.
+      { id: "com", label: "COM", desc: "La punta negra va siempre en COM.", box: [40, 160, 110, 40] },
+      { id: "vohm", label: "VΩ", desc: "La punta roja va aquí para medir voltaje o continuidad.", box: [210, 160, 120, 40] },
     ],
     questions: [
       ["¿Dónde va la punta negra?", "com"],
@@ -253,7 +254,7 @@ export const KIDS_ACTIVITIES: Model[] = [
     id: "k-schematic",
     title: "Un diagrama electrónico",
     parts: [
-      { id: "bat", label: "Batería +│−", desc: "Símbolo de la batería: la línea larga es el positivo.", box: [15, 90, 80, 40] },
+      { id: "bat", label: "Batería +│−", desc: "Símbolo de la pila. En un diagrama dibujado, la raya larga es el positivo (+).", box: [15, 90, 80, 40] },
       { id: "sw", label: "Interruptor ─/ ─", desc: "Abre o cierra el camino de la corriente.", box: [140, 15, 90, 36] },
       { id: "res", label: "Resistencia ─▭─", desc: "Limita la corriente para cuidar al LED.", box: [265, 60, 90, 36] },
       { id: "led", label: "LED ─▷|─", desc: "El triángulo apunta hacia donde pasa la corriente.", box: [265, 140, 90, 36] },
@@ -277,9 +278,9 @@ export const KIDS_ACTIVITIES: Model[] = [
     id: "k-flowchart",
     title: "Un diagrama de flujo",
     parts: [
-      { id: "inicio", label: "Inicio", desc: "Óvalo: donde empieza el programa.", box: [20, 15, 90, 34] },
+      { id: "inicio", label: "Inicio", desc: "Óvalo: donde empieza el programa.", box: [20, 15, 90, 34], shape: "oval" },
       { id: "leer", label: "Leer sensor", desc: "Rectángulo: una acción.", box: [20, 90, 90, 34] },
-      { id: "decide", label: "¿Ve la línea?", desc: "Rombo: una decisión con dos salidas, sí y no.", box: [140, 85, 100, 44] },
+      { id: "decide", label: "¿Ve la línea?", desc: "Rombo: una decisión con dos salidas, sí y no.", box: [135, 77, 110, 60], shape: "diamond" },
       { id: "avanza", label: "Avanzar", desc: "Acción si la respuesta es sí.", box: [265, 40, 85, 34] },
       { id: "busca", label: "Girar", desc: "Acción si la respuesta es no.", box: [265, 140, 85, 34] },
     ],

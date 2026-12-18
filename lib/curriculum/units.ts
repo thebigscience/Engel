@@ -34,6 +34,7 @@ import { getConcept, sectionOf, type Pathway } from "./catalog";
 import { composeKidsSteps } from "./kids-compose";
 import { KIDS_EXPERIENCE_OF } from "@/content/curriculum/kids-experiences";
 import { disciplineOf } from "@/content/curriculum/disciplines";
+import { OFFSCREEN_PREFIX } from "./offscreen";
 
 /** Elemento que no aplica a un concepto, con su justificación. */
 export interface NA {
@@ -46,8 +47,12 @@ export interface NA {
  */
 export const PHYSICAL_TITLE = "Si tienes un kit (opcional)";
 export const PHYSICAL_NOTE = "No lo necesitas para terminar la lección.";
+/**
+ * Kids: la actividad fuera de la pantalla, dentro de «En tu robot». Muchas no usan kit (jugar a
+ * ser robot, una linterna, una caja con libros): «Si tienes un kit» hacía que se las saltaran.
+ */
 export function optionalPhysical(text: string): string {
-  return `Si tienes un kit (opcional): ${text.charAt(0).toLowerCase()}${text.slice(1)}`;
+  return `${OFFSCREEN_PREFIX} ${text.charAt(0).toLowerCase()}${text.slice(1)}`;
 }
 
 export function isNA(value: unknown): value is NA {
@@ -297,8 +302,9 @@ function kidsSteps(spec: CurriculumLessonSpec, unit: ConceptUnit, index: number,
       };
   const links = effectiveLinks(spec, index);
   const robotBody = [unit.example, isNA(unit.physical) ? "" : optionalPhysical(unit.physical)].filter(Boolean).join(" ");
+  // Solo errores: la frase «Así se escribe en código…» se leía como un error más; el bloque de
+  // código ya dice para qué sirve.
   const more: string[] = [...mistakesText(unit)];
-  if (!isNA(unit.code)) more.push(`Así se escribe en código: ${unit.code.purpose}`);
   // De dónde viene y a dónde va: el concepto anterior o la misión previa, y el siguiente o la misión que lo usa.
   const relations: string[] = [];
   if (links.before.length) relations.push(`Antes viste: ${linkNames(links.before)}.`);

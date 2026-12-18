@@ -145,7 +145,7 @@ export const kidsQueEsUnRobot: LessonDefinition = {
         {
           kind: "multiple-choice",
           id: "q-cual-robot",
-          prompt: "¿Cuál de estas máquinas es un robot?",
+          prompt: "¿Cuál de estas máquinas siente, decide y se mueve sola?",
           variant: "visual",
           options: [
             {
@@ -156,7 +156,7 @@ export const kidsQueEsUnRobot: LessonDefinition = {
             },
             {
               id: "aspiradora",
-              label: "Aspiradora robot",
+              label: "Aspiradora automática",
               illustration: "machine-vacuum",
               explain: "¡Sí! Siente los muebles con sensores, decide hacia dónde ir y se mueve sola.",
             },
@@ -173,11 +173,11 @@ export const kidsQueEsUnRobot: LessonDefinition = {
         {
           kind: "matching",
           id: "mt-partes",
-          prompt: "Une cada parte con lo que hace.",
+          prompt: "Une cada parte con un ejemplo de lo que hace.",
           pairs: [
-            { id: "sensor", left: "Sensor", right: "Siente", illustration: "card-sensor" },
-            { id: "controlador", left: "Controlador", right: "Piensa", illustration: "card-controller" },
-            { id: "motor", left: "Motor", right: "Actúa", illustration: "card-motor" },
+            { id: "sensor", left: "Sensor", right: "Mide qué tan lejos está la pared", illustration: "card-sensor" },
+            { id: "controlador", left: "Controlador", right: "Elige si gira o se detiene", illustration: "card-controller" },
+            { id: "motor", left: "Motor", right: "Hace girar la rueda", illustration: "card-motor" },
           ],
           feedback: {
             correct: "¡Perfecto! Ya conoces las tres partes de un robot.",

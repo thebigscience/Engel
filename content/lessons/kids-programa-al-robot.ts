@@ -85,7 +85,7 @@ export const kidsProgramaAlRobot: LessonDefinition = {
         {
           kind: "prediction",
           id: "p-girar",
-          prompt: "Tu robot mira hacia la derecha. Si gira a la derecha, ¿hacia dónde mira?",
+          prompt: "Tu robot mira hacia la derecha (→). Si gira a su derecha, ¿hacia dónde mira ahora?",
           options: [
             { id: "abajo", label: "Hacia abajo" },
             { id: "arriba", label: "Hacia arriba" },
@@ -117,7 +117,7 @@ export const kidsProgramaAlRobot: LessonDefinition = {
           id: "t-algoritmo",
           body: [
             "Una lista de pasos en orden es un [[algoritmo|algoritmo]]. Cuando se la das a un robot, es un [[programa|programa]].",
-            "Si cambias el orden, el robot hace otra cosa. ¡Por eso chocaba!",
+            "Si cambias el orden, el robot hace otra cosa. Por eso a veces choca con un muro.",
           ],
         },
       ],
@@ -132,7 +132,7 @@ export const kidsProgramaAlRobot: LessonDefinition = {
           id: "co-repetir",
           tone: "idea",
           title: "Truco",
-          body: "Si un dibujo se repite, usa el bloque Repetir y mete dentro los pasos que se repiten.",
+          body: "Si unos pasos se repiten, mételos dentro del bloque Repetir y elige cuántas veces.",
         },
         {
           kind: "interactive",

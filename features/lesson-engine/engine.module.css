@@ -1421,6 +1421,33 @@ button.lineNo {
   font-weight: 700;
 }
 
+/* Actividad opcional fuera de la pantalla, dentro de «En tu robot». */
+.robotLink p.offscreen {
+  margin-top: var(--space-3);
+  padding: var(--space-3);
+  border: 1px dashed var(--border-strong);
+  border-radius: 14px;
+  background: var(--surface);
+}
+
+.offscreenTag {
+  display: inline-block;
+  padding: 0 var(--space-2);
+  border-radius: 999px;
+  background: var(--surface-3);
+  color: var(--text-2);
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+
+/* Kids en teléfono: el dibujo del robot no ocupa toda la tarjeta. */
+@media (max-width: 719px) {
+  [data-track="kids"] .robotLink .robotArt {
+    width: min(150px, 45%);
+    margin-inline: auto;
+  }
+}
+
 /* ---------- Ejercicios ---------- */
 .exercise {
   margin: 0;
@@ -3188,4 +3215,28 @@ button.lineNo {
 
 .missionCompanion {
   margin-top: var(--space-2);
+}
+
+/*
+ * Kids: en un teléfono las líneas largas de código (sobre todo los comentarios) obligaban a
+ * desplazar el bloque de lado. Aquí se parten; la sangría colgante mantiene el número de línea
+ * a la izquierda y la línea partida alineada con su código.
+ */
+[data-track="kids"] .codeLine {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  padding-left: calc(2.75rem + var(--space-3));
+  text-indent: calc(-1 * (2.75rem + var(--space-3)));
+}
+
+[data-track="kids"] .pre {
+  font-size: 0.9375rem;
+}
+
+[data-track="kids"] .lineNo {
+  text-indent: 0;
+}
+
+[data-track="kids"] button.lineNo {
+  min-height: 32px;
 }

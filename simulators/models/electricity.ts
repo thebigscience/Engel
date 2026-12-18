@@ -93,8 +93,9 @@ export const seriesParallel = defineModel({
     const Itotal = series ? Ibulb : Ibulb * n;
     const P = Ibulb * Ibulb * R;
     return {
-      outputs: [out("Ibulb", "Corriente en cada foco", "A", Ibulb, 3), out("Itotal", "Corriente de la batería", "A", Itotal, 3), out("P", "Potencia (brillo) por foco", "W", P, 2, { kids: "Brillo de cada foco" })],
-      say: series ? `En serie la corriente se reparte en la fila: cada foco brilla menos al agregar focos.` : `En paralelo cada foco recibe todo el voltaje: brillan igual, pero la batería entrega ${n} veces más corriente.`,
+      outputs: [out("Ibulb", "Corriente en cada foco", "A", Ibulb, 3), out("Itotal", "Corriente de la batería", "A", Itotal, 3), out("P", "Potencia (brillo) por foco", "W", P, 2, { kids: "Brillo de cada foco (en watts)" })],
+      // La corriente no «se reparte» en serie: es la misma en todo el camino; lo que baja al agregar focos es esa corriente única.
+      say: series ? `En fila, la misma corriente pasa por todos los focos. Con más focos pasa menos corriente y cada uno brilla menos.` : `En paralelo cada foco recibe todo el voltaje: brillan igual, pero la batería entrega ${n} veces más corriente.`,
       draw: { n, mode, P },
     };
   },
@@ -158,7 +159,7 @@ export const batteryPack = defineModel({
   title: "Pilas en serie",
   visual: "battery",
   params: [
-    { id: "cell", label: "Tipo de celda", kids: "Tipo de pila", unit: "V", min: 1.2, max: 3.7, step: 0.1, value: 1.5, choices: [{ value: 1.5, label: "Alcalina AA (1.5 V)" }, { value: 1.2, label: "Recargable NiMH AA (1.2 V)" }, { value: 3.7, label: "Celda LiPo (3.7 V nominal)" }] },
+    { id: "cell", label: "Tipo de celda", kids: "Tipo de pila", unit: "V", min: 1.2, max: 3.7, step: 0.1, value: 1.5, choices: [{ value: 1.5, label: "Alcalina AA (1.5 V)", kids: "Pila AA (1.5 V)" }, { value: 1.2, label: "Recargable NiMH AA (1.2 V)", kids: "Pila AA recargable (1.2 V)" }, { value: 3.7, label: "Celda LiPo (3.7 V nominal)", kids: "Pila de litio (3.7 V)" }] },
     { id: "n", label: "Celdas en serie", kids: "Cuántas pilas en fila", unit: "", min: 1, max: 6, step: 1, value: 2 },
   ],
   formula: ["V_total = n · V_celda (en serie)"],
@@ -418,9 +419,9 @@ export const pwmSignal = defineModel({
       pts.push({ x: k * T, y: D > 0 ? VH : 0 }, { x: (k + D) * T, y: D > 0 ? VH : 0 }, { x: (k + D) * T, y: D < 1 ? 0 : VH }, { x: (k + 1) * T, y: D < 1 ? 0 : VH });
     }
     return {
-      outputs: [out("T", "Periodo", "ms", T, 3), out("ton", "Tiempo en alto", "ms", D * T, 3), out("avg", "Voltaje promedio", "V", D * VH, 2, { kids: "Fuerza promedio" }), out("aw", "Valor de analogWrite (8 bits)", "", Math.round(D * 255), 0)],
+      outputs: [out("T", "Periodo", "ms", T, 3), out("ton", "Tiempo en alto", "ms", D * T, 3), out("avg", "Voltaje promedio", "V", D * VH, 2, { kids: "Voltaje promedio que siente el motor" }), out("aw", "Valor de analogWrite (8 bits)", "", Math.round(D * 255), 0)],
       series: [{ id: "pwm", label: "señal PWM", xLabel: "t", xUnit: "ms", yLabel: "V", yUnit: "V", points: pts, step: true }, { id: "avg", label: "promedio", xLabel: "t", xUnit: "ms", yLabel: "V", yUnit: "V", points: [{ x: 0, y: D * VH }, { x: 3 * T, y: D * VH }], reference: true }],
-      say: `Encendido ${duty}% del tiempo: el motor siente ${(D * VH).toFixed(1)} V en promedio.`,
+      say: `Encendido ${duty}% del tiempo: el motor siente ${(D * VH).toFixed(2)} V en promedio.`,
     };
   },
 });

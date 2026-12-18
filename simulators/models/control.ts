@@ -456,9 +456,9 @@ export const lateralError = defineModel({
   title: "Error lateral de un seguidor de línea con control P",
   visual: "plot",
   params: [
-    { id: "kp", label: "Kp", unit: "°/cm", min: 0, max: 30, step: 0.5, value: 5 },
+    { id: "kp", label: "Kp", kids: "Fuerza de corrección", unit: "°/cm", min: 0, max: 30, step: 0.5, value: 5 },
     { id: "v", label: "Velocidad de avance", unit: "cm/s", min: 10, max: 60, step: 5, value: 30 },
-    { id: "e0", label: "Desviación inicial", unit: "cm", min: -3, max: 3, step: 0.5, value: 2 },
+    { id: "e0", label: "Desviación inicial", kids: "Qué tan lejos de la línea empieza", unit: "cm", min: -3, max: 3, step: 0.5, value: 2 },
     { id: "lag", label: "Distancia sensor–eje", unit: "cm", min: 0, max: 8, step: 1, value: 4 },
   ],
   formula: ["ẏ = v·sen ψ", "ψ = −Kp·e (el robot apunta hacia la línea)", "la medición se adelanta lag cm delante del eje"],
@@ -477,7 +477,7 @@ export const lateralError = defineModel({
       if (k % 4 === 0) pts.push({ x: k * dt, y });
       if (k > 200) maxAfter = Math.max(maxAfter, Math.abs(y));
     }
-    return { outputs: [out("final", "Desviación tras 4 s", "cm", y, 2), out("maxAfter", "Desviación máxima en los últimos 2 s", "cm", maxAfter, 2)], series: [{ id: "e", label: "error lateral", xLabel: "t", xUnit: "s", yLabel: "e", yUnit: "cm", points: pts }, { id: "z", label: "línea", xLabel: "t", xUnit: "s", yLabel: "e", yUnit: "cm", points: [{ x: 0, y: 0 }, { x: 4, y: 0 }], reference: true }] };
+    return { outputs: [out("final", "Desviación tras 4 s", "cm", y, 2, { kids: "Qué tan lejos de la línea termina" }), out("maxAfter", "Desviación máxima en los últimos 2 s", "cm", maxAfter, 2, { kids: "Lo más lejos que se fue al final" })], series: [{ id: "e", label: "error lateral", xLabel: "t", xUnit: "s", yLabel: "e", yUnit: "cm", points: pts }, { id: "z", label: "línea", xLabel: "t", xUnit: "s", yLabel: "e", yUnit: "cm", points: [{ x: 0, y: 0 }, { x: 4, y: 0 }], reference: true }] };
   },
 });
 

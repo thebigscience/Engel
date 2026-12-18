@@ -19,7 +19,8 @@ export interface ParamSpec<K extends string = string> {
   /** Etiqueta breve para primaria. */
   kids?: string;
   /** Si existe, el parámetro se elige entre estas opciones (p. ej. tipo de superficie). */
-  choices?: { value: number; label: string }[];
+  /** Opciones discretas; `kids` es la etiqueta para Kids, sin símbolos (μ, ρ, NiMH…). */
+  choices?: { value: number; label: string; kids?: string }[];
 }
 
 export interface OutputValue {
@@ -31,6 +32,11 @@ export interface OutputValue {
   /** Texto en lugar del número (estado categórico: «sube», «patina»…). */
   text?: string;
   kids?: string;
+  /**
+   * Color del estado: bueno (verde), malo (rojo) o neutro. Sin él, un estado sí/no se pinta
+   * verde en «sí» y rojo en «no».
+   */
+  tone?: "good" | "bad" | "neutral";
 }
 
 export interface Point {
@@ -50,6 +56,8 @@ export interface SeriesSpec {
   step?: boolean;
   /** Serie de referencia (se dibuja punteada). */
   reference?: boolean;
+  /** Nombres para Kids, sin símbolos ni términos técnicos (la gráfica es la misma). */
+  kids?: { label?: string; xLabel?: string; yLabel?: string };
 }
 
 export type Status = "ok" | "warn" | "bad";
@@ -152,12 +160,25 @@ export const out = (id: string, label: string, unit: string, value: number, digi
   ...extra,
 });
 
-export const flag = (id: string, label: string, yes: boolean, yesText: string, noText: string): OutputValue => ({
+/**
+ * Estado sí/no. Por omisión «sí» es lo bueno (verde) y «no» lo malo (rojo). «neutral» es para
+ * estados que no son ni buenos ni malos (LED encendido, sobre la línea, chocó); «inverted»
+ * cuando «sí» es lo malo («Bloqueado»).
+ */
+export const flag = (
+  id: string,
+  label: string,
+  yes: boolean,
+  yesText: string,
+  noText: string,
+  colors: "default" | "neutral" | "inverted" = "default",
+): OutputValue => ({
   id,
   label,
   unit: "",
   value: yes ? 1 : 0,
   text: yes ? yesText : noText,
+  ...(colors === "neutral" ? { tone: "neutral" as const } : colors === "inverted" ? { tone: yes ? ("bad" as const) : ("good" as const) } : {}),
 });
 
 export const range = (a: number, b: number, n: number): number[] => Array.from({ length: n }, (_, i) => a + ((b - a) * i) / (n - 1));

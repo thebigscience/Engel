@@ -70,7 +70,7 @@ export function ParamControl({ spec, value, kids, uid, onChange }: { spec: Param
         <div>
           {spec.choices.map((c) => (
             <button key={c.value} type="button" className={s.choice} aria-pressed={value === c.value} onClick={() => onChange(c.value)}>
-              {c.label}
+              {kids && c.kids ? c.kids : c.label}
             </button>
           ))}
         </div>
@@ -228,7 +228,7 @@ export function LabOutputs({ lab, items }: { lab: ModelLabState; items?: OutputV
   return (
     <dl className={s.outputs} aria-live="polite">
       {(items ?? visibleOutputs(lab)).map((o) => (
-        <div key={o.id} data-flag={o.text !== undefined && o.unit === "" ? (o.value ? "yes" : "no") : undefined}>
+        <div key={o.id} data-flag={o.tone ? (o.tone === "good" ? "yes" : o.tone === "bad" ? "no" : undefined) : o.text !== undefined && o.unit === "" ? (o.value ? "yes" : "no") : undefined}>
           <dt>{lab.kids && o.kids ? o.kids : o.label}</dt>
           <dd>
             {formatValue(o)}

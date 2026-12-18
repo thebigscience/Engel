@@ -420,3 +420,36 @@ Encargo: cubrir la matriz curricular (`content/curriculum/matriz.json`, 399 conc
 - Movimiento: botón Pausar/Reproducir; con `prefers-reduced-motion` no arranca solo; se detiene fuera de la pantalla y con la pestaña oculta.
 - Título nuevo: «Del primer LED al robot que rescata». Las rutas son tres baldosas unidas por la misma cinta (recta, curva con marca verde, laberinto), con Engel y Axel más grandes; las unidades quedan en un desplegable. «Cómo se aprende» es una secuencia numerada; el cierre ofrece dos puertas, «Soy estudiante» y «Soy coach».
 - Las cifras siguen saliendo del contenido (`routeStats`, `availableLabs`, `TOTAL_LESSONS`).
+
+## 2026-12-18 · Kids: una idea por pantalla, contenido revisado misión por misión
+
+- **Auditoría.** Se recorrieron las 34 misiones Kids en un teléfono de 390 px (445 pasos, una captura y métricas por paso). Antes: pasos de hasta 3514 px de alto con varias actividades seguidas, la perilla del deslizador (unos 16 px) era el objetivo más pequeño de casi todas las pantallas, y un bloque de código se desbordaba. Cuatro revisiones de contenido (8–9 misiones cada una) recalcularon los números de los simuladores y señalaron respuestas adelantadas, palabras no enseñadas, contradicciones y títulos de plantilla.
+- **Reproductor Kids** (`features/lesson-engine/kids/`):
+  - Cada paso se muestra en partes, con una actividad principal por parte. La predicción va en la misma parte que el experimento que la comprueba (`pages.ts`). Los pasos, sus ids y sus requisitos no cambian, así que el progreso guardado sigue siendo válido.
+  - Un ejemplo dibujado aparece cuando se resuelve la actividad que lo sigue: muchos dibujaban la respuesta. Lo que va después de una actividad («En tu robot», otra pregunta) pasa a la parte siguiente.
+  - Las lecturas plegadas y la nota del simulador se juntan en un solo «Para saber más» al final del paso.
+  - Barra de avance continua (pantalla X de Y) en lugar de puntos. El botón bloqueado dice «Termina la actividad para seguir.».
+- **Componentes:**
+  - Clasificar es una tarjeta a la vez con botones grandes por grupo (`KidsSorter.tsx`).
+  - Los diagramas dibujan flechas de borde a borde, con la etiqueta encima de las cajas, y admiten óvalo y rombo; el diagrama de flujo ya los usa. En Kids, la tabla «Parte / Qué hace / ¿Es esa?» se cambió por una tarjeta con la parte tocada.
+  - Deslizadores con perilla de 28 px y área táctil de 44 px; el código largo se parte en el teléfono.
+  - Los estados sí/no pueden ser neutros o invertidos: «Bloqueado» ya no sale en verde ni «Libre» en rojo.
+  - Etiquetas para Kids en opciones y gráficas (`kids` en `choices` y en `SeriesSpec`); el texto técnico se queda para las otras rutas.
+- **Contenido:**
+  - Títulos naturales por pantalla (`titles` en `kids-experiences.ts`) y la predicción antes del simulador en todos los tipos de pantalla.
+  - «Ejemplo con dibujos» → «Mira un ejemplo».
+  - La actividad fuera de la pantalla dice «Fuera de la pantalla (opcional)» y va en su propio párrafo; antes decía «Si tienes un kit» aunque no hiciera falta kit.
+  - Se quitó «Así se escribe en código…» de «Si algo sale mal».
+  - Dos pantallas tenían dos clasificaciones de los mismos ejemplos; quedó la del simulador.
+  - Se corrigió el contenido de las 34 misiones: errores de física (la corriente en serie no «se reparte»; un LED al revés no es un «camino cerrado»), preguntas ambiguas, palabras usadas antes de enseñarlas (umbral, torque, GND, pull-up, µs) y metas que se cumplían de forma incorrecta. Cada número citado se recalculó con el modelo del simulador; donde cambió una predicción, se recalculó su evidencia.
+- **Verificación:**
+  - vitest: 1635 pasan.
+  - e2e: 250 pasan; un contraste intermitente en Line, que pasó 3 de 3 al repetirlo.
+  - Recorrido de las 577 partes en un teléfono: sin errores ni desbordes. El paso más alto mide 2310 px (antes 3514).
+  - Las pruebas e2e de Kids ahora avanzan parte por parte.
+- **Pendiente (requiere dibujo o rediseño):**
+  - Protoboard con agujeros reales en el diagrama.
+  - Robot y hueco dibujados en el cruce de huecos.
+  - Flechas de regreso en el diagrama de flujo.
+  - Un simulador de funciones para Kids (`girarDerecha()`).
+  - Juntar pasos que solo tienen una pregunta. Cambiaría el número de pasos y el progreso guardado.

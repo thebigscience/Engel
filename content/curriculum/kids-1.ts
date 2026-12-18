@@ -48,15 +48,15 @@ export const KIDS_1: CurriculumLessonSpec[] = [
         id: "1.1-002",
         short: "Partes de un robot",
         q: "Si abres un robot, ¿qué piezas encuentras?",
-        explain: ["Todo robot tiene estructura, controlador, sensores, actuadores y alimentación.", "Cada parte tiene un trabajo distinto."],
-        science: "El controlador recibe datos de los sensores, decide con su programa y manda órdenes a los actuadores. La batería da la energía y el chasis sostiene todo.",
+        explain: ["Los sensores le avisan al controlador qué pasa. El controlador decide y les manda órdenes a los motores.", "La batería da la energía y el chasis sostiene todo."],
+        science: "El controlador recibe datos de los sensores, decide con su programa y manda órdenes a los motores. La batería da la energía y el chasis sostiene todo.",
         example: "Tu robot seguidor tiene un chasis, una placa Arduino, sensores de línea, dos motores con ruedas y una batería.",
         sim: diagram("k-robot-parts", 0, "Toca cada parte para leer qué hace. Luego responde la pregunta tocando la parte correcta."),
         experiment: NA_EXPERIMENT_DEF,
         check: match(
           "Une cada parte con su trabajo.",
           [
-            ["Sensores", "Sienten el entorno"],
+            ["Sensores", "Miden lo que hay alrededor"],
             ["Controlador", "Decide qué hacer"],
             ["Motores", "Producen el movimiento"],
             ["Batería", "Da la energía"],
@@ -64,9 +64,9 @@ export const KIDS_1: CurriculumLessonSpec[] = [
           "Así se reparte el trabajo dentro del robot.",
           "Piensa: ¿qué parte siente, cuál decide, cuál mueve y cuál da energía?",
         ),
-        challenge: diagram("k-robot-parts", 3, "Ahora encuentra la parte que no se mueve ni decide, pero sin la cual todo se caería."),
+        challenge: diagram("k-robot-parts", 3, "Ahora busca la parte que sostiene a todas las demás."),
         mistakes: [["Crees que las ruedas son el motor.", "Las ruedas solo llevan el giro al piso.", "Sigue el cable: el motor está pegado a la rueda, pero es otra pieza."]],
-        physical: "Con un adulto, separa las piezas de tu kit en cinco montones: estructura, controlador, sensores, actuadores y alimentación.",
+        physical: "Con un adulto, separa las piezas de tu kit en cinco montones: chasis, controlador, sensores, motores y batería.",
         code: NA_CODE_KIDS,
       },
       {
@@ -81,7 +81,7 @@ export const KIDS_1: CurriculumLessonSpec[] = [
         check: mc(
           "¿Por qué se mandan robots a Marte en vez de personas?",
           [
-            ["a", "Porque el viaje y el planeta son peligrosos para las personas", "Sí: no hay aire respirable y el viaje dura meses."],
+            ["a", "Porque el viaje y el planeta son peligrosos para las personas", "Sí: en Marte no hay aire para respirar y el viaje dura meses."],
             ["b", "Porque los robots nunca se descomponen", "Los robots también fallan; por eso se prueban mucho antes."],
             ["c", "Porque son más grandes", "El tamaño no es la razón."],
           ],
@@ -112,7 +112,10 @@ export const KIDS_1: CurriculumLessonSpec[] = [
         id: "1.1-004",
         short: "Sensores",
         q: "Tú usas ojos y oídos para saber qué pasa. ¿Qué usa un robot?",
-        explain: ["Los sensores son los sentidos del robot.", "Miden algo del entorno: distancia, luz, contacto o temperatura."],
+        explain: [
+          "Los sensores son los sentidos del robot: miden distancia, luz, contacto o temperatura.",
+          "El controlador es el cerebro: piensa y decide. Los actuadores hacen algo: mueven, dan luz o hacen sonido.",
+        ],
         science: "Un sensor convierte algo del entorno en una señal eléctrica que el controlador puede leer.",
         example: "El sensor ultrasónico mide la distancia a la pared; el de línea nota si debajo hay negro.",
         sim: sorter("k-sense-think-act", "Decide si cada pieza siente, piensa o actúa."),
@@ -134,24 +137,26 @@ export const KIDS_1: CurriculumLessonSpec[] = [
       {
         id: "1.1-005",
         short: "Actuadores",
-        q: "Un robot decidió avanzar. ¿Qué pieza hace que de verdad se mueva?",
+        q: "Un robot decidió avanzar. Su motor es el que mueve las ruedas. ¿Cómo lo haces girar más rápido?",
         explain: ["Los actuadores producen acciones: movimiento, luz o sonido.", "Los motores son los actuadores más comunes."],
         science: "Un motor convierte energía eléctrica en giro. Si la carga es muy pesada para el voltaje que recibe, se frena.",
         example: "Los dos motores de tu robot giran las ruedas; un servomotor puede mover una garra.",
         sim: lab("motor-load", {
           params: { load: 8, V: 1.5 },
           show: ["V", "load"],
-          text: "Cambia el voltaje y la carga. Observa cuándo el motor gira rápido y cuándo se frena.",
+          // Sin «Corriente (A)»: la corriente se enseña después, en la misión de electricidad.
+          outputs: ["rpm", "stalled"],
+          text: "Sube y baja las pilas (el voltaje) y qué tan pesada es la carga. Mira cuándo el motor gira rápido y cuándo se atora.",
         }),
         experiment: {
-          prompt: "Si le das más voltaje al motor con la misma carga, ¿qué pasa?",
+          prompt: "Si le pones más pilas al motor (más voltaje) y carga el mismo peso, ¿cómo gira?",
           options: [
             ["mas", "Gira más rápido"],
             ["menos", "Gira más lento"],
             ["igual", "Gira igual"],
           ],
           expected: "mas",
-          reveal: "Con más voltaje el motor recibe más energía y gira más rápido, hasta su límite.",
+          reveal: "Con más pilas el motor recibe más energía y gira más rápido, hasta su límite.",
         },
         check: mc(
           "¿Cuál es un actuador?",
@@ -165,7 +170,8 @@ export const KIDS_1: CurriculumLessonSpec[] = [
         challenge: task("motor-load", {
           params: { load: 8, V: 1.5 },
           show: ["V"],
-          text: "El motor carga algo pesado y está frenado. Haz que gire a más de 2000 vueltas por minuto.",
+          outputs: ["rpm", "stalled"],
+          text: "El motor carga algo pesado y está atorado. Sube las pilas hasta que gire a más de 2000 vueltas por minuto.",
           goal: "El motor gira a más de 2000 rpm con la carga.",
           when: [["rpm", 2000, null]],
           hints: ["Más voltaje = más energía.", "Sube el voltaje poco a poco."],
@@ -220,7 +226,7 @@ export const KIDS_1: CurriculumLessonSpec[] = [
         q: "¿Qué pasa dentro del robot entre que ve la pared y se detiene?",
         explain: ["Entrada: el sensor mide.", "Proceso: el controlador decide.", "Salida: el motor actúa. Y vuelve a empezar."],
         science: "Este ciclo se repite muchas veces por segundo. Cada vuelta usa la medición más nueva.",
-        example: "Sensor: «pared a 10 cm». Controlador: «muy cerca». Motores: «detente».",
+        example: "Cuando la pared se acerca, el sensor lo nota, el controlador decide y los motores frenan. Nadie aprieta ningún botón.",
         sim: { engine: "sense-think-act", config: {}, instructions: "Elige el sensor, la regla del controlador y la acción. Pulsa Probar.", goal: "El robot llega cerca de la pared sin chocar.", modelNote: "Modelo simplificado: el robot avanza en línea recta y su sensor mide sin errores. Un sensor real tiene ruido y un alcance limitado." },
         experiment: NA_EXPERIMENT_DEF,
         check: order(
@@ -254,16 +260,17 @@ export const KIDS_1: CurriculumLessonSpec[] = [
         check: mc(
           "¿Qué hace autónomo a un robot?",
           [
-            ["a", "Que decide con sus sensores sin que lo manejen", "Sí: él mismo mide y corrige."],
+            ["a", "Que nota solo su error y lo corrige", "Sí: mide con sus sensores y decide sin que nadie lo maneje."],
             ["b", "Que tiene control remoto", "Con control remoto decide una persona."],
             ["c", "Que es muy rápido", "La rapidez no lo hace autónomo."],
           ],
           "a",
         ),
         challenge: task("open-closed", {
+          params: { mismatch: 20 },
           show: ["mode"],
           outputs: ["dev", "ok"],
-          text: "Los motores son distintos. Haz que el robot termine a menos de 2 cm del camino.",
+          text: "Este robot tiene un motor mucho más débil que el otro. Haz que termine a menos de 2 cm del camino.",
           goal: "El robot se desvía menos de 2 cm.",
           when: [["dev", null, 2]],
         }),
@@ -292,7 +299,7 @@ export const KIDS_1: CurriculumLessonSpec[] = [
         short: "Ruedas",
         q: "¿Una rueda grande avanza más que una chica en una vuelta?",
         explain: ["En cada vuelta, la rueda avanza lo que mide su borde.", "Una rueda más grande avanza más por vuelta."],
-        science: "En una vuelta la rueda avanza su perímetro: π por el diámetro. Si el diámetro es el doble, avanza el doble.",
+        science: "En una vuelta, la rueda avanza lo mismo que mide su orilla. Si la rueda es el doble de ancha, su orilla mide el doble y avanza el doble.",
         example: "Una rueda de 6.5 cm avanza unos 20 cm en cada vuelta.",
         sim: lab("wheel-speed", { show: ["d", "rpm"], text: "Cambia el tamaño de la rueda y las vueltas por minuto. Observa cuánto avanza." }),
         experiment: {
@@ -316,8 +323,8 @@ export const KIDS_1: CurriculumLessonSpec[] = [
         ),
         challenge: task("wheel-speed", {
           show: ["d"],
-          text: "El motor da 120 vueltas por minuto. Elige la rueda para avanzar al menos 40 cm cada segundo.",
-          goal: "El robot avanza al menos 40 cm/s.",
+          text: "El motor da 2 vueltas cada segundo (120 por minuto). Elige el tamaño de la rueda para que tu robot avance 40 cm o más cada segundo.",
+          goal: "Tu robot avanza 40 cm o más cada segundo.",
           when: [["v", 40, null]],
         }),
         mistakes: [["Pusiste ruedas grandes y el robot ya no sube rampas.", "Una rueda grande necesita más fuerza para girar.", "Busca un tamaño intermedio o usa engranes."]],
@@ -327,8 +334,8 @@ export const KIDS_1: CurriculumLessonSpec[] = [
       {
         id: "1.2-003",
         short: "Ejes",
-        q: "Si la rueda está suelta en su eje, ¿avanza el robot?",
-        explain: ["El eje es la barra alrededor de la cual gira la rueda.", "Para que el motor mueva la rueda, rueda y eje deben girar juntos."],
+        q: "¿Qué une al motor con la rueda?",
+        explain: ["El eje es la barrita que atraviesa la rueda.", "El motor hace girar el eje, y el eje lleva ese giro a la rueda."],
         science: "El motor hace girar su eje. Si la rueda está bien sujeta, gira con él; si está suelta, el eje gira por dentro y la rueda no se mueve.",
         example: "En el motor TT, la rueda entra a presión en un eje con dos lados planos para que no resbale.",
         sim: lab("axle-coupling", { show: ["fixed", "turns"], text: "Prueba la rueda suelta y la rueda fija. Observa cuánto avanza el robot." }),
@@ -342,7 +349,7 @@ export const KIDS_1: CurriculumLessonSpec[] = [
           reveal: "El eje gira dentro de la rueda suelta: el giro no llega al piso.",
         },
         check: mc(
-          "¿Por qué el eje del motor TT tiene lados planos?",
+          "El eje del motor de tu robot no es redondo: tiene dos lados planos, como una letra D. ¿Para qué sirven esos lados planos?",
           [
             ["a", "Para que la rueda no resbale sobre el eje", "Sí: así giran juntos."],
             ["b", "Para que pese menos", "El peso no es la razón."],
@@ -363,17 +370,17 @@ export const KIDS_1: CurriculumLessonSpec[] = [
       {
         id: "1.2-007",
         short: "Rueda loca",
-        q: "Tu robot tiene dos ruedas con motor. ¿Por qué no se cae hacia adelante?",
-        explain: ["La rueda loca es un apoyo que gira libre hacia cualquier lado.", "Sostiene al robot, pero no decide hacia dónde va."],
-        science: "Con tres puntos de apoyo el robot queda estable. La rueda loca no tiene motor: la dirección la deciden las dos ruedas motrices.",
+        q: "Tu robot solo tiene dos ruedas con motor. ¿Por qué no se cae?",
+        explain: ["La rueda loca es un apoyo que gira libre hacia cualquier lado.", "Sostiene al robot, pero no lo hace girar."],
+        science: "Con tres puntos de apoyo el robot queda estable. La rueda loca no tiene motor: lo que hace girar al robot es la diferencia entre las dos ruedas con motor.",
         example: "Muchos robots seguidores usan una bola o rueda giratoria al frente o atrás.",
-        sim: { engine: "kids-wheels", config: { goal: "gira-izquierda" }, instructions: "Haz que tu robot gire en su lugar. Fíjate que la rueda loca solo acompaña.", goal: "Tu robot gira en su lugar hacia la izquierda.", modelNote: "Modelo de robot diferencial con ruedas que no patinan; la rueda loca solo sostiene." },
+        sim: { engine: "kids-wheels", config: { goal: "gira-derecha" }, instructions: "Haz que tu robot gire en su lugar hacia la derecha. Fíjate: la rueda loca solo acompaña.", goal: "Tu robot gira en su lugar hacia la derecha.", modelNote: "Modelo de robot diferencial con ruedas que no patinan; la rueda loca solo sostiene." },
         experiment: NA_EXPERIMENT_DEF,
         check: mc(
-          "¿Quién decide hacia dónde gira el robot?",
+          "¿Qué hace que el robot gire?",
           [
-            ["a", "Las dos ruedas con motor", "Sí: la diferencia entre ellas lo hace girar."],
-            ["b", "La rueda loca", "La rueda loca solo acompaña."],
+            ["a", "Que las dos ruedas con motor giren distinto", "¡Sí! Si una va más rápido que la otra, el robot gira."],
+            ["b", "La rueda loca", "La rueda loca solo acompaña: no tiene motor."],
             ["c", "La batería", "La batería solo da energía."],
           ],
           "a",
@@ -386,7 +393,7 @@ export const KIDS_1: CurriculumLessonSpec[] = [
       {
         id: "1.2-013",
         short: "Movimiento diferencial",
-        q: "¿Qué pasa si la rueda derecha gira más rápido que la izquierda?",
+        q: "¿Qué pasa si una rueda va más rápido que la otra?",
         explain: ["Si las dos ruedas giran igual, el robot va recto.", "Si una gira más rápido, el robot curva hacia el lado de la más lenta."],
         science: "Cada rueda empuja su lado del robot. Si un lado avanza más que el otro, el robot gira.",
         example: "Para girar en su lugar, una rueda avanza y la otra retrocede.",
@@ -409,9 +416,9 @@ export const KIDS_1: CurriculumLessonSpec[] = [
           ],
           "a",
         ),
-        challenge: { engine: "kids-wheels", config: { goal: "curva-derecha" }, instructions: "Haz que tu robot curve hacia la derecha.", goal: "Tu robot curva hacia la derecha.", modelNote: "Modelo de robot diferencial con ruedas que no patinan." },
+        challenge: { engine: "kids-wheels", config: { goal: "curva-izquierda" }, instructions: "Ahora al revés: haz que tu robot haga una curva hacia la izquierda.", goal: "Tu robot curva hacia la izquierda.", modelNote: "Modelo de robot diferencial con ruedas que no patinan." },
         mistakes: [["El robot curva al lado contrario.", "Los cables de un motor están al revés.", "Intercambia los dos cables de ese motor."]],
-        physical: "Empuja tu robot con una rueda levantada: verás que curva hacia el lado de la rueda quieta.",
+        physical: "Con un adulto, haz que solo una rueda avance y deja la otra quieta: el robot gira alrededor de la rueda quieta.",
         code: NA_CODE_KIDS,
       },
     ],
@@ -433,18 +440,18 @@ export const KIDS_1: CurriculumLessonSpec[] = [
         id: "1.2-004",
         short: "Motor DC",
         q: "¿Cómo se convierte la electricidad de la batería en giro?",
-        explain: ["Un motor DC tiene imanes y bobinas de alambre.", "Cuando pasa corriente, los imanes empujan la bobina y el eje gira."],
+        explain: ["Un motor DC (de corriente directa, como la de las pilas) tiene imanes y una bobina de alambre.", "Cuando pasa corriente, los imanes empujan la bobina y el eje gira."],
         science: "La corriente en la bobina crea un imán que es empujado por los imanes fijos. Más voltaje hace girar más rápido al motor.",
         example: "Dentro de cada motor TT de tu robot hay un pequeño motor DC.",
-        sim: lab("motor-load", { show: ["V", "load"], text: "Cambia el voltaje y la carga del motor. Mira las vueltas por minuto." }),
+        sim: lab("motor-load", { show: ["V", "load"], text: "Cambia el voltaje de las pilas y qué tan difícil es empujar. Mira las vueltas por minuto." }),
         experiment: {
-          prompt: "Si cargas más al motor sin cambiar el voltaje, ¿qué pasa con su rapidez?",
+          prompt: "Si el motor tiene que mover algo más pesado y usas las mismas pilas, ¿qué pasa con su rapidez?",
           options: [
             ["baja", "Gira más lento"],
             ["sube", "Gira más rápido"],
           ],
           expected: "baja",
-          reveal: "Con más carga el motor gira más lento y consume más corriente.",
+          reveal: "Con más peso que mover, el motor gira más lento y usa más corriente.",
         },
         check: mc(
           "¿Qué hay dentro de un motor DC?",
@@ -471,18 +478,18 @@ export const KIDS_1: CurriculumLessonSpec[] = [
         id: "1.2-005",
         short: "Engranajes",
         q: "Un engrane chico mueve a uno grande. ¿Cuál gira más rápido?",
-        explain: ["Los engranes son ruedas con dientes que se empujan.", "Si el chico mueve al grande, el grande gira más lento pero con más fuerza."],
+        explain: ["Los engranes son ruedas con dientes.", "Cuando uno gira, sus dientes empujan los del otro y lo hacen girar."],
         science: "Si el engrane grande tiene el triple de dientes, da una vuelta por cada tres del chico, y tiene unas tres veces más fuerza de giro.",
-        example: "Con engranes, un motor pequeño puede subir una rampa.",
-        sim: lab("gear-pair", { show: ["z1", "z2"], outputs: ["ratio", "rpmOut", "tauOut"], text: "Cambia los dientes de cada engrane. Observa la rapidez y la fuerza de la rueda." }),
+        example: "Con engranes, el mismo motor pequeño puede subir la rampa: no siempre necesitas un motor más grande.",
+        sim: lab("gear-pair", { show: ["z1", "z2"], outputs: ["rpmOut", "tauOut"], text: "Cambia los dientes de cada engrane. Observa la rapidez y la fuerza de la rueda." }),
         experiment: {
-          prompt: "Un engrane de 12 dientes mueve a uno de 36. ¿Qué pasa con la rueda?",
+          prompt: "Un engrane de 12 dientes en el motor mueve uno de 36 en la rueda. ¿Cómo gira la rueda?",
           options: [
             ["lenta", "Gira más lento y con más fuerza"],
             ["rapida", "Gira más rápido y con más fuerza"],
           ],
           expected: "lenta",
-          reveal: "36 / 12 = 3: la rueda gira 3 veces más lento y con unas 3 veces más fuerza.",
+          reveal: "36 ÷ 12 = 3: la rueda gira 3 veces más lento y con unas 3 veces más fuerza.",
         },
         check: mc(
           "Quieres más fuerza para subir. ¿Qué engrane pones en la rueda?",
@@ -495,11 +502,11 @@ export const KIDS_1: CurriculumLessonSpec[] = [
         ),
         challenge: task("gear-pair", {
           show: ["z1", "z2"],
-          outputs: ["ratio", "tauOut", "climbs"],
-          text: "La rampa necesita una fuerza de giro de 12. Elige los engranes para que el robot suba.",
+          outputs: ["tauOut", "climbs"],
+          text: "El motor da 5 de fuerza de giro y la rampa pide 12. Elige los engranes para que el robot suba.",
           goal: "La rueda tiene fuerza suficiente para subir la rampa.",
           when: [["climbs", 1, null]],
-          hints: ["Pon un engrane chico en el motor y uno grande en la rueda.", "Necesitas que el grande tenga al menos 2.4 veces los dientes del chico."],
+          hints: ["Pon un engrane chico en el motor y uno grande en la rueda.", "Prueba con 10 dientes en el motor y 24 o más en la rueda."],
         }),
         mistakes: [["Los engranes se saltan los dientes.", "Están muy separados.", "Acércalos hasta que los dientes encajen sin apretar."]],
         physical: "Cuenta los dientes de dos engranes de tu kit y gira uno: cuenta cuántas vueltas da el otro.",
@@ -512,7 +519,7 @@ export const KIDS_1: CurriculumLessonSpec[] = [
         q: "¿Por qué el motor amarillo de tu robot tiene una caja?",
         explain: ["El motorreductor TT es un motor DC con engranes dentro de una caja.", "Los engranes bajan la rapidez y suben la fuerza."],
         science: "El motor pequeño gira miles de veces por minuto con poca fuerza. La caja reduce la rapidez muchas veces y multiplica la fuerza; algo se pierde por fricción.",
-        example: "Un TT común reduce 48 a 1: el motor da 48 vueltas por cada vuelta de la rueda.",
+        example: "Muchos motores TT traen una caja 1:48: el motor da 48 vueltas por cada vuelta de la rueda.",
         sim: lab("tt-gearbox", { show: ["ratio"], outputs: ["rpmOut", "tauOut"], text: "Elige la reducción de la caja. Observa la rapidez y la fuerza de la rueda." }),
         experiment: NA_EXPERIMENT_DEF,
         check: mc(
@@ -527,8 +534,8 @@ export const KIDS_1: CurriculumLessonSpec[] = [
         challenge: task("tt-gearbox", {
           show: ["ratio"],
           outputs: ["rpmOut", "tauOut"],
-          text: "Tu robot necesita una fuerza de rueda de al menos 3 y más de 100 vueltas por minuto. Elige la reducción.",
-          goal: "Fuerza de rueda ≥ 3 y más de 100 rpm.",
+          text: "Tu robot necesita una fuerza de rueda de al menos 3 y más de 100 vueltas por minuto. Elige la caja.",
+          goal: "Fuerza de rueda de al menos 3 y más de 100 vueltas por minuto.",
           when: [
             ["tauOut", 3, null],
             ["rpmOut", 100, null],
@@ -542,32 +549,32 @@ export const KIDS_1: CurriculumLessonSpec[] = [
       {
         id: "1.2-011",
         short: "Torque",
-        q: "¿Por qué es más fácil abrir una puerta empujando lejos de las bisagras?",
+        q: "¿Dónde empujas una puerta para abrirla con menos fuerza?",
         explain: ["El torque es la fuerza de giro.", "Depende de cuánta fuerza haces y de qué tan lejos del centro la haces."],
         science: "Torque = fuerza × distancia al centro. La misma fuerza lejos del eje produce más giro.",
-        example: "La fuerza de giro del motor empuja el piso con el borde de la rueda: una rueda más grande empuja con menos fuerza.",
-        sim: lab("lever-torque", { show: ["r", "F"], outputs: ["tau", "turns"], text: "Cambia la distancia y la fuerza. Observa la fuerza de giro." }),
+        example: "En tu robot es al revés que en la puerta: el motor empuja desde el centro de la rueda. El borde de una rueda grande queda más lejos, por eso empuja el piso con menos fuerza.",
+        sim: lab("lever-torque", { show: ["r", "F"], outputs: ["tau", "turns"], text: "Cambia el largo de la palanca y la fuerza. Observa la fuerza de giro." }),
         experiment: {
-          prompt: "Si empujas con la misma fuerza pero al doble de distancia, ¿qué pasa con el torque?",
+          prompt: "Empujas una puerta con la misma fuerza, pero el doble de lejos de las bisagras. ¿Qué pasa con su fuerza de giro?",
           options: [
             ["doble", "Se duplica"],
             ["igual", "Queda igual"],
           ],
           expected: "doble",
-          reveal: "Torque = fuerza × distancia: al doble de distancia, el doble de torque.",
+          reveal: "A la fuerza de giro se le llama torque. Torque = fuerza × distancia: al doble de distancia, el doble de torque.",
         },
         check: mc(
-          "¿Dónde empujas una puerta para abrirla con menos esfuerzo?",
+          "¿Con qué llave aflojas más fácil una tuerca muy apretada?",
           [
-            ["a", "Lejos de las bisagras", "Sí: más distancia, más torque con la misma fuerza."],
-            ["b", "Junto a las bisagras", "Ahí necesitas mucha más fuerza."],
+            ["a", "Con una llave larga", "Sí: empujas más lejos del centro y logras más torque con la misma fuerza."],
+            ["b", "Con una llave corta", "Con la misma fuerza, una llave corta da menos torque."],
           ],
           "a",
         ),
         challenge: task("lever-torque", {
           show: ["r", "F"],
           outputs: ["tau", "turns"],
-          text: "La tuerca necesita una fuerza de giro de 30. Haz que gire.",
+          text: "La carga necesita una fuerza de giro de 30. Haz que gire.",
           goal: "La fuerza de giro llega a 30.",
           when: [["tau", 30, null]],
         }),
@@ -586,7 +593,7 @@ export const KIDS_1: CurriculumLessonSpec[] = [
     unit: { route: "kids", code: "4" },
     minutes: 16,
     prerequisites: ["kids-motores-y-engranes"],
-    mission: { question: "¿Por qué tu robot patina en un piso liso?", illustration: "machine-bike" },
+    mission: { question: "¿Por qué tu robot patina en un piso liso?", illustration: "card-motor" },
     practice: "virtual-y-fisica",
     references: [KIT],
     units: [
@@ -594,10 +601,10 @@ export const KIDS_1: CurriculumLessonSpec[] = [
         id: "1.2-009",
         short: "Fuerza",
         q: "¿Qué necesita un robot quieto para empezar a moverse?",
-        explain: ["Una fuerza es un empujón o un jalón.", "Una fuerza puede hacer que algo empiece a moverse, se frene o cambie de dirección."],
+        explain: ["Una fuerza es un empujón o un jalón. Se mide en newtons (N).", "Una fuerza puede hacer que algo empiece a moverse, se frene o cambie de dirección."],
         science: "Con más fuerza neta, el robot acelera más. Si el robot pesa más, la misma fuerza lo acelera menos.",
         example: "Las ruedas empujan el piso hacia atrás y el piso empuja al robot hacia adelante.",
-        sim: lab("push-force", { show: ["F", "m"], text: "Cambia la fuerza y el peso del robot. Mira cuánto avanza en 2 segundos." }),
+        sim: lab("push-force", { show: ["F", "m"], text: "Cambia qué tan fuerte empuja y qué tan pesado es el robot. Mira cuánto avanza en 2 segundos." }),
         experiment: {
           prompt: "Si el robot pesa el doble y lo empujas igual, ¿qué pasa?",
           options: [
@@ -617,6 +624,7 @@ export const KIDS_1: CurriculumLessonSpec[] = [
         ),
         challenge: task("push-force", {
           show: ["F"],
+          outputs: ["net", "d2"],
           text: "Haz que el robot avance al menos 3 m en 2 segundos.",
           goal: "Avanza 3 m o más en 2 s.",
           when: [["d2", 3, null]],
@@ -629,12 +637,12 @@ export const KIDS_1: CurriculumLessonSpec[] = [
         id: "1.2-008",
         short: "Fricción",
         q: "¿Por qué las llantas de hule agarran mejor que las de plástico duro?",
-        explain: ["La fricción es la fuerza que frena cuando dos superficies se rozan.", "Las ruedas necesitan fricción para empujar el piso sin patinar."],
+        explain: ["La fricción es el agarre entre dos superficies que se tocan.", "Frena lo que se resbala, pero también deja que las ruedas empujen el piso sin patinar."],
         science: "Cada par de materiales tiene su propio agarre. Con poco agarre, en una rampa la rueda patina aunque el motor tenga fuerza.",
         example: "Las llantas de hule del robot agarran bien en cartulina y mal en un piso encerado.",
         sim: lab("ramp-grip", { show: ["mu", "angle"], text: "Cambia el piso y la inclinación de la rampa. Mira si el robot sube o patina." }),
         experiment: {
-          prompt: "En un piso muy liso, ¿el robot sube mejor o peor?",
+          prompt: "En una rampa de piso muy liso, ¿tu robot sube mejor o peor?",
           options: [
             ["peor", "Peor: patina"],
             ["mejor", "Mejor: va más rápido"],
@@ -651,8 +659,9 @@ export const KIDS_1: CurriculumLessonSpec[] = [
           "a",
         ),
         challenge: task("ramp-grip", {
+          params: { angle: 30 },
           show: ["mu"],
-          text: "La rampa tiene 20°. Elige el piso para que el robot suba sin patinar.",
+          text: "Esta rampa es más empinada: tiene 30°. Elige el piso para que el robot suba sin patinar.",
           goal: "El robot sube la rampa sin patinar.",
           when: [["climbs", 1, null]],
         }),
@@ -664,7 +673,7 @@ export const KIDS_1: CurriculumLessonSpec[] = [
         id: "1.2-010",
         short: "Velocidad",
         q: "Dos robots recorren la misma pista. ¿Cómo sabes cuál es más rápido?",
-        explain: ["La velocidad dice cuánta distancia recorres en cierto tiempo.", "El más rápido recorre la pista en menos tiempo."],
+        explain: ["La velocidad dice cuánta distancia recorres en cierto tiempo.", "Para saberla, divide: distancia ÷ tiempo.", "El más rápido recorre la pista en menos tiempo."],
         science: "Velocidad = distancia ÷ tiempo. Si un robot recorre 100 cm en 5 segundos, va a 20 cm por segundo.",
         example: "En una competencia, el robot más rápido no siempre gana: si va demasiado rápido se sale de la línea.",
         sim: lab("speed-track", { show: ["v", "L"], text: "Cambia la velocidad del robot y el largo de la pista. Mira cuánto tarda." }),
@@ -677,10 +686,15 @@ export const KIDS_1: CurriculumLessonSpec[] = [
           expected: "mitad",
           reveal: "Al doble de velocidad recorre la misma distancia en la mitad del tiempo.",
         },
-        check: num("Un robot recorre 120 cm en 6 segundos. ¿A qué velocidad va?", "cm/s", 20, "Velocidad = 120 cm ÷ 6 s = 20 cm/s.", { miscon: [[720, "Multiplicaste; la velocidad se obtiene dividiendo distancia entre tiempo."]] }),
+        check: num("Un robot recorre 120 cm en 6 segundos. ¿A qué velocidad va?", "cm/s", 20, "Velocidad = 120 cm ÷ 6 s = 20 cm/s.", {
+          ok: "¡Exacto! Avanza 20 cm cada segundo.",
+          bad: "Pista: reparte los 120 cm entre los 6 segundos: 120 ÷ 6.",
+          miscon: [[720, "Multiplicaste. Para la velocidad se divide: distancia ÷ tiempo."]],
+        }),
         challenge: task("speed-track", {
+          params: { L: 150 },
           show: ["v"],
-          text: "La pista mide 100 cm. Haz que el robot la recorra en 5 segundos o menos.",
+          text: "Esta pista es más larga: mide 150 cm. Haz que el robot la recorra en 5 segundos o menos.",
           goal: "Tarda 5 s o menos.",
           when: [["t", null, 5]],
         }),
@@ -708,18 +722,23 @@ export const KIDS_1: CurriculumLessonSpec[] = [
         id: "1.2-001",
         short: "Chasis",
         q: "¿Qué pieza sostiene a todas las demás?",
-        explain: ["El chasis es la estructura principal del robot.", "Una base ancha hace al robot más difícil de voltear."],
-        science: "Un robot se voltea cuando su peso cae fuera de la base. Con una base más ancha aguanta rampas más inclinadas.",
+        explain: [
+          "El chasis es la estructura principal del robot: sostiene todas las piezas.",
+          "Si el peso queda bien adentro de la base, el robot no se voltea. Una base grande deja más espacio para el peso.",
+        ],
+        science: "Un robot se voltea cuando su peso cae fuera de la base. Mientras más adentro de la base esté el peso, más empinada puede ser la rampa.",
         example: "Un chasis de acrílico con agujeros permite atornillar motores, placa y sensores.",
-        sim: lab("tip-over", { show: ["x", "angle"], text: "Cambia lo ancho de la base y la inclinación. Mira cuándo se voltea." }),
+        // El control del simulador es «Dónde va la batería (desde atrás)» (x), no el ancho de la base:
+        // el texto habla de mover el peso para que coincida con lo que el niño puede cambiar.
+        sim: lab("tip-over", { show: ["x", "angle"], text: "Mueve la batería hacia adelante o hacia atrás y cambia la rampa. Mira cuándo se voltea el robot." }),
         experiment: {
-          prompt: "Si haces la base más ancha, ¿el robot aguanta rampas más empinadas?",
+          prompt: "Si mueves la batería hacia adelante, lejos de la rueda de atrás, ¿el robot aguanta rampas más empinadas?",
           options: [
             ["si", "Sí"],
             ["no", "No"],
           ],
           expected: "si",
-          reveal: "Con la base más ancha, el peso tarda más en salirse de la base.",
+          reveal: "Sí: con el peso más adentro de la base, tarda más en salirse por atrás.",
         },
         check: mc(
           "¿Qué chasis se voltea menos?",
@@ -731,7 +750,7 @@ export const KIDS_1: CurriculumLessonSpec[] = [
         ),
         challenge: task("tip-over", {
           show: ["x"],
-          text: "La rampa tiene 25°. Ensancha la base para que el robot no se voltee.",
+          text: "La rampa tiene 25°. Mueve la batería hacia adelante para que el robot no se voltee.",
           goal: "El robot no se voltea en la rampa de 25°.",
           when: [["tips", 1, null]],
         }),
@@ -742,11 +761,11 @@ export const KIDS_1: CurriculumLessonSpec[] = [
       {
         id: "1.2-012",
         short: "Centro de gravedad",
-        q: "¿Dónde conviene poner la batería, que es lo más pesado?",
+        q: "La batería es lo más pesado del robot. Donde la pones cambia su centro de gravedad: el punto donde se junta todo su peso. ¿Dónde conviene ponerla?",
         explain: ["El centro de gravedad es el punto donde parece concentrarse el peso.", "Si está bajo, el robot es más estable."],
         science: "Un robot se voltea cuando su centro de gravedad sale de la base. Cuanto más bajo está, más inclinación aguanta.",
         example: "Poner la batería abajo, cerca de las ruedas, baja el centro de gravedad.",
-        sim: lab("tip-over", { show: ["h", "angle"], text: "Sube y baja el centro de gravedad. Mira cuándo se voltea." }),
+        sim: lab("tip-over", { show: ["h", "angle"], text: "Sube y baja la batería: así sube y baja el centro de gravedad. Mira cuándo se voltea el robot." }),
         experiment: {
           prompt: "Si pones la batería arriba del robot, ¿qué pasa?",
           options: [
@@ -766,7 +785,7 @@ export const KIDS_1: CurriculumLessonSpec[] = [
         ),
         challenge: task("tip-over", {
           show: ["h"],
-          text: "La rampa tiene 25°. Baja el centro de gravedad para que no se voltee.",
+          text: "La rampa tiene 25°. Baja la batería para que el robot no se voltee.",
           goal: "El robot no se voltea en la rampa de 25°.",
           when: [["tips", 1, null]],
         }),
@@ -778,18 +797,23 @@ export const KIDS_1: CurriculumLessonSpec[] = [
         id: "1.2-014",
         short: "Colocación de sensores",
         q: "¿A qué altura pones el sensor de línea?",
-        explain: ["El sensor de línea va cerca del piso y mirando hacia abajo.", "Si está muy alto, le llega poca luz reflejada."],
+        explain: [
+          "El sensor de línea va cerca del piso y mirando hacia abajo.",
+          "Si está muy alto, le regresa poca luz. Pegado al piso, tampoco: lo mejor es a unos 2 o 3 mm.",
+        ],
         science: "La luz se reparte mientras viaja: lejos del piso regresa muy poca al sensor y el blanco y el negro se parecen.",
-        example: "En un seguidor de línea, el TCRT5000 suele ir a unos milímetros del piso.",
+        example: "En un seguidor de línea, el sensor de línea (se llama TCRT5000) suele ir a unos milímetros del piso.",
         sim: lab("ir-reflect", { params: { h: 12 }, show: ["h", "rho"], text: "Sube y baja el sensor sobre blanco y sobre negro. Mira cuánta luz regresa." }),
         experiment: {
-          prompt: "Si alejas el sensor del piso, ¿cuánta luz le regresa?",
+          // El modelo tiene su máximo cerca de 2.5 mm: la pregunta parte de 12 mm (valor inicial del
+          // simulador) para que «menos» sea la única respuesta correcta.
+          prompt: "El sensor está a 12 mm del piso. Si lo subes más, ¿cuánta luz le regresa?",
           options: [
             ["menos", "Menos"],
             ["mas", "Más"],
           ],
           expected: "menos",
-          reveal: "Mientras más lejos, menos luz reflejada regresa al sensor.",
+          reveal: "Menos: mientras más lejos está, menos luz reflejada regresa al sensor.",
         },
         check: mc(
           "¿Hacia dónde mira el sensor de línea?",
@@ -803,8 +827,8 @@ export const KIDS_1: CurriculumLessonSpec[] = [
           params: { h: 12 },
           show: ["h"],
           outputs: ["light", "reading"],
-          text: "El sensor está muy alto sobre el blanco. Bájalo hasta que regrese al menos 50 de luz.",
-          goal: "Regresa al menos 50 de luz.",
+          text: "El sensor está muy alto sobre el blanco. Bájalo hasta que regrese al menos el 50 % de la luz. Ojo: si lo pegas al piso, regresa menos.",
+          goal: "Regresa al menos el 50 % de la luz.",
           when: [["light", 50, null]],
         }),
         mistakes: [["El sensor ve todo igual.", "Está muy alto o inclinado.", "Bájalo y ponlo mirando derecho al piso."]],
@@ -818,7 +842,9 @@ export const KIDS_1: CurriculumLessonSpec[] = [
         explain: ["Ensamblar es unir piezas con tornillos y soportes.", "Seguir un orden evita tapar tornillos que necesitas después."],
         science: "Primero se fijan las piezas de abajo (motores), luego las de en medio (batería) y al final las de arriba (placa y cables).",
         example: "Si atornillas la placa antes que los motores, la placa tapa los tornillos de los motores.",
-        visual: { illustration: "assembly-order", caption: "Se arma de abajo hacia arriba: motores, batería, placa y al final los cables.", alt: "Robot de lado con motores abajo, batería en medio y placa arriba, numerados del 1 al 4." },
+        // En Kids la ilustración va en la pregunta inicial, antes de ordenar: «assembly-order» trae
+        // los pasos numerados y daba la respuesta. Esta muestra por qué importa el orden, sin darlo.
+        visual: { illustration: "service-access", caption: "Con la batería en una bandeja y los sensores con conectores, cambias una pieza sin desarmar todo.", alt: "Chasis visto desde arriba con la placa, dos conectores y una batería que sale de lado." },
         sim: na("El ensamble se practica con las piezas reales del kit: un simulador no enseña a apretar un tornillo ni a pasar un cable."),
         experiment: NA_EXPERIMENT_DEF,
         check: order(
