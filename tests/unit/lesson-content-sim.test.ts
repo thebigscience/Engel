@@ -45,7 +45,8 @@ describe("lección divisor de voltaje: números verificados con el modelo", () =
 });
 
 describe("registro de lecciones con interactivos de simulación", () => {
-  it("todas las lecciones validan sin errores", () => {
+  // Valida las 123 lecciones: ~2 s sola, más de 5 s con toda la suite en paralelo. Más tiempo, misma aserción.
+  it("todas las lecciones validan sin errores", { timeout: 20_000 }, () => {
     for (const l of LESSONS) expect(errorsOf(l), l.id).toEqual([]);
   });
   it("el validador rechaza un objetivo de divisor imposible y un nivel Kids inexistente", () => {

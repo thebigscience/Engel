@@ -4,7 +4,7 @@
  * APIs que su coach no habilitó, escriba la dirección como la escriba.
  */
 import { describe, expect, it } from "vitest";
-import { canAccessLesson, decide, homeRouteFor, isPublicPath, requirementFor, type Viewer } from "@/lib/access/policy";
+import { canAccessLesson, decide, homePathFor, homeRouteFor, isEntryPath, isPublicPath, landingAfterLogin, requirementFor, type Viewer } from "@/lib/access/policy";
 import { LESSON_CATALOG } from "@/lib/access/catalog";
 import { accessMode } from "@/lib/access/mode";
 
@@ -123,5 +123,37 @@ describe("modo de acceso", () => {
   it("una clave secreta en la variable pública no activa nada", () => {
     const env = { NEXT_PUBLIC_SUPABASE_URL: "https://ejemplo.supabase.co", NEXT_PUBLIC_SUPABASE_ANON_KEY: `sb_secret_${"a".repeat(30)}` } as unknown as NodeJS.ProcessEnv;
     expect(accessMode(env)).toBe("demo");
+  });
+});
+
+describe("inicio de cada cuenta: portada → tipo de cuenta → iniciar sesión → su panel", () => {
+  it("el coach va a su panel y el alumno a la ruta en la que está inscrito", () => {
+    expect(homePathFor(coach)).toBe("/coach");
+    expect(homePathFor({ ...coach, role: "admin" })).toBe("/coach");
+    expect(homePathFor(student(["kids"]))).toBe("/?ruta=kids");
+    expect(homePathFor(student(["maze"]))).toBe("/?ruta=maze");
+    expect(homePathFor(student(["line", "maze"]))).toBe("/elegir-ruta");
+    expect(homePathFor(student([]))).toBe("/ingresar?estado=sin-ruta");
+    expect(homePathFor(student(["kids"], { status: "suspended" }))).toBeNull();
+  });
+
+  it("la presentación y la elección de cuenta son páginas de entrada; restablecer contraseña no", () => {
+    for (const p of ["/conoce", "/ingresar", "/ingresar/coach", "/ingresar/estudiante"]) expect(isEntryPath(p)).toBe(true);
+    for (const p of ["/ingresar/restablecer", "/", "/coach", "/api/auth/coach"]) expect(isEntryPath(p)).toBe(false);
+  });
+
+  it("después de entrar: la página pedida si la cuenta puede verla; si no, su inicio", () => {
+    expect(landingAfterLogin(student(["line"]), `/lecciones/${lineOnly}`)).toBe(`/lecciones/${lineOnly}`);
+    expect(landingAfterLogin(student(["kids"]), `/lecciones/${lineOnly}`)).toBe("/?ruta=kids");
+    expect(landingAfterLogin(student(["kids"]), "/coach/evidencias")).toBe("/?ruta=kids");
+    expect(landingAfterLogin(coach, "/coach/evidencias")).toBe("/coach/evidencias");
+    expect(landingAfterLogin(coach, null)).toBe("/coach");
+  });
+
+  it("nunca devuelve a una página de entrada, a la API ni a otro sitio", () => {
+    for (const p of ["/conoce", "/ingresar/coach", "/api/coach/estudiantes", "https://otro.example", "//otro.example", "/\\otro.example", "/", "/?ruta=line"]) {
+      expect(landingAfterLogin(student(["kids"]), p)).toBe("/?ruta=kids");
+    }
+    expect(landingAfterLogin(student(["kids"], { status: "suspended" }), "/mi-robot")).toBe("/ingresar?estado=suspendida");
   });
 });

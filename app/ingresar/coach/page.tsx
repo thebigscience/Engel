@@ -8,6 +8,7 @@ export const metadata: Metadata = { title: "Entrar como coach" };
 
 export default async function CoachLoginPage({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
   const sp = await searchParams;
+  const siguiente = typeof sp.siguiente === "string" ? sp.siguiente : undefined;
   return (
     <AuthFrame>
       <div>
@@ -19,7 +20,7 @@ export default async function CoachLoginPage({ searchParams }: { searchParams: P
           El enlace ya se usó o caducó. Pide uno nuevo.
         </p>
       ) : null}
-      <CoachLogin />
+      <CoachLogin siguiente={siguiente} />
       <Link href="/ingresar" className={s.back}>
         Volver
       </Link>

@@ -1,5 +1,7 @@
 /**
- * POST /api/auth/estudiante {usuario, contrasena} → inicia la sesión de un alumno (32.4).
+ * POST /api/auth/estudiante {usuario, contrasena, siguiente?} → inicia la sesión de un alumno (32.4)
+ * y responde a dónde ir: la página pedida si su cuenta puede verla; si no, la ruta en la que está
+ * inscrito (lib/access/policy.ts, landingAfterLogin).
  * - El alumno nunca escribe un correo: el servidor arma el identificador técnico.
  * - Mismo mensaje para usuario inexistente, contraseña incorrecta o cuenta suspendida (no se
  *   puede averiguar qué usuarios existen).
@@ -10,6 +12,7 @@
 import { technicalEmail, normalizeUsername, USERNAME_RE } from "@/lib/auth/accounts";
 import { clientAddress, json, readJson } from "@/lib/auth/http";
 import { loginByAddress, loginByUser } from "@/lib/auth/rate-limit";
+import { landingAfterLogin, type Viewer } from "@/lib/access/policy";
 import { getServerClient } from "@/lib/supabase/server";
 
 export const runtime = "nodejs";
@@ -33,13 +36,12 @@ export async function POST(request: Request) {
   if (error || !data.user) return json({ error: GENERIC }, 401);
 
   const { data: access } = await supabase.rpc("my_access");
-  const a = access as { role?: string; status?: string; routes?: string[] } | null;
+  const a = access as Partial<Viewer> | null;
   if (!a || a.role !== "student" || a.status !== "active") {
     await supabase.auth.signOut();
     return json({ error: GENERIC }, 401);
   }
   loginByUser.reset(`u:${username}`);
-  const routes = a.routes ?? [];
-  const next = routes.length === 1 ? `/?ruta=${routes[0]}` : routes.length > 1 ? "/elegir-ruta" : "/ingresar?estado=sin-ruta";
-  return json({ ok: true, next });
+  const viewer: Viewer = { role: "student", status: "active", routes: a.routes ?? [], grants: a.grants ?? [] };
+  return json({ ok: true, next: landingAfterLogin(viewer, typeof body.siguiente === "string" ? body.siguiente : null) });
 }

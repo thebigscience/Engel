@@ -82,6 +82,16 @@ describe("POST /api/auth/estudiante", async () => {
     expect(fake.signOut).toHaveBeenCalledTimes(1);
   });
 
+  it("vuelve a la página que pidió antes de entrar solo si su ruta la incluye", async () => {
+    fake.rpc.mockResolvedValueOnce({ data: { role: "student", status: "active", routes: ["kids"] } });
+    expect(await (await POST(post("/api/auth/estudiante", { usuario: "ana.k", contrasena: "x".repeat(10), siguiente: "/mi-robot" }))).json()).toMatchObject({ next: "/mi-robot" });
+    // El panel del coach, otra ruta o un sitio externo nunca: va a su ruta.
+    for (const siguiente of ["/coach", "/academia/line", "https://otro.example/", "//otro.example"]) {
+      fake.rpc.mockResolvedValueOnce({ data: { role: "student", status: "active", routes: ["kids"] } });
+      expect(await (await POST(post("/api/auth/estudiante", { usuario: "ana.k", contrasena: "x".repeat(10), siguiente }))).json()).toMatchObject({ next: "/?ruta=kids" });
+    }
+  });
+
   it("una cuenta de coach no entra por la puerta de estudiantes", async () => {
     fake.rpc.mockResolvedValueOnce({ data: { role: "coach", status: "active", routes: [] } });
     const res = await POST(post("/api/auth/estudiante", { usuario: "coach.uno", contrasena: "x".repeat(10) }));

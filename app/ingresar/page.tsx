@@ -17,6 +17,8 @@ export default async function IngresarPage({ searchParams }: { searchParams: Pro
   const sp = await searchParams;
   const estado = typeof sp.estado === "string" ? STATES[sp.estado] : undefined;
   const demo = accessMode() === "demo";
+  // La página que la persona quería abrir; el servidor la valida al iniciar sesión.
+  const keep = typeof sp.siguiente === "string" && sp.siguiente.startsWith("/") ? `?siguiente=${encodeURIComponent(sp.siguiente)}` : "";
   return (
     <AuthFrame wide>
       <h1 className={s.title}>¿Cómo entras hoy?</h1>
@@ -31,14 +33,14 @@ export default async function IngresarPage({ searchParams }: { searchParams: Pro
         </p>
       ) : null}
       <nav className={s.doors} aria-label="Tipo de cuenta">
-        <Link href="/ingresar/estudiante" className={s.door}>
+        <Link href={`/ingresar/estudiante${keep}`} className={s.door}>
           <span className={s.doorIcon} aria-hidden="true">
             <Icon name="robot" size={26} />
           </span>
           <span className={s.doorTitle}>Soy estudiante</span>
           <span className={s.doorText}>Con el usuario y la contraseña que te dio tu coach.</span>
         </Link>
-        <Link href="/ingresar/coach" className={s.door}>
+        <Link href={`/ingresar/coach${keep}`} className={s.door}>
           <span className={s.doorIcon} aria-hidden="true">
             <Icon name="coach" size={26} />
           </span>

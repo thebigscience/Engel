@@ -5,6 +5,7 @@
 import { isTechnicalEmail } from "@/lib/auth/accounts";
 import { clientAddress, json, readJson } from "@/lib/auth/http";
 import { loginByAddress, loginByUser } from "@/lib/auth/rate-limit";
+import { landingAfterLogin, type Viewer } from "@/lib/access/policy";
 import { getServerClient } from "@/lib/supabase/server";
 
 export const runtime = "nodejs";
@@ -28,11 +29,12 @@ export async function POST(request: Request) {
   const { error } = await supabase.auth.signInWithPassword({ email, password });
   if (error) return json({ error: GENERIC }, 401);
   const { data } = await supabase.rpc("my_access");
-  const a = data as { role?: string; status?: string } | null;
+  const a = data as Partial<Viewer> | null;
   if (!a || (a.role !== "coach" && a.role !== "admin") || a.status !== "active") {
     await supabase.auth.signOut();
     return json({ error: "Esta cuenta no tiene permiso de coach. Si eres alumno, entra con tu usuario." }, 403);
   }
   loginByUser.reset(`c:${email}`);
-  return json({ ok: true, next: "/coach" });
+  const viewer: Viewer = { role: a.role, status: "active", routes: a.routes ?? [], grants: a.grants ?? [] };
+  return json({ ok: true, next: landingAfterLogin(viewer, typeof body.siguiente === "string" ? body.siguiente : null) });
 }

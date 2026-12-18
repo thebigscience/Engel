@@ -10,7 +10,7 @@ import s from "./auth.module.css";
 
 type View = "entrar" | "recuperar" | "activar";
 
-export function CoachLogin({ initial = "entrar" }: { initial?: View }) {
+export function CoachLogin({ initial = "entrar", siguiente }: { initial?: View; siguiente?: string }) {
   const [view, setView] = useState<View>(initial);
   const [error, setError] = useState<string | null>(null);
   const [ok, setOk] = useState<string | null>(null);
@@ -31,7 +31,7 @@ export function CoachLogin({ initial = "entrar" }: { initial?: View }) {
     setError(null);
     setOk(null);
     const url = view === "entrar" ? "/api/auth/coach" : view === "recuperar" ? "/api/auth/coach/recuperar" : "/api/auth/coach/registro";
-    const { data } = await postJson<{ ok?: boolean; next?: string; message?: string; error?: string }>(url, view === "recuperar" ? { correo } : { correo, contrasena });
+    const { data } = await postJson<{ ok?: boolean; next?: string; message?: string; error?: string }>(url, view === "recuperar" ? { correo } : { correo, contrasena, ...(siguiente ? { siguiente } : {}) });
     setBusy(false);
     if (data.ok && data.next) {
       // Navegación completa a propósito: el proxy vuelve a leer las cookies de sesión.

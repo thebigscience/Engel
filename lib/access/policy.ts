@@ -155,3 +155,32 @@ export function homeRouteFor(v: Viewer, requested?: string | null): RouteId | nu
   if (requested && (v.routes as readonly string[]).includes(requested)) return requested as RouteId;
   return v.routes[0] ?? null;
 }
+
+/**
+ * Inicio de cada cuenta: el coach (o admin) va a su panel; el alumno, a la ruta en la que está
+ * inscrito (o a elegir entre las suyas). null si la cuenta no está activa.
+ */
+export function homePathFor(v: Viewer): string | null {
+  if (v.status !== "active") return null;
+  if (v.role !== "student") return "/coach";
+  if (v.routes.length === 1) return `/?ruta=${v.routes[0]}`;
+  if (v.routes.length > 1) return "/elegir-ruta";
+  return "/ingresar?estado=sin-ruta";
+}
+
+/** Páginas de entrada (presentación y elegir tipo de cuenta): con sesión activa llevan al inicio. */
+export function isEntryPath(path: string): boolean {
+  return path === "/conoce" || path === "/ingresar" || path === "/ingresar/coach" || path === "/ingresar/estudiante";
+}
+
+/**
+ * Destino después de iniciar sesión: la página que la persona pidió antes de entrar, solo si es
+ * interna y su cuenta puede verla; si no, su inicio. Nunca devuelve una página de entrada.
+ */
+export function landingAfterLogin(v: Viewer, requested?: string | null): string {
+  const home = homePathFor(v) ?? "/ingresar?estado=suspendida";
+  if (!requested || !requested.startsWith("/") || requested.startsWith("//") || requested.startsWith("/\\") || /[\r\n]/.test(requested)) return home;
+  const path = requested.split(/[?#]/)[0] || "/";
+  if (path === "/" || isPublicPath(path) || path.startsWith("/api/")) return home;
+  return decide(path, v).allow ? requested : home;
+}

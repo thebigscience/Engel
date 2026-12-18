@@ -280,7 +280,8 @@ describe("dominio de competencias", () => {
 });
 
 describe("validación de contenido", () => {
-  it("el registro publicado no tiene errores", () => {
+  // Valida las 123 lecciones: ~2 s sola, más de 5 s con toda la suite en paralelo. Más tiempo, misma aserción.
+  it("el registro publicado no tiene errores", { timeout: 20_000 }, () => {
     const errors = validateRegistry(LESSONS, LEGACY_LESSON_IDS).filter((i) => i.severity === "error");
     expect(errors).toEqual([]);
   });

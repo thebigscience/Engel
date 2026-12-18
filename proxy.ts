@@ -2,7 +2,11 @@
  * Control de acceso antes de servir cualquier página (requisito 32.6).
  *
  * En modo "controlled" (por omisión cuando Supabase está configurado):
- * - Sin sesión → /ingresar. Cuenta suspendida o archivada → /ingresar?estado=suspendida.
+ * - Sin sesión: la portada lleva a /conoce (presentación) y de ahí a /ingresar (elegir coach o
+ *   estudiante). Cualquier otra página → /ingresar?siguiente=…
+ * - Con sesión, las páginas de entrada llevan al inicio de la cuenta: el coach a su panel, el
+ *   alumno a la ruta en la que está inscrito (homePathFor).
+ * - Cuenta suspendida o archivada → /ingresar?estado=suspendida.
  * - Panel del coach y /api/coach → solo coach o admin (y además cada ruta de la API vuelve a
  *   comprobarlo en el servidor y la base de datos con RLS).
  * - Lecciones, academia, arenas, laboratorios y proyectos → solo las rutas que el coach
@@ -12,7 +16,7 @@
 import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
 import { accessMode, MODE_COOKIE } from "@/lib/access/mode";
-import { decide, homeRouteFor, isPublicPath, type Viewer } from "@/lib/access/policy";
+import { decide, homePathFor, homeRouteFor, isEntryPath, isPublicPath, type Viewer } from "@/lib/access/policy";
 import { readSupabaseEnv } from "@/lib/supabase/env";
 
 export async function proxy(request: NextRequest) {
@@ -23,7 +27,11 @@ export async function proxy(request: NextRequest) {
     res.cookies.set(MODE_COOKIE, mode, { path: "/", sameSite: "lax", httpOnly: false });
     return res;
   };
-  if (mode === "demo" || isPublicPath(path)) return withMode(response);
+  if (mode === "demo") return withMode(response);
+  // Las páginas de entrada solo consultan la sesión si hay cookie de Supabase y no traen un aviso
+  // (?estado=…), para no devolver a alguien a la pantalla que le explica por qué no puede entrar.
+  const entry = isEntryPath(path) && !request.nextUrl.searchParams.has("estado") && hasSessionCookie(request);
+  if (isPublicPath(path) && !entry) return withMode(response);
 
   const env = readSupabaseEnv()!;
   const supabase = createServerClient(env.url, env.anonKey, {
@@ -56,6 +64,11 @@ export async function proxy(request: NextRequest) {
   const isApi = path.startsWith("/api/");
   const deny = (status: number) => withMode(NextResponse.json({ error: status === 401 ? "Sesión requerida." : "Sin permiso." }, { status }));
 
+  if (entry) {
+    const home = viewer ? homePathFor(viewer) : null;
+    return home ? redirect(home) : withMode(response);
+  }
+
   const decision = decide(path, viewer);
   if (!decision.allow) {
     if (isApi) return deny(decision.redirect === "login" ? 401 : 403);
@@ -83,6 +96,10 @@ export async function proxy(request: NextRequest) {
     }
   }
   return withMode(response);
+}
+
+function hasSessionCookie(request: NextRequest): boolean {
+  return request.cookies.getAll().some((c) => c.name.startsWith("sb-") && c.name.includes("-auth-token"));
 }
 
 export const config = {

@@ -8,7 +8,7 @@ import { PasswordInput } from "./PasswordInput";
 import { postJson } from "./post";
 import s from "./auth.module.css";
 
-export function StudentLogin() {
+export function StudentLogin({ siguiente }: { siguiente?: string }) {
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
 
@@ -20,6 +20,7 @@ export function StudentLogin() {
     const { data } = await postJson<{ ok?: boolean; next?: string; error?: string }>("/api/auth/estudiante", {
       usuario: String(form.get("usuario") ?? ""),
       contrasena: String(form.get("contrasena") ?? ""),
+      ...(siguiente ? { siguiente } : {}),
     });
     if (data.ok && data.next) {
       // Navegación completa a propósito: el proxy vuelve a leer las cookies de sesión.
