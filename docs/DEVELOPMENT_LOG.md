@@ -412,3 +412,11 @@ Encargo: cubrir la matriz curricular (`content/curriculum/matriz.json`, 399 conc
 - Nuevo: si alguien abre una página sin sesión, la conserva (`?siguiente=`) a través de la elección de cuenta y el inicio de sesión. El servidor vuelve a ella solo si es interna y la cuenta puede verla (`landingAfterLogin`); si no, va a su panel. Un alumno nunca vuelve al panel del coach ni a otra ruta, ni a otro sitio.
 - Verificado en el navegador en modo controlado sin iniciar sesión con ninguna cuenta real: portada, elección de cuenta, enlace con `siguiente`, cookie caducada y el cuerpo que envía el formulario (interceptado en la página). La redirección con una sesión real no se probó en el navegador: no hay cuentas de prueba en el proyecto.
 - Las dos pruebas que validan las 123 lecciones (`lesson-content-sim`, `lesson-engine`) tienen 20 s de límite: tardan más de 5 s con toda la suite en paralelo. La aserción no cambió.
+
+## 2026-12-18 · Portada más atractiva: la pista de competencia como hilo visual
+
+- Portada nueva en `/conoce`. A la derecha, una pista de Rescue Line vista desde arriba (seis baldosas de 30 cm, cinta de 1,9 cm, un hueco de 9 cm): un robot sigue la línea y debajo se ven sus cinco sensores de reflectancia con el tono que leen y su porcentaje. El pie dice que es un modelo simplificado.
+- El modelo es puro y tiene pruebas (`lib/landing/line-field.ts`, `tests/unit/line-field.test.ts`): el lazo cierra, la cinta lee ≈ 8 % y el piso ≈ 92 %, en el hueco los cinco sensores ven blanco y fuera del hueco siempre hay uno sobre la cinta. Los sensores están separados menos que el ancho de la cinta para que la línea nunca caiga entera entre dos; el dibujo del robot usa las mismas medidas que el modelo.
+- Movimiento: botón Pausar/Reproducir; con `prefers-reduced-motion` no arranca solo; se detiene fuera de la pantalla y con la pestaña oculta.
+- Título nuevo: «Del primer LED al robot que rescata». Las rutas son tres baldosas unidas por la misma cinta (recta, curva con marca verde, laberinto), con Engel y Axel más grandes; las unidades quedan en un desplegable. «Cómo se aprende» es una secuencia numerada; el cierre ofrece dos puertas, «Soy estudiante» y «Soy coach».
+- Las cifras siguen saliendo del contenido (`routeStats`, `availableLabs`, `TOTAL_LESSONS`).

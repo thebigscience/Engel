@@ -1,6 +1,7 @@
 /*
- * Página pública. Sobria e institucional, con un solo gesto propio: la línea negra de pista que
- * une a Engel y Axel en la portada. Los colores de ruta son marcas (barras), nunca texto.
+ * Página pública. Un solo gesto propio: la pista de competencia. La portada muestra un robot
+ * leyendo la línea y cada ruta tiene su baldosa; todo lo demás es sobrio. Los colores de ruta
+ * son marcas (bordes y números), nunca texto.
  */
 .page {
   min-height: 100dvh;
@@ -14,7 +15,7 @@
   align-items: center;
   justify-content: space-between;
   gap: var(--space-4);
-  max-width: 1120px;
+  max-width: 1160px;
   margin: 0 auto;
   padding: var(--space-4) clamp(var(--space-4), 4vw, var(--space-6));
 }
@@ -31,50 +32,52 @@
 .topNav {
   display: flex;
   align-items: center;
-  gap: var(--space-4);
+  gap: var(--space-5);
 }
 
-.topNav a {
+.topLink {
   color: var(--text-2);
   text-decoration: none;
 }
 
-.topNav a:hover {
+.topLink:hover {
   color: var(--text);
   text-decoration: underline;
+  text-underline-offset: 4px;
 }
 
-.topNav .topCta {
+.topCta {
   padding: var(--space-2) var(--space-4);
   border-radius: var(--radius-md);
   background: var(--action);
   color: var(--on-action);
   font-weight: 600;
-}
-
-.topNav .topCta:hover {
-  background: var(--action-hover);
-  color: var(--on-action);
   text-decoration: none;
 }
 
+.topCta:hover {
+  background: var(--action-hover);
+}
+
 @media (max-width: 640px) {
-  .topNav a:not(.topCta) {
+  .topLink {
     display: none;
   }
 }
 
+/* ---------- Portada ---------- */
+
 .hero {
   display: grid;
-  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
   align-items: center;
-  gap: clamp(var(--space-5), 5vw, var(--space-8));
-  max-width: 1120px;
+  gap: clamp(var(--space-6), 5vw, 72px);
+  max-width: 1160px;
   margin: 0 auto;
-  padding: clamp(var(--space-6), 8vh, var(--space-8)) clamp(var(--space-4), 4vw, var(--space-6));
+  padding: clamp(var(--space-6), 7vw, 88px) clamp(var(--space-4), 4vw, var(--space-6)) clamp(var(--space-7), 8vw, 104px);
 }
 
-@media (max-width: 860px) {
+@media (max-width: 900px) {
   .hero {
     grid-template-columns: 1fr;
   }
@@ -82,46 +85,37 @@
 
 .heroText {
   display: grid;
-  gap: var(--space-4);
-  max-width: 60ch;
+  gap: var(--space-5);
 }
 
 .title {
   margin: 0;
-  color: var(--heading, var(--text));
-  font-size: clamp(2rem, 1.3rem + 3vw, 3.25rem);
-  line-height: 1.05;
-  letter-spacing: -0.02em;
+  font-size: clamp(2.375rem, 5.2vw, 4rem);
+  font-weight: 700;
+  line-height: 1.02;
+  letter-spacing: -0.035em;
   text-wrap: balance;
 }
 
 .lead {
   margin: 0;
+  max-width: 34em;
   color: var(--text-2);
-  font-size: 1.125rem;
-  line-height: 1.6;
-}
-
-.facts {
-  margin: 0;
-  color: var(--text);
-  font-size: 1rem;
-  font-weight: 600;
-  font-variant-numeric: tabular-nums;
+  font-family: var(--font-eng-serif, Georgia, serif);
+  font-size: clamp(1.0625rem, 1.5vw, 1.25rem);
+  line-height: 1.65;
 }
 
 .actions {
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-3);
-  margin-top: var(--space-2);
 }
 
 .primary,
 .secondary {
   display: inline-flex;
   align-items: center;
-  justify-content: center;
   min-height: 48px;
   padding: 0 var(--space-5);
   border-radius: var(--radius-md);
@@ -130,7 +124,6 @@
 }
 
 .primary {
-  justify-self: start;
   background: var(--action);
   color: var(--on-action);
 }
@@ -145,120 +138,164 @@
 }
 
 .secondary:hover {
-  border-color: var(--action);
+  background: var(--surface-2);
 }
 
-.duo {
-  display: grid;
-  gap: var(--space-3);
+.facts {
   margin: 0;
-}
-
-.duoArt {
-  position: relative;
-  display: flex;
-  align-items: flex-end;
-  justify-content: center;
-  gap: var(--space-2);
-  padding: var(--space-5) var(--space-4) var(--space-6);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-lg);
-  /* Una baldosa de la pista: piso blanco y cinta negra, en los dos temas. */
-  background: #f2f2ee;
-  overflow: hidden;
-}
-
-/* A 2x los recursos de 346 px se ven nítidos hasta unos 173 px de ancho en pantalla. */
-.engel,
-.axel {
-  position: relative;
-  z-index: 1;
-  width: min(42%, 172px);
-  height: auto;
-}
-
-.track {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: var(--space-5);
-  width: 100%;
-  height: 32px;
-}
-
-.track path {
-  fill: none;
-  stroke: #16181d;
-  stroke-width: 9;
-  stroke-linecap: round;
-}
-
-.caption {
   color: var(--text-2);
   font-size: 0.9375rem;
-  text-align: center;
+  font-variant-numeric: tabular-nums;
 }
 
+.heroDemo {
+  min-width: 0;
+}
+
+/* ---------- Secciones ---------- */
+
 .section {
-  display: grid;
-  gap: var(--space-5);
-  max-width: 1120px;
+  max-width: 1160px;
   margin: 0 auto;
-  padding: var(--space-7) clamp(var(--space-4), 4vw, var(--space-6));
+  padding: clamp(var(--space-6), 6vw, 80px) clamp(var(--space-4), 4vw, var(--space-6));
   border-top: 1px solid var(--border);
+}
+
+.sectionHead {
+  display: grid;
+  gap: var(--space-2);
+  max-width: 44em;
+  margin-bottom: var(--space-6);
 }
 
 .h2 {
   margin: 0;
-  color: var(--heading, var(--text));
-  font-size: clamp(1.5rem, 1.2rem + 1.2vw, 2rem);
+  font-size: clamp(1.625rem, 2.8vw, 2.25rem);
+  font-weight: 700;
   line-height: 1.15;
-  letter-spacing: -0.01em;
+  letter-spacing: -0.02em;
 }
 
 .h3 {
   margin: 0;
-  font-size: 1.125rem;
-  line-height: 1.3;
+  font-size: 1.1875rem;
+  font-weight: 650;
 }
 
 .sectionLead {
-  max-width: 68ch;
   margin: 0;
   color: var(--text-2);
+  font-family: var(--font-eng-serif, Georgia, serif);
+  font-size: 1.0625rem;
   line-height: 1.6;
 }
 
+/* ---------- Rutas: tres baldosas unidas por la misma cinta ---------- */
+
 .routes {
+  position: relative;
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: var(--space-4);
+  gap: var(--space-5);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* La cinta que une las baldosas pasa por detrás, a media altura de cada baldosa. */
+.routes::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 71px;
+  height: 8px;
+  background: #15161a;
 }
 
 @media (max-width: 960px) {
   .routes {
     grid-template-columns: 1fr;
+    max-width: 560px;
+  }
+
+  .routes::before {
+    display: none;
   }
 }
 
 .route {
-  display: grid;
-  align-content: start;
-  gap: var(--space-3);
-  padding: var(--space-5);
+  position: relative;
+  display: flex;
+}
+
+.route > article {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  overflow: hidden;
   border: 1px solid var(--border);
-  border-top: 6px solid var(--route-mark);
   border-radius: var(--radius-lg);
   background: var(--surface);
 }
 
-.route[data-route="kids"],
-.method[data-route="kids"] {
+.routeArt {
+  position: relative;
+  height: 150px;
+}
+
+.tile {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.tileFloor {
+  fill: #f4f3ee;
+}
+
+.tileTape,
+.tileRoute {
+  fill: none;
+  stroke: #15161a;
+  stroke-width: 8;
+  stroke-linejoin: round;
+}
+
+.tileMarker {
+  fill: #1f9d55;
+}
+
+.tileWall {
+  fill: none;
+  stroke: #9a978c;
+  stroke-width: 6;
+  stroke-linecap: square;
+}
+
+.routeMascot {
+  position: absolute;
+  right: var(--space-3);
+  bottom: -4px;
+  width: 132px;
+  height: auto;
+  filter: drop-shadow(0 6px 10px rgb(0 0 0 / 0.25));
+}
+
+.routeBody {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  flex: 1;
+  padding: var(--space-5);
+  border-top: 4px solid var(--route-mark, var(--border-strong));
+}
+
+.route[data-route="kids"] {
   --route-mark: var(--kids);
 }
 
-.route[data-route="line"],
-.method[data-route="line"] {
+.route[data-route="line"] {
   --route-mark: var(--line);
 }
 
@@ -266,33 +303,23 @@
   --route-mark: var(--maze);
 }
 
-.routeHead {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: var(--space-3);
+.audience {
+  margin: 0;
+  color: var(--text-2);
+  font-size: 0.875rem;
 }
 
 .routeName {
   margin: 0;
-  font-size: 1.375rem;
-  line-height: 1.2;
-}
-
-.audience {
-  margin: var(--space-1) 0 0;
-  color: var(--text-2);
-}
-
-.routeMascot {
-  flex: none;
-  width: 72px;
-  height: 72px;
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: -0.015em;
 }
 
 .tagline {
   margin: 0;
-  line-height: 1.5;
+  color: var(--text-2);
+  line-height: 1.55;
 }
 
 .routeFacts {
@@ -300,7 +327,7 @@
   grid-template-columns: repeat(3, auto);
   justify-content: start;
   gap: var(--space-5);
-  margin: 0;
+  margin: var(--space-1) 0 0;
 }
 
 .routeFacts dt {
@@ -310,22 +337,57 @@
 
 .routeFacts dd {
   margin: 0;
-  font-family: var(--font-eng-mono, var(--font-mono));
-  font-size: 1.0625rem;
-  font-weight: 600;
-}
-
-.unitsLabel {
-  margin: var(--space-2) 0 0;
-  color: var(--text-2);
-  font-size: 0.8125rem;
+  font-size: 1.125rem;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
 }
 
 .units {
+  margin-top: auto;
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--border);
+}
+
+.units summary {
+  min-height: 32px;
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--text);
+  font-weight: 600;
+  cursor: pointer;
+  list-style: none;
+}
+
+.units summary::-webkit-details-marker {
+  display: none;
+}
+
+.units summary::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: rotate(-45deg);
+  transition: transform 150ms ease;
+}
+
+.units[open] summary::before {
+  transform: rotate(45deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .units summary::before {
+    transition: none;
+  }
+}
+
+.units ul {
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-2);
-  margin: 0;
+  margin: var(--space-2) 0 0;
   padding: 0;
   list-style: none;
 }
@@ -334,20 +396,23 @@
   padding: 2px var(--space-2);
   border: 1px solid var(--border);
   border-radius: var(--radius-sm);
+  background: var(--surface-2);
   font-size: 0.875rem;
 }
 
 .note {
-  margin: 0;
+  margin: var(--space-5) 0 0;
   color: var(--text-2);
-  font-size: 0.9375rem;
+  font-size: 0.875rem;
 }
+
+/* ---------- Cómo se aprende: dos secuencias numeradas ---------- */
 
 .methods,
 .roles {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--space-6);
+  gap: var(--space-5);
 }
 
 @media (max-width: 760px) {
@@ -361,8 +426,18 @@
   display: grid;
   align-content: start;
   gap: var(--space-3);
-  padding-left: var(--space-4);
-  border-left: 4px solid var(--route-mark);
+  padding: var(--space-5);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+}
+
+.method[data-route="kids"] {
+  --route-mark: var(--kids);
+}
+
+.method[data-route="line"] {
+  --route-mark: var(--line);
 }
 
 .methodLead {
@@ -372,43 +447,193 @@
 
 .steps {
   display: grid;
-  list-style: decimal;
-  gap: var(--space-2);
-  margin: 0;
-  padding-left: 1.4em;
+  margin: var(--space-2) 0 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: paso;
+}
+
+.steps li {
+  position: relative;
+  min-height: 44px;
+  padding: 5px 0 var(--space-4) 48px;
+  counter-increment: paso;
   line-height: 1.5;
+}
+
+.steps li::before {
+  content: counter(paso);
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border: 2px solid var(--route-mark);
+  border-radius: 50%;
+  background: var(--surface);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+/* La línea que une los pasos. */
+.steps li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  left: 15px;
+  top: 32px;
+  bottom: 0;
+  width: 2px;
+  background: var(--border-strong);
+}
+
+.steps li:last-child {
+  padding-bottom: 0;
+}
+
+/* ---------- Roles, laboratorios y privacidad ---------- */
+
+.role {
+  display: grid;
+  align-content: start;
+  gap: var(--space-3);
+  padding: var(--space-5);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+}
+
+.roleIcon {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-md);
+  background: var(--accent-soft);
+  color: var(--action);
 }
 
 .list {
   display: grid;
-  list-style: disc;
   gap: var(--space-2);
-  max-width: 68ch;
-  margin: var(--space-2) 0 0;
+  margin: 0;
   padding-left: 1.2em;
+  color: var(--text-2);
   line-height: 1.55;
 }
 
 .labs {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
   gap: var(--space-5);
 }
 
-.labList {
-  list-style: disc;
-  margin: var(--space-2) 0 0;
-  padding-left: 1.2em;
-  line-height: 1.7;
+.labGroup {
+  display: grid;
+  align-content: start;
+  gap: var(--space-3);
 }
 
+.labArea {
+  margin: 0;
+  padding-bottom: var(--space-2);
+  border-bottom: 2px solid var(--text);
+  font-size: 1rem;
+  font-weight: 650;
+}
+
+.labList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.labList li {
+  padding: var(--space-1) var(--space-3);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  font-size: 0.9375rem;
+}
+
+.privacy {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: var(--space-5);
+  max-width: 52em;
+}
+
+.privacy .h2 {
+  margin-bottom: var(--space-4);
+}
+
+/* ---------- Cierre: las dos puertas ---------- */
+
 .closing {
-  composes: section;
-  justify-items: start;
+  max-width: 1160px;
+  margin: 0 auto;
+  padding: clamp(var(--space-6), 6vw, 80px) clamp(var(--space-4), 4vw, var(--space-6));
+  border-top: 1px solid var(--border);
+  display: grid;
+  gap: var(--space-5);
+}
+
+.doors {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-4);
+  max-width: 760px;
+}
+
+@media (max-width: 640px) {
+  .doors {
+    grid-template-columns: 1fr;
+  }
+}
+
+.door {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  column-gap: var(--space-4);
+  row-gap: var(--space-1);
+  align-items: center;
+  padding: var(--space-5);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  color: var(--text);
+  text-decoration: none;
+}
+
+.door .roleIcon {
+  grid-row: 1 / span 2;
+}
+
+.door:hover {
+  border-color: var(--action);
+  background: var(--surface-2);
+}
+
+.door:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.doorTitle {
+  font-size: 1.1875rem;
+  font-weight: 700;
+}
+
+.doorText {
+  color: var(--text-2);
+  font-size: 0.9375rem;
 }
 
 .foot {
-  max-width: 1120px;
+  max-width: 1160px;
   margin: 0 auto;
   padding: var(--space-5) clamp(var(--space-4), 4vw, var(--space-6)) var(--space-7);
   border-top: 1px solid var(--border);
@@ -418,12 +643,4 @@
 
 .foot p {
   margin: 0;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .primary,
-  .secondary,
-  .topCta {
-    transition: background-color 120ms ease, border-color 120ms ease;
-  }
 }

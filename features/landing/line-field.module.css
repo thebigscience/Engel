@@ -1,0 +1,140 @@
+/*
+ * Pista de la portada. La baldosa es blanca y la cinta negra en los dos temas, como en la
+ * competencia; el robot usa el azul de Line.
+ */
+.demo {
+  margin: 0;
+  display: grid;
+  gap: var(--space-3);
+}
+
+.field {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius-lg);
+  box-shadow: 0 0 0 1px var(--border), 0 24px 48px -28px rgb(0 0 0 / 0.55);
+}
+
+.floor {
+  fill: #f4f3ee;
+}
+
+.seam {
+  stroke: #d9d7cf;
+  stroke-width: 1.5;
+}
+
+.tape {
+  fill: none;
+  stroke: #15161a;
+  stroke-linecap: butt;
+  stroke-linejoin: round;
+}
+
+.wheel {
+  fill: #23252d;
+}
+
+.body {
+  fill: #2f45c8;
+  stroke: #1b2a80;
+  stroke-width: 2;
+}
+
+.board {
+  fill: #1c7a4a;
+  stroke: #12553a;
+  stroke-width: 1.5;
+}
+
+.bar {
+  fill: #2a2c33;
+}
+
+.ledOn {
+  fill: #ff5a4e;
+}
+
+.ledOff {
+  fill: #5c5f69;
+}
+
+.panel {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-4);
+}
+
+.readings {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: var(--space-2);
+  flex: 1;
+  max-width: 360px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.reading {
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+}
+
+.swatch {
+  display: block;
+  width: 100%;
+  max-width: 44px;
+  aspect-ratio: 1;
+  border-radius: var(--radius-sm);
+  box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.15);
+  outline: 2px solid transparent;
+  outline-offset: 2px;
+}
+
+/* El sensor ve la cinta: el mismo rojo que el LED del robot. */
+.swatch[data-line] {
+  outline-color: #ff5a4e;
+}
+
+.value {
+  font-family: var(--font-eng-mono, var(--font-mono));
+  font-size: 0.8125rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--text);
+}
+
+.label {
+  font-size: 0.75rem;
+  color: var(--text-2);
+}
+
+.toggle {
+  min-height: 40px;
+  padding: 0 var(--space-4);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.toggle:hover {
+  background: var(--surface-2);
+}
+
+.toggle:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.caption {
+  color: var(--text-2);
+  font-size: 0.875rem;
+  line-height: 1.5;
+}

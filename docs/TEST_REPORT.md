@@ -252,3 +252,7 @@ Commit de partida `8c297be`.
 | 2026-12-18 | Entrada por tipo de cuenta: `npx vitest run` | 1623 pasan, 1 omitida (78 archivos) | Nuevas: `access-policy` (inicio por cuenta, páginas de entrada, destino tras iniciar sesión) y `auth-routes` (vuelve a la página pedida solo si la ruta la incluye) |
 | 2026-12-18 | Entrada por tipo de cuenta: `playwright test` (modo demo) | 247 pasan, 2 omitidas | |
 | 2026-12-18 | Navegador, `serve.mjs --controlled`, sin sesión | `/` → `/conoce` → «Entrar» → `/ingresar`; `/lecciones/eng-pwm` → `/ingresar?siguiente=…` y las dos puertas lo conservan; con cookie caducada, 200 sin ciclos | El formulario envía `siguiente` (petición interceptada en la página, no llegó a Supabase) |
+| 2026-12-18 | Portada: `npx tsc --noEmit -p .`, `npx eslint .` | Sin errores | |
+| 2026-12-18 | Portada: `npx vitest run` | 1627 pasan, 1 omitida (79 archivos) | Nueva: `line-field` (pista de la portada: lazo cerrado, lecturas de cinta, piso y hueco) |
+| 2026-12-18 | Portada: `npm run build` y `playwright test` (modo demo) | Compila, sin secretos; 251 pasan, 2 omitidas (253) | `landing.spec`: título nuevo; nuevas, la pista no arranca con movimiento reducido y el botón la controla, y las puertas del cierre llevan a cada entrada |
+| 2026-12-18 | Portada en navegador a 1280 y 375 px (build de producción) | Sin desbordes horizontales ni controles de menos de 24 px | |

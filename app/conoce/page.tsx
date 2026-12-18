@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { BrandMark } from "@/components/icons";
+import { BrandMark, Icon } from "@/components/icons";
 import { LAB_AREA_LABELS, LAB_AREAS } from "@/content/labs";
 import { ROUTES, ROUTE_IDS, type RouteId } from "@/content/routes";
+import { LineFieldDemo } from "@/features/landing/LineFieldDemo";
 import { mascotAsset } from "@/lib/mascot/registry";
 import { availableLabs, routeStats, TOTAL_LESSONS } from "@/lib/meta/catalog-stats";
 import s from "./conoce.module.css";
@@ -14,15 +15,17 @@ export const metadata: Metadata = {
 };
 
 /**
- * Página pública (F1-LAND): explica el producto a quien aún no tiene cuenta y lleva a ingresar.
- * Sin datos de alumnos ni cifras escritas a mano: todo sale del contenido publicado.
+ * Página pública (F1-LAND): explica el producto a quien aún no tiene cuenta y lleva a elegir
+ * tipo de cuenta. Sin datos de alumnos ni cifras escritas a mano: todo sale del contenido.
+ * El hilo visual es la pista de competencia: la portada muestra un robot leyendo la línea y
+ * cada ruta tiene su baldosa (línea recta, curvas con marca verde, laberinto).
  */
 const CONCEPTS = 399;
 
-const MASCOT: Record<RouteId, { character: "engel" | "axel"; label: string }> = {
-  kids: { character: "engel", label: "Engel" },
-  line: { character: "axel", label: "Axel" },
-  maze: { character: "axel", label: "Axel" },
+const ROUTE_ART: Record<RouteId, { mascot: ["engel" | "axel", "poses" | "robotica", string]; alt: string; tile: "recta" | "curva" | "laberinto" }> = {
+  kids: { mascot: ["engel", "poses", "saludando"], alt: "Engel saludando", tile: "recta" },
+  line: { mascot: ["axel", "poses", "presentando"], alt: "Axel presentando", tile: "curva" },
+  maze: { mascot: ["axel", "robotica", "probar_depurar"], alt: "Axel probando su robot", tile: "laberinto" },
 };
 
 const KIDS_STEPS = [
@@ -41,9 +44,30 @@ const ENG_STEPS = [
   "Reto final y errores frecuentes.",
 ];
 
+/** Baldosa de cada ruta: la cinta entra por la izquierda y sale por la derecha a media altura. */
+function Tile({ kind }: { kind: "recta" | "curva" | "laberinto" }) {
+  return (
+    <svg className={s.tile} viewBox="0 0 300 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <rect width="300" height="150" className={s.tileFloor} />
+      {kind === "recta" ? <path d="M0 75 H300" className={s.tileTape} /> : null}
+      {kind === "curva" ? (
+        <>
+          <path d="M0 75 H90 C 130 75, 140 30, 180 30 S 230 75, 260 75 H300" className={s.tileTape} />
+          <path d="M60 75 V150" className={s.tileTape} />
+          <rect x="68" y="84" width="16" height="16" className={s.tileMarker} />
+        </>
+      ) : null}
+      {kind === "laberinto" ? (
+        <>
+          <path d="M100 0 V100 M200 50 V150 M100 100 H160 M200 50 H250" className={s.tileWall} />
+          <path d="M0 75 H50 V25 H150 V125 H250 V75 H300" className={s.tileRoute} />
+        </>
+      ) : null}
+    </svg>
+  );
+}
+
 export default function ConocePage() {
-  const engel = mascotAsset("engel", "poses", "saludando");
-  const axel = mascotAsset("axel", "poses", "presentando");
   const labs = availableLabs();
   return (
     <div className={s.page}>
@@ -53,9 +77,15 @@ export default function ConocePage() {
           <span>Robotics Academy</span>
         </Link>
         <nav aria-label="Página" className={s.topNav}>
-          <a href="#rutas">Rutas</a>
-          <a href="#como">Cómo se aprende</a>
-          <Link href="/ayuda">Ayuda</Link>
+          <a href="#rutas" className={s.topLink}>
+            Rutas
+          </a>
+          <a href="#como" className={s.topLink}>
+            Cómo se aprende
+          </a>
+          <Link href="/ayuda" className={s.topLink}>
+            Ayuda
+          </Link>
           <Link href="/ingresar" className={s.topCta}>
             Entrar
           </Link>
@@ -66,14 +96,11 @@ export default function ConocePage() {
         <section className={s.hero} aria-labelledby="hero-title">
           <div className={s.heroText}>
             <h1 id="hero-title" className={s.title}>
-              Robótica de competencia, aprendida paso a paso
+              Del primer LED al robot que rescata
             </h1>
             <p className={s.lead}>
-              Una academia en línea para equipos de RoboLine Kids, Rescue Line y Rescue Maze. Cada estudiante avanza con lecciones cortas,
-              simuladores y laboratorios virtuales. Su coach crea la cuenta y decide qué rutas abre.
-            </p>
-            <p className={s.facts}>
-              {TOTAL_LESSONS} lecciones, {CONCEPTS} conceptos de la matriz curricular y {labs.length} laboratorios virtuales.
+              Una academia en línea para equipos de robótica de competencia: RoboLine Kids, Rescue Line y Rescue Maze. Lecciones cortas,
+              simuladores y laboratorios virtuales; el coach crea las cuentas y abre las rutas, y cada estudiante avanza a su ritmo.
             </p>
             <div className={s.actions}>
               <Link href="/ingresar" className={s.primary}>
@@ -83,67 +110,72 @@ export default function ConocePage() {
                 Ver las rutas
               </a>
             </div>
+            <p className={s.facts}>
+              {TOTAL_LESSONS} lecciones, {CONCEPTS} conceptos y {labs.length} laboratorios virtuales. Todo funciona sin componentes físicos.
+            </p>
           </div>
-          <figure className={s.duo}>
-            <div className={s.duoArt}>
-              {engel ? <Image src={engel.src} width={engel.width} height={engel.height} alt="Engel saludando" className={s.engel} /> : null}
-              {axel ? <Image src={axel.src} width={axel.width} height={axel.height} alt="Axel presentando" className={s.axel} /> : null}
-              <svg className={s.track} viewBox="0 0 400 40" preserveAspectRatio="none" aria-hidden="true">
-                <path d="M0 26 C 90 6, 160 38, 240 20 S 360 10, 400 22" />
-              </svg>
-            </div>
-            <figcaption className={s.caption}>Engel acompaña a primaria. Axel, a secundaria y preparatoria.</figcaption>
-          </figure>
+          <div className={s.heroDemo}>
+            <LineFieldDemo />
+          </div>
         </section>
 
         <section id="rutas" className={s.section} aria-labelledby="rutas-title">
-          <h2 id="rutas-title" className={s.h2}>
-            Tres rutas, de primaria a preparatoria
-          </h2>
-          <div className={s.routes}>
+          <div className={s.sectionHead}>
+            <h2 id="rutas-title" className={s.h2}>
+              Tres rutas, de primaria a preparatoria
+            </h2>
+            <p className={s.sectionLead}>Primero se sigue una línea recta, después curvas, huecos y marcas verdes, y al final un laberinto.</p>
+          </div>
+          <ol className={s.routes}>
             {ROUTE_IDS.map((id) => {
               const r = ROUTES[id];
               const st = routeStats(id);
-              const m = mascotAsset(MASCOT[id].character, "expresiones", id === "kids" ? "alegre" : "concentrado");
+              const art = ROUTE_ART[id];
+              const m = mascotAsset(...art.mascot);
               const units = r.units.filter((u) => !u.specialization).map((u) => u.title);
               return (
-                <article key={id} className={s.route} data-route={id} aria-labelledby={`ruta-${id}`}>
-                  <div className={s.routeHead}>
-                    <div>
+                <li key={id} className={s.route} data-route={id}>
+                  <article aria-labelledby={`ruta-${id}`}>
+                    <div className={s.routeArt}>
+                      <Tile kind={art.tile} />
+                      {m ? <Image src={m.src} width={m.width} height={m.height} alt={art.alt} className={s.routeMascot} /> : null}
+                    </div>
+                    <div className={s.routeBody}>
+                      <p className={s.audience}>{r.audience}</p>
                       <h3 id={`ruta-${id}`} className={s.routeName}>
                         {r.name}
                       </h3>
-                      <p className={s.audience}>{r.audience}</p>
+                      <p className={s.tagline}>{r.tagline}</p>
+                      <dl className={s.routeFacts}>
+                        <div>
+                          <dt>Lecciones</dt>
+                          <dd>{st.lessons}</dd>
+                        </div>
+                        <div>
+                          <dt>Por lección</dt>
+                          <dd>
+                            {st.minMinutes}–{st.maxMinutes} min
+                          </dd>
+                        </div>
+                        <div>
+                          <dt>En total</dt>
+                          <dd>≈{st.hours} h</dd>
+                        </div>
+                      </dl>
+                      <details className={s.units}>
+                        <summary>{units.length} unidades</summary>
+                        <ul>
+                          {units.map((u) => (
+                            <li key={u}>{u}</li>
+                          ))}
+                        </ul>
+                      </details>
                     </div>
-                    {m ? <Image src={m.src} width={m.width} height={m.height} alt="" className={s.routeMascot} /> : null}
-                  </div>
-                  <p className={s.tagline}>{r.tagline}</p>
-                  <dl className={s.routeFacts}>
-                    <div>
-                      <dt>Lecciones</dt>
-                      <dd>{st.lessons}</dd>
-                    </div>
-                    <div>
-                      <dt>Por lección</dt>
-                      <dd>
-                        {st.minMinutes}–{st.maxMinutes} min
-                      </dd>
-                    </div>
-                    <div>
-                      <dt>En total</dt>
-                      <dd>≈{st.hours} h</dd>
-                    </div>
-                  </dl>
-                  <p className={s.unitsLabel}>Unidades</p>
-                  <ul className={s.units}>
-                    {units.map((u) => (
-                      <li key={u}>{u}</li>
-                    ))}
-                  </ul>
-                </article>
+                  </article>
+                </li>
               );
             })}
-          </div>
+          </ol>
           <p className={s.note}>
             Rescue Line y Rescue Maze comparten fundamentos y especializaciones. Las duraciones son estimaciones del contenido; cada grupo
             avanza a su ritmo.
@@ -151,9 +183,12 @@ export default function ConocePage() {
         </section>
 
         <section id="como" className={s.section} aria-labelledby="como-title">
-          <h2 id="como-title" className={s.h2}>
-            Cómo se aprende
-          </h2>
+          <div className={s.sectionHead}>
+            <h2 id="como-title" className={s.h2}>
+              Cómo se aprende
+            </h2>
+            <p className={s.sectionLead}>Cada lección sigue el mismo orden, para que el estudiante sepa siempre qué sigue.</p>
+          </div>
           <div className={s.methods}>
             <div className={s.method} data-route="kids">
               <h3 className={s.h3}>RoboLine Kids</h3>
@@ -177,20 +212,28 @@ export default function ConocePage() {
         </section>
 
         <section className={s.section} aria-labelledby="roles-title">
-          <h2 id="roles-title" className={s.h2}>
-            Quién hace qué
-          </h2>
+          <div className={s.sectionHead}>
+            <h2 id="roles-title" className={s.h2}>
+              Quién hace qué
+            </h2>
+          </div>
           <div className={s.roles}>
-            <div>
+            <div className={s.role}>
+              <span className={s.roleIcon} aria-hidden="true">
+                <Icon name="robot" size={24} />
+              </span>
               <h3 className={s.h3}>Estudiante</h3>
               <ul className={s.list}>
                 <li>Entra con el usuario y la contraseña de su ficha. No necesita correo.</li>
                 <li>Ve solo las rutas que su coach le abrió.</li>
                 <li>Su avance se guarda solo y lo retoma en cualquier computadora.</li>
-                <li>Sube fotos y archivos de su robot como evidencia para su coach.</li>
+                <li>Sube capturas de sus simulaciones o su código como evidencia para su coach.</li>
               </ul>
             </div>
-            <div>
+            <div className={s.role}>
+              <span className={s.roleIcon} aria-hidden="true">
+                <Icon name="coach" size={24} />
+              </span>
               <h3 className={s.h3}>Coach</h3>
               <ul className={s.list}>
                 <li>Crea las cuentas de su grupo, una por una o desde un CSV, e imprime las fichas.</li>
@@ -203,19 +246,21 @@ export default function ConocePage() {
         </section>
 
         <section className={s.section} aria-labelledby="labs-title">
-          <h2 id="labs-title" className={s.h2}>
-            Laboratorios y simuladores
-          </h2>
-          <p className={s.sectionLead}>
-            Cada laboratorio declara su modelo, sus supuestos y sus límites. Lo que se ve es un modelo, no una medición del robot real.
-          </p>
+          <div className={s.sectionHead}>
+            <h2 id="labs-title" className={s.h2}>
+              Laboratorios y simuladores
+            </h2>
+            <p className={s.sectionLead}>
+              Cada laboratorio declara su modelo, sus supuestos y sus límites. Lo que se ve es un modelo, no una medición de un robot real.
+            </p>
+          </div>
           <div className={s.labs}>
             {LAB_AREAS.map((area) => {
               const items = labs.filter((l) => l.area === area);
               if (!items.length) return null;
               return (
-                <div key={area}>
-                  <h3 className={s.h3}>{LAB_AREA_LABELS[area]}</h3>
+                <div key={area} className={s.labGroup}>
+                  <h3 className={s.labArea}>{LAB_AREA_LABELS[area]}</h3>
                   <ul className={s.labList}>
                     {items.map((l) => (
                       <li key={l.id}>{l.name}</li>
@@ -228,26 +273,45 @@ export default function ConocePage() {
         </section>
 
         <section className={s.section} aria-labelledby="priv-title">
-          <h2 id="priv-title" className={s.h2}>
-            Privacidad de los estudiantes
-          </h2>
-          <ul className={s.list}>
-            <li>No hay registro público: las cuentas de estudiante las crea su coach.</li>
-            <li>De cada estudiante solo se guarda nombre, usuario, nivel educativo, rutas, equipo y avance. Sin correo ni fecha de nacimiento.</li>
-            <li>Las evidencias se guardan en un almacén privado: solo las ven el estudiante y su coach.</li>
-          </ul>
+          <div className={s.privacy}>
+            <span className={s.roleIcon} aria-hidden="true">
+              <Icon name="lock" size={24} />
+            </span>
+            <div>
+              <h2 id="priv-title" className={s.h2}>
+                Privacidad de los estudiantes
+              </h2>
+              <ul className={s.list}>
+                <li>No hay registro público: las cuentas de estudiante las crea su coach.</li>
+                <li>
+                  De cada estudiante solo se guarda nombre, usuario, nivel educativo, rutas, equipo y avance. Sin correo ni fecha de nacimiento.
+                </li>
+                <li>Las evidencias se guardan en un almacén privado: solo las ven el estudiante y su coach.</li>
+              </ul>
+            </div>
+          </div>
         </section>
 
         <section className={s.closing} aria-labelledby="cierre-title">
           <h2 id="cierre-title" className={s.h2}>
-            ¿Ya tienes cuenta?
+            ¿Cómo entras?
           </h2>
-          <p className={s.sectionLead}>
-            Si eres estudiante, entra con tu ficha. Si coordinas un equipo, el administrador de la plataforma autoriza tu correo de coach.
-          </p>
-          <Link href="/ingresar" className={s.primary}>
-            Entrar
-          </Link>
+          <nav className={s.doors} aria-label="Tipo de cuenta">
+            <Link href="/ingresar/estudiante" className={s.door}>
+              <span className={s.roleIcon} aria-hidden="true">
+                <Icon name="robot" size={24} />
+              </span>
+              <span className={s.doorTitle}>Soy estudiante</span>
+              <span className={s.doorText}>Con el usuario y la contraseña que te dio tu coach.</span>
+            </Link>
+            <Link href="/ingresar/coach" className={s.door}>
+              <span className={s.roleIcon} aria-hidden="true">
+                <Icon name="coach" size={24} />
+              </span>
+              <span className={s.doorTitle}>Soy coach</span>
+              <span className={s.doorText}>Con el correo que autorizó la academia.</span>
+            </Link>
+          </nav>
         </section>
       </main>
 
